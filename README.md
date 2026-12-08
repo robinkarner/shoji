@@ -5,9 +5,9 @@
 <h1 align="center">Shoji</h1>
 
 <p align="center">Ein Wochenplaner, in dem Board und Kalender dieselbe Woche zeigen.<br>
-Ein Nebenprojekt von Robin Karner · für Browser, iPad und iPhone</p>
+Für Browser, iPad und iPhone.</p>
 
-Aufgaben stehen meist in einer Liste, Termine im Kalender, und die Woche dazwischen fehlt. Shoji legt beides zusammen. Jede Zeile des Boards ist eine Kalenderwoche, jede Spalte ein Bereich: Arbeit, Sport, Familie, Zuhause, Projekte. Sobald ein Eintrag einen Tag oder eine Uhrzeit hat, steht er auch im Kalender. Es ist derselbe Eintrag, nicht eine Kopie.
+Shoji plant Aufgaben und Termine an einem Ort. Jede Zeile des Boards ist eine Kalenderwoche, jede Spalte ein Bereich wie Arbeit, Sport oder Zuhause. Sobald ein Eintrag einen Tag oder eine Uhrzeit hat, steht er auch im Kalender, als derselbe Eintrag und nicht als Kopie.
 
 ![Wochenboard im dunklen Design: Zeilen sind Kalenderwochen, Spalten sind Bereiche wie Arbeit, Sport, Familie & Freunde, Zuhause und Projekte. Der Termin „Kino mit Tim“ ist markiert.](bilder/wochenboard-dunkel.png)
 
@@ -55,9 +55,9 @@ Eine Codebasis für Browser, iPad und iPhone: Expo und React Native, im Browser 
 
 ## Wie es entsteht
 
-Robin hat Shoji erdacht und entscheidet über Richtung, Umfang und Aussehen. Den Code schreiben KI-Agenten (Claude) nach seinen Vorgaben, in kleinen Paketen mit klaren Anforderungen. Ein zweiter Agent prüft jedes Paket, bevor es übernommen wird.
+Der Code entsteht mit KI-Agenten (Claude). Ich lege fest, was gebaut wird; die Agenten setzen es in kleinen Paketen mit klaren Anforderungen um, und ein zweiter Agent prüft jedes Paket, bevor es übernommen wird. Getestet wird automatisch und von Hand am Gerät.
 
-Entwickelt wird in einem privaten Repository, hierher kommt der Code jeder ausgelieferten Version. Verweise im Code wie „Plan §4“ oder „N135“ zeigen auf die Arbeitsunterlagen dort.
+Entwickelt wird in einem privaten Repository, hierher kommt der Code jeder ausgelieferten Version. Nummern im Code wie „N135“ oder „Plan §4“ verweisen auf die Unterlagen dort.
 
 ## Ausprobieren
 
@@ -73,7 +73,7 @@ Dann läuft Shoji unter `http://localhost:8090`, mit Beispieldaten für die aktu
 
 ## Wohin es geht
 
-Version 1.0.9 läuft im Browser und als App auf iPad und iPhone und ist im Alltag im Einsatz. Als Nächstes:
+Version 1.0.9 läuft im Browser und als App auf iPad und iPhone. Als Nächstes:
 
 - **Tagesplan:** ein Tag als Zeitstrahl über alle Bereiche, geplant für 1.1
 - **Neuer Markdown-Editor**, ebenfalls für 1.1
