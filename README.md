@@ -7,6 +7,13 @@
 <p align="center"><strong>Ein Wochenplaner: Wochenboard und Kalender zeigen dieselben Einträge.</strong><br>
 Für Browser, iPad und iPhone, aus einer gemeinsamen Codebasis.</p>
 
+<p align="center">
+  <img alt="Version 1.0.9" src="https://img.shields.io/badge/Version-1.0.9-b5432f">
+  <img alt="Plattformen: Browser, iPad, iPhone" src="https://img.shields.io/badge/Plattformen-Browser%20%C2%B7%20iPad%20%C2%B7%20iPhone-555">
+  <img alt="Expo SDK 57 mit React Native" src="https://img.shields.io/badge/Expo%20SDK-57-555">
+  <img alt="TypeScript im strengen Modus" src="https://img.shields.io/badge/TypeScript-strict-3178c6">
+</p>
+
 <p align="center">Ein persönliches Projekt von Robin Karner.</p>
 
 Aufgaben stehen oft in einer Liste und Termine in einem Kalender. Dabei geht leicht der Überblick verloren. Shoji versucht, beides an einem Ort zu halten: Die Woche ist ein Board mit Spalten für die eigenen Bereiche, und dieselben Einträge stehen auch im Kalender. Shoji entsteht im eigenen Alltag und wird dort benutzt.
@@ -14,6 +21,19 @@ Aufgaben stehen oft in einer Liste und Termine in einem Kalender. Dabei geht lei
 ![Wochenboard im dunklen Design: Jede Zeile ist eine Kalenderwoche, jede Spalte ein Bereich wie Arbeit, Sport, Familie, Zuhause oder Projekte](bilder/wochenboard-dunkel.png)
 
 <p align="center"><em>Das Wochenboard. Jede Zeile ist eine Kalenderwoche, jede Spalte ein Bereich.</em></p>
+
+## Inhalt
+
+- [Was ist Shoji?](#was-ist-shoji)
+- Ansichten: [Kalender](#kalender), [Markdown](#markdown), [Pinnwand](#pinnwand), [Handy und iPad](#am-handy-und-am-ipad)
+- [Funktionen](#funktionen)
+- [Daten und Abgleich](#daten-und-abgleich)
+- [Plattformen](#plattformen)
+- [Technik](#technik) und [Projektaufbau](#projektaufbau)
+- [Selbst ausprobieren](#selbst-ausprobieren)
+- [Wie geprüft wird](#wie-geprüft-wird)
+- [Wie Shoji entsteht](#wie-shoji-entsteht)
+- [Stand und geplante Erweiterungen](#stand-und-geplante-erweiterungen)
 
 ## Was ist Shoji?
 
@@ -32,21 +52,13 @@ Alle Bilder zeigen Beispieldaten im dunklen Design. Sie stammen aus Version 1.0.
 
 ![Kalender in der Wochenansicht: sieben Tage, gegliedert in Zeitbereiche wie Vormittag und Abend, links die Ablage mit ungeplanten Aufgaben](bilder/kalender-woche-dunkel.png)
 
-Der Kalender zeigt einen Tag, drei Tage oder eine Woche. Man wählt, ob die Tage nach Stunden oder nach Zeitbereichen gegliedert sind, etwa „Vormittag“ oder „Abend“. Links liegt die Ablage. Dort warten Aufgaben, die noch keinen Tag haben. Man zieht sie einfach in den Kalender.
-
-## Tagesansicht
-
-![Kalender in der Ansicht „Tag“: ein einzelner Tag mit Terminen am Mittag, am Nachmittag und am Abend](bilder/kalender-tag-dunkel.png)
-
-Das Bild zeigt die Ansicht „Tag“ des Kalenders. Ein eigener Tagesplan ist in Arbeit: ein Tag als Zeitstrahl über alle Bereiche. Er kommt mit Version 1.1.
+Der Kalender zeigt einen Tag, drei Tage oder eine Woche. Man wählt, ob die Tage nach Stunden oder nach Zeitbereichen gegliedert sind, etwa „Vormittag“ oder „Abend“. Unter jedem Zeitbereich steht, wie viel davon schon verplant ist. Links liegt die Ablage. Dort warten Aufgaben, die noch keinen Tag haben. Man zieht sie einfach in den Kalender.
 
 ## Markdown
 
 ![Markdown-Ansicht: links die Liste der Dokumente mit Suche, rechts das Dokument „Fotobuch“ mit Überschriften, Liste und Checkliste](bilder/markdown-dunkel.png)
 
 Hier schreibt man Notizen und Dokumente. Links steht die Bibliothek mit Suche. Dokumente lassen sich an Aufgaben hängen, auch mehrere an eine Aufgabe. Überschriften, Listen und Checklisten werden gestaltet angezeigt. Dateien im Format `.md` lassen sich importieren und exportieren.
-
-Das Bild zeigt die heutige Fassung. Ein neuer Editor ist in Arbeit und kommt mit Version 1.1.
 
 ## Pinnwand
 
@@ -143,6 +155,80 @@ Shoji nutzt verbreitete, offene Formate. So bleiben die Daten auch außerhalb de
 - **Flüssiges Ziehen:** Gesten laufen mit Reanimated und Gesture Handler. Beim Ziehen zeichnet React nichts neu, es ändern sich nur Lage und Deckkraft.
 - **iCloud-Ordner:** Für den Zugriff auf den Ordner in der App gibt es ein kleines eigenes Swift-Modul.
 
+| Bereich | Bausteine |
+| --- | --- |
+| App und Navigation | Expo SDK 57, React Native 0.86, React 19.2, react-native-web 0.21, Expo Router |
+| Gesten und Bewegung | React Native Reanimated 4, react-native-worklets, Gesture Handler 2 |
+| Daten | Dexie 4 (IndexedDB) im Browser, expo-sqlite mit Drizzle ORM in der App |
+| Zustand der Oberfläche | Zustand 5 |
+| Markdown | CodeMirror 6 im Browser, react-native-enriched-markdown in der App |
+| Tests | Vitest, Jest mit jest-expo und Testing Library, Playwright |
+| Werkzeuge | ESLint mit eigenen Grenzregeln, eigene Prüfwachen (zum Beispiel für Worklets), GitHub Actions |
+
+Die genauen Versionen stehen in `package.json` und sind in `package-lock.json` festgeschrieben.
+
+### Projektaufbau
+
+```text
+src/
+  app/          Seiten und Navigation (Expo Router)
+  core/         Regeln in reinem TypeScript: Wochen, Wiederholungen, Kalender, Layout,
+                Pinnwand, Speicher, Export und Import, Abgleich, Verschlüsselung
+  ui/           Oberfläche: Wochenboard, Kalender, Pinnwand, Markdown, Details, Ziehen, Design
+  platform/     Gerätedienste: Dateien, Sicherungen, Speicherorte für den Abgleich, Zwischenablage
+  dev/          Hilfen für Entwicklung und Messung
+modules/        eigenes Swift-Modul für den iCloud-Ordner
+drizzle/        Migrationen der App-Datenbank (SQLite)
+tests/
+  unit/         Tests des Kerns und der Werkzeuge (Vitest)
+  components/   Tests einzelner Bausteine der Oberfläche (Jest, jest-expo)
+  web/          Tests im Browser in vier Größen (Playwright)
+  fakes/        Nachbildungen der Speicherorte: WebDAV, GitHub, OneDrive, Dropbox, Google Drive, iCloud
+  fixtures/     Testdaten, etwa Abgleich-Protokolle einer früheren Version
+  sequences/    aufgezeichnete Zieh-Bewegungen für wiederholbare Tests
+  perf/tools/   Werkzeuge zum Messen der Flüssigkeit
+  browser/, ipad/, iphone/, android/   Anleitungen für Prüfungen von Hand
+scripts/        Testläufe, Builds, Prüfwachen
+```
+
+## Selbst ausprobieren
+
+Voraussetzungen: Node.js 22 oder neuer und npm. Für die Browser-Tests zusätzlich Google Chrome.
+
+```bash
+npm ci
+```
+
+```bash
+npm run web
+```
+
+Das startet den Entwicklungsserver von Expo und öffnet Shoji im Browser, zuerst ohne Einträge.
+
+Mit den Beispieldaten aus den Bildern:
+
+```bash
+npm run export:web
+```
+
+```bash
+node scripts/serve-werbung.mjs --dir dist --port 8090 --neu
+```
+
+Danach läuft Shoji unter `http://localhost:8090`. Die Daten bleiben im Browser; `--neu` legt beim ersten Laden frische Beispieldaten für die aktuelle Woche an.
+
+Prüfen:
+
+| Befehl | Was |
+| --- | --- |
+| `npm run check` | Linter, Typprüfung, Prüfwachen, Kern-Tests und Komponententests |
+| `npm test` | nur die Kern-Tests (Vitest) |
+| `npm run test:components` | nur die Komponententests (Jest) |
+| `npm run test:web -- --grep @smoke` | ein kurzer Querschnitt im Browser (Playwright) |
+| `npm run test:web -- --alle` | alle Browser-Tests in vier Größen (dauert lange) |
+
+Für die App auf iPad und iPhone braucht es einen Mac mit Xcode (`npm run ios`) oder einen Build über GitHub Actions oder EAS.
+
 ## Wie geprüft wird
 
 Kurz gesagt: Vieles prüft der Rechner selbst, manches nur ein Mensch am Gerät. Hier steht, was wie und warum geprüft wird.
@@ -156,6 +242,8 @@ Kurz gesagt: Vieles prüft der Rechner selbst, manches nur ein Mensch am Gerät.
 - **Updates:** Ein Test spielt jedes Update von jedem früheren Datenstand aus durch. *Warum:* Ein Update darf keine Daten verlieren.
 - **Am Gerät:** Am iPad und iPhone prüft Robin selbst, nach einer Checkliste.
 
+In Zahlen, Stand Version 1.0.9: 6.825 Kern-Tests und gut 900 Komponententests, alle grün; dazu rund 3.100 Fälle im Browser aus 208 Testdateien, verteilt auf die vier Größen.
+
 Die Grenzen: Die automatischen Browser-Tests laufen nur in Chrome. Safari und die App auf dem Gerät prüft ein Mensch. Viele dieser Prüfungen stehen noch aus. Ein Beispiel, warum das wichtig ist: In der iOS-App 1.0.0 stürzte die Pinnwand ab, obwohl alle Browser-Tests grün waren. Seitdem prüft der Rechner vor jeder Änderung auch, ob die Gesten so übersetzt werden wie in der echten iOS-App.
 
 ## Wie Shoji entsteht
@@ -167,13 +255,25 @@ Robin steuert, die KI schreibt den Code. Robin hat Shoji erdacht und das Konzept
 - **Offen gelegt:** Kleinere Entscheidungen trifft die KI selbst und nennt sie. Bis Robin zustimmt, gelten sie als Vorschlag.
 - **Nachvollziehbar:** Wichtige Architekturentscheidungen sind als eigene Dokumente festgehalten, mit Datum und Begründung.
 
-## Stand und Ausblick
+Entwickelt wird in einem privaten Repository. Dort liegen auch die Arbeitsunterlagen: Konzept, Pläne, Prüfberichte und Entscheidungen. Hierher kommt der Code jeder ausgelieferten Version. Kommentare im Code verweisen deshalb manchmal auf diese Unterlagen, etwa mit „Plan §4“ oder einer Nummer wie „N135“ für eine Vorgabe von Robin.
 
-- **Heute:** Version 1.0.9 ist eine Zwischenversion für Browser, iPad und iPhone. Sie bringt ein neues Aussehen und die Verbesserungen aus dem ersten Test am Gerät.
-- **Version 1.1:** der Tagesplan, also ein Tag als Zeitstrahl über alle Bereiche, und ein neuer Markdown-Editor.
-- **Später:** Die Anmeldung bei OneDrive, Dropbox und Google Drive soll freigeschaltet werden. Die Ansicht „Fotos“ steht schon in der Kopfzeile und kommt in einer späteren Version.
+## Stand und geplante Erweiterungen
+
+**Heute:** Version 1.0.9 ist eine Zwischenversion für Browser, iPad und iPhone. Sie bringt ein neues Aussehen und die Verbesserungen aus dem ersten Test am Gerät. Was sich je Version geändert hat, steht im [Änderungsverlauf](CHANGELOG.md).
+
+**Bekannte Grenzen von 1.0.9:**
+
+- Am iPad reagiert das Wochenboard noch träge, vor allem wenn sich die Detailleiste öffnet. Auch die Bedienung mit dem Finger wird noch überarbeitet.
+
+**Geplant:**
+
+- **Tagesplan:** ein Tag als Zeitstrahl über alle Bereiche. Vorgesehen für Version 1.1. Die Ansicht steht schon in der Kopfzeile und zeigt bis dahin einen Hinweis.
+- **Neuer Markdown-Editor:** vorgesehen für Version 1.1.
+- **Mehr eigene Einstellungen:** etwa die Farben der Spalten selbst wählen.
+- **Weitere Speicherorte:** Die Anmeldung bei OneDrive, Dropbox und Google Drive soll freigeschaltet werden.
+- **Fotos:** eine eigene Ansicht, in einer späteren Version. Auch sie steht schon in der Kopfzeile.
 - **Wird geprüft:** eine Anbindung für KI, etwa über das Model Context Protocol (MCP) oder einen KI-Chat. Ob und wann sie kommt, ist offen.
 
 ---
 
-Der Quellcode ist nicht öffentlich. © 2026 Robin Karner. Alle Rechte vorbehalten.
+Der Quellcode ist zur Ansicht veröffentlicht. Es gibt keine Open-Source-Lizenz. © 2026 Robin Karner. Alle Rechte vorbehalten.
