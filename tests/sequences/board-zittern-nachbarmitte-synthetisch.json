@@ -1,0 +1,306 @@
+{
+  "version": 1,
+  "name": "board-zittern-nachbarmitte (synthetisch)",
+  "view": "board",
+  "note": "Geste 1: nach unten bis zur Nachbar-Mitte 338 (y 450), dann 40 Ereignisse Zittern ±3 px. Wechsel erst 4 px hinter der Mitte (Totzone) → 0 Wechsel.",
+  "liftAt": 250,
+  "params": {
+    "hysteresisPx": 8,
+    "deadzonePx": 4
+  },
+  "expected": {
+    "targets": []
+  },
+  "geometry": {
+    "layoutParams": {
+      "columnWidth": 300,
+      "maxSubColumns": 2,
+      "rowMinHeight": 72,
+      "cardGap": 8
+    },
+    "cellX": [
+      104,
+      416,
+      728,
+      1040,
+      1352
+    ],
+    "rowModels": [
+      {
+        "week": "2026-W40",
+        "cells": [
+          {
+            "columnId": "interessen",
+            "itemIds": [
+              "w40-interessen-0",
+              "w40-interessen-1",
+              "w40-interessen-2"
+            ],
+            "heights": [
+              44,
+              60,
+              44
+            ]
+          },
+          {
+            "columnId": "medizin",
+            "itemIds": [
+              "w40-medizin-0"
+            ],
+            "heights": [
+              44
+            ]
+          },
+          {
+            "columnId": "freizeit",
+            "itemIds": [
+              "w40-freizeit-0",
+              "w40-freizeit-1"
+            ],
+            "heights": [
+              60,
+              44
+            ]
+          },
+          {
+            "columnId": "sport",
+            "itemIds": [
+              "w40-sport-0",
+              "w40-sport-1",
+              "w40-sport-2"
+            ],
+            "heights": [
+              44,
+              44,
+              60
+            ]
+          },
+          {
+            "columnId": "haushalt",
+            "itemIds": [],
+            "heights": []
+          }
+        ]
+      },
+      {
+        "week": "2026-W41",
+        "cells": [
+          {
+            "columnId": "interessen",
+            "itemIds": [
+              "w41-interessen-0",
+              "w41-interessen-1",
+              "w41-interessen-2"
+            ],
+            "heights": [
+              60,
+              44,
+              44
+            ]
+          },
+          {
+            "columnId": "medizin",
+            "itemIds": [
+              "w41-medizin-0",
+              "w41-medizin-1",
+              "w41-medizin-2",
+              "w41-medizin-3"
+            ],
+            "heights": [
+              44,
+              60,
+              44,
+              60
+            ]
+          },
+          {
+            "columnId": "freizeit",
+            "itemIds": [
+              "w41-freizeit-0",
+              "w41-freizeit-1",
+              "w41-freizeit-2"
+            ],
+            "heights": [
+              60,
+              44,
+              44
+            ]
+          },
+          {
+            "columnId": "sport",
+            "itemIds": [
+              "w41-sport-0",
+              "w41-sport-1"
+            ],
+            "heights": [
+              44,
+              60
+            ]
+          },
+          {
+            "columnId": "haushalt",
+            "itemIds": [
+              "w41-haushalt-0",
+              "w41-haushalt-1",
+              "w41-haushalt-2",
+              "w41-haushalt-3"
+            ],
+            "heights": [
+              44,
+              44,
+              44,
+              44
+            ]
+          }
+        ]
+      },
+      {
+        "week": "2026-W42",
+        "cells": [
+          {
+            "columnId": "interessen",
+            "itemIds": [
+              "w42-interessen-0",
+              "w42-interessen-1"
+            ],
+            "heights": [
+              44,
+              44
+            ]
+          },
+          {
+            "columnId": "medizin",
+            "itemIds": [
+              "w42-medizin-0",
+              "w42-medizin-1",
+              "w42-medizin-2"
+            ],
+            "heights": [
+              60,
+              44,
+              44
+            ]
+          },
+          {
+            "columnId": "freizeit",
+            "itemIds": [
+              "w42-freizeit-0"
+            ],
+            "heights": [
+              44
+            ]
+          },
+          {
+            "columnId": "sport",
+            "itemIds": [
+              "w42-sport-0",
+              "w42-sport-1",
+              "w42-sport-2"
+            ],
+            "heights": [
+              44,
+              60,
+              44
+            ]
+          },
+          {
+            "columnId": "haushalt",
+            "itemIds": [
+              "w42-haushalt-0"
+            ],
+            "heights": [
+              60
+            ]
+          }
+        ]
+      }
+    ],
+    "activeId": "w41-medizin-1",
+    "source": {
+      "week": "2026-W41",
+      "columnId": "medizin",
+      "index": 1
+    },
+    "containerX": 0,
+    "containerY": 112,
+    "scrollY": 0,
+    "grabX": 142,
+    "grabY": 30,
+    "ghostW": 284,
+    "ghostH": 60
+  },
+  "points": [
+    [0,566,390,0],
+    [258,566,392,1],
+    [266,566,394,1],
+    [274,566,396,1],
+    [282,566,398,1],
+    [290,566,400,1],
+    [298,566,402,1],
+    [306,566,404,1],
+    [314,566,406,1],
+    [322,566,408,1],
+    [330,566,410,1],
+    [338,566,412,1],
+    [346,566,414,1],
+    [354,566,416,1],
+    [362,566,418,1],
+    [370,566,420,1],
+    [378,566,422,1],
+    [386,566,424,1],
+    [394,566,426,1],
+    [402,566,428,1],
+    [410,566,430,1],
+    [418,566,432,1],
+    [426,566,434,1],
+    [434,566,436,1],
+    [442,566,438,1],
+    [450,566,440,1],
+    [458,566,442,1],
+    [466,566,444,1],
+    [474,566,446,1],
+    [482,566,448,1],
+    [490,566,450,1],
+    [498,566,450.6,1],
+    [506,566,449.7,1],
+    [514,566,452.1,1],
+    [522,566,451,1],
+    [530,566,448,1],
+    [538,566,450.2,1],
+    [546,566,448.6,1],
+    [554,566,450.7,1],
+    [562,566,452.2,1],
+    [570,566,449.8,1],
+    [578,566,448.5,1],
+    [586,566,452.3,1],
+    [594,566,451.5,1],
+    [602,566,448.8,1],
+    [610,566,448.2,1],
+    [618,566,450,1],
+    [626,566,451.1,1],
+    [634,566,450.7,1],
+    [642,566,447,1],
+    [650,566,449.8,1],
+    [658,566,452,1],
+    [666,566,447.3,1],
+    [674,566,450.6,1],
+    [682,566,447.2,1],
+    [690,566,448.6,1],
+    [698,566,447.4,1],
+    [706,566,448.1,1],
+    [714,566,451.7,1],
+    [722,566,450.2,1],
+    [730,566,447.2,1],
+    [738,566,448,1],
+    [746,566,452.1,1],
+    [754,566,449.9,1],
+    [762,566,451.9,1],
+    [770,566,448.9,1],
+    [778,566,449.7,1],
+    [786,566,447.2,1],
+    [794,566,447.3,1],
+    [802,566,450.3,1],
+    [810,566,450.6,1],
+    [818,566,450.6,2]
+  ]
+}

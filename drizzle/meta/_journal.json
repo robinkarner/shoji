@@ -1,0 +1,55 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1791487819540,
+      "tag": "0000_overconfident_mach_iv",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1792469634615,
+      "tag": "0001_tearful_avengers",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1792685440005,
+      "tag": "0002_red_mac_gargan",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1792723550281,
+      "tag": "0003_slippery_snowbird",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1793178876456,
+      "tag": "0004_careful_jimmy_woo",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1793275748340,
+      "tag": "0005_large_whiplash",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1794086378234,
+      "tag": "0006_nice_rocket_raccoon",
+      "breakpoints": true
+    }
+  ]
+}

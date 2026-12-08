@@ -1,0 +1,16 @@
+{
+  "format": "boardi-sync",
+  "formatVersion": 2,
+  "workspaceId": "085acc74-d424-4b54-ae4b-52ac02ebc66c",
+  "createdAt": "2026-11-16T08:00:00.000Z",
+  "createdBy": "a1a1a1a1-1111-4111-8111-111111111111",
+  "encryption": {
+    "alg": "AES-256-GCM",
+    "keyId": "2e70a40e2f4edf6b",
+    "recovery": {
+      "kdf": "HKDF-SHA256",
+      "salt": "085acc74-d424-4b54-ae4b-52ac02ebc66c",
+      "wrappedKey": "ECwqi+RudCetooi44KK5Iuahs0rIQZmuZKuAI78bwPDXtK3JGWL6iv5q6LFngkPS+aIXvqSEBH5Jjr4N"
+    }
+  }
+}

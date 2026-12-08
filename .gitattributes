@@ -1,0 +1,10 @@
+# Merge rules (Paket r13-h12; E11-A, Robin N119 sentence 3): at a merge Git unites the change log with its built-in union
+# driver, both sides' new entries stay (ours first, then theirs) instead of a conflict. STAND is not united: in a track the
+# lead brings it up to date when merging (docs/runde12/workflows/README.md, „Spuren“).
+docs/AENDERUNGEN.md merge=union
+# Rollback and seed patches stay byte-exact (Leitung, Inkraftsetzen Los H2, 2026-11-07): with core.autocrlf=true a checkout
+# would write them with CRLF, and `git apply` of an LF patch then fails (docs/nachweise/runde13/los-h2/rueckbau/README.md).
+*.patch -text
+# Windows start files keep CRLF in every checkout, also on Linux (r13-rv0): cmd.exe expects CRLF (with LF it can miss labels),
+# and tests/unit/serveWerbung.test.ts („the start files never build“) checks for CRLF, in the CI too.
+*.bat eol=crlf

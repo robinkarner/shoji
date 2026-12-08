@@ -1,0 +1,71 @@
+# CI (Plan §11): Lint mit den §4.2-Grenzen, Typen, Vitest mit Coverage, Komponententests, Web-Export, native Bundles
+# (Android, iOS – ohne Gerät) und Playwright gegen die Testfassung (statischer Dev-Export, r12c2/p15-tempo Anf. 12): ohne die
+# zeit- und lastabhängigen Fälle (@timing) und ohne @visual/@perf/@store; die Zahl paralleler Läufe rechnet scripts/test-web.mjs
+# aus Speicher und Kernen des Runners, eine Wiederholung je Fall (retries 1 nur mit CI=true).
+# Läuft auf ubuntu-latest; Google Chrome ist auf den GitHub-Runnern vorinstalliert (Playwright nutzt channel 'chrome').
+# Die Screenshot-Vergleiche (@visual) laufen nur lokal unter Windows, weil die Schriftglättung je Betriebssystem abweicht.
+# Die iOS-IPA (iPad, iPhone) baut ein eigener Workflow auf macOS: ios-ipa.yml; EAS-Builds bleiben manuell (Plan §11).
+
+name: CI
+
+# Only by hand and before versions (Robin N174, F-4); pushes start nothing.
+on:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Lint (eslint-config-expo + Grenzen aus §4.2)
+        run: npm run lint
+      - name: Typen
+        run: npm run typecheck
+      - name: Kern-Tests mit Coverage
+        run: npm run test:coverage
+      - name: Komponententests (jest-expo)
+        run: npm run test:components
+      - name: Web-Export
+        run: npm run export:web
+      - name: Native Bundles (Android, iOS) – fängt Web-only-Code in den Apps ohne Gerät ab
+        run: npm run export:native
+
+  web-e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    needs: pruefen
+    env:
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Playwright gegen die Testfassung (baut sie, Läufe aus Speicher und Kernen, ganze Suite ohne @timing)
+        run: npm run test:web -- --alle
+      # Die Gesamtgrenze des Laufs liegt in der CI bei höchstens 35 min (scripts/test-web.mjs), unter dem Job-Limit von 40 min;
+      # bricht GitHub den Job trotzdem ab, kommt der Bericht auch dann (P15-TEMPO-B8).
+      - name: Bericht bei Fehlschlag oder Abbruch
+        if: failure() || cancelled()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-ergebnisse
+          # .werkstatt/pw/: JSON-Bericht des Laufs (versteckter Ordner, darum include-hidden-files)
+          path: |
+            test-results/
+            .werkstatt/pw/
+          include-hidden-files: true
+          retention-days: 7

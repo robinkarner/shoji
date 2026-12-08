@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, shrink-to-fit=no" />
+    <title>%WEB_TITLE%</title>
+    <meta name="description" content="Shoji – Wochen × Kategorien als Board, derselbe Bestand als Kalender." />
+    <link rel="manifest" href="/manifest.json" />
+    <!-- theme-color folgt dem Theme (Plan §7.5); die App setzt es zur Laufzeit nach, das hier ist der Startwert. -->
+    <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1e1c17" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Shoji" />
+    <!-- r14-ze (ME9): the browser's symbol from assets/marke (scripts/app-icons.mjs) - the SVG first, the PNGs as fallback -->
+    <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/icons/favicon-16.png" type="image/png" sizes="16x16" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon-180.png" sizes="180x180" />
+    <!-- r13-s3a (R13-S3A-B1): the return of a sign-in leaves the address before any bundle runs - Expo Router reads its first
+         state from window.location and would write the code back; src/platform/sync/oauth.web.ts takes it from this global. -->
+    <script>
+      (function () {
+        var l = window.location;
+        if (l.pathname === '/oauth' && (l.search || l.hash)) {
+          window.__APP_OAUTH_RETURN__ = l.search + l.hash;
+          window.history.replaceState(window.history.state, '', '/oauth');
+        }
+      })();
+    </script>
+    <style id="expo-reset">
+      html, body { height: 100%; }
+      body { overflow: hidden; margin: 0; background: #fbfaf8; }
+      @media (prefers-color-scheme: dark) { body { background: #1e1c17; } }
+      #root { display: flex; height: 100%; flex: 1; }
+      /* Griffe/Kasterl sollen im Browser keine Textauswahl auslösen, Eingabefelder schon. */
+      #root { -webkit-tap-highlight-color: transparent; }
+    </style>
+  </head>
+  <body>
+    <noscript>Shoji braucht JavaScript.</noscript>
+    <div id="root"></div>
+  </body>
+</html>

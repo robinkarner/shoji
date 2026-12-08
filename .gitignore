@@ -1,0 +1,60 @@
+# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+
+# dependencies
+node_modules/
+
+# Expo
+.expo/
+# geprüfte Webversion für start-web.bat (npm run stable)
+.stable/
+dist/
+dist-native/
+web-build/
+expo-env.d.ts
+
+# Native
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Metro
+.metro-health-check*
+
+# debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# macOS
+.DS_Store
+*.pem
+
+# local env files
+.env*.local
+
+# typescript
+*.tsbuildinfo
+
+# Testausgaben (Vitest-Coverage, Playwright); eingecheckt bleiben tests/web/__screenshots__, tests/perf/*.json, tests/sequences/*.json
+coverage/
+playwright-report/
+test-results/
+blob-report/
+/playwright/.cache/
+
+# lokale EAS-/Gradle-Artefakte
+*.apk
+*.aab
+*.ipa
+
+# generated native folders
+/ios
+/android
+
+# Arbeitsordner im Repo (Robin 20.10., N048): Werkstatt der Agenten und Git-Worktrees
+.werkstatt/
+.worktrees/

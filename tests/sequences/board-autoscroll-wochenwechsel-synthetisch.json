@@ -1,0 +1,347 @@
+{
+  "version": 1,
+  "name": "board-autoscroll-wochenwechsel (synthetisch)",
+  "view": "board",
+  "note": "Geste 3 mit Auto-Scroll: der Finger ruht bei (566, 390) in der Scroll-Zone, je Frame 5 px Scroll (scrollY 5 … 395 als 5. Wert, wie recordPoint im Auto-Scroll-Frame); cy = 278 + scrollY. W41 medizin (Mitten 218 · 338 · 398): Index 2 hinter 342 (Scroll 65), danach Mitten 218 · 270 · 398, Index 3 hinter 402 (Scroll 125); die Zelle hält bis 452 (Unterkante 444 + 8), bei Scroll 175 (cy 453) medizin W42 vor der ersten Mitte 482 → Index 0. Danach schrumpft W41 auf 224, W42 beginnt bei 412 mit den Mitten 518 · 578 · 630: Index 1 hinter 522 (Scroll 245), Mitten 450 · 578 · 630 → Index 2 hinter 582 (Scroll 305), Mitten 450 · 510 · 630 → Index 3 hinter 634 (Scroll 360, cy 638; bei 355 liegt cy 633 noch in der Totzone). W42 endet bei 668 + 8, Scroll 395 (cy 673) bleibt davor.",
+  "liftAt": 250,
+  "params": {
+    "hysteresisPx": 8,
+    "deadzonePx": 4
+  },
+  "expected": {
+    "targets": [
+      {
+        "week": "2026-W41",
+        "columnId": "medizin",
+        "index": 2
+      },
+      {
+        "week": "2026-W41",
+        "columnId": "medizin",
+        "index": 3
+      },
+      {
+        "week": "2026-W42",
+        "columnId": "medizin",
+        "index": 0
+      },
+      {
+        "week": "2026-W42",
+        "columnId": "medizin",
+        "index": 1
+      },
+      {
+        "week": "2026-W42",
+        "columnId": "medizin",
+        "index": 2
+      },
+      {
+        "week": "2026-W42",
+        "columnId": "medizin",
+        "index": 3
+      }
+    ]
+  },
+  "geometry": {
+    "layoutParams": {
+      "columnWidth": 300,
+      "maxSubColumns": 2,
+      "rowMinHeight": 72,
+      "cardGap": 8
+    },
+    "cellX": [
+      104,
+      416,
+      728,
+      1040,
+      1352
+    ],
+    "rowModels": [
+      {
+        "week": "2026-W40",
+        "cells": [
+          {
+            "columnId": "interessen",
+            "itemIds": [
+              "w40-interessen-0",
+              "w40-interessen-1",
+              "w40-interessen-2"
+            ],
+            "heights": [
+              44,
+              60,
+              44
+            ]
+          },
+          {
+            "columnId": "medizin",
+            "itemIds": [
+              "w40-medizin-0"
+            ],
+            "heights": [
+              44
+            ]
+          },
+          {
+            "columnId": "freizeit",
+            "itemIds": [
+              "w40-freizeit-0",
+              "w40-freizeit-1"
+            ],
+            "heights": [
+              60,
+              44
+            ]
+          },
+          {
+            "columnId": "sport",
+            "itemIds": [
+              "w40-sport-0",
+              "w40-sport-1",
+              "w40-sport-2"
+            ],
+            "heights": [
+              44,
+              44,
+              60
+            ]
+          },
+          {
+            "columnId": "haushalt",
+            "itemIds": [],
+            "heights": []
+          }
+        ]
+      },
+      {
+        "week": "2026-W41",
+        "cells": [
+          {
+            "columnId": "interessen",
+            "itemIds": [
+              "w41-interessen-0",
+              "w41-interessen-1",
+              "w41-interessen-2"
+            ],
+            "heights": [
+              60,
+              44,
+              44
+            ]
+          },
+          {
+            "columnId": "medizin",
+            "itemIds": [
+              "w41-medizin-0",
+              "w41-medizin-1",
+              "w41-medizin-2",
+              "w41-medizin-3"
+            ],
+            "heights": [
+              44,
+              60,
+              44,
+              60
+            ]
+          },
+          {
+            "columnId": "freizeit",
+            "itemIds": [
+              "w41-freizeit-0",
+              "w41-freizeit-1",
+              "w41-freizeit-2"
+            ],
+            "heights": [
+              60,
+              44,
+              44
+            ]
+          },
+          {
+            "columnId": "sport",
+            "itemIds": [
+              "w41-sport-0",
+              "w41-sport-1"
+            ],
+            "heights": [
+              44,
+              60
+            ]
+          },
+          {
+            "columnId": "haushalt",
+            "itemIds": [
+              "w41-haushalt-0",
+              "w41-haushalt-1",
+              "w41-haushalt-2",
+              "w41-haushalt-3"
+            ],
+            "heights": [
+              44,
+              44,
+              44,
+              44
+            ]
+          }
+        ]
+      },
+      {
+        "week": "2026-W42",
+        "cells": [
+          {
+            "columnId": "interessen",
+            "itemIds": [
+              "w42-interessen-0",
+              "w42-interessen-1"
+            ],
+            "heights": [
+              44,
+              44
+            ]
+          },
+          {
+            "columnId": "medizin",
+            "itemIds": [
+              "w42-medizin-0",
+              "w42-medizin-1",
+              "w42-medizin-2"
+            ],
+            "heights": [
+              60,
+              44,
+              44
+            ]
+          },
+          {
+            "columnId": "freizeit",
+            "itemIds": [
+              "w42-freizeit-0"
+            ],
+            "heights": [
+              44
+            ]
+          },
+          {
+            "columnId": "sport",
+            "itemIds": [
+              "w42-sport-0",
+              "w42-sport-1",
+              "w42-sport-2"
+            ],
+            "heights": [
+              44,
+              60,
+              44
+            ]
+          },
+          {
+            "columnId": "haushalt",
+            "itemIds": [
+              "w42-haushalt-0"
+            ],
+            "heights": [
+              60
+            ]
+          }
+        ]
+      }
+    ],
+    "activeId": "w41-medizin-1",
+    "source": {
+      "week": "2026-W41",
+      "columnId": "medizin",
+      "index": 1
+    },
+    "containerX": 0,
+    "containerY": 112,
+    "scrollY": 0,
+    "grabX": 142,
+    "grabY": 30,
+    "ghostW": 284,
+    "ghostH": 60
+  },
+  "points": [
+    [0,566,390,0,0],
+    [258,566,390,1,0],
+    [274,566,390,1,5],
+    [290,566,390,1,10],
+    [306,566,390,1,15],
+    [322,566,390,1,20],
+    [338,566,390,1,25],
+    [354,566,390,1,30],
+    [370,566,390,1,35],
+    [386,566,390,1,40],
+    [402,566,390,1,45],
+    [418,566,390,1,50],
+    [434,566,390,1,55],
+    [450,566,390,1,60],
+    [466,566,390,1,65],
+    [482,566,390,1,70],
+    [498,566,390,1,75],
+    [514,566,390,1,80],
+    [530,566,390,1,85],
+    [546,566,390,1,90],
+    [562,566,390,1,95],
+    [578,566,390,1,100],
+    [594,566,390,1,105],
+    [610,566,390,1,110],
+    [626,566,390,1,115],
+    [642,566,390,1,120],
+    [658,566,390,1,125],
+    [674,566,390,1,130],
+    [690,566,390,1,135],
+    [706,566,390,1,140],
+    [722,566,390,1,145],
+    [738,566,390,1,150],
+    [754,566,390,1,155],
+    [770,566,390,1,160],
+    [786,566,390,1,165],
+    [802,566,390,1,170],
+    [818,566,390,1,175],
+    [834,566,390,1,180],
+    [850,566,390,1,185],
+    [866,566,390,1,190],
+    [882,566,390,1,195],
+    [898,566,390,1,200],
+    [914,566,390,1,205],
+    [930,566,390,1,210],
+    [946,566,390,1,215],
+    [962,566,390,1,220],
+    [978,566,390,1,225],
+    [994,566,390,1,230],
+    [1010,566,390,1,235],
+    [1026,566,390,1,240],
+    [1042,566,390,1,245],
+    [1058,566,390,1,250],
+    [1074,566,390,1,255],
+    [1090,566,390,1,260],
+    [1106,566,390,1,265],
+    [1122,566,390,1,270],
+    [1138,566,390,1,275],
+    [1154,566,390,1,280],
+    [1170,566,390,1,285],
+    [1186,566,390,1,290],
+    [1202,566,390,1,295],
+    [1218,566,390,1,300],
+    [1234,566,390,1,305],
+    [1250,566,390,1,310],
+    [1266,566,390,1,315],
+    [1282,566,390,1,320],
+    [1298,566,390,1,325],
+    [1314,566,390,1,330],
+    [1330,566,390,1,335],
+    [1346,566,390,1,340],
+    [1362,566,390,1,345],
+    [1378,566,390,1,350],
+    [1394,566,390,1,355],
+    [1410,566,390,1,360],
+    [1426,566,390,1,365],
+    [1442,566,390,1,370],
+    [1458,566,390,1,375],
+    [1474,566,390,1,380],
+    [1490,566,390,1,385],
+    [1506,566,390,1,390],
+    [1522,566,390,1,395],
+    [1538,566,390,2,395]
+  ]
+}

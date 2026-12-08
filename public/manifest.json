@@ -1,0 +1,17 @@
+{
+  "name": "Shoji: Kalender mit Kanban",
+  "short_name": "Shoji",
+  "description": "Wochen × Kategorien als Board, derselbe Bestand als Kalender.",
+  "lang": "de",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1e1c17",
+  "theme_color": "#1e1c17",
+  "icons": [
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
