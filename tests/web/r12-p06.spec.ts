@@ -1,4 +1,4 @@
-// r12s/p06 (Robin N038 points 3 and 4, N042): top bar without "Heute" and "+ Spalte". The board's corner cell "WOCHE" turns into
+// r12s/p06 (N038 points 3 and 4, N042): top bar without "Heute" and "+ Spalte". The board's corner cell "WOCHE" turns into
 // "Aktuelle KW ↑/↓" once the current week has left the view (no layout jump, short fade, no render per scroll frame); the phone's
 // week header shows "Aktuelle KW ‹/›" beside the arrow towards it; the calendar keeps its own bar, since r13-kk1 ‹ Aktuelle KW ›
 // (before ‹ Heute ›; on the phone in its own head).
@@ -42,8 +42,7 @@ async function wheel(page: Page, dy: number, times: number): Promise<void> {
 const rowLabel = (page: Page, label: string) => page.locator('[data-tabscene="active"]').getByText(label, { exact: true }).first();
 
 test.describe('r12s/p06 top bar', { tag: ['@desktop', '@kopfzeile'] }, () => {
-  // r13-gk3 neu gefasst (L-78; Robin N187 „Dann hast du einfach Ansicht bearbeiten, dieses Feld ganz nach links geschoben, ohne
-  // Grund“, SPEZ §3.2, §3.3, R5-E3): „Bearbeiten“ is the row „Spalten bearbeiten …“ of the menu „Ansicht“, with its symbol and text;
+  // r13-gk3 neu gefasst (L-78; N187, SPEZ §3.2, §3.3, R5-E3): „Bearbeiten“ is the row „Spalten bearbeiten …“ of the menu „Ansicht“, with its symbol and text;
   // überholt: „„Bearbeiten“ with symbol and text right before Rückgängig, one divider between“ (V129, r12fs/fs6)
   test('no "Heute" and no "+ Spalte" in the top bar; „Spalten bearbeiten …“ with symbol and text in the menu „Ansicht“', { tag: '@smoke' }, async ({ page }) => {
     await gotoReady(page, '/');
@@ -90,9 +89,9 @@ test.describe('r12s/p06 top bar', { tag: ['@desktop', '@kopfzeile'] }, () => {
     await expect(dialog.getByText(/neue Spalte/)).toHaveCount(0);
   });
 
-  // r12s/p12 (Robin N025: the eye became an X, N024: colour and order): a head reads colour dot → name → X, so Tab goes name →
+  // r12s/p12 (N025: the eye became an X, N024: colour and order): a head reads colour dot → name → X, so Tab goes name →
   // X → the next column's dot; the sheet says so and names the drag. r12fs/fs4: the compartments button under the head follows
-  // the X (Robin N056 point 6) – name → X → Fächer → next dot
+  // the X (N056 point 6) – name → X → Fächer → next dot
   test('the shortcut sheet tells the true Tab order of "Bearbeiten": name → X → Fächer → next colour dot (P06-B4, r12s/p12, r12fs/fs4)', async ({ page }) => {
     await gotoReady(page, '/');
     await spaltenBearbeitenUmschalten(page);
@@ -331,7 +330,7 @@ test.describe('r12s/p06 phone', { tag: ['@mobile', '@kopfzeile', '@handy'] }, ()
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
 
-  // r14-nf (Robin N305; L-78): „Rechts“ is the default again – the case switches to the other edge, „Links“
+  // r14-nf (N305; L-78): „Rechts“ is the default again – the case switches to the other edge, „Links“
   test('"Wochenkante: Links" flips only the drag edges: the button stays beside the arrow towards the current week (P06-B1)', async ({ page }) => {
     await gotoReady(page, '/settings');
     await expect(page.getByRole('button', { name: 'Wochenkante: Rechts', exact: true }), 'the default (N305)').toHaveAttribute('aria-pressed', 'true');
@@ -375,9 +374,9 @@ test.describe('r12s/p06 phone', { tag: ['@mobile', '@kopfzeile', '@handy'] }, ()
     await expect.poll(() => page.evaluate(() => document.activeElement?.getAttribute('aria-label') ?? document.activeElement?.tagName), { timeout: 2000 }).toBe('Vorwoche');
   });
 
-  // r13-gk2 (Robin N187; docs/runde13/n187/SPEZ.md §4.4, R5-E6): the phone's calendar head is [Heute] KW ▾ … [Tag | 3 Tage]
+  // r13-gk2 (N187; docs/runde13/n187/SPEZ.md §4.4, R5-E6): the phone's calendar head is [Heute] KW ▾ … [Tag | 3 Tage]
   // [Zeitbereiche | Stunden as a pair of symbols] – no ‹ › (the swipe and the title's jump page), the choice no longer in the bar.
-  // Überholt durch N187: „‹ Aktuelle KW › in its own head; Zeitbereiche ↔ Stunden in the bar“
+  // Überholt durch N187
   // r14-gf17 (GF17 requirement 7, K16): the phone shows „Tag“ and „3 Tage“ – the jump is named „Zu heute“ (before „Zur aktuellen KW“)
   test('phone calendar: „Heute“ (Zu heute) in its own head without ‹ ›, a swipe pages; Zeitbereiche | Stunden as a pair of symbols in the head, not in the bar; nothing overflows', async ({ page }) => {
     await gotoReady(page, '/calendar');

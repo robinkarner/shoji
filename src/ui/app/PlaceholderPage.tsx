@@ -1,5 +1,4 @@
-// A page that comes in a later version (r14-ph, ME20; Robin N314 „eine Comes Later, wie wir es ursprünglich auch dann in Tagesplan
-// hatten“): the one frame of the day plan's page (DayPlanPage, r13-gk3, SPEZ N187 §5) and the photos page (PhotosPage) – on the
+// A page that comes in a later version (r14-ph, ME20; N314): the one frame of the day plan's page (DayPlanPage, r13-gk3, SPEZ N187 §5) and the photos page (PhotosPage) – on the
 // table tone, centred a little above the middle: a quiet sketch on a card (hidden from screen readers), the badge „Kommt in einer
 // späteren Version“ with the view's symbol, the heading (the view's name; not on the phone: the switcher names the view) and one
 // sentence of what the view will do. No button, no date; the view's menu „Ansicht“ is disabled (Topbar). Both pages share this

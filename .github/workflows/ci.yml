@@ -8,7 +8,7 @@
 
 name: CI
 
-# Only by hand and before versions (Robin N174, F-4); pushes start nothing.
+# Only by hand and before versions (N174, F-4); pushes start nothing.
 on:
   pull_request:
   workflow_dispatch:

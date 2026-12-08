@@ -1,6 +1,4 @@
-// r12fs/fs6 (Auftrag runde12-feinschliff, Paket fs6; Robin N056 point 3, V285: „schau dir mal erlediget ausbleden bearbeiten und
-// rückgängig vorwärts an. das sieht beschissen aus. … ungleiche abstände, unregelmäßige trenner. … (vorsicht wenn für alle
-// seiten, kalender... einheitlich“). r13-gk3 neu gefasst nach Robin N187 („Also die Menüleiste oben ist Katastrophe … rückgängig
+// r12fs/fs6 (Auftrag runde12-feinschliff, Paket fs6; N056 point 3, V285). r13-gk3 neu gefasst nach N187 („Also die Menüleiste oben ist Katastrophe … rückgängig
 // machen, vorwärts. Dieses ganze Design ist hässlich“; docs/runde13/n187/SPEZ.md §2.1, §2.2, §9 A2, A5, A6): the tools on the right
 // keep the gaps of the specification in every view – mouse ↶ 2 ↷ 12 Menü 12 ◐ 8 Konto, touch ↶ 2 ↷ 12 Menü 8 Konto, below 1024 px
 // ↶ 12 Menü 8 Konto, phone ↶ 4 Menü 4 Konto – and stand on the same pixels in all views (six since r14-ph); every control of the bar on one
@@ -22,8 +20,8 @@ interface Control {
   mid: number;
 }
 
-// the bar's order (r14-ro, Robin N262 „Tagesplan und Kalender tauschen, das ist logischer“; überholt: r14-gf7, N214-9's Tagesplan ·
-// Wochenboard · Kalender). r14-ph (ME20, Robin N314; L-78, Nachbesserung R14-PH-B1): „Fotos“ the sixth view at the end – its tab is
+// the bar's order (r14-ro, N262; überholt: r14-gf7, N214-9's Tagesplan ·
+// Wochenboard · Kalender). r14-ph (ME20, N314; L-78, Nachbesserung R14-PH-B1): „Fotos“ the sixth view at the end – its tab is
 // a view, no tool (before, the spec knew five views and counted „Fotos“ among the tools)
 const VIEWS: readonly AnsichtName[] = ['Kalender', 'Wochenboard', 'Tagesplan', 'Pinnwand', 'Markdown', 'Fotos'];
 

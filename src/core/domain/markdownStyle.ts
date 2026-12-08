@@ -1,4 +1,4 @@
-// Styled writing (r13-u14 requirement 2; U-E16, Robin N069 Frage 3 „Gestaltet, Zeichen leise“): the rules that say how the app's
+// Styled writing (r13-u14 requirement 2; U-E16, N069 Frage 3): the rules that say how the app's
 // Markdown looks while it is written. Nothing is hidden and nothing is converted – the text stays exactly the typed text (the
 // round trip is byte-equal, Konzept §15); the rules only name stretches of it: whole lines (headings H1–H3, quote, code block,
 // table) and stretches inside a line (the marks `#`, `**`, `-`, `[ ]`, backticks …; bold, italic, struck, inline code, link

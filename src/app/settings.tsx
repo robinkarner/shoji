@@ -23,7 +23,7 @@
 // r13-g32 (G32-E1): Board › „Kurznotizen im Kasterl“ (the same switch as in the board's menu „Ansicht“; a key of the flag store,
 // cardNotesPref.ts – no field in Settings, not synced, not exported); right after „Erledigte ausblenden“, also on the phone (its
 // board shows the line too; the phone has no menu „Ansicht“).
-// r13-kl1 (KL1-E2, KL1-E4; Robin N125 V481 „bzw finde ich die einstellung garnicht“): Darstellung › „Details im Wochenboard“,
+// r13-kl1 (KL1-E2, KL1-E4; N125 V481): Darstellung › „Details im Wochenboard“,
 // „… im Kalender“, „… auf der Pinnwand“ with „Links | Rechts“ – the same source as the menu „Ansicht“ (panelSidePref.ts, a key of
 // the flag store per view – no field in Settings, not synced, not exported); a choice acts in the view without a reload. Also on
 // the phone, with the hint that it acts from 768 px on (below, the details are a page).

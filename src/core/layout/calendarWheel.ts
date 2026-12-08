@@ -1,5 +1,4 @@
-// The calendar's sideways wheel (r14-kr1, E55; docs/runde13/n195/SPEZ-N195.md §9.4; Robin N195 „wenn man auf Stunden geht,
-// funktioniert einfach das Kalenderwoche switchen nicht mehr“): a sideways swipe on the trackpad, a tilted or a thumb wheel, or
+// The calendar's sideways wheel (r14-kr1, E55; docs/runde13/n195/SPEZ-N195.md §9.4; N195): a sideways swipe on the trackpad, a tilted or a thumb wheel, or
 // Umschalt + wheel pages the calendar by one step. Pure rules; the web hook is src/ui/calendar/useWeekWheel.web.ts.
 //
 // - Way: the wheel events add up; from CALENDAR_WHEEL_STEP_PX (60) on it is one step, to the right = forward.

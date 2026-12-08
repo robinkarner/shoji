@@ -1,5 +1,4 @@
-// Delete bar of the phone board (r12s/p05, Robin N038 point 2: „nach + Element verwandelt sich zu löschen, dann lösch animation
-// wenn du es reinziehst“). On the phone the „+ Element“ is the floating „+“ button (MobileBoard): while a card is lifted it fades
+// Delete bar of the phone board (r12s/p05, N038 point 2). On the phone the „+ Element“ is the floating „+“ button (MobileBoard): while a card is lifted it fades
 // out and this bar fades in at its height – bin and „Löschen“ in `bad`, dashed edge as the board's delete zones, on an opaque
 // surface because it floats over the page. It spans the width between the two week edges that rise at the screen's sides
 // during a drag (left and right turn the week, the bottom deletes) and never takes a pointer: it is only a drop target, hit in
@@ -8,7 +7,7 @@
 // lift, release and when the bar is entered or left; in the web the browser fades (CSS transition, as the board's zones).
 // Under the finger it fills with `bad` and shows a solid edge, bin and „Löschen“ in `badContrast` – the same hover as the board's
 // delete zones (P05-B6; badSoft was hardly visible).
-// r14-kl (Robin N224 question 7, E3): the calendar shows the same bar while a block or a tray chip is lifted – in its day body,
+// r14-kl (N224 question 7, E3): the calendar shows the same bar while a block or a tray chip is lifted – in its day body,
 // between the two day edges that page (`left`, `right`), at the height of the floating „+“; its controller is useCalendarDrag.
 
 import { Trash2 } from 'lucide-react-native';

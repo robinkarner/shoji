@@ -86,7 +86,7 @@ async function titleUndoEntries(page: Page, id: string): Promise<number> {
 }
 
 /**
- * Id des Elements, dessen Titelfeld gerade offen ist. R14-GF6-G1 (Robin N214-5): where the day is too narrow at the touch (the
+ * Id des Elements, dessen Titelfeld gerade offen ist. R14-GF6-G1 (N214-5): where the day is too narrow at the touch (the
  * iPad's week, 1180 across) the title is written in the card's head – its item is the card's.
  */
 async function editedId(page: Page): Promise<string> {

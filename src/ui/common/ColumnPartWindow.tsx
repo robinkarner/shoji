@@ -1,11 +1,10 @@
 // The window of one part of a column – its compartments („Fächer · Sport“, SlotEditor) or its categories („Kategorien · Sport“,
 // LabelEditor) – in one frame for all places (PartWindowFrame, since r14-ko shared with the time ranges' window; r13-fk1, Auftrag
-// runde13-feinschliff Paket FK1; Robin N159 V519: „fächer und kategorien in bearbeitung stärker trennen … gespaltene ansicht pro
-// spalte.“, N161 V525; FK1-E2, FK1-E5):
+// runde13-feinschliff Paket FK1; N159 V519, N161 V525; FK1-E2, FK1-E5):
 // - the board's edit mode: under its half of the row under the heads (ColumnSlotsDialog); footer „Fertig“ (and „Alle entfernen“ at
 //   its left, FS4-B2);
 // - the phone's column manager (below 768 px): a sheet at the bottom edge over the full width;
-// - r14-kf (E33; Robin N257 „nicht nur über die Lanes … das ist ja hirnrissig“): own hosts (useColumnPartWindow – never the edit
+// - r14-kf (E33; N257): own hosts (useColumnPartWindow – never the edit
 //   mode's): beside the calendar's tray by the menus' rule (`element`, r14-kr2), the phone's sheet in the phone's layout; footer
 //   „Fertig“ as in the edit mode. r14-kg1 (ME15): the details' links are gone; the column head's menu opens the window under the head
 //   (`anchor`) or as the phone's sheet.

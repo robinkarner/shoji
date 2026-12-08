@@ -1,6 +1,4 @@
-// r12fs/fs5 (Auftrag runde12-feinschliff, Paket fs5; Robin N056 point 2, V284: „bei switch zwischen wochenboard, kalender etc
-// wird der zustand nicht gespeichert, natürlich soll die seitenliste in wochenboard etc nicht geschließen wenn im menü hin und
-// her.“; V061 stays: no view shows the details of another). Each view keeps its own selection and its open panel over a switch
+// r12fs/fs5 (Auftrag runde12-feinschliff, Paket fs5; N056 point 2, V284; V061 stays: no view shows the details of another). Each view keeps its own selection and its open panel over a switch
 // (FS-E10). A frame sampler (one record per animation frame: the shown view, its in-flow hull, its overlay, whose details it
 // shows, what it marks as selected) checks the switch frame by frame:
 // - (a) back in a view: its own selection and its open panel (`data-sidestate="open"`, the full width – nothing glides; or the
@@ -163,7 +161,7 @@ async function selectBoardCard(page: Page, skip: string[] = []): Promise<string>
   await press(page, await boxOf(card));
   await expect(page.locator(`${SCENE} [data-panel="details"][data-detailsitem="${id}"]`)).toHaveCount(1);
   // touch: where the tap also opened the title in the card (N024), end that edit, the details stay. Sammelrunde Los 1.0.2-D
-  // (R14-MA1-B3, L-78): since r14-al1 (E40, Robin N283) the first tap opens no title – an Esc without one would close the details
+  // (R14-MA1-B3, L-78): since r14-al1 (E40, N283) the first tap opens no title – an Esc without one would close the details
   const title = page.locator(`${SCENE} [data-itemid="${id}"] textarea`);
   if ((await isTouch(page)) && (await title.count()) > 0) await page.keyboard.press('Escape');
   await expect(page.locator(`${SCENE} [data-panel="details"][data-detailsitem="${id}"]`)).toHaveCount(1);
@@ -171,7 +169,7 @@ async function selectBoardCard(page: Page, skip: string[] = []): Promise<string>
 }
 
 /**
- * Selects a block of the calendar's current page and opens its details panel. r13-u2 (U-E7, Robin N069): the press opens the
+ * Selects a block of the calendar's current page and opens its details panel. r13-u2 (U-E7, N069): the press opens the
  * block's detail card, the panel comes with „Details“ in the card (before: the press opened the panel, at touch the second tap) –
  * the panel this test follows is the same, only the way to it changed.
  */
@@ -257,7 +255,7 @@ async function boardScrollTop(page: Page): Promise<number> {
 
 /**
  * Scrolls the visible board away with the wheel (beside the details) and waits until it stands; returns the scroll top. r13-g5
- * (Robin N083/V408): the board's details stand on the right – the wheel goes to the board's left part (before: its right part).
+ * (N083/V408): the board's details stand on the right – the wheel goes to the board's left part (before: its right part).
  */
 async function scrollBoardAway(page: Page): Promise<number> {
   const start = await boardScrollTop(page);

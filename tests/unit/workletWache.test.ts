@@ -1,4 +1,4 @@
-// r14-gf1 (Auftrag runde14-1.0.1 Paket GF1 requirement 3; Robin N214 „Pinwand stürzt einfach die App ab.“): the rules of the
+// r14-gf1 (Auftrag runde14-1.0.1 Paket GF1 requirement 3; N214): the rules of the
 // worklet guard (scripts/worklet-wache.mjs, npm run check:worklets) on a small project in memory, transformed with the project's
 // Babel config as for an iOS release build. Each scenario is one file; the guard must report exactly the files whose worklet
 // would throw on the UI runtime – the class of the pinboard crash (deleteZoneRect without 'worklet') and of L-01 (a module value

@@ -10,7 +10,7 @@
 // the column right under its row – the same block as in the board's edit mode (SlotEditor), with the settings' Esc stack.
 // r13-u11: under the compartments the column's labels (LabelEditor), as in the board's window.
 // r13-u10: the introduction „Möchtest du sehen, wie Fächer funktionieren?“ comes with the SlotEditor here as in the board's window.
-// r13-fk1 (FK1-E2, FK1-E5; Robin N159 V519, N161 V525): from 768 px the button „Fächer und Kategorien“ opens both parts side by side
+// r13-fk1 (FK1-E2, FK1-E5; N159 V519, N161 V525): from 768 px the button „Fächer und Kategorien“ opens both parts side by side
 // under the row, each a section with its own heading („Fächer“, „Kategorien“ – the same rank; „+ Kategorie“ on top of its section).
 // Below 768 px (the phone) the row has two triggers of the same rank instead, „Fächer“ and „Kategorien“, each opening a sheet with a
 // fixed head (title, „+ Fach“ or „+ Kategorie“, „Schließen“) whose list scrolls under it (ColumnPartWindow); Esc and Android's back
@@ -311,7 +311,7 @@ export function ColumnManager({ stacked }: { stacked?: boolean } = {}) {
             }}
           />
           {slotsOf === c.id && !sheets ? (
-            // r13-fk1 (FK1-E2; Robin N159 V519 „nicht unter fächer, gespaltene ansicht pro spalte“): from 768 px the two parts side by
+            // r13-fk1 (FK1-E2; N159 V519): from 768 px the two parts side by
             // side, each a section headed by its own word („Fächer“, „Kategorien“ – the same rank), a line between them
             <View style={[styles.slots, styles.parts, { borderColor: theme.c.border, backgroundColor: theme.c.surface2 }]}>
               <View style={styles.part} {...PART_MARK.slots}>

@@ -1,4 +1,4 @@
-// r12s/p11 (Robin N025, sideways scroll of the board): when the board scrolls sideways, where a screen point lies in its content
+// r12s/p11 (N025, sideways scroll of the board): when the board scrolls sideways, where a screen point lies in its content
 // (world coordinates), how far it scrolls, and the sideways auto-scroll band of a drag – checked against real board layouts.
 
 import { describe, expect, it } from 'vitest';
@@ -239,7 +239,7 @@ describe('overflowColumnWidth (decision 4 (c), P11-B3/B10: whole columns in a re
     expect(cardTextWidth(cellSlotWidth(six.columnWidth, 1))).toBeGreaterThanOrEqual(cardTextWidth(cellSlotWidth(layoutFor(1024, 0, 4, true).columnWidth, 1)));
   });
 
-  it('r14-ks (E21, Robin N222 „Schlitzer“): at the touch a column is at least 208 px, its card’s title at least 135 px; with the mouse 168 as before', () => {
+  it('r14-ks (E21, N222): at the touch a column is at least 208 px, its card’s title at least 135 px; with the mouse 168 as before', () => {
     expect(COLUMN_MIN_WIDTH_TOUCH).toBe(208);
     expect(COLUMN_MIN_WIDTH).toBe(168);
     expect(cardTextWidth(cellSlotWidth(COLUMN_MIN_WIDTH_TOUCH, 1))).toBe(135);

@@ -38,7 +38,7 @@ export interface CalendarCommandTarget {
 }
 
 /**
- * Wählbare Ansichten je Grundansicht – Reihenfolge wie im Schalter. r14-ka1 (E14, Robin N235 Frage 1 „Woche“): Tag | 3 Tage |
+ * Wählbare Ansichten je Grundansicht – Reihenfolge wie im Schalter. r14-ka1 (E14, N235 Frage 1): Tag | 3 Tage |
  * Woche in every format, the phone too. Überholt durch E14: am Handy nur Tag und 3 Tage (7 ohne Wirkung).
  */
 export function calendarViewsFor(_mode: CalendarRouteMode): readonly CalendarView[] {

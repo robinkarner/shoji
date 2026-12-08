@@ -1,11 +1,11 @@
 // Tasks and categories from the calendar's tray (r14-kr2, Auftrag runde14-1.0.2-teil-d Paket KR2 Abnahme (c) and (d), E57 Fassung 2;
-// Robin N211 „da auf der Seitenansicht … möchte ich schon auch verschiedene Kategorien erstellen, wie bei Wochenboard“, N310: tasks in
+// N211, N310: tasks in
 // a column and categories, no new columns):
 // - every column has its group, those without elements after the filled ones and without a count; „+ Aufgabe“ and „+ Kategorie“ stand
 //   under its name without pointing or tapping first, readable, at the touch 44 px
 // - one press on „+ Aufgabe“ creates one task in this column and the tray's week – filled and empty, beside the grid and in the
 //   drawer; a swipe that begins on a button only scrolls
-// - r14-kg2 (ME16, L-78 nach Robin N319 „Anlegen. Das ist eh dasselbe.“): „+ Kategorie“ puts a field with the focus and ✓ in place of
+// - r14-kg2 (ME16, L-78 nach N319): „+ Kategorie“ puts a field with the focus and ✓ in place of
 //   the line (24 / 44 px, the whole width, the elements under it move at most 1 px); Enter, ✓ or leaving it with a name makes the
 //   category in this column with the toast „Kategorie „…“ in „…“ angelegt“; Esc or an empty name makes nothing; the same name (case
 //   aside) makes none – „… gibt es schon“; at 12 „Höchstens 12 Kategorien je Spalte“; then it is chosen at an element; no way makes a
@@ -301,7 +301,7 @@ test.describe('Ablage des Kalenders: „+ Aufgabe“ und „+ Kategorie“ je Sp
     expect((await items(page)).filter((i) => i.title === 'Neue Aufgabe').map((i) => [i.columnId, i.week])).toEqual([['col-2', W41]]);
   });
 
-  // r14-kg2 (ME16; Robin N319 „Anlegen. Das ist eh dasselbe.“): the field in place of the line – no window, no sheet
+  // r14-kg2 (ME16; N319): the field in place of the line – no window, no sheet
   test('„+ Kategorie“: ein Feld statt der Zeile, volle Breite, 24 / 44 px; die Elemente darunter bleiben (± 1 px); Enter legt in dieser Spalte an, mit Meldung; keine neue Spalte', { tag: ['@desktop', '@ipad', '@mobile'] }, async ({ page }) => {
     const sizes = { desktop: [{ width: 1440, height: 900 }, { width: 1024, height: 768 }], ipad: [{ width: 1180, height: 820 }, { width: 820, height: 1180 }], mobile: [{ width: 390, height: 844 }] }[test.info().project.name as 'desktop' | 'ipad' | 'mobile'];
     for (const size of sizes) {

@@ -1,5 +1,4 @@
-// The field „Abstufung“ of a category (r13-g20, Auftrag runde13-los-m Paket G20 requirements 2 and 3, G20-E1 and G20-E3; Robin
-// N096 V413 „Regler Stufe 1–10 (Empfehlung)“, N091 V399 „im nachhinein änderbar pro etikette“): opened by the tone button of a
+// The field „Abstufung“ of a category (r13-g20, Auftrag runde13-los-m Paket G20 requirements 2 and 3, G20-E1 and G20-E3; N096 V413, N091 V399): opened by the tone button of a
 // category's row in the categories' editor (LabelEditor, one field at a time with the symbols), under the row: on top a preview in
 // the full width – a card of this column titled „Beispiel“ with the category's symbol and name and the circle, in the tone of the
 // shade (SampleCard: the board's tone) – below it the slider (ShadeSlider).

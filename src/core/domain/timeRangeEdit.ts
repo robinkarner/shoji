@@ -406,8 +406,7 @@ export function itemsInTimeRange(items: Record<string, Pick<Item, 'timeRangeId'>
 }
 
 /**
- * The question's text before a time range with items goes (Robin V068: „wenn ein element einen zeitbereich hat den es nicht mehr
- * gibt -> keine auswahl mehr“): the items keep their day. `undefined` = no item in it, nothing to ask.
+ * The question's text before a time range with items goes (V068): the items keep their day. `undefined` = no item in it, nothing to ask.
  */
 export function rangeRemovalHint(count: number): string | undefined {
   if (count <= 0) return undefined;

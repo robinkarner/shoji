@@ -9,7 +9,7 @@
 // and Esc then hand the focus to that card (onKeyEnd, P10-B1), as they do in the card itself – since the Sammel-Nachbesserung of
 // Los B for every edit in the details; where no card takes it (phone page, card off screen) the focus stays on this title, never
 // on the page.
-// r13-k1 (Robin N093 „bitte eifnach die box nach unten wachsen lassen“, K-E1): the field wraps and grows with its lines while it is
+// r13-k1 (N093, K-E1): the field wraps and grows with its lines while it is
 // edited (before: one line that scrolled sideways) and the title at rest shows whole (at most 120 characters, before two lines);
 // Enter still saves, a pasted line break becomes a space (core/layout/titleDraft). The web sizes the field by its content
 // (field-sizing, else its scroll height), natively a multiline field grows by itself.
@@ -106,7 +106,7 @@ export function TitleField({ theme, value, done, onChange, onCommit, onCancel, o
   const focusTitleButton = useRef(false);
   // markiert öffnen (frisch angelegt): gilt für das erste Öffnen, danach wieder Cursor ans Ende
   const selectAll = useRef(autoEdit === 'all');
-  // r14-gf5 (requirement 4, Robin N215-4): natively a new item's title is marked whole when the field takes the focus (UIKit's
+  // r14-gf5 (requirement 4, N215-4): natively a new item's title is marked whole when the field takes the focus (UIKit's
   // selectAll; the phone's details of a new item) – a selection set before the focus (until 1.0.0) was lost, the first letter was
   // appended. Used up by the first change.
   const [markOnFocus, setMarkOnFocus] = useState(autoEdit === 'all' && Platform.OS !== 'web');

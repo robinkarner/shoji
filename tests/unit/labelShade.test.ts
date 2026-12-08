@@ -1,4 +1,4 @@
-// r13-g19 (Robin N091 V399 „standardmäßig eine abstufung … pro etikette … im nachhinein änderbar“, N096 V413 „Regler Stufe 1–10“;
+// r13-g19 (N091 V399, N096 V413;
 // G19-E3): the shade of a label in the core – the order of the defaults from its rule, the default of each label by the order of
 // creation in its sequence (a column's labels; the labels without a column their own), the shade a new label stores, the edits that
 // keep the later labels' defaults when a shade changes or a label goes (no tone changes without an action on its label), and the shade

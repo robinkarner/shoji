@@ -1,6 +1,4 @@
-// Touch variants (r14-gf12, Auftrag runde14-1.0.1 Paket GF12 requirement 4; Systemanalyse methodik M5; Robin N214-2 „manchmal,
-// wenn ich einfach in ein leeres Feld drücke … kommt es einfach nicht“, N215-2 „man bekommt es nicht hin, das in die nächste
-// oder in die letzte Kalenderwoche zu schieben“). The specs tapped short and in the middle and drove edges in a fixed beat –
+// Touch variants (r14-gf12, Auftrag runde14-1.0.1 Paket GF12 requirement 4; Systemanalyse methodik M5; N214-2, N215-2). The specs tapped short and in the middle and drove edges in a fixed beat –
 // a finger does neither: it rests 0.8 s, hits the lower edge of a field, wobbles a few pixels and lingers at an edge.
 //
 //   for (const v of TAP_VARIANTS) await touchTap(page, await boxOf(target), v);   // short 60 ms or long 800 ms; middle or 8 px

@@ -1,5 +1,5 @@
 // Latency of the details from outside (r12c/p15-mess, Auftrag runde12-los-c Paket 15-mess Anf. 4c–e; the latency case of
-// Los B P8+9 Anf. 7, Robin N046 „soll sich anfühlen wie bei google kalender“). Taken over from the scratch script
+// Los B P8+9 Anf. 7, N046). Taken over from the scratch script
 // r12s/p08/latenz.cjs of Los B with the definitions of the Gemeinsame Regeln of Los C (LEISTUNG-5, LEISTUNG-16).
 //
 // SCENARIO=details (default): click on a card (board) or a block (calendar) right of the future side panel; per frame

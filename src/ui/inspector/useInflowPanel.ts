@@ -1,4 +1,4 @@
-// Which item the details panel shows (r12s/p08, Robin N046 „soll sich anfühlen wie bei google kalender“): the panel opens WITH
+// Which item the details panel shows (r12s/p08, N046): the panel opens WITH
 // the tap – no delay. Before, the in-flow panel waited PANEL_OPEN_DELAY_MS (380 ms, the double-tap window) so that a second tap
 // (edit the title in the card) would not hit a card that had already glided away; that delay was 60 % of the time until the
 // panel stood open. Now the double tap keeps the selection (cardTap, DayColumn) and tapSequence resolves the second tap to the

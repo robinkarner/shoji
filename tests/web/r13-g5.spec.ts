@@ -1,10 +1,9 @@
-// r13-g5 (Robin N083 V389: „auf aufnhemen präfereenz element seitenmenü (vorallem pc/ipad) bitte rechts.“; N095 V408: „Nur die
-// Element-Leiste (Empfehlung)“): the board's element panel stands on the right – in flow from 1328 px (the hull after the board,
+// r13-g5 (N083 V389; N095 V408): the board's element panel stands on the right – in flow from 1328 px (the hull after the board,
 // flush with the window's right edge, the board's KW column and first head keep their x), as an overlay at 768–1327 px (at the
 // right edge, sliding in from there and waiting beyond it when closed, rounded towards the board, its edge line on its left).
 // A tap beside the overlay closes it and acts at its target. The library of „Editor & Dateien“ stays on the left (V408); the
 // calendar's moved right in G6 (r13-g6.spec.ts), the pinboard's in G7 (r13-g7.spec.ts).
-// Overturns Robin's earlier „bitte immer links“ (N037, V060) for the board's element panel.
+// Overturns Robin's earlier (N037, V060) for the board's element panel.
 // Rest of the package: the board and the hull glide together (R13-G5-B1, r12-p08: no frame where the hull covers the last column),
 // a slow double click whose second press finds the card's own checkbox under the pointer edits the title (R13-G5-B2), a card at the
 // right edge under the overlay is edited in the details' title (G5-E4), the touch board's „+“ pair stands beside the open overlay
@@ -258,7 +257,7 @@ test.describe('r13-g5: Element-Leiste rechts im Board – in flow (1440) @deskto
   });
 });
 
-// r14-sl1 (E19, Robin N235 Frage 4 „eher Nein“, L-78): from 768 px the board's panel stands beside it – on the right the hull after
+// r14-sl1 (E19, N235 Frage 4, L-78): from 768 px the board's panel stands beside it – on the right the hull after
 // the board, the board gives its room from the right. Überholt: „Overlay (1024, iPad 820, 1180)“ – the overlay at the right edge
 // over the board, a card under it edited in the details' title (G5-E4), the „+“ shifted by the overlay's width (G5-E5).
 
@@ -318,7 +317,7 @@ async function titlePlaceCase(page: Page): Promise<void> {
   await press(page, card);
   await expect(hull(page)).toHaveAttribute('data-sidestate', 'open');
   await expect(details(page)).toHaveAttribute('data-detailsitem', id);
-  // r14-et (Robin N310, L-78): at the touch too the first tap writes in the card (the second one from r14-al1 until then, E40 (2))
+  // r14-et (N310, L-78): at the touch too the first tap writes in the card (the second one from r14-al1 until then, E40 (2))
   await expect(page.locator(`${SCENE} [data-itemid="${id}"] textarea`), 'the title is edited in the card').toBeFocused();
   await expect(detailsTitleInput(page)).toHaveCount(0);
   await expect(cardField(page)).toHaveCount(1);
@@ -375,7 +374,7 @@ async function fabCase(page: Page): Promise<void> {
   if (isTimingRun()) expect(new Set(rights.filter((r) => r > r1 + 1 && r < r0 - 1)).size, `the pair moves with the board's edge (${rights.join(' ')})`).toBeGreaterThan(1);
   // a press creates beside the chosen card; the details stay open on the new item (r13-u0). r14-al1 (E48): the „+“ opens the sheet
   // „Neu“ with the card's column, „Aufgabe“ creates
-  await page.keyboard.press('Escape'); // ends the title edit the press opened in the card (r14-et, Robin N310, L-78)
+  await page.keyboard.press('Escape'); // ends the title edit the press opened in the card (r14-et, N310, L-78)
   await page.waitForTimeout(150);
   const fb = await boxOf(fabTask(page));
   await page.touchscreen.tap(fb.x + fb.width / 2, fb.y + fb.height / 2);

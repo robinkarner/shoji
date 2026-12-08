@@ -1,5 +1,4 @@
-// A lift without an end no longer locks dragging (Paket r14-gf2, Auftrag runde14-1.0.1 Paket GF2 requirements 1, 4 and 6; Robin
-// N214: „dann freest es. Dann kann ich nicht mehr Drag and Drop machen“). Natively Gesture Handler 2.32 could lift a card and
+// A lift without an end no longer locks dragging (Paket r14-gf2, Auftrag runde14-1.0.1 Paket GF2 requirements 1, 4 and 6; N214). Natively Gesture Handler 2.32 could lift a card and
 // never send its end (diagnosis .werkstatt/r16/diagnose/ziehen-touch, probe ZiehenProbe): the phase stayed „lifted“ and every
 // other card was refused. The phone's drag controller is driven here as Gesture Handler calls it natively (jest-expo renders as
 // iOS): the card's gesture is the shared hold gesture (holdGesture.ts) – the hold lifts, and then no end comes for the card. The

@@ -1,4 +1,4 @@
-// The day's head opens its day (r14-kr3, E59; Auftrag runde14-1.0.2-teil-d Paket KR3, Abnahme (c); Robin N310 „ja“, N215-10; SA-K11):
+// The day's head opens its day (r14-kr3, E59; Auftrag runde14-1.0.2-teil-d Paket KR3, Abnahme (c); N310, N215-10; SA-K11):
 // - desktop (mouse), ipad (820) and mobile (390, touch): in „3 Tage“ and „Woche“ a click or tap on „DI 6“ shows „Tag“ with that day,
 //   in Zeitbereiche and in Stunden; in „Tag“ the head has no action;
 // - a chosen place (ring and bar) is gone then and nothing was created; an open card closes;

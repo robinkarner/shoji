@@ -1,7 +1,7 @@
 // Rows of a stretched segmented control at the touch (P08-B8, Sammel-Nachbesserung Los B): every cell keeps its 44-px target
 // (Plan §7.2, D7). When the cells do not fit beside each other – the details' day row has eight, the 320-px overlay leaves 288 px –
 // the track wraps into as few rows as possible with the cells spread evenly over them. Pure, deterministic.
-// r14-gf8 (Robin N218-1 „Sa 21 und So 22 landen über der Überschrift ZEIT“): the rows are laid out as rows of their own
+// r14-gf8 (N218-1): the rows are laid out as rows of their own
 // (`splitRows`), never by flex wrapping with percentage bases – natively Yoga resolved the percentage only in its second pass and
 // put six cells in the first line, two outside the track. With a mouse a cell needs the room of its widest text (`cellMinWidth`),
 // so a narrow width wraps there as well instead of cutting „1.11.“.

@@ -9,7 +9,7 @@
 // A new view: one row in VIEW_TABLE (the compiler asks for it once ViewKey has the key), its symbol in VIEW_ICONS, its route
 // file in src/app/(tabs) and its <Tabs.Screen> (CODEKARTE, recipe 7.7).
 
-// r13-gk3 (Robin N187; SPEZ N187 §5): the day plan first (/tagesplan; `/` stays the week board, R5-E2), the names from the core's
+// r13-gk3 (N187; SPEZ N187 §5): the day plan first (/tagesplan; `/` stays the week board, R5-E2), the names from the core's
 // one source (core/domain/viewNames: „Tagesplan“, „Markdown“ since r14-ze – the address /dateien stays).
 
 import { VIEW_KEYS, type ViewKey } from '@/core/domain/types';

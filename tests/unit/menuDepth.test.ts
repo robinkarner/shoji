@@ -1,4 +1,4 @@
-// r14-mw (Auftrag runde14-1.0.2-teil-c Paket MW requirement 6, E23; Robin N222 „So kleine Menüs dann verschachtelt“): a menu is at
+// r14-mw (Auftrag runde14-1.0.2-teil-c Paket MW requirement 6, E23; N222): a menu is at
 // most one level deep, and tsc says so – a row of a submenu (SubmenuRow) has no submenu of its own, and a list typed as menu rows
 // (whose rows may carry one) is no submenu's rows either. The checks are the @ts-expect-error lines: were a second level allowed
 // again, `npm run typecheck` would fail on them („Unused '@ts-expect-error' directive“). The runtime part only keeps Vitest content.

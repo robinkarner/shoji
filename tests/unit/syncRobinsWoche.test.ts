@@ -1,5 +1,4 @@
-// „Robins Woche“ (r13-st1 requirement 5, AZ-2, P-ST1-2; Robin N181 „robust syncing sollte ein gerät mal lange kein internet gehabt
-// haben“): a workspace with 1074 items (Robin's number, as SU2 measured), encrypted with AES-GCM as in the app; the iPad goes
+// „Robins Woche“ (r13-st1 requirement 5, AZ-2, P-ST1-2; N181): a workspace with 1074 items (Robin's number, as SU2 measured), encrypted with AES-GCM as in the app; the iPad goes
 // offline for 7 days and makes 300 changes, the PC makes 300 changes and syncs about three times a day; 30 of the 600 changes are
 // on the same item (15 per device), 10 of those are texts (per device four lines more in the note and one new title). Then the
 // iPad comes back. Checked: 0 loss (every text a person wrote stands in the data, unless the same device replaced or removed it

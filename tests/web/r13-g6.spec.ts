@@ -1,10 +1,9 @@
-// r13-g6 (Robin N083 V389: „auf aufnhemen präfereenz element seitenmenü (vorallem pc/ipad) bitte rechts.“; N095 V408: „Nur die
-// Element-Leiste (Empfehlung)“): the calendar's element panel stands on the right as the board's does since r13-g5 – from the left
+// r13-g6 (N083 V389; N095 V408): the calendar's element panel stands on the right as the board's does since r13-g5 – from the left
 // tray | grid | details (G6-E1). In flow from 1328 px the hull stands after the calendar, flush with the window's right edge; the
 // grid gives its room from the right, its left edge and the tray bar stay (where the bar keeps its place: hour grid at 1440,
 // band axis at 1920); as an overlay at 768–1327 px the panel stands at the right edge, slides in from there and waits beyond it
 // when closed, rounded towards the calendar, its edge line on its left. A tap beside the overlay closes it and acts at its target.
-// Overturns Robin's earlier „bitte immer links“ (N037, V060) for the calendar's element panel; the tray stays left (V408).
+// Overturns Robin's earlier (N037, V060) for the calendar's element panel; the tray stays left (V408).
 // Rest of the package: in every frame of the glide the grid's left edge stands and its right edge never lies under the hull; a
 // block held at the grid's right edge beside the open hull turns the page (Rand-Verweilen, requirement 3); opening and closing
 // render each part as often as before (render probe with a counter-case).
@@ -173,10 +172,10 @@ function checkGlide(name: string, frames: GlideFrame[], vw: number, rest: { gl: 
 
 // ── In flow (1440 hour grid; 1920 band axis): tray | grid | details ──
 
-// r13-gk5 (Robin N195 „einheitlich“, K3): from 768 px one axis for both views (the ranges' names, at least 96 px) – at 1440 the
+// r13-gk5 (N195, K3): from 768 px one axis for both views (the ranges' names, at least 96 px) – at 1440 the
 // hour grid beside the details no longer leaves 110 px a day with the bar (it goes into the head as in Zeitbereiche). The window
 // where the bar stays beside the details in the flow is 1920 (1920 − 461 − 320 − 99 − 1 = 1039 px, 148 a day): the same checks
-// there. Überholt durch N195: „1440, hour grid“ (the 56-px hour axis).
+// there. Überholt durch N195 (the 56-px hour axis).
 test.describe('r13-g6: Element-Leiste rechts im Kalender – in flow, the tray bar stays (1920, hour grid) @desktop', { tag: ['@kalender', '@details'] }, () => {
   test.use({ viewport: { width: 1920, height: 1080 } });
   test('tray bar | grid | details: the hull after the calendar, flush right; the grid’s left edge and the tray bar stay; switching keeps it open; Esc closes to the right', async ({ page }) => {
@@ -535,7 +534,7 @@ async function titlePlaceCase(page: Page): Promise<void> {
     await page.waitForTimeout(400);
   }
 
-  // a block beside the overlay: written in the block – R14-GF6-G1 (Robin N214-5 „im Vortag“): at the touch the week's day there
+  // a block beside the overlay: written in the block – R14-GF6-G1 (N214-5): at the touch the week's day there
   // (820 upright 99 px, 1180 across 150 px with the grip column) cannot give the field 120 px, so the open panel's title writes
   // instead (titleWritePlace 'panel'; before: a sheet over the neighbouring days, L-78); with the mouse in the block as before
   const touch = !!test.info().project.use.hasTouch;

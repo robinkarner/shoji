@@ -1,4 +1,4 @@
-// Old spellings of stored names the app still reads or cleans up (r13-rb1, Robin N191 „boardy clearen (vorsicht)“; R6-E4,
+// Old spellings of stored names the app still reads or cleans up (r13-rb1, N191; R6-E4,
 // R6-E5, R6-E6). Each stands here exactly once – nowhere else in src/ (guard: tests/unit/appName.test.ts, group 5) – and never
 // gets written again. The new names are neutral literals in their own files (never derived from APP_NAME or APP_FILE), so the
 // next change of the product name renames nothing stored. What keeps its old name for good (the five browser databases, the

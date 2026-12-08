@@ -53,7 +53,7 @@ export interface TimeRangeLayout {
 }
 
 /**
- * r14-ka1 (E12, Robin N215, N224 „das Problem mit der zu breiten Vormittag-, Nachmittagsschicht, Abendaktivität mit dieser Spalte“,
+ * r14-ka1 (E12, N215, N224,
  * N235 Ansatz A R2): the ranges stand in a strip – 44 px at the touch (a finger's target across), 36 with a mouse – with their
  * short name and start time turned by −90° (rangeShortName). Überholt durch E12: die Achse nach dem längsten Namen, 88 bis 160 px
  * (`axisWidthFor`, `AXIS_WIDTH_DEFAULTS`, Plan §6.4).

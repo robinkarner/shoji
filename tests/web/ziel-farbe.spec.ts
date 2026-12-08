@@ -1,5 +1,4 @@
-// The target's wash while dragging (Paket r14-fa, ME3; Robin N292 „dass definitiv Bengara ruhig, also B, wenn es um die Farbe
-// geht“): the cell or section under a dragged element takes `accentWash` – the wash that says something alone – in every kind of
+// The target's wash while dragging (Paket r14-fa, ME3; N292): the cell or section under a dragged element takes `accentWash` – the wash that says something alone – in every kind of
 // week (past, current, future) and in both themes; never the quiet `accentSoft` (in Bengara B nearly the lane's own tone: Deep
 // 1.01:1 against the past weeks).
 // - desktop (mouse) and ipad (820 × 1180, touch, hold 250 ms): a card of the week dragged over another column's cell of the same

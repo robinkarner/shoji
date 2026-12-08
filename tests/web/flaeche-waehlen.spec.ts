@@ -1,13 +1,11 @@
-// Fläche wählen, ein „+“ und das Blatt „Neu“ (Paket r14-al1, Auftrag runde14-1.0.2-teil-d, E40, E47 bis E50; Robin N283 „für was
-// brauche ich da direkt ein Pop-up? Immer wenn ich es ausgewählt habe, habe ich eben Aufgaben und Termin angezeigt. Und ein weiterer
-// Klick macht dann das, was es ist“, N214-12, N215-6, N215-8, N224 zu Frage 6). Geprüft im Browser:
+// Fläche wählen, ein „+“ und das Blatt „Neu“ (Paket r14-al1, Auftrag runde14-1.0.2-teil-d, E40, E47 bis E50; N283, N214-12, N215-6, N215-8, N224 zu Frage 6). Geprüft im Browser:
 // - desktop (Maus): ein Klick auf freie Fläche wählt sie – Ton, Ring innen in Akzent, die zwei gleich großen Knöpfe gerahmt, 28 px,
 //   ohne dass die Zeile wächst; ein Klick auf „Aufgabe“ legt genau eins an und hebt die Wahl auf; Esc, ein Klick daneben und ein Klick
 //   auf ein Element heben sie auf; ein Doppelklick auf freie Fläche legt nichts an; jede Zelle im Bild wird getroffen; ein Termin aus
 //   dem Board hat Tag und Uhrzeit (E50).
 // - ipad (Touch 820, dazu 1180 quer): der erste Tipp wählt, Knöpfe 44-px-Ziele und lesbar, der zweite legt an, ein schneller
 //   Doppeltipp legt genau eins an; jede Zelle im Bild wird getroffen; ein „+“ an der Stelle des bisherigen „+“ mit dem Blatt „Neu“
-//   darüber; der erste Tipp auf ein Element öffnet die Details und schreibt (r14-et, Robin N310, L-78; von r14-al1 bis dahin, E40 (2),
+//   darüber; der erste Tipp auf ein Element öffnet die Details und schreibt (r14-et, N310, L-78; von r14-al1 bis dahin, E40 (2),
 //   schrieb erst der zweite); ist der Titel offen, wirkt der nächste Tipp sofort.
 // - mobile (390): kein Anlege-Knopf im Kopf eines Abschnitts, der leere Abschnitt eine ruhige Fläche ohne Knöpfe, ein Tipp darauf
 //   wählt nichts; das „+“ öffnet das Blatt von unten mit der Spalte des obersten ganz sichtbaren Abschnitts.
@@ -483,7 +481,7 @@ test.describe('Fläche wählen · iPad (r14-al1, E47, E48; r14-et, N310)', { tag
     await expect(sheet).toHaveCount(0);
   });
 
-  // r14-et (Auftrag runde14-1.1-marke-1 Paket ET; Robin N310 „Der erste Tipp schreibt, überall“; L-78 with N310): from r14-al1 until
+  // r14-et (Auftrag runde14-1.1-marke-1 Paket ET; N310; L-78 with N310): from r14-al1 until
   // then (E40 (2)) the first tap opened no title and a second one wrote
   for (const at of [
     { name: 'hoch', size: { width: 820, height: 1180 } },

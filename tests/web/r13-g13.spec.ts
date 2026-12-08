@@ -1,5 +1,4 @@
-// r13-g13 (Robin V395, N088: „eine sschnelltaste bei wochen spalte um per klick auf wieder zu perfekt postionierter akuteller woche
-// zu kommen … solange nicht schon perfekt zentriert kleiner button“; V418): the board corner shows a small button „Aktuelle Woche
+// r13-g13 (V395, N088; V418): the board corner shows a small button „Aktuelle Woche
 // ausrichten“ while the current week is in view but its top is not flush under the column heads (G13-E4: the place the board
 // opens at, within 1 px; the button comes from 3 px on). It fades in only after 250 ms off and is unusable until then (G13-E5);
 // a click, Enter or Space aligns the week as the pill does and hands the focus to the KW label (G13-E7). Beside "WOCHE" in the

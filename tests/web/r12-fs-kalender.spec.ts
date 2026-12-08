@@ -1,7 +1,4 @@
-// r12fs/fs3 (Auftrag runde12-feinschliff, Paket fs3; Robin N056 point 9, V291: „wenn man element von seite reinzieht und über
-// zeitbereich hält muss es sich unten anschmieden aber das feld darf nicht komplett die den ganzen zeitbereichs des tags (inkl
-// bestehnder tasks verdecken, das ist hässlich). außerdem bug zwischen ganztägig und den zeitbereichen darunter, spalten breite
-// (pro tag) nicht gleich.“). The calendar's drop into a time range and its column widths:
+// r12fs/fs3 (Auftrag runde12-feinschliff, Paket fs3; N056 point 9, V291). The calendar's drop into a time range and its column widths:
 // - A (FS-E8): over a time range the section shows only an outline (no fill) and a landing place one block high below its last
 //   block; neither covers a block (elementsFromPoint at every block's middle), the new block lands as the section's last one on
 //   the landing place (± 2 px), Strg+Z takes it back. Week (mouse 1440, mouse 1024, iPad touch holding the chip – r14-ks, before

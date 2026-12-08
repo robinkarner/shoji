@@ -1,5 +1,4 @@
-// Ein gewählter Ordner, der nicht antwortet (Paket r14-ko, Auftrag runde14-1.1-marke-1, KE5; Robin N214 zum iCloud-Ordner am PC: „man
-// kann es auswählen, aber dann passiert halt nichts. Also auch in der UI nicht von Sushi.“): 20 Sekunden nach dem Schließen des
+// Ein gewählter Ordner, der nicht antwortet (Paket r14-ko, Auftrag runde14-1.1-marke-1, KE5; N214 zum iCloud-Ordner am PC): 20 Sekunden nach dem Schließen des
 // Ordner-Dialogs sagt die Seite „Sync & Geräte“ es in einem Satz; antwortet der Ordner, geht der Satz wieder weg. Während der Dialog
 // offen ist, läuft keine Zeit. Nothing is cancelled: the run goes on where it stood. The folder of the test is an OPFS folder behind a
 // gate (the File System Access API of the real dialog); the 20 seconds are fired by the test (its timer is caught by its length), so

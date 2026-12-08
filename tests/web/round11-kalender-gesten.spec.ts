@@ -478,7 +478,7 @@ test.describe('KAL-06: Anlegen per Zug (Touch)', { tag: ['@mobile', '@kalender',
 
 /** Untere Griffzone (8 px im Block, Plan §6.4) drücken und `minutes` Minuten nach unten ziehen – ohne loszulassen. */
 /**
- * r13-u2 (U-E7, Robin N069): in the calendar a click opens the block's detail card, the panel opens on the key I (or „Details“ in
+ * r13-u2 (U-E7, N069): in the calendar a click opens the block's detail card, the panel opens on the key I (or „Details“ in
  * the card). These cases follow the panel – the way to it changed, what they check did not.
  */
 async function openPanel(page: Page, block: Locator): Promise<void> {
@@ -551,7 +551,7 @@ test.describe('Griff am iPad quer 1180 (Touch) bei offenem Details-Overlay', { t
     const y0 = line + 6;
     const y1 = line + 60 * ppm;
     // r12s/p08: the overlay keeps its side and no longer moves away from the selection – the block must stand beside its 320 px.
-    // r13-g6 (G6-E1, Robin N083/V408; before on the left after N037): the overlay stands on the right, so Fr, Sa and So (right
+    // r13-g6 (G6-E1, N083/V408; before on the left after N037): the overlay stands on the right, so Fr, Sa and So (right
     // edge > 860 at 1180 px) are out – the mirror of „Mo and Di“ before
     const x = await freeColumn(page, WEEK.filter((l) => !/^(Fr|Sa|So) /.test(l)), y0 - 4, y1 + 80);
     expect(x, 'Block links des Overlays').toBeLessThan(1180 - 340);
@@ -794,7 +794,7 @@ async function recordSideFrames(page: Page, action: () => Promise<void>, ms = 11
             return !!line && getComputedStyle(line).opacity === '0';
           };
           const el = document.elementsFromPoint(clip.left + (clip.width * (i + 0.5)) / cols.length, y).find((e) => !unseen(e));
-          // r14-kr3 (E59, Robin N310; L-78): the day's press layer lies in its cell and has a name of its own – the cell says the day
+          // r14-kr3 (E59, N310; L-78): the day's press layer lies in its cell and has a name of its own – the cell says the day
           const cellOf = el?.closest('[data-dayopen]')?.parentElement ?? el;
           labels.push((cellOf?.closest('[aria-label]')?.getAttribute('aria-label') ?? '?').split(',')[0]);
         }
@@ -818,7 +818,7 @@ async function recordSideFrames(page: Page, action: () => Promise<void>, ms = 11
 // Überholt: „eine Achse für beide Ansichten (trayDecisionAxis), 1440“
 test.describe('K06: Stundenraster 1366 × 900 mit Details', { tag: ['@desktop', '@kalender', '@details'] }, () => {
   test.use({ viewport: { width: 1366, height: 900 } });
-  // r13-gk5 (Robin N195 „macht das auf jeden Fall einheitlich“, K3): beside the details the hour grid gives up the bar like
+  // r13-gk5 (N195, K3): beside the details the hour grid gives up the bar like
   // Zeitbereiche (the tray in the head)
   test('neben den Details steht die Ablage auch im Stundenraster im Kopf, jede Tagesspalte ≥ 110 px', async ({ page }) => {
     await gotoReady(page, '/calendar');

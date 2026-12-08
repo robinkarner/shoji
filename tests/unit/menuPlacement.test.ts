@@ -197,7 +197,7 @@ describe('placeMenuInRoom with an element (r14-mf, E24: cut and scrolled rather 
   });
 });
 
-// r14-mf Nachbesserung (R14-MF-G1, R14-MF-G2, R14-MF-B1; Robin N222 „nicht robust in jedem Format“): the room of a menu at an
+// r14-mf Nachbesserung (R14-MF-G1, R14-MF-G2, R14-MF-B1; N222): the room of a menu at an
 // element – under the head bar (it stays free in every width), above the pinboard's tools island where the menu fits there
 describe('placeMenuAtElement in its room (R14-MF-G1/-G2/-B1: the head bar free, above the tools island where it fits)', () => {
   // 1440 × 900 with the mouse: the head bar 57 high, the tools island 838–884 (16 from the bottom edge, 46 high)

@@ -1,6 +1,4 @@
-// kasterl-hoehe (r13-kh1, Auftrag runde13-feinschliff Paket KH1 Anf. 4 bis 7; Robin N162 V528 „bei großem Bildschirm … eine
-// gewisse Höhe Standardhöhe festzulegen … wenn ich es in ein Fach lege … kann es wieder angebracht sein … robust gegen
-// verschiedenste“): the rest height of the board cards (KH1-E2 to KH1-E4, core/layout/restHeight).
+// kasterl-hoehe (r13-kh1, Auftrag runde13-feinschliff Paket KH1 Anf. 4 bis 7; N162 V528): the rest height of the board cards (KH1-E2 to KH1-E4, core/layout/restHeight).
 // - Large layout (the density „kompakt“ with the mouse from 1024 px): every card of a cell without compartment frames is at least
 //   R1 = 48 px tall, a raised card shows title and meta line in its middle (KH1-E3); a cell with frames keeps its heights.
 // - Small layouts (iPad 820 and 1180, the phone, 900 px with the mouse, the touch with the density „kompakt“ chosen): ± 0 px.

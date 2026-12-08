@@ -1,4 +1,4 @@
-// Platform props shared by several components (Aufräumen, Robin N048, CODE-15): one definition instead of a copy per file.
+// Platform props shared by several components (Aufräumen, N048, CODE-15): one definition instead of a copy per file.
 
 import { type ModalProps, Platform, type TextStyle } from 'react-native';
 

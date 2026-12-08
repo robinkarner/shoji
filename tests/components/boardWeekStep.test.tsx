@@ -1,4 +1,4 @@
-// r14-ws (Robin N266, E36): the chosen card's week step on the native board (jest-expo renders as iOS, iPad held landscape). The
+// r14-ws (N266, E36): the chosen card's week step on the native board (jest-expo renders as iOS, iPad held landscape). The
 // card mounts in its new row where it was drawn – its place is a transform (translateX/Y of the card's animated view), above its
 // new row by the way it has to go – and glides from there on the UI thread: after the step's own render no card, row or board
 // renders again while the frames pass (render probe; the counter case: choosing another card renders cards). The real store and

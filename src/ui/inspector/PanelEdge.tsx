@@ -1,6 +1,4 @@
-// The dragged edge of a side panel (r14-sz, Auftrag runde14-1.0.2-teil-b Paket SZ requirements 1 to 4; E17; Robin N222 „das
-// Seitenboard etwas horizontal quasi verschieben lassen, um das ein bisschen customizable auch zu machen. Vor allem natürlich auf den
-// Web-Versionen.“, N235 Wahl B with the snapping of C). An 8-px zone at the inner edge of the element panel (board, calendar,
+// The dragged edge of a side panel (r14-sz, Auftrag runde14-1.0.2-teil-b Paket SZ requirements 1 to 4; E17; N222, N235 Wahl B with the snapping of C). An 8-px zone at the inner edge of the element panel (board, calendar,
 // pinboard) and of the calendar's tray, only where a mouse points (isTouchPointer: never at the touch, never natively – there the
 // switch in the panel's head changes the stage, E17). The zone lies on the right of the edge's line: a left panel's scroll bar runs
 // in its right padding, a view's on its right – so the zone never covers one. Its cursor is ↔; hovering or focusing it shows a

@@ -1,4 +1,4 @@
-// The phone's operation from the window (r14-fo, E11; Robin N224 „Das Problem heute sieht man quer vom Kalender nichts.“, N235
+// The phone's operation from the window (r14-fo, E11; N224, N235
 // Ansatz A R1): narrower than 768 px OR lower than 500 px – the rule itself is core/layout/breakpoints isPhoneLayout, these are only
 // its two readers in the UI: the hook for a render (from useWindowDimensions, so a component renders as it did with the width)
 // and the read of the moment for handlers outside a render (taps, menus, store actions). No other place compares the window with

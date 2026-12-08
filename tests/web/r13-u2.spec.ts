@@ -1,4 +1,4 @@
-// Paket r13-u2 – Kalender: Blöcke wie Google und Detailkarte (Auftrag runde13-oberflaeche, Paket U2; U-E6, U-E7; Robin N069
+// Paket r13-u2 – Kalender: Blöcke wie Google und Detailkarte (Auftrag runde13-oberflaeche, Paket U2; U-E6, U-E7; N069
 // Frage 1). Geprüft im Browser, Maus 1440 × 900, Stunden-Raster (64 px je Stunde), dazu iPad hoch (Touch) und Handy:
 // - Blöcke (U-E6): ein 30-Minuten-Termin mit 120 Zeichen ist so hoch wie seine Dauer (± 1 px), eine Zeile in der kleineren
 //   Schrift (12 px), ohne Uhrzeit, der Titel am Rand abgeschnitten; ein 1-Stunden-Termin zeigt Titel und Uhrzeit untereinander.
@@ -649,7 +649,7 @@ test.describe('r13-u2 Maus: Schreiben in der Karte, Enter, Rückfrage', { tag: [
     expect(page.url()).not.toContain('item=');
   });
 
-  // r14-ru (E30; Robin N237, L-78): the card's bin no longer asks for a single element – the question over the open card is Entf's
+  // r14-ru (E30; N237, L-78): the card's bin no longer asks for a single element – the question over the open card is Entf's
   // now (U-E9, V331, the card focused as in r13-u4); the regression stays the same: the question is not tied to the card
   test('R13-U2-B1: das Mausrad über der Löschen-Rückfrage schließt weder Karte noch Rückfrage; Esc schließt nur die Rückfrage', async ({ page }) => {
     const ids = await openWithEvents(page);

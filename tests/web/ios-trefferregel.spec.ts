@@ -1,5 +1,4 @@
-// r14-gf11 (Auftrag runde14-1.0.1 Paket GF11 requirement 3; Systemanalyse M2; Robin N214-2 „manchmal, wenn ich einfach in
-// ein leeres Feld drücke … kommt es einfach nicht“): the iOS hit rule of the touch projects (fixtures.ts installHitRule) on a
+// r14-gf11 (Auftrag runde14-1.0.1 Paket GF11 requirement 3; Systemanalyse M2; N214-2): the iOS hit rule of the touch projects (fixtures.ts installHitRule) on a
 // page of its own, so the rule itself is checked – the counter-probes (a touch on a control resting at opacity 0 or 0.005,
 // a touch inside a control under an invisible ancestor, a touch that itself makes the control fade in) are findings; a visible
 // control, react-native-web's transparent image stand-in, an invisible layer inside the touched control (R14-GF11-B1) and a

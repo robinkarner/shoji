@@ -1,4 +1,4 @@
-// Gentle snap after the mouse wheel, web (r13-g14, Robin V395 N088, V418 N097; Auftrag runde13-gestaltung Paket G14, G14-E1 to
+// Gentle snap after the mouse wheel, web (r13-g14, V395 N088, V418 N097; Auftrag runde13-gestaltung Paket G14, G14-E1 to
 // E7; the target rule in src/core/layout/wheelSnap.ts, natively nothing: wheelSnap.ts).
 //
 // A run starts with a wheel event on the board's scroll node that counts (vertical, no Ctrl/Shift/Alt/Meta, no button held:

@@ -1,5 +1,4 @@
-// r13-kl1 (Robin N125 V481: „standard positionierung detailansicht wochenboard bitte schon noch links. bzw finde ich die
-// einstellung garnicht.“): without a choice of the device the board's element panel stands on the left again – in flow from
+// r13-kl1 (N125 V481): without a choice of the device the board's element panel stands on the left again – in flow from
 // 1328 px (the hull before the board, flush with the left window edge, the board makes room to the right with the seam of r13-g5:
 // no frame where the hull covers the KW column or the last head leaves the window), as an overlay at 768–1327 px (at the left edge,
 // rounded on its right, its edge line on its right). The calendar and the pinboard stay on the right (N083 V389, N095 V408), the
@@ -612,7 +611,7 @@ test.describe('leiste-seite: Wechsel über „Ansicht ▾“, Einstellungen und 
   });
 });
 
-// r14-sl1 (E19, Robin N235 Frage 4 „eher Nein“, L-78): the board's panel stands beside it from 768 px – the left cases of the
+// r14-sl1 (E19, N235 Frage 4, L-78): the board's panel stands beside it from 768 px – the left cases of the
 // overlay range (1024, iPad 820 and 1180) became cases beside the board. Überholt: „Board links als Overlay“ (rounded overlay at
 // the left edge over the KW column, a card under it edited in the details' title, the „+“ beside the overlay).
 
@@ -636,7 +635,7 @@ async function besideCase(page: Page): Promise<void> {
   expect(open.head, 'the first head right of the panel').toBeGreaterThanOrEqual(PANEL_W - 1);
 
   // a tap on another card beside the panel chooses it; the panel stays and shows it
-  // r14-et (Robin N310, L-78): at the touch too the press opened the title (r14-al1, E40 (2): none there)
+  // r14-et (N310, L-78): at the touch too the press opened the title (r14-al1, E40 (2): none there)
   await expect(page.locator(`${SCENE} [data-itemid="${aId}"] textarea`), 'the first press writes').toBeFocused();
   await page.keyboard.press('Escape'); // ends the title edit the press started in the card
   await page.waitForTimeout(350);
@@ -659,7 +658,7 @@ async function titlePlaceCase(page: Page): Promise<void> {
   await press(page, card);
   await expect(hull(page)).toHaveAttribute('data-sidestate', 'open');
   await expect(details(page)).toHaveAttribute('data-detailsitem', id);
-  // r14-et (Robin N310 „Der erste Tipp schreibt, überall“, L-78): the first tap writes as the mouse's click does (V029); until then a
+  // r14-et (N310, L-78): the first tap writes as the mouse's click does (V029); until then a
   // second one (r14-al1, E40 (2))
   await expect(page.locator(`${SCENE} [data-itemid="${id}"] textarea`), 'the title is edited in the card').toBeFocused();
   await expect(detailsTitleInput(page)).toHaveCount(0);
@@ -691,7 +690,7 @@ async function fabCase(page: Page): Promise<void> {
     const free = await page.evaluate(({ x, y }) => !!document.elementFromPoint(x, y)?.closest('[data-createfab]'), { x: b.x + b.width / 2, y: b.y + b.height / 2 });
     expect(free, 'nothing lies over the button').toBe(true);
   }
-  await page.keyboard.press('Escape'); // ends the title edit the press opened in the card (r14-et, Robin N310, L-78)
+  await page.keyboard.press('Escape'); // ends the title edit the press opened in the card (r14-et, N310, L-78)
   await page.waitForTimeout(150);
   const fb = await boxOf(fabTask(page));
   await page.touchscreen.tap(fb.x + fb.width / 2, fb.y + fb.height / 2);

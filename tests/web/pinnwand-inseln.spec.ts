@@ -1,5 +1,4 @@
-// Pinnwand-Inseln (Paket r13-gk2; Robin N187 „Also die Menüleiste oben ist Katastrophe … Dieses ganze Design ist hässlich“, „was
-// ist, wenn das Seitenmenü offen ist“; docs/runde13/n187/SPEZ.md §6.1, §9 A8): what only the pinboard can do lives on its surface –
+// Pinnwand-Inseln (Paket r13-gk2; N187; docs/runde13/n187/SPEZ.md §6.1, §9 A8): what only the pinboard can do lives on its surface –
 // its name with its list at the top left, the tools at the bottom in the middle, the zoom at the bottom right. Abnahme in Zahlen:
 // - the islands 46 px high with the mouse (54 at the touch), 16 px from the surface's edges, the tools centred; buttons 36 / 44 px;
 // - the tools are role toolbar „Werkzeuge der Pinnwand“ and stand after the top bar in the page (Esc chain: focusTopbar);
@@ -189,7 +188,7 @@ test.describe('Pinnwand-Inseln, Maus 1440', { tag: ['@desktop', '@pinnwand'] }, 
     await expect(island(page, 'tools')).toHaveText('AuswählenNotizDokumentBildPfeilP');
     for (const name of TOOLS) expect(Math.round((await boxOf(pinnwandWerkzeug(page, name))).height), name).toBe(36);
     await expect(pinnwandWerkzeug(page, 'Auswählen')).toHaveAttribute('aria-pressed', 'true');
-    // one recipe: surface, a 1-px edge, radius 6 (r14-fm1, Robin N309 „maßvoll“: a surface; before 11)
+    // one recipe: surface, a 1-px edge, radius 6 (r14-fm1, N309: a surface; before 11)
     const look = await island(page, 'tools').evaluate((el) => {
       const cs = getComputedStyle(el);
       return { radius: cs.borderTopLeftRadius, edge: cs.borderTopWidth, shadow: cs.boxShadow !== 'none' };
@@ -484,7 +483,7 @@ test.describe('Pinnwand-Inseln am iPad (Touch 820)', { tag: ['@ipad', '@pinnwand
     await expectIslandsActBesideDetails(page);
   });
 
-  // R13-GK2-B1 (Robin N187 „was ist, wenn das Seitenmenü offen ist“): the iPad upright with the details open – the tools and the
+  // R13-GK2-B1 (N187): the iPad upright with the details open – the tools and the
   // zoom overlapped by 52 px at 768 px (the zoom lay over „Bild einfügen“), by 26 at 820 and by 19 at 834
   for (const side of ['right', 'left'] as const) {
     test(`neben der offenen Details-Leiste ${side === 'right' ? 'rechts' : 'links'} (768, 820, 834 px): Werkzeuge und Zoom 12 px getrennt, keine Insel über einer anderen oder unter der Leiste, jede Taste ein freies 44-px-Ziel`, async ({ page }) => {

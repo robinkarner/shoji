@@ -1,5 +1,4 @@
-// Height of a compact calendar block after its title (r13-u2, Auftrag runde13-oberflaeche U-E6, requirement 2; Robin N061 V347:
-// „langer namen/bezichnung in kalender auch 1-2 sätze müssen vollständig abgeblidet werden“). Where the height does not hang on a
+// Height of a compact calendar block after its title (r13-u2, Auftrag runde13-oberflaeche U-E6, requirement 2; N061 V347). Where the height does not hang on a
 // duration – the all-day row, the time-range sections, the tray as a sidebar, also on the phone – the block grows with its title up
 // to `maxLines` lines, then „…“; the whole title is in the detail card (U-E7). ONE source for the block's drawn height, the
 // section's fit („+ n weitere“), the landing place and the all-day row (DayColumn, Calendar's drag geometry): the view measures the
@@ -107,7 +106,7 @@ export interface LabelFaceInput {
 }
 
 /**
- * r13-kd3 (Auftrag runde13-los-m KD3 requirement 9; KV-14, V399 „zudem auch nach wie vor den etiketten namen anzeigen im feld“):
+ * r13-kd3 (Auftrag runde13-los-m KD3 requirement 9; KV-14, V399):
  * the label's NAME stands small in the block – in its meta line (after the time or the range's name) or in a line of its own below
  * the title, as on the board's card; its symbol alone only where no line is free (a one-row block, a collapsed all-day row of one
  * line); nothing in a narrow block (quietSignFits: its title needs the room). One rule for the height (compactItemSize) and the view.
@@ -156,8 +155,7 @@ export function compactWraps(textWidth: number, m: CompactBlockMetrics): boolean
 export const NARROW_ROWS_BELOW = 56;
 export const NARROW_ROWS_MAX = 2;
 /**
- * The block's padding in a narrow day: 2 px after its coloured edge, 1 px before its right border. Nachbesserung (R14-KA1-G2, Robin
- * N222 „brutale Schlitzer“): with 3 px on either side a section's block at 390 kept 30 px of title – „Woh-“, „Team“ and „Blog-“
+ * The block's padding in a narrow day: 2 px after its coloured edge, 1 px before its right border. Nachbesserung (R14-KA1-G2, N222): with 3 px on either side a section's block at 390 kept 30 px of title – „Woh-“, „Team“ and „Blog-“
  * (32 to 34 px) were cut to „W…“, „Te…“, „Bl…“; now 33 px (as the week views of the phone's own calendars set their text
  * close to the edges in such narrow days).
  */

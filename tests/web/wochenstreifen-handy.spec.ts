@@ -1,8 +1,5 @@
 // The phone's week strips only while dragging, and the week title as the way to any week (Paket r14-hw, Auftrag runde14-1.0.2-teil-d
-// E38, E43; Robin N215-7: „Generell diese KW-Geschichte … dass das permanent hier angezeigt wird, wo es in die nächste KW geht
-// … ist beim Scrollen ständig im Weg und … nimmt auch was von der wertvollen Breite oft vielleicht weg“ – „… eine andere
-// Kalenderwoche ziehen willst, dann … brauche ich diese vertikalen Ansichten“; N273: „diese hässliche vertikale Linie KW 97, und
-// KW 49 auf der rechten Seite“; N305: „links vorherige Woche, rechts nächste Woche“). Phone 390 × 844, touch; the clock stands on
+// E38, E43; N215-7; N273; N305). Phone 390 × 844, touch; the clock stands on
 // Fri 9 Oct 2026 (KW 41).
 // - At rest no strip: both wholly beyond the page, transparent; nothing lies over the page – its sections free to their edges
 //   (before 20 px of each strip stood at 30 % over the page, 4 px of it over every section). The cards keep their width (measured;
@@ -127,7 +124,7 @@ test.describe('Wochenstreifen am Handy nur beim Ziehen (E38, N305)', { tag: ['@m
       await expect.poll(async () => (await strips(page)).map((x) => [x.side, x.opacity]), { message: 'both strips opaque' }).toEqual(expect.arrayContaining([['left', 1], ['right', 1]]));
       await expect.poll(async () => (await strips(page)).map((x) => Math.round(x.side === 'left' ? x.left : 390 - x.right))).toEqual([0, 0]);
       const s = await strips(page);
-      // r14-nf (Robin N305; L-78): the right edge is the next week, the left one the previous
+      // r14-nf (N305; L-78): the right edge is the next week, the left one the previous
       expect(s.find((x) => x.side === 'right')?.text).toContain('KW 42');
       expect(s.find((x) => x.side === 'left')?.text).toContain('KW 40');
       const otherDuring = await boxOf(other);

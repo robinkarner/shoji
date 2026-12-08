@@ -1,5 +1,5 @@
-// „Auf Pinnwand legen …“ (r12c/p17c requirement 1; Robin N001 „zwischen den aufgaben verteilt oder ausgewählt“, V160;
-// KONZEPT-LEINWAND §4 „Zwischen den Ansichten“): the menu row with the choice of the pinboard – in the library row's menu, the
+// „Auf Pinnwand legen …“ (r12c/p17c requirement 1; N001, V160;
+// KONZEPT-LEINWAND §4): the menu row with the choice of the pinboard – in the library row's menu, the
 // document chip's menu in an item's details and the item menu of a card or block – and what it does: the card lands in the middle
 // of the pinboard's remembered view (canvasViewStore; without one in the middle of „Einpassen“), a target that lies there already
 // gets no second card (CARD_DUPLICATE). The user stays in their view: a toast „Auf „Allgemein“ gelegt“ (or „Liegt schon auf

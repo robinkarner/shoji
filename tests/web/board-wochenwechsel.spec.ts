@@ -1,4 +1,4 @@
-// Wochenwechsel im Wochenboard (r14-ws, Robin N266, E36): ändert sich die Woche des gewählten Elements, während das Board es zeigt
+// Wochenwechsel im Wochenboard (r14-ws, N266, E36): ändert sich die Woche des gewählten Elements, während das Board es zeigt
 // (‹ › in den Details, schnelles Tippen, Rückgängig), gleitet das Element aus seiner alten Stelle in die neue Zelle; das Board
 // scrollt nur, wo die neue Stelle das Bild verließe, und dann genau so weit, dass das Element am Rand steht (REVEAL_BOTTOM 80 über
 // dem Fuß, REVEAL_TOP 16 unter den Köpfen), Schritt für Schritt. Vorher hielt der Lese-Anker das Element auf seiner Bildschirm-

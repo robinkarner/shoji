@@ -1,6 +1,4 @@
-// The form of the calendar's detail card (r14-kg2, Auftrag runde14-1.1-marke-2 Paket KG2, ME14; Robin N319 „wieso so ein krasser
-// Unterschied zwischen Handy und normal, verstehe ich auch nicht. Warum habe ich da keine Trenner?“, N321 „keine ahnung entscheide
-// selbst“): the same form as the details' panel and the phone – the names left in one column, every choice at one edge, the same
+// The form of the calendar's detail card (r14-kg2, Auftrag runde14-1.1-marke-2 Paket KG2, ME14; N319, N321): the same form as the details' panel and the phone – the names left in one column, every choice at one edge, the same
 // lines in borderStrong, the same order. One build for every item of the card (task, appointment, a routine's or a series' week item):
 //   Spalte · line · Stufe/Fach · line · KATEGORIE (heading, the chips over the whole width) · line · Tag · line · Zeitangabe (with the
 //   „+“ of KO), Dauer, Wiederholen (a routine's week line under its rule), Dokumente (only with documents) · line · AKTIONEN.

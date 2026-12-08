@@ -4,7 +4,7 @@
 // than half of it under the panel → it lies 24 px beside the panel, on the side of the view), and the start view of a first
 // visit (r12fs/fs10, startCamera). The surface flies there with a spring; this module only computes the target. Pure TypeScript,
 // deterministic.
-// Element-Leiste rechts (Robin N083 V389, N095 V408; r13-g7, G7-E2): the pinboard's panel stands at the right edge like the
+// Element-Leiste rechts (N083 V389, N095 V408; r13-g7, G7-E2): the pinboard's panel stands at the right edge like the
 // board's and the calendar's – a freed card's right edge lies 24 px left of it; a card wider than the room left of the panel
 // (less 2 × 24 px) shows its left edge 24 px from the left edge instead (reading starts on the left). The panel's edge comes
 // from sideEdge (PanelSpan); a panel on the left keeps the rule of 17b (left edge 24 px right of it).
@@ -148,8 +148,8 @@ export function startCamera(rects: readonly Rect[], size: Size, phone: boolean =
 }
 
 /**
- * r13-u3 requirement 4 (Robin N061 V349, RA h) 4.): writing in a card wants readable text – its letters on the screen at least
- * WRITE_TEXT_MIN px; smaller, the camera flies the card to 100 %. r13-g1 (G1-E2; Robin N098 V421 „plötzlich wieder klein“): no
+ * r13-u3 requirement 4 (N061 V349, RA h) 4.): writing in a card wants readable text – its letters on the screen at least
+ * WRITE_TEXT_MIN px; smaller, the camera flies the card to 100 %. r13-g1 (G1-E2; N098 V421): no
  * upper bound any more – who zoomed in reads and writes large (the former WRITE_TEXT_MAX of 24 px was the Leitung's suggestion).
  */
 export const WRITE_TEXT_MIN = 12;

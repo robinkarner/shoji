@@ -147,8 +147,7 @@ test.describe('Board', { tag: ['@desktop', '@tablet', '@board'] }, () => {
     await card.click();
     await expect(inspectorClose(page)).toBeVisible();
     await expectBoardAddress(page);
-    // r12s/p10: the click opened the title – Esc ends that edit and hands the focus to the card, the keys then act on it (Robin
-    // N024; P10-B1: also when the edit ran in the details' title)
+    // r12s/p10: the click opened the title – Esc ends that edit and hands the focus to the card, the keys then act on it (N024; P10-B1: also when the edit ran in the details' title)
     await expect(titleEdit(page)).toBeFocused();
     await page.keyboard.press('Escape');
     await expect(titleEdit(page)).toHaveCount(0);
@@ -168,7 +167,7 @@ test.describe('Board', { tag: ['@desktop', '@tablet', '@board'] }, () => {
     await expectBoardAddress(page);
   });
 
-  // r12s/p10 (Robin N024): der Klick öffnet den Titel (Strg+Shift+Pfeil markiert dort wortweise) – im Kasterl, bei 1024 für
+  // r12s/p10 (N024): der Klick öffnet den Titel (Strg+Shift+Pfeil markiert dort wortweise) – im Kasterl, bei 1024 für
   // Spalte 1 im Titel der Details (das Overlay liegt über ihr); Esc beendet die Bearbeitung und gibt den Fokus an den
   // Kasterl-Wrapper mit data-itemid (einziger Tab-Halt je Kasterl) – die Kürzel greifen (P10-B1: an beiden Orten).
   for (const col of [1, 2]) {
@@ -251,7 +250,7 @@ test.describe('Board: Element-Bedienung mit der Maus', { tag: ['@desktop', '@boa
     await expect(page.locator(`[data-itemid="${id}"]`)).toHaveCount(1);
   });
 
-  test('ein Klick bearbeitet den Titel im Kasterl (r12s/p10, Robin N024; vorher Doppelklick): Enter speichert, Esc verwirft, die Adresse bleibt', async ({ page }) => {
+  test('ein Klick bearbeitet den Titel im Kasterl (r12s/p10, N024; vorher Doppelklick): Enter speichert, Esc verwirft, die Adresse bleibt', async ({ page }) => {
     const { id, card } = await currentWeekCard(page, 2);
     const title = (await card.getAttribute('aria-label'))!.split(',')[0];
     // one click opens the title with the caret at the end (a double click now marks the word under the pointer, r12-p10.spec)

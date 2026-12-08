@@ -187,7 +187,7 @@ describe('the KW floor in the layout (RowModel.minHeight)', () => {
   });
 });
 
-// r14-wt (Auftrag runde14-1.0.2-teil-d Paket WT, E37; Robin N267, N271 „A mit großer KW-Nummer“): the KW number 16 px semibold
+// r14-wt (Auftrag runde14-1.0.2-teil-d Paket WT, E37; N267, N271): the KW number 16 px semibold
 // where the column has room for the widest label with the today dot beside it, else at the size it had before – never cut; its
 // line stays 18 px, so no row changes its height (the floors above are the values from before r14-wt).
 describe('kwLabelSize (r14-wt, E37)', () => {

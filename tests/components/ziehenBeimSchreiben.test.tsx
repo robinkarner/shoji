@@ -1,5 +1,5 @@
 // Dragging an element whose title is open, as the iOS app (Paket r14-tz, Auftrag runde14-1.0.2-teil-d Paket TZ, Abnahme (b); E56;
-// Robin N214-3 „Wenn man es selektiert hat … und dann in den Verschiebemodus geht, dann passiert nichts, dann freest es“). jest-expo
+// N214-3). jest-expo
 // renders as iOS; the board's card, the calendar's block and the tray's chip stand with their title open, and their shared hold
 // gesture is driven as Gesture Handler calls it natively. The field's text and box come from the native events (onLayout of the
 // field, onTextLayout of its hidden text). Held beside the drawn lines the element lifts: what was typed is taken over as one undo

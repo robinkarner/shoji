@@ -1,5 +1,4 @@
-// The tray's handle in the calendar's head (r13-gk5, Robin N195 „das Ablage offen Folgewoche, das ist komplett sinnlos … das musst
-// du bitte bei der Seitenleiste machen und nicht da oben“; SPEZ-N195 §4, §5.2, §7.1, K5): it stands only where the tray bar is
+// The tray's handle in the calendar's head (r13-gk5, N195; SPEZ-N195 §4, §5.2, §7.1, K5): it stands only where the tray bar is
 // shut into the head (place `head` of a window with a sidebar) and shows its symbol and the count of open items – never „Ablage“,
 // „offen“ or a week. Its left edge is the edge of „Ablage einklappen“ in the open bar's head (16 px: open and shut at the same
 // spot, K5). As wide as two digits need (R7-E6 h), so the title and the week control after it never move when the count changes;

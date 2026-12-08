@@ -1,4 +1,4 @@
-// r13-z0 (Auftrag runde13-zeichnen, Paket Z0 „Verbindungen zwischen Pinnwand-Karten“; Robin N069 „Pfeile, dann Freihand“) –
+// r13-z0 (Auftrag runde13-zeichnen, Paket Z0 „Verbindungen zwischen Pinnwand-Karten“; N069) –
 // the early review's step (Anlauf = requirements 1 to 3 in the project desktop):
 // (a) the ends stick to moving cards in the same frame (± 1 px) – dragging one card, a group, the landing, springing back (Esc),
 //     vanishing into the delete zone, the size grip – without a React render per frame: the connection layers render once at the

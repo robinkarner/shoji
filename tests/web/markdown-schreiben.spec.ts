@@ -1,5 +1,4 @@
-// Markdown schreiben: Aufzählung im Schreibfeld (Paket r13-ms1, Auftrag runde13-feinschliff, MS1-E1; Befund R13-K5-D16; Robin
-// V406 „smartphone check machen funktional alles sinnvoll intuitiv umgesetzt?“). Checked in the browser, at the four places that
+// Markdown schreiben: Aufzählung im Schreibfeld (Paket r13-ms1, Auftrag runde13-feinschliff, MS1-E1; Befund R13-K5-D16; V406). Checked in the browser, at the four places that
 // write Markdown (Editor & Dateien: a new document, a document in the details, a pinboard note, a pinboard document), with the
 // mouse at 1440 and on the phone at 390 (there the library, the pinboard and the details write on their routes), light and dark:
 // „- Milch“, Enter, „Brot“ is saved as „- Milch\n- Brot“; both lines show the typed „-“ as a quiet mark (MS1-E1: nothing replaced)

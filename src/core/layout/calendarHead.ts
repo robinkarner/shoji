@@ -1,6 +1,4 @@
-// The calendar head and what yields when it gets tight (r13-gk5, Robin N195 „Generell diese Leiste vielleicht nochmal auch von der
-// Reihenfolge überdenken, von der Logik“ and N198 „ideal wäre zuerst KWs 46 November 26, dann … die Bedienung vorwärts, rückwärts
-// mit den Pfeilen. Dann erst Tag, 3 Tage Woche und dann Zeitbereiche, Stunden und dann Aufgabe, Termin“; docs/runde13/n195/
+// The calendar head and what yields when it gets tight (r13-gk5, N195 and N198; docs/runde13/n195/
 // SPEZ-N195.md §5.1, Auftrag runde13-release-1.0 Paket GK5 Anf. 1 and 3). From 768 px one row:
 //   [▯ 4] 8 KW 46 November 2026 ▾ 8 [‹ │ ▣ Aktuelle KW │ ›] ⟷ [Tag | 3 Tage | Woche] 12 [Zeitbereiche | Stunden] 24 [+ Aufgabe] 8 [Termin]
 // side padding 16, the free room ⟷ at least 16, everything right of it anchored to the right edge. The tray's handle [▯ 4] stands
@@ -13,8 +11,7 @@
 //   mouse: 1 the month short („Nov“, MONTHS_SHORT – never gone, K7) · 2 both create buttons as symbols · 3 „Aktuelle KW“ as its
 //          symbol · 4 the mode switch as a pair of symbols · 5 the title's open-arrow;
 //   touch: 1 the create buttons go (the floating pair creates there, K9) · 2 the month short · 3 „Aktuelle KW“ as its symbol ·
-//          4 the mode switch as a pair of symbols · 5 the open-arrow. r14-al2 (E51, SA-K4 „doppeltes Anlegen am iPad“; Robin N214
-//          „Ich will beim Kalender eine neue Aufgabe hinzufügen über Klick auf den Kalender, nicht übers Plus“, N283): at the touch
+//          4 the mode switch as a pair of symbols · 5 the open-arrow. r14-al2 (E51, SA-K4 „doppeltes Anlegen am iPad“; N214, N283): at the touch
 //          the head starts at level 1 – one way to create per operation, the one „+“ in the corner and a tap on the free area; the
 //          head's buttons stay with the mouse (headFirstLevel). Überholt durch E51: „at the touch the create buttons go first,
 //          where the head gets tight“ (level 0 at the touch from about 1183 px).
@@ -24,8 +21,7 @@
 // the handle, the title and the week control keep their level and their place; the create buttons step back (the floating pair
 // and the keys N, Umschalt+N stay), the two switches move to the overlay's edge – as words, else the mode switch as a pair of
 // symbols, else they step back too (`headBeside`).
-// Nachbesserung r14-ka2 (R14-KA2-B2, G1, B7; Robin N222 „brutale Schlitzer … nicht robust in jedem Format“, N222-2 „Funktionen
-// überall gleich“): the open tray bar stands beside the grid in narrow wide windows now (E15: 820 and 780 in „Tag“ and „3 Tage“) –
+// Nachbesserung r14-ka2 (R14-KA2-B2, G1, B7; N222, N222-2): the open tray bar stands beside the grid in narrow wide windows now (E15: 820 and 780 in „Tag“ and „3 Tage“) –
 // the head's width goes down to about 520 px. Two more levels, in the phone's order (phoneHeadModes, phoneHeadNav): at the touch
 // 6 the week control without its arrows ([▣]; the swipe and the title's jump page, as on the phone) · 7 the mode switch steps
 // into the menu „Ansicht“; with a mouse 6 the mode switch · 7 the arrows. Beside an overlay, before a switch steps back, the week
@@ -81,7 +77,7 @@ export const CALENDAR_HEAD = {
 } as const;
 
 /**
- * The head's texts (the accessible names stay with the buttons). r14-ka1 (E14, Robin N235 Frage 1 „Woche“): the phone offers the
+ * The head's texts (the accessible names stay with the buttons). r14-ka1 (E14, N235 Frage 1): the phone offers the
  * week too (überholt: `phoneViews` nur Tag und 3 Tage).
  */
 export const HEAD_TEXT = {

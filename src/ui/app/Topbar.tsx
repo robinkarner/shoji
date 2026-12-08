@@ -1,7 +1,4 @@
-// Kopfzeile (r13-gk3; Robin N187 „Also die Menüleiste oben ist Katastrophe … Dieses ganze Design ist hässlich“, „Und auch dieser
-// Übergang nach unten, weg mit dem“, „Macht da einfach ein Standard-Einstellungsmenü, das sich pro Seite einfach ändert, ganz
-// rechts“, „Dass es etwas präsenter ist … vielleicht zentriert“, „wie das dann vielleicht aussieht, wenn ich eine Seitenleiste im
-// Wochenboard offen habe“; N197 K1; docs/runde13/n187/SPEZ.md §2): a calm app bar on `bar` with one hairline – on the left the
+// Kopfzeile (r13-gk3; N187; N197 K1; docs/runde13/n187/SPEZ.md §2): a calm app bar on `bar` with one hairline – on the left the
 // brand, in the middle the views on their track (ViewTabs, the most present element; six since r14-ph), on the right only „Fertig“ while the
 // columns edit mode runs, Rückgängig, Wiederholen, the menu „Ansicht“ of the page (a bare symbol button), light/dark (mouse) and
 // the account. Nothing reaches below the hairline and nothing takes a page's tone. How much the views say is the stage
@@ -20,7 +17,7 @@
 // (the pinboard's Esc chain, useCanvasDom.web.ts focusTopbar); the web marks `viewswitch` (ViewTabs) and `coleditor` (↶ ↷,
 // „Fertig“) stay. The menu button opens the page's menu „Ansicht“ (ViewMenu; every view announces its opener, viewActions); on the
 // photos page (r14-ph) it stays in its place, disabled – on the day plan too until r14-tp2 (and again with DAYPLAN_LIVE false).
-// r14-kz „Karton“ (E39; Robin N287 „darf es nicht rund sein“, N289 „C“): the views as a hollow with the chosen one as a card
+// r14-kz „Karton“ (E39; N287, N289): the views as a hollow with the chosen one as a card
 // (ViewTabs.tsx); ↶ ↷, the menu, light/dark and „Fertig“ take the card's radius 2 (RADIUS.part), the account stays a circle.
 // Überholt durch N187 (r13-gk3): der Reiter mit den Aktionen der Seite im Ton der Seite (TopbarTab, r13-kz1), das gewählte Feld
 // als Reiter in die Seite (SegmentTab), die Ansichts-Spur als Segmented primary, die gemeinsame Stufe aller vier Reiter

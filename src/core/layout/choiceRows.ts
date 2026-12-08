@@ -1,5 +1,4 @@
-// The chips of one choice in the details (r14-kg1, Auftrag runde14-1.1-marke-2 Paket KG1, ME13 form E; Robin N319 „für Kategorien …
-// eher so wie B dort und dann einfach ein Plus als immer letztes Symbol“, N314 „nicht zu viel höher … flexibel ist von der Breite“):
+// The chips of one choice in the details (r14-kg1, Auftrag runde14-1.1-marke-2 Paket KG1, ME13 form E; N319, N314):
 // at most two rows of chips. The last chip of a category is „+“, and „+“ never stands alone in a row: where it no longer fits, the
 // chip before it goes along (without „+“ – compartments, stages – the last two of three or more break together). Where two rows are
 // not enough, the rest stands under „n weitere ˅“ right before „+“; „Ohne“ (the first choice) and the chosen one always stand, then the

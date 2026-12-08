@@ -1,12 +1,11 @@
 // Hit-Test mit Hysterese (Plan §5.6): Eintritt = Mittelpunkt im Rechteck; Austritt erst, wenn der Mittelpunkt
 // das um `hysteresis` vergrößerte Rechteck verlässt. Zittern ±3 px an einer Grenze erzeugt keinen Wechsel.
 //
-// Delete zones (r12s/p05, Robin N038 point 2): while a card is dragged, a cell's „+ Element“ field is a delete zone. It is a
+// Delete zones (r12s/p05, N038 point 2): while a card is dragged, a cell's „+ Element“ field is a delete zone. It is a
 // small target (26 px, at touch 44 px), so the POINTER decides – where the hand aims – not the ghost's centre, which may lie half
 // a card away from the grip; and a zone under the pointer wins over the cell under the ghost (boardDropTarget). The zone's
 // rectangle comes from the layout (deleteZoneRect), the same place the board draws the field.
-// One zone, at the hand (r12fs/fs2, Robin N056 point 4: „logischerweise nur akutelles feld wird zu löschen nicht jedes + element
-// der ganze seite“; FS-E2): only the field of the ARMED cell is a zone – the cell under the pointer (armedDeleteCell: the current
+// One zone, at the hand (r12fs/fs2, N056 point 4; FS-E2): only the field of the ARMED cell is a zone – the cell under the pointer (armedDeleteCell: the current
 // one is kept while the pointer is in it or on its zone, with hysteresis; outside every cell it stays). At the lift that is the
 // source cell. Only its zone is hit, drawn or at its lift place; the work per frame is one zone, not every cell's. The cell the
 // card goes into is still the one under the ghost's centre: at a row's edge „Löschen“ (at the hand) and the gap (the landing)
@@ -389,7 +388,7 @@ export interface StartPlace {
 export const NO_START_PLACE: StartPlace = { cell: -1, section: -1, index: -1, x: 0, y: 0, w: 0, h: 0 };
 
 /**
- * R14-L2 (r14-na; Robin N222 „eindeutige Fehler … gleich verbessern“): is the ghost's centre (cx, cy) back over the card's own
+ * R14-L2 (r14-na; N222): is the ghost's centre (cx, cy) back over the card's own
  * place? The insertion rule compares it with the neighbours' middles as they stand NOW – after a target change they have moved
  * with the gap: dragged past the next card and back, that card stands in the card's own place, its middle exactly at the card's
  * start centre (same height: the dead zone keeps the swap) or above it (a lower card: the rule itself keeps it). Over its own

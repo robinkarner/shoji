@@ -1,4 +1,4 @@
-// r14-al1 (E47; Robin N283, N224 zu Frage 6): the chosen free area of the board – its key, the compartment a tap hits, and the place
+// r14-al1 (E47; N283, N224 zu Frage 6): the chosen free area of the board – its key, the compartment a tap hits, and the place
 // of the two buttons, which must hit and show in every cell, a flat one too (core/layout/addArea.ts).
 
 import { describe, expect, it } from 'vitest';

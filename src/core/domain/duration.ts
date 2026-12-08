@@ -1,5 +1,4 @@
-// The duration of an item (r13-kd7, Auftrag runde13-los-m Paket KD7 requirements 1, 2 and 4; KV-09, KV-10 rows 3 to 5; Robin
-// N098 „und auch mit zeitbreichen dauer besser integrieren auch visuell“, N112 „Ja, wahlweise, mit Füllstand (Empfehlung)“):
+// The duration of an item (r13-kd7, Auftrag runde13-los-m Paket KD7 requirements 1, 2 and 4; KV-09, KV-10 rows 3 to 5; N098, N112):
 // - durationOf: a clock time says its duration (end − start); without one the estimate `Item.durationMin` (r13-g17) – an estimate
 //   next to a clock time is passed over (it may stay stored there, types.ts).
 // - keptDuration: what a move that leaves the clock time writes – the duration the clock time had, so it survives every change of

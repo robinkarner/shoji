@@ -7,14 +7,12 @@
 // nur im Web mit feinem Zeiger. Doppelklick bzw. Doppeltipp benennt den Namen direkt im Kopf um.
 // Spalten-Bearbeitungsmodus (Knopf „Bearbeiten“ in der Kopfzeile, useColumnsEditor): alle Köpfe sind Eingabefelder (ein Klick
 // genügt, Tab springt weiter), zwischen den Köpfen und an beiden Enden stehen schmale „+“-Felder zum Einfügen einer Spalte an
-// dieser Stelle – seit r12s/p06 der einzige Weg im Board, Spalten anzulegen (Robin N038 Punkt 4: „+ spalte weg alles in
-// bearbeiten“). Verlassen: „Fertig“, Esc (außerhalb eines Feldes), Klick außerhalb der Köpfe, Ansichtswechsel.
+// dieser Stelle – seit r12s/p06 der einzige Weg im Board, Spalten anzulegen (N038 Punkt 4). Verlassen: „Fertig“, Esc (außerhalb eines Feldes), Klick außerhalb der Köpfe, Ansichtswechsel.
 // Ecke oben links (r12s/p06, CurrentWeekCorner): „WOCHE“, solange die aktuelle Woche im Bild ist, sonst „Aktuelle KW ↑/↓“.
 // Runde 11: Wegtippen beendet nur den Modus bzw. das Umbenennen (kein Auswählen am Ziel, D6); „+“-Felder am Touch 44 px breit
 // (D7); bei acht Spalten meldet der Store „Höchstens 8 Spalten“ erst beim Versuch (D16); langes Halten auf den Kopf öffnet am
 // Touch das Spalten-Menü (D10).
-// r12s/p12 (Robin N025 „das einbleden augesybol zu einem x entfernen (mit bestätigungspopup)“, N024 färben und umsortieren, N022
-// „oft ruckig“): in the edit mode a head reads [colour dot] [name field] [X]. The dot opens the palette (ColumnColorPalette), the
+// r12s/p12 (N025, N024 färben und umsortieren, N022): in the edit mode a head reads [colour dot] [name field] [X]. The dot opens the palette (ColumnColorPalette), the
 // X the confirmation (ColumnRemoveDialog); the last column shows a lock instead of the X. No eye any more – hiding stays in the
 // top bar's list, the column menu (right click, long press outside the mode) and the key H. A head is dragged to reorder (mouse
 // from 4 px, touch after holding 250 ms), also by its name field while that is not focused (a click there puts the cursor in, a
@@ -24,14 +22,13 @@
 // Nachbesserung after Prüfung 1: the corner reads „Spalten bearbeiten“ instead of „WOCHE“ (P12-B1); a head lifted and let go
 // without travel is a tap on the dot, the X or the name (tap rule D4, P12-B2) – the gesture acts itself, the browser's click after
 // a long press is not relied on.
-// r12s/p11 (Robin N025, sideways scroll): in the web the heads lie in the board's scroll area as its sticky top strip (Board), so
+// r12s/p11 (N025, sideways scroll): in the web the heads lie in the board's scroll area as its sticky top strip (Board), so
 // they move with the lanes in the same frame. While the board scrolls sideways (`frozen`) the corner forms the frozen pane of the
 // KW column: sticky at the left edge, opaque over the KW column's width and above the heads and the „+“ fields, which slide under
 // it. Rest of the package: no „+“ field begins under the pane (P11-B4), outside the edit mode a swipe on a head scrolls the board
 // at the touch (P11-B1), and a head dragged against the pane or the right edge scrolls the board sideways (Rand-Verweilen, the
 // card drag's band) – the head stays under the hand.
-// r12fs/fs4 (Robin N056 point 6 „wenn oben unter spalten name … standard keine fächer erstellt sonst jetzt erstellen … ganzes
-// einzelbearbeitung/nach bearbieutngs menü muss auch rauf fixiert“, point 8 „ziene soritert x entfert weg damit warum?“; FS-E6):
+// r12fs/fs4 (N056 point 6, point 8; FS-E6):
 // in the mode the strip gets a second line under the names – per column a button for its compartments (HeadSlotsRow), hanging
 // under its head, the window opening under it at the top; the KW column names the row „Fächer“ (in the frozen pane while the
 // board scrolls sideways). The legend in the KW column („Ziehen sortiert · X entfernt · Punkt färbt“, P12-B1/P11-B5) is gone.
@@ -105,7 +102,7 @@ import { COLUMN_HEAD_H } from './WeekRow';
 type HoverState = PressableStateCallbackType & { hovered?: boolean; focused?: boolean };
 
 /**
- * r13-gk3 (Robin N187 „Und auch dieser Übergang nach unten, weg mit dem“; SPEZ §2.8): the heads start right under the topbar's
+ * r13-gk3 (N187; SPEZ §2.8): the heads start right under the topbar's
  * hairline – no table strip above them and no top edge of their own (the hairline is the edge). Überholt durch N187: der
  * Tisch-Streifen von 8 px, in den der Reiter der Kopfzeile nahtlos überging (r13-kz1).
  */
@@ -464,7 +461,7 @@ function pressRemove(columnId: Id, button: View | null, canRemove: boolean): voi
   anchorOf(button, (anchor, returnTo) => useColumnPopover.getState().show({ kind: 'remove', columnId, anchor, returnTo }));
 }
 
-/** Edit mode: the colour dot as a button – it opens the palette (r12s/p12, req. 3; Robin N024 „färben“). */
+/** Edit mode: the colour dot as a button – it opens the palette (r12s/p12, req. 3; N024). */
 function ColorDot({ column, theme, touch, hit, viewRef, onLayout }: { column: Column; theme: Theme; touch: boolean; hit: number; viewRef: RefObject<View | null>; onLayout: (e: LayoutChangeEvent) => void }) {
   const open = useColumnPopover((s) => s.request?.kind === 'color' && s.request.columnId === column.id);
   const onPress = () => {
@@ -496,8 +493,7 @@ function ColorDot({ column, theme, touch, hit, viewRef, onLayout }: { column: Co
 }
 
 /**
- * Edit mode: X removes the column after a confirmation (ColumnRemoveDialog; r12s/p12, req. 1; Robin N025 „x entfernen (mit
- * bestätigungspopup)“). The last visible column cannot be removed: a lock instead of the X, a press tells why.
+ * Edit mode: X removes the column after a confirmation (ColumnRemoveDialog; r12s/p12, req. 1; N025). The last visible column cannot be removed: a lock instead of the X, a press tells why.
  */
 function RemoveButton({ column, theme, touch, canRemove, hit, overlap, viewRef, onLayout }: { column: Column; theme: Theme; touch: boolean; canRemove: boolean; hit: number; overlap: number; viewRef: RefObject<View | null>; onLayout: (e: LayoutChangeEvent) => void }) {
   const open = useColumnPopover((s) => s.request?.kind === 'remove' && s.request.columnId === column.id);
@@ -608,8 +604,7 @@ function HeadCell({ column, count, index, shownCount, left, width, theme, touch,
   const pressAt = useSharedValue(Number.NaN);
   const travel = useSharedValue(0);
 
-  // r12s/p11 (requirement 1 „Rand-Verweilen auch waagrecht“, Robin N025 „im bearbeitungs modus zu enen ganz rechts kommmt man
-  // garnicht“): a lifted head held against the frozen KW pane or the right edge scrolls the board sideways with the card drag's
+  // r12s/p11 (requirement 1 „Rand-Verweilen auch waagrecht“, N025): a lifted head held against the frozen KW pane or the right edge scrolls the board sideways with the card drag's
   // band (the same cubic zone, speed and start delay). The head stays under the hand – its offset is the hand's travel plus the
   // scroll since the lift – and the target follows. Single SharedValues; the frame callback runs only while this head is lifted.
   const { scrollX, scrollY } = useDragShared();
@@ -1010,7 +1005,7 @@ function ColumnHeaderImpl({ columns, counts, cellX, columnWidth, kwWidth, margin
       // Wegtippen beendet nur den Modus – derselbe Druck öffnet keine Details (Befund ipad-hoch-stift-wegtippen-oeffnet-details)
       markDismissPress();
     };
-    // touch (r12s/p11, Robin N025 „im bearbeitungs modus zu enen ganz rechts kommmt man garnicht“): a press outside that becomes a
+    // touch (r12s/p11, N025): a press outside that becomes a
     // swipe scrolls the board and keeps the mode – only a tap outside leaves it, decided when the finger lets go (the browser
     // cancels the pointer of a press it scrolls with; a press that travelled TAP_SLOP_PX is no tap either). The mouse leaves at
     // the press, as before.

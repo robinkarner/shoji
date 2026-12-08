@@ -1,4 +1,4 @@
-// r14-kg1 (Auftrag runde14-1.1-marke-2 Paket KG1, ME13 form E; Robin N319, N321): the chips of one choice in at most two rows,
+// r14-kg1 (Auftrag runde14-1.1-marke-2 Paket KG1, ME13 form E; N319, N321): the chips of one choice in at most two rows,
 // „+“ last and never alone, the rest under „n weitere“, „Ohne“ and the chosen one always shown; the chosen one moves next to „Ohne“
 // only where that shows more chips. Widths of the details at 384, 576, 650 (two columns), 390 and 360 px.
 

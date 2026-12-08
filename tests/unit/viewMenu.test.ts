@@ -1,4 +1,4 @@
-// r13-u13 (U13 requirements 1 and 2, U-E15; Robin N074 Frage 18 „Menü „Ansicht““): the rows of the menu „Ansicht ▾“, its name and
+// r13-u13 (U13 requirements 1 and 2, U-E15; N074 Frage 18): the rows of the menu „Ansicht ▾“, its name and
 // its dot – core/layout/viewMenu. Every switch of the bar before stays reachable: done items and every column (criterion a).
 // r13-kl1 (KL1-E2, requirement 5): the side of the details before the columns – since r13-gk3 one row „Details-Seite“ with its
 // switch (SPEZ N187 §3.1). r13-kz1 (requirement 3): the same row in the pinboard's menu. r13-gk3: the menu of every page (§3.2).
@@ -123,7 +123,7 @@ describe('viewMenuRows', () => {
   });
 });
 
-// r13-gk3 (Robin N187 „Macht da einfach ein Standard-Einstellungsmenü, das sich pro Seite einfach ändert, ganz rechts“; SPEZ N187
+// r13-gk3 (N187; SPEZ N187
 // §3.2, R5-E3): the menu of every page
 describe('the menu „Ansicht“ of each page (SPEZ N187 §3.2)', () => {
   const base = { hideDone: false, doneCount: 3, columns: COLUMNS, hiddenColumnIds: [] };
@@ -135,7 +135,7 @@ describe('the menu „Ansicht“ of each page (SPEZ N187 §3.2)', () => {
     expect(VIEW_MENU_WAY).toContain(`„${VIEW_MENU_LABEL}“`);
   });
 
-  // r14-tp2 (TP-E11, L-78 with N291 „einfügen in das Gesamtkonzept“; before: „every view but the day plan“)
+  // r14-tp2 (TP-E11, L-78 with N291; before: „every view but the day plan“)
   it('every view but the photos page has a menu, the day plan only while it is live (TP-E2); the head says „Ansicht · <Seite>“', () => {
     expect(hasViewMenu('photos')).toBe(false);
     for (const v of ['calendar', 'board', 'canvas', 'library'] as const) expect(hasViewMenu(v)).toBe(true);
@@ -173,7 +173,7 @@ describe('the menu „Ansicht“ of each page (SPEZ N187 §3.2)', () => {
     expect(boardMenuRows({ ...base, cardNotes: false, editColumns: false })[0]).toMatchObject({ kind: 'done', ruleBefore: false });
   });
 
-  it('Nachbesserung r14-hw (R14-HW-B2, Robin N222): „Woche wählen …“ from 768 px after the modes, before the rule; not on the phone', () => {
+  it('Nachbesserung r14-hw (R14-HW-B2, N222): „Woche wählen …“ from 768 px after the modes, before the rule; not on the phone', () => {
     const mouse = boardMenuRows({ ...base, cardNotes: true, panelSide: 'left', editColumns: true, pickWeek: true });
     expect(labels(mouse).slice(0, 3)).toEqual(['Spalten bearbeiten …', 'Woche wählen …', 'Erledigte anzeigen']);
     expect(mouse[1]).toMatchObject({ kind: 'command', key: 'pickWeek', enabled: true, ruleBefore: false });

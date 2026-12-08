@@ -1,4 +1,4 @@
-// The controls at a pinboard card's gesture area (r12c/p17b requirements 3, 5, 6; since r13-gk4 after Robin N187 and
+// The controls at a pinboard card's gesture area (r12c/p17b requirements 3, 5, 6; since r13-gk4 after N187 and
 // docs/runde13/n187/SPEZ.md §6.3, §6.4): they lie over the card in the same world place (its SharedValues), as a sibling of the
 // card's gesture detector – a press on them is never a tap, a drag or a double tap of the card (as the board's card checkbox,
 // r12s/p04). Mounted only where there is something to show; the mappers read the card's own values only.
@@ -7,8 +7,7 @@
 //   under a long first line – SPEZ §6.3 „innen“ is overholt): the face 28 × 28 (corner 4 since r14-fm1, before 6; `surface` with a 1-px edge) flush with
 //   the card's right edge, 4 px above the ring (CARD_ROW); at the touch its hit of 44 reaches 8 px beyond the edge and 16 px up,
 //   the face flush as with a mouse (R13-GK4-B7). The card shows the same text chosen as at rest. Never points without the tool.
-// - r14-pw (Auftrag runde14-1.0.2-teil-c Paket PW, E27; Robin N214 „Diese schönen Verzugssymbole, jeweils rechts und unten, waren
-//   eigentlich ganz schön“; GK4's corner grip is gone): the size pills of before GK4 (4e6d649^) – one on the right edge (width),
+// - r14-pw (Auftrag runde14-1.0.2-teil-c Paket PW, E27; N214; GK4's corner grip is gone): the size pills of before GK4 (4e6d649^) – one on the right edge (width),
 //   one on the bottom edge (height: a note and a document always, an item or image card only with a fixed height), 6 × 24, at the
 //   touch on the chosen card 6 × 28, `surface` with 1 px `accent` (a hovered card's `controlEdge`) and `shadow1`, filled while
 //   pulled (the bottom one also while the height is fixed), 32 long under the mouse (CSS); on the ring's middle line. In the middle

@@ -1,5 +1,5 @@
-// A picked sync folder that does not answer (r14-ko, Auftrag runde14-1.1-marke-1 Paket KO, KE5; Robin N214 to an iCloud folder at the
-// PC: „man kann es auswählen, aber dann passiert halt nichts. Also auch in der UI nicht von Sushi.“): 20 seconds without an answer of
+// A picked sync folder that does not answer (r14-ko, Auftrag runde14-1.1-marke-1 Paket KO, KE5; N214 to an iCloud folder at the
+// PC): 20 seconds without an answer of
 // the folder the page says so in one sentence, and takes it back as soon as the folder answers. Only watched, never touched: nothing is
 // cancelled, retried or stored, every call goes through as it is and gives what it gave (watchedTransport).
 // - The time starts when the folder dialog closes (`chosen`) – however long one picks, no message while the dialog is open.

@@ -1,14 +1,11 @@
-// r12s/p13 (Robin N038 point 6: „in kategorie spalte anlegbar ordung: im extremfall will er seine 5 arbeitstage (mo, di,...)
-// anlegen also dann je in einer woche 5 kästcehn … seitlich links dezente kleine beschriftungen an box. schieben natürlich als
-// box behandeln und bearbeiten/erstellen lassen sich die wieder unter bearbeiten“; N042 „einfach so machen wie ich beschrieben
-// habe“): compartments of a column in the real browser.
+// r12s/p13 (N038 point 6; N042): compartments of a column in the real browser.
 // - Mouse 1440: „Bearbeiten“ → a cell's „Fächer“ field → template Mo–Fr: every cell of the column shows five frames with their
 //   names; a card dragged into „Di“ gets Tuesday of its week, stands in that frame and is on Tuesday in the calendar; removing
 //   „Di“ (asked first: „1 Element bleibt in der Zelle“) leaves the card in the cell with its date; undo brings the compartment back.
 // - Out of a compartment straight down into the room below the frames: „ohne Fach“ (P13-B1) – the date goes, the toast says so
 //   („Aus Fach „Di“ genommen · Datum entfernt“, requirement 9a), undo gives it back.
 // - Renaming a compartment that holds dated cards asks first (requirement 9b): „Fach vom Wochentag lösen“ keeps the date.
-// - r12fs/fs2 (Robin N056 points 5 and 7): no „+“ in a frame any more – a double click on an empty one creates in „Allgemein“; the
+// - r12fs/fs2 (N056 points 5 and 7): no „+“ in a frame any more – a double click on an empty one creates in „Allgemein“; the
 //   keyboard drag goes through the compartments; frames are quiet hollows (fill, no visible edge); „Allgemein“ over the whole
 //   width, no room at rest („+ Element“ 6 px under the last frame); the band „Allgemein“ only in the drag's target cell.
 // - Phone 390, touch: compartments made in the column manager of the settings; a card held and dragged into „Di“ gets Tuesday
@@ -17,7 +14,7 @@
 // - Phone landing without a jump (P13-B6): an undated card into „Mi“ (it gains its date line) and back below the frames (it loses
 //   it, 9a) – sampled right before each paint: the gap already had the landed height, nothing grows or moves after the commit.
 // - Look: frames and names in Lite and Deep (@visual, new baselines – the compartments are new).
-// - r12fs/fs4 (Robin N056 points 6–8; FS-E6, FS-E7): the compartments are edited from a row under the heads, only in the mode (no
+// - r12fs/fs4 (N056 points 6–8; FS-E6, FS-E7): the compartments are edited from a row under the heads, only in the mode (no
 //   cell says „Fächer“ any more, „+ Element“ in the mode ends only the mode); the window opens under its button at the top, the
 //   same wherever the board stands; „Alle entfernen“ asks and puts every card in „Allgemein“ in its board order, undo restores
 //   compartments and places exactly; the single and the template question say „kommen nach „Allgemein““. The openers of the
@@ -298,7 +295,7 @@ test.describe('r12s/p13 · Fächer je Spalte, Maus 1440', { tag: ['@desktop', '@
     const below = await cardBox(page, card.id);
     const frNow = await frameBox(page, W41, sport, 'Fr');
     expect(below.y, 'below the frames').toBeGreaterThan(frNow.y + frNow.h - 1);
-    // r12fs/fs2 (Robin N056 point 5, Anf. 3): „Allgemein“ over the whole width of the cell, as in a column without compartments –
+    // r12fs/fs2 (N056 point 5, Anf. 3): „Allgemein“ over the whole width of the cell, as in a column without compartments –
     // x = the cell's padding, width = the cell less its padding (one sub-column at 1440); r13-u9 (VORGABE r13-u9a §1): the hollow is
     // that card column widened by 4 px on each side
     expect(Math.abs(below.x - (frNow.x + 4)), `x ${below.x}: 4 px inside the frames ${frNow.x}`).toBeLessThanOrEqual(1);
@@ -337,7 +334,7 @@ test.describe('r12s/p13 · Fächer je Spalte, Maus 1440', { tag: ['@desktop', '@
     expect(SATURDAY).not.toBe((await storedItem(page, card.id))?.date);
   });
 
-  // r12fs/fs2 (Robin N056 point 7: „+ in jedem fach auch nicht. bleib bei + element standard mäßig in keinem fach“; FS-E5, Anf. 8):
+  // r12fs/fs2 (N056 point 7; FS-E5, Anf. 8):
   // until then „+“ in an empty frame created a card in it (with the day) – now there is no such button; a double click on a frame
   // reaches the cell below and creates in „Allgemein“, like „+ Element“. The keyboard drag through the compartments stays.
   test('kein „+“ im Fach: kein Knopf „Element in …“; ein Doppelklick auf ein leeres Fach wählt es und legt nichts an, „Aufgabe“ der Zelle legt in „Allgemein“ an (ohne Tag); der Tastatur-Drag wandert durch die Fächer', async ({ page }) => {
@@ -353,7 +350,7 @@ test.describe('r12s/p13 · Fächer je Spalte, Maus 1440', { tag: ['@desktop', '@
     await mouse.click(at.x, at.y, 0);
     await mouse.click(at.x, at.y, CLICK_HOLD_MS + 120, 2);
     await mouse.detach();
-    // r14-al1 (E40 (4), E47; L-78 with N283 „ein weiterer Klick macht dann das, was es ist“): the double click creates nothing any
+    // r14-al1 (E40 (4), E47; L-78 with N283): the double click creates nothing any
     // more – it chooses the compartment „Mi“ (its ring); until then it created in „Allgemein“. Esc lets it go; the cell's „Aufgabe“,
     // pointed at with the mouse, creates in „Allgemein“
     await page.waitForTimeout(400);
@@ -388,8 +385,7 @@ test.describe('r12s/p13 · Fächer je Spalte, Maus 1440', { tag: ['@desktop', '@
     await expect.poll(async () => (await storedItem(page, created!.id))?.date).toBe(TUESDAY);
   });
 
-  // r12fs/fs2 (Robin N056 point 7: „strichlierter rahmen wie bei + element eher unpassend … dürfen sich fächer jetzt nicht massiv
-  // hervorheben“; V289a, Anf. 7) and point 5 („abstand zu + element nicht so groß“, Anf. 4): a frame is a quiet hollow – a fill, no
+  // r12fs/fs2 (N056 point 7; V289a, Anf. 7) and point 5 („abstand zu + element nicht so groß“, Anf. 4): a frame is a quiet hollow – a fill, no
   // visible edge, the cards' corners – and an empty „Allgemein“ takes no room: where a cell with compartments is the tallest of its
   // row, „+ Element“ stands 6 px below its last frame, as below the last card of a plain cell.
   test('Fächer als Mulden (Fläche, kein sichtbarer Rand, keine Strichelung, Ecken 12, die schmale Zeile eines leeren Fachs 6); in Ruhe steht „+ Element“ 6 px unter dem letzten Fach', async ({ page }) => {
@@ -440,7 +436,7 @@ test.describe('r12s/p13 · Fächer je Spalte, Maus 1440', { tag: ['@desktop', '@
     for (const r of rows) expect(r.gap, `${r.week}: „+ Element“ right under the last frame`).toBeLessThanOrEqual(6.5);
   });
 
-  // r12fs/fs2 (Robin N056 point 5, FS-E4, Anf. 5): while a card is dragged, only the target cell – a cell with compartments and an
+  // r12fs/fs2 (N056 point 5, FS-E4, Anf. 5): while a card is dragged, only the target cell – a cell with compartments and an
   // empty „Allgemein“ – opens the band „Allgemein“ below its frames, with its quiet name; never a second one.
   test('Band „Allgemein“ nur beim Ziehen und nur in der Zielzelle: über einem Fach zeigt genau diese Zelle das Band, es wandert mit', async ({ page }) => {
     await gotoReady(page, '/');
@@ -571,7 +567,7 @@ test.describe('r12s/p13 · Fächer-Fenster: Esc und Lage (Sammel-Nachbesserung L
   });
 });
 
-// --- r12fs/fs4: the compartments in the head (Robin N056 points 6–8; FS-E6, FS-E7) ------------------------------------------------
+// --- r12fs/fs4: the compartments in the head (N056 points 6–8; FS-E6, FS-E7) ------------------------------------------------
 
 /** The board's scroll area: its vertical offset. */
 async function scrollTop(page: Page): Promise<number> {
@@ -663,7 +659,7 @@ test.describe('r12fs/fs4 · Fächer im Spaltenkopf, Maus 1440', { tag: ['@deskto
     const firstHead = await boxOf(page.locator(`${SCENE} [data-colhead]`).first());
     expect(l.x + l.width).toBeLessThanOrEqual(firstHead.x);
     expect(Math.abs(l.y - (firstHead.y + firstHead.height))).toBeLessThanOrEqual(1);
-    // no cell says „Fächer“ (Robin N056 point 6 „nicht in jeder woche“); each cell keeps its „+ Element“
+    // no cell says „Fächer“ (N056 point 6); each cell keeps its „+ Element“
     await expect(page.locator(`${SCENE} [data-boardweek]`).getByRole('button', { name: /^(Fächer|Kategorien) von/ })).toHaveCount(0);
     // r14-al1 (R14-AL1-B3, L-78 with N283): a cell's button is named with its column and week – „Aufgabe in Sport, KW 41 anlegen“
     await expect(page.locator(`${SCENE} [data-boardweek="${W41}"]`).getByRole('button', { name: /^Aufgabe in .+, KW \d+ anlegen$/ })).toHaveCount(SEED_COLUMNS.length);
@@ -1057,7 +1053,7 @@ test.describe('r12s/p13 · Fächer am Handy, Touch 390', { tag: ['@mobile', '@fa
     const labels = await page.locator(frameSel).evaluateAll((els) => els.map((e) => (e.textContent ?? '').trim()));
     // r13-u7: the page's date at each day (U7 requirement 2)
     expect(labels).toEqual(['Mo 5.', 'Di 6.', 'Mi 7.', 'Do 8.', 'Fr 9.']);
-    // r12fs/fs2 (Robin N056 point 7, Anf. 7 and 8): hollows with the board's tokens – a fill, no visible edge, not dashed – and no
+    // r12fs/fs2 (N056 point 7, Anf. 7 and 8): hollows with the board's tokens – a fill, no visible edge, not dashed – and no
     // „+“ in a frame
     const looks = await page.locator(frameSel).evaluateAll((els) => els.map((e) => { const c = getComputedStyle(e); return { bg: c.backgroundColor, edge: c.borderTopColor, style: c.borderTopStyle, radius: c.borderTopLeftRadius, h: e.getBoundingClientRect().height }; }));
     for (const l of looks) {
@@ -1068,7 +1064,7 @@ test.describe('r12s/p13 · Fächer am Handy, Touch 390', { tag: ['@mobile', '@fa
       expect([l.style, l.radius]).toEqual(['solid', l.h <= 20.5 ? '6px' : '12px']);
     }
     await expect(page.locator(`${SCENE} [data-mpage="${W41}"]`).getByRole('button', { name: /^Element in „.*“ anlegen$/ })).toHaveCount(0);
-    // R13-U9-B3 (AS-32 (b) Robin N094, r13-k2 K-E2): coming from a filled compartment right above, the empty „Di“ (a narrow row since
+    // R13-U9-B3 (AS-32 (b) N094, r13-k2 K-E2): coming from a filled compartment right above, the empty „Di“ (a narrow row since
     // r13-u9) no longer passes under the finger when the gap leaves the section above – the hand with one look lands in it.
     const sport = ((await page.locator(frameSel).first().getAttribute('data-mslotframe')) ?? '').split('/')[1];
     const diBox = await boxOf(page.locator(frameSel).filter({ hasText: 'Di' }));

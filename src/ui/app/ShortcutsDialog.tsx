@@ -175,9 +175,9 @@ export const SHORTCUT_GROUPS: { title: string; rows: { keys: string[]; text: str
   },
   {
     title: 'Am Touch',
-    // r12fs/fs8 (Robin N056 point 11, V293): no „⋯“ in the details any more – their own sections carry the menu's ways
+    // r12fs/fs8 (N056 point 11, V293): no „⋯“ in the details any more – their own sections carry the menu's ways
     // r14-gf17 (K16): the actions by the one table of their names
-    // r14-kl (Robin N224 question 9, E4): the calendar's detail card neither – the same sections („Wiederholen“, „Aktionen“)
+    // r14-kl (N224 question 9, E4): the calendar's detail card neither – the same sections („Wiederholen“, „Aktionen“)
     // r14-bg (E31): the calendar's floating card is the „Detailkarte“
     rows: [{ keys: ['Details', 'Detailkarte'], text: `${ACTION_NAMES.duplicate} · ${ACTION_NAMES.duplicateNextWeek} · ${ACTION_NAMES.placeOnCanvas} · Wiederholen · Woche wählen (statt Rechtsklick)` }],
   },

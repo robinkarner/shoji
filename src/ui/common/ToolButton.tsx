@@ -1,4 +1,4 @@
-// A page tool's button (r13-gk2, Robin N187; docs/runde13/n187/SPEZ.md §4.2, §6.1, §7): ONE building block for the buttons that
+// A page tool's button (r13-gk2, N187; docs/runde13/n187/SPEZ.md §4.2, §6.1, §7): ONE building block for the buttons that
 // live on a page instead of in the top bar – the calendar head („Ablage · 4 offen“, „+ Aufgabe“, „Termin“, „Heute“), the
 // pinboard's islands (Auswählen, Notiz, Dokument, Bild, the pinboard's name, the zoom) and the file list's „+ Neu ▾“. A face of a
 // set height with the corner of a control (RADIUS.control; in the phone's bar a part, `radius`): symbol, label, a quieter rest

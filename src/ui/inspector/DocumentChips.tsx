@@ -1,5 +1,4 @@
-// The chip row of the details' section „Dokumente“ (r12c/p16b1, Auftrag runde12-los-c Paket 16b Anf. 1 and 4; Robin N001 „mehrere
-// files sogar pro aufgabe attachted … zwischen den aufgaben verteilt oder ausgewählt“, Konzept §15): one chip per document of the
+// The chip row of the details' section „Dokumente“ (r12c/p16b1, Auftrag runde12-los-c Paket 16b Anf. 1 and 4; N001, Konzept §15): one chip per document of the
 // item in its order (the display title; the tooltip names the last change), the active one marked – its text stands below in the
 // details' DocumentEditor (its tab panel). A press makes a chip active (the mouse at the press itself, touch at the finger's
 // release, useChipTap); right click or the active chip's „⋯“ opens its menu (DocumentDialogs:
@@ -8,8 +7,8 @@
 // docChipDrag.ts: from 4 px, its own ghost layer DocChipDragLayer). r12fs/fs8 (Anf. 8, CHIPS): a single document takes the row's
 // width, from two on each title at most 128 px; the scroll box mounts with the first document (ChipScroller), so the wheel and the
 // fading edge work also when the panel was opened without one (the row stays one line in a 320-px panel; useSidewaysScroll).
-// r13-g10 (G10-E1, Robin V411: „Neu“ und „Aus Dateien“ als kleine Symbole neben der Überschrift): „Neues Dokument“ and „Aus
-// Dateien …“ (Konzept §15 „Aus Bibliothek“; the area's name and symbol since FS8-DETAILS-LEISTE-B2: Robin N018 „Editor&Datein“,
+// r13-g10 (G10-E1, V411 und als kleine Symbole neben der Überschrift): „Neues Dokument“ and „Aus
+// Dateien …“ (Konzept §15 „Aus Bibliothek“; the area's name and symbol since FS8-DETAILS-LEISTE-B2: N018,
 // G8) left the row – two small symbols beside the heading „Dokumente“ (DocumentSectionActions, the Section's trailing); the row
 // stands only while the item has documents.
 // Mounting (GEMEINSAM „Details-Latenz“): the chips mount once the panel stands open (`ready`); before, an empty row of the same
@@ -17,7 +16,7 @@
 // host renders no row without one). Its height is the chip row's: as many lines as the chips will wrap into (R14-GF8-B6).
 // Subscriptions: the ids of this item's documents (a shallow list) and per chip its title – an autosave of a document changes
 // neither, so typing never renders the row (L-04).
-// r14-gf8 Nachbesserung (R14-GF8-G3; Robin N222 „diese Overflows … brutale Schlitzer … nicht robust in jedem Format“): the chips
+// r14-gf8 Nachbesserung (R14-GF8-G3; N222): the chips
 // wrap into lines like the categories – every chip at most the row's width, a long title ends in „…“, nothing is cut at the
 // panel's edge and nothing scrolls sideways (überholt durch N222: the one-line row with a sideways scroll and fading edges of
 // r12fs/fs8 Anf. 8, a proposal of the Leitung – in the 320-px panel the second chip always stood cut, after a sideways swipe the

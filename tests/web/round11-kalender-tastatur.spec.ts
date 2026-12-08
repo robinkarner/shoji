@@ -269,7 +269,7 @@ test.describe('Kalender-Tastatur: blättern, heute, Ansicht (KAL-07)', { tag: ['
     const card = await onScreen(page.locator(`${SCENE} [data-itemid]`), { inset: { top: 230, bottom: 160 } });
     await card.click();
     await expect(page.getByRole('button', { name: 'Schließen', exact: true })).toBeVisible();
-    // r12s/p10 (Robin N024): the click opened the title in the card – Esc ends that edit and gives the focus to the card
+    // r12s/p10 (N024): the click opened the title in the card – Esc ends that edit and gives the focus to the card
     await page.keyboard.press('Escape');
     await expect(card).toBeFocused();
     const url = page.url();
@@ -296,7 +296,7 @@ test.describe('Kalender-Tastatur: blättern, heute, Ansicht (KAL-07)', { tag: ['
 });
 
 test.describe('Kalender-Tastatur: Enter, Entf, Esc, Rückgängig (KAL-07)', { tag: ['@desktop', '@kalender'] }, () => {
-  // r12s/p08 (Robin N038 Punkt 8): no collapsed strip any more – „Schließen“ (X) clears the selection; Enter on the focused
+  // r12s/p08 (N038 Punkt 8): no collapsed strip any more – „Schließen“ (X) clears the selection; Enter on the focused
   // block opens the details again (before: X collapsed the details to a strip and Enter expanded them)
   // r13-u2 (U-E7): the click and Enter open the block's detail card; its X („Karte schließen“) clears the selection
   test('Schließen (X) hebt die Auswahl auf; Enter auf dem fokussierten Block öffnet die Details wieder', async ({ page }) => {
@@ -419,7 +419,7 @@ test.describe('Kalender-Tastatur: Enter, Entf, Esc, Rückgängig (KAL-07)', { ta
     await expect(undoButton(page)).toBeDisabled();
   });
 
-  test('Esc nach dem Anlegen beendet nur die Bearbeitung: das neue Element bleibt (r12s/p10, Robin N044; vorher verschwand es)', async ({ page }) => {
+  test('Esc nach dem Anlegen beendet nur die Bearbeitung: das neue Element bleibt (r12s/p10, N044; vorher verschwand es)', async ({ page }) => {
     await gotoReady(page, '/calendar');
     // r13-kd4 (KD4-E1, KD-E5 A): a click into a time range creates a task, „Neue Aufgabe“ (before „Neues Element“)
     const fresh = page.locator(`${SCENE} [aria-label^="Neue Aufgabe"]`);
@@ -453,7 +453,7 @@ test.describe('Kalender-Tastatur: Enter, Entf, Esc, Rückgängig (KAL-07)', { ta
 // ---------------------------------------------------------------------------------------------------------------------------
 
 test.describe('Kalender-Tastatur am Handy (KAL-07)', { tag: ['@mobile', '@kalender', '@handy'] }, () => {
-  // r14-ka1 (E14, Robin N235 Frage 1 „Woche“; L-78): the phone starts with three days and offers the week – until then it started
+  // r14-ka1 (E14, N235 Frage 1; L-78): the phone starts with three days and offers the week – until then it started
   // with the day and 7 did nothing
   test('1 / 3 / 7 wechseln (die Woche auch am Handy, Start mit 3 Tagen); → blättert einen Tag, T zurück zu heute', async ({ page }) => {
     await gotoReady(page, '/calendar');

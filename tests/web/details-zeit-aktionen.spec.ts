@@ -1,6 +1,5 @@
 // The details from „Zeit“ on (r14-dz, Auftrag runde14-1.0.2-teil-d Paket DZ requirements 1 to 4, Abnahme (c), (d); E45, E46;
-// Robin N268 „als hätte man einfach die Buttons da reingeworfen … Entweder sind die Trenner zu dezent“, N283 „C, aber etwas noch
-// krasser verbessert … Aktionen schon noch bitte in einem eigenen Bereich … wie in A … so untereinander“) – an appointment with a
+// N268, N283) – an appointment with a
 // clock time of the test seed, in desktop (1440, mouse, the panel beside the board), ipad (820, touch) and mobile (390, the item's
 // page):
 // - one form without the headings „Zeit“ and „Wiederholen“: the rows Zeitangabe, Uhrzeit, Dauer, Wiederholen; the names in their
@@ -200,7 +199,7 @@ for (const { project, tag, touch, phone } of PROJECTS) {
       expect(await edge(durationPick(panel)), 'Dauer: die Kante der Felder').toBe(fieldEdge);
       expect(await edge(panel.locator('[data-repeatpick]')), 'Wiederholen: die Kante der Felder').toBe(fieldEdge);
       if (touch) await expectLesbar(durationPick(panel).locator('div[dir="auto"]').first(), { name: 'Wert der Dauer' });
-      // the lines: r14-nf (E65, Robin N268; L-78 – until then the hairline `border` above „Tag“): every section's line borderStrong
+      // the lines: r14-nf (E65, N268; L-78 – until then the hairline `border` above): every section's line borderStrong
       const strong = BORDER_STRONG[await page.evaluate(() => (matchMedia('(prefers-color-scheme: dark)').matches ? 'deep' : 'lite'))];
       for (const heading of ['KATEGORIE', 'WOCHE', 'TAG', 'AKTIONEN', 'DOKUMENTE']) {
         expect(await lineColor(panel.getByText(heading, { exact: true }).first().locator('xpath=../..')), `Linie über „${heading}“`).toBe(strong);
@@ -366,7 +365,7 @@ for (const { project, tag, touch, phone } of PROJECTS) {
       await expect(editor).toHaveCount(0);
     });
 
-    // r14-nf (E66; Robin N268, R14-DZ-B5): the dates of the demo data (next year, the long form)
+    // r14-nf (E66; N268, R14-DZ-B5): the dates of the demo data (next year, the long form)
     for (const { n, sizes } of [
       { n: 2, sizes: phone ? [390, 360] : touch ? [820, 1180] : [1440, 1920] },
       { n: 3, sizes: phone ? [390] : touch ? [820] : [1440, 1920] },

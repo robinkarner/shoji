@@ -1,4 +1,4 @@
-// Helpers for the page tools that live on their page (Paket r13-gk2, Robin N187; docs/runde13/n187/SPEZ.md §4, §6.1, §7): the
+// Helpers for the page tools that live on their page (Paket r13-gk2, N187; docs/runde13/n187/SPEZ.md §4, §6.1, §7): the
 // calendar's Zeitbereiche | Stunden in its head, the pinboard's islands and menus, the file list's „+ Neu ▾“. Specs take these
 // controls through this one place – when a control moves again, only this file changes.
 // r13-gk3 (SPEZ §2, §3): the views (six since r14-ph) as tabs of the bar (on the phone the switcher's menu) and the menu „Ansicht“ of every page.
@@ -180,7 +180,7 @@ export function pinnwandWerkzeug(page: Page, name: PinnwandWerkzeug): Locator {
 }
 
 /**
- * r13-gk4 (Robin N187, SPEZ §6.4): switches the pinboard's tool „Pfeil“ on or off with its button and waits for its state – only
+ * r13-gk4 (N187, SPEZ §6.4): switches the pinboard's tool „Pfeil“ on or off with its button and waits for its state – only
  * in the tool do cards show their four points (the card under the mouse, at the touch the card tapped last).
  */
 export async function pfeilWerkzeug(page: Page, an = true): Promise<void> {

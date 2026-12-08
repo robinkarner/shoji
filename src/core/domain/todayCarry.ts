@@ -1,6 +1,4 @@
-// „holen“ for the compartment „Heute“ (r13-g23, G23-E2; Robin V099, Konzept §12 Nr. 11: „bleiben liegen; Hinweis „n offen aus
-// KW 40“ in der Ablage-Zeile, ein Klick holt sie“; V415 „Bleibt in „Heute“ mit Hinweis“; V390 „ergibt nur in akuteller woche
-// sinn“): when a new week begins, what stayed open last week stays in its week (G18-E1a: there in a cell without compartments,
+// „holen“ for the compartment „Heute“ (r13-g23, G23-E2; V099, Konzept §12 Nr. 11; V415; V390): when a new week begins, what stayed open last week stays in its week (G18-E1a: there in a cell without compartments,
 // with its day) – nothing lands in the new week by itself. Above „Heute“ of the current week stands the line a project has
 // („2 offen aus KW 44 · holen“, the same words: stageCarryLabel, stageFetchToast). „holen“ brings them with today's date to the
 // end of „Heute“, one patch per card (one undo entry in the store). Counted and fetched are only open tasks with a date – what

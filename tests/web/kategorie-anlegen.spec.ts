@@ -1,6 +1,5 @@
 // Kategorie und Fach dort anlegen, wo man sie braucht (r14-kf, Auftrag runde14-1.0.2-teil-c Paket KF Abnahme (c) und (e), E32, E33;
-// Robin N257: „man muss da Kategorien natürlich, wenn man einen Termin erstellt hat, auch erstellen können dort. Nicht nur über die
-// Lanes, also über die Spaltenbearbeitungsmenü. Das ist ja hirnrissig“).
+// N257).
 // - desktop: in den Details von Board, Kalender und Pinnwand-Element und in der Detailkarte steht „Kategorie“ auch in einer Spalte ohne
 //   Kategorien, mit „Ohne“ und „+ Kategorie“; das Feld legt mit Enter, ✓ und beim Verlassen an und wählt (ein Rückgängig-Eintrag
 //   nimmt beides), Esc legt nichts an; Tab erreicht „+ Kategorie“, Enter öffnet das Feld; „Neue Kategorie …“ aus dem Element-Menü
@@ -10,7 +9,7 @@
 // - ipad: dasselbe am Touch (✓), das Fenster neben den Details oder – wo daneben kein Platz ist – geklemmt; Ziele 44 px, Texte ganz.
 // - mobile: die Seite des Elements, „Kategorien …“ als Blatt von unten; Ziele 44 px, Texte ganz.
 // - Profil „voll“ bei 1440, 820 und 390: die Namen im Abschnitt „Kategorie“ ganz (expectLesbar), am Touch jedes Ziel 44 px.
-// Nachgeführt in r14-kg1 (Auftrag runde14-1.1-marke-2 Paket KG1, ME13, ME15; Robin N314 „nur hinzufügen und auswählen“, N319, N321;
+// Nachgeführt in r14-kg1 (Auftrag runde14-1.1-marke-2 Paket KG1, ME13, ME15; N314, N319, N321;
 // L-78): in den Details heißt „+ Kategorie“ jetzt „+“ mit dem Namen „Neue Kategorie“ (Form E; die Detailkarte behält ihr „+ Kategorie“
 // bis KG2); die Links „Fächer …“ und „Kategorien …“ sind weg – die Fenster öffnen am Spaltenkopf (spaltenkopf-fenster.spec.ts); bei 12
 // Kategorien sagt das gesperrte „+“ den Grund (Name und Tooltip) statt eines Hinweises unter der Reihe.

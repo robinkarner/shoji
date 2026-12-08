@@ -207,7 +207,7 @@ export interface DayParts {
   monthChanged: boolean;
 }
 
-/** Weekday, day, month of `date` for a two-line day field (Robin N025: „die tage mit zahlen zu MO Di Mi darunter/darüber“). */
+/** Weekday, day, month of `date` for a two-line day field (N025). */
 export function dayParts(date: IsoDate): DayParts {
   const { d, m } = civilFromDays(dateToDays(date));
   return { weekdayShort: weekdayLabel(date), day: d, month: m, monthShort: MONTHS_SHORT[m - 1], monthChanged: d === 1 };
@@ -242,7 +242,7 @@ export interface WeekRangeForm {
 }
 
 /**
- * The stages of a week's date range, the preferred first (r14-gf15 requirement 1; Robin N222 „brutale Schlitzer“, Systemanalyse
+ * The stages of a week's date range, the preferred first (r14-gf15 requirement 1; N222, Systemanalyse
  * K19): names „30. Nov – 6. Dez“, numbers „30.11.–6.12.“; inside one month „5.–11. Okt“, „5.10.–11.10.“ (two whole dates for two
  * lines), „5.–11.10.“; the year only across the turn of a year – „28. Dez 2026 – 3. Jän 2027“, „28. Dez – 3. Jän 2027“ (the year
  * once, at the end), „28.12.–3.1.27“ and, before anything is cut, „28.12.–3.1.“. Every space inside a date and before the dash is

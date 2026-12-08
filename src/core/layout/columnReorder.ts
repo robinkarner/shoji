@@ -1,5 +1,4 @@
-// Reordering the board's columns by dragging a column head (r12s/p12; Robin N024, V049: Spalten umsortieren – „Spaltenkopf
-// greifen, waagrecht ziehen, die anderen Köpfe und Lanes weichen per Feder aus“). Pure TypeScript, deterministic. The worklet
+// Reordering the board's columns by dragging a column head (r12s/p12; N024, V049: Spalten umsortieren). Pure TypeScript, deterministic. The worklet
 // functions run in the head's pan gesture and in the heads' reactions (UI thread natively, the JS thread in the web); they read
 // module constants in their bodies only, never as parameter defaults (L-01).
 //

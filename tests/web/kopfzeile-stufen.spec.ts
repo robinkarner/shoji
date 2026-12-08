@@ -1,17 +1,15 @@
-// Kopfzeile: Stufen, Lage der Ansichten, Handy-Umschalter (r13-gk3, Anlauf; Robin N187 „Also die Menüleiste oben ist Katastrophe“,
-// „wie das dann vielleicht aussieht, wenn ich eine Seitenleiste im Wochenboard offen habe“, „Und auch dieser Übergang nach unten, weg
-// mit dem“; N197 K1; docs/runde13/n187/SPEZ.md §2, §9 A1–A6): the bar is 57 px (touch 61) with its hairline, nothing reaches below
+// Kopfzeile: Stufen, Lage der Ansichten, Handy-Umschalter (r13-gk3, Anlauf; N187; N197 K1; docs/runde13/n187/SPEZ.md §2, §9 A1–A6): the bar is 57 px (touch 61) with its hairline, nothing reaches below
 // it, every control on one centre line; the views stand where the stage says (core/layout/topbarFit: centred ± 1 or 24 px after
 // the brand; stage 6 centred for the view shown, R13-GK3-B1) at 1920, 1440, 1280, 1024, 768 (mouse), 1180 and 820 (touch); an open
 // side panel changes no rectangle of the bar and no pixel of it (A5; R13-GK3-B5, B6: board left, calendar and pinboard right ×
 // 1440, 1024, 1180 and 820 touch), the five views draw the same bar (A6); the phone (390, 360) has its switcher, ↶, the menu and
 // the account without overflow, and the switcher opens the five views.
-// r14-ru (E29; Robin N237 to VARIANTEN-2 question 1, N280 „iPad hoch ohne ↷“): at the touch ↷ stands below 1024 px only from the
+// r14-ru (E29; N237 to VARIANTEN-2 question 1, N280): at the touch ↷ stands below 1024 px only from the
 // smallest width where the stage keeps with it (topbarFit touchRedoFrom, 1005 px since r14-ze, before 996), 768 and 820 stay as
 // before; ↷ 44 px redoes; holding ↶ opens the history with „Wiederholen“ with and without ↷, with the mouse and at the touch.
 // r14-ze (ME19, N315): the phone's switcher shows the full name everywhere – „Markdown“ whole at 390, 360 and 320 px (the short
 // name „Editor“ is gone); with „Markdown“ 1180 px at the touch is stage 1 (before 2).
-// r14-ph (ME20, L-78 with Robin N314 „eine Comes Later … Zwar mit dem Namen“): six views with „Fotos“ and ten stages – 1180 px at
+// r14-ph (ME20, L-78 with N314): six views with „Fotos“ and ten stages – 1180 px at
 // the touch is stage 3 (all names, tight, centred), 1024 px stage 7 (all names, the mark alone), 820 px stage 8 (before 6);
 // ↷ at the touch from 1004 px; the phone's menu has six rows; dragging the window from 768 to 1920 px and back never flutters.
 
@@ -334,7 +332,7 @@ test.describe('Kopfzeile am iPad (SPEZ §2.4, §2.7)', { tag: ['@ipad', '@kopfze
     }
   });
 
-  // r14-ru (E29; Robin N237, N280 „iPad hoch ohne ↷“): ↷ below 1024 px only from the smallest width where the stage keeps with it
+  // r14-ru (E29; N237, N280): ↷ below 1024 px only from the smallest width where the stage keeps with it
   test('r14-ru: ↷ am Touch erst ab der kleinsten Breite, an der die Stufe mit ihm passt; 768 und 820 ohne; ↷ 44 px wiederholt; Halten auf ↶ zeigt „Wiederholen“', async ({ page }) => {
     const from = touchRedoFrom();
     expect(from, 'below 1024 px (topbarFit: 1004 since r14-ph, 1005 since r14-ze)').toBeLessThan(1024);
@@ -387,7 +385,7 @@ test.describe('Kopfzeile am iPad (SPEZ §2.4, §2.7)', { tag: ['@ipad', '@kopfze
     });
   }
 
-  // R13-GK3-B1, R13-GK3-G1 (decision of the lead after Robin N197 „zentral passt es gut“; mock-up k-820-ipad.png): the stage with
+  // R13-GK3-B1, R13-GK3-G1 (decision of the lead after N197; mock-up k-820-ipad.png): the stage with
   // only the chosen name (6, since r14-ph 8) centred for the view shown. Überholt: „A6 at 820 px: in stage 6 the left edge of the
   // views stays when the view changes“
   test('820 px (stage 8): the views stand centred ± 1 in every view, as the rule places them', async ({ page }) => {

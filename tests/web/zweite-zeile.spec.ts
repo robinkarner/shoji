@@ -1,4 +1,4 @@
-// Zweite Zeile der Elemente (Paket r14-zz; Auftrag runde14-1.1-marke-1 Paket ZZ; KE14, KE15; Robin N300): nie ein halbes Zeichen, nie
+// Zweite Zeile der Elemente (Paket r14-zz; Auftrag runde14-1.1-marke-1 Paket ZZ; KE14, KE15; N300): nie ein halbes Zeichen, nie
 // eine halbe Uhrzeit, kein Rest wie „mor…“ neben der Leiste. Was bei welcher Breite wegfällt, rechnet core/layout/secondLine (Vitest
 // secondLine.test.ts); hier steht, dass die gezeichnete App genau das zeigt.
 // - Werbe-Daten im Wochenboard und Kalender bei 1440 (Maus), 1180t und 820t (iPad), 390 und 360 (Handy), mit und ohne Details-Leiste

@@ -3,7 +3,7 @@
 // render; nothing renders while the pointer moves within a card. While a pan, a zoom or a drag of the surface runs, cards pass
 // under a resting pointer: the hover then waits for the gesture's end (the last card under the pointer wins) – a hover render in
 // the middle of the culling's transition would restart it.
-// r13-gk4 (Robin N187, SPEZ §6.4): read only while the tool „Pfeil“ is on – the card under the mouse shows its four points
+// r13-gk4 (N187, SPEZ §6.4): read only while the tool „Pfeil“ is on – the card under the mouse shows its four points
 // (core/canvas/arrowTool pointsCard). r13-pw1's points zone of the chosen card is gone with it (N187: the choice alone never shows
 // points). r14-pw (E27; überholt: SPEZ §6.3 „the corner grip belongs to the chosen card“): the size pills show on the hovered card
 // too, as before GK4 (CanvasCardControls reads this store for them).

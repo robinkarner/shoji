@@ -1,10 +1,9 @@
-// Memory per view (r12fs/fs5, Robin N056 point 2, V284: „bei switch zwischen wochenboard, kalender etc wird der zustand nicht
-// gespeichert, natürlich soll die seitenliste in wochenboard etc nicht geschließen wenn im menü hin und her“). Every view is a
+// Memory per view (r12fs/fs5, N056 point 2, V284). Every view is a
 // place: leaving it parks its state – the selected item, the columns edit mode „Bearbeiten“ (board only) and „nur Griffe“ (only
 // together with its selection) – and coming back restores exactly that, in the same synchronous step. V061 holds because each
 // view has its OWN selection: the calendar never shows the board's details. A jump to an item (goToItem) replaces the target's
 // memory. Pure TypeScript (Plan §4.3 rule 4); the UI side (one zustand store, enterView, useOwnItemId) is src/ui/app/viewMemory.ts.
-// r14-wo (Robin N224 question 10): one thing all views share – the week in view, carried in the same step (handOver `week`; what
+// r14-wo (N224 question 10): one thing all views share – the week in view, carried in the same step (handOver `week`; what
 // each view counts as its week: core/layout/weekInView).
 // Also here: draftChanges – what a details draft changed against its own base (Z8: two details of the same item, one of them in
 // a frozen hidden scene, must not write an old title back) – and followDrafts, how a draft follows a change of its item (r14-gf14).
@@ -26,7 +25,7 @@ export interface ViewMemory {
   shown: ViewKey | null;
   parked: Partial<Record<ViewKey, ViewState>>;
   /**
-   * r14-wo (Robin N224 question 10, E5): the „Woche im Blick“ the views share – the week in view of the last view with weeks that
+   * r14-wo (N224 question 10, E5): the „Woche im Blick“ the views share – the week in view of the last view with weeks that
    * was left. Undefined until one was left: at the start every view shows the current week as before. Memory only, never stored.
    */
   week?: IsoWeek;
@@ -65,7 +64,7 @@ function isEmpty(state: ViewState): boolean {
  * `to` equal to the shown view parks nothing and restores `live` (or the jump). The target's parked entry is taken out: while a
  * view is shown, its state lives in the stores alone.
  *
- * r14-wo (Robin N224 question 10, E5, K12): the week goes along in the same step. Leaving a view with weeks carries its week in
+ * r14-wo (N224 question 10, E5, K12): the week goes along in the same step. Leaving a view with weeks carries its week in
  * view (`weeks.shown`) as the shared week; a view without one (pinboard, editor, day plan) carries the last week on (requirement
  * 3). `week` is what the target must show: the carried week when the target has weeks and shows another one now (`weeks.target`,
  * undefined while it is not mounted) – the same week moves nothing, the view stays exactly where it was (GF4). A jump to an item

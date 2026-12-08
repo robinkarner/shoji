@@ -299,7 +299,7 @@ describe('P13-B1: the room below the compartments of a row’s tallest cell stay
       }
     });
 
-    // r12fs/fs2 (Robin N056 point 5): an empty „Allgemein“ takes no room at rest, so „from the side into the room below the
+    // r12fs/fs2 (N056 point 5): an empty „Allgemein“ takes no room at rest, so „from the side into the room below the
     // frames“ (P13-B1) is gone – at that height stands the row's line of „+ Element“ fields. The band opens once the cell is the
     // target: from the side into its last compartment, then down – „Allgemein“ before „Löschen“.
     it(`${name}: from the side into the last compartment, then down – „Allgemein“ before the zone; diagonally from above through the frames, on down to it`, () => {

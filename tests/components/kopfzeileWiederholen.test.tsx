@@ -1,4 +1,4 @@
-// ↷ in the topbar in the iOS app (r14-ru, E29; Robin N237 to VARIANTEN-2 question 1, N280 „iPad hoch ohne ↷“; jest-expo, iOS):
+// ↷ in the topbar in the iOS app (r14-ru, E29; N237 to VARIANTEN-2 question 1, N280; jest-expo, iOS):
 // - 820 × 1180 at the touch (the iPad upright): no ↷, only the chosen view with its name (stage 8 since r14-ph, before 6);
 // - at the smallest width with ↷ below 1024 px (topbarFit touchRedoFrom, 1004 since r14-ph with six views, 1005 since r14-ze,
 //   before 996): ↷ stands, 44 px, the stage the same as without (7 since r14-ph: all six names, the mark alone); one pixel

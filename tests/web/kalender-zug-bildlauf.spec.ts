@@ -1,5 +1,4 @@
-// A drag in the calendar never makes the day body jump (r14-pr1, Auftrag runde14-1.1-marke-1, Paket PR1 requirement 1; V146, Robin
-// N017 „scrollt auf posistion. das verhält sich noch ordentlich korrupt“). A block is lifted in the hours and in the time ranges,
+// A drag in the calendar never makes the day body jump (r14-pr1, Auftrag runde14-1.1-marke-1, Paket PR1 requirement 1; V146, N017). A block is lifted in the hours and in the time ranges,
 // with the mouse and with the finger, with the body at the start, in the middle and at the end of its scroll way. Every frame
 // counts (rAF recorder), from before the lift until 900 ms after the release:
 // - pointer outside the band at the body's top or bottom (AUTO_SCROLL): the scroll moves by 0 px;

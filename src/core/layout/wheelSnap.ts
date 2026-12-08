@@ -1,5 +1,4 @@
-// Gentle snap after the mouse wheel (r13-g14, Robin V395 N088 „man scrollt am pc nämlich immer sehr ungeau und hat aktelle woche
-// fast nie in einer linie“, V418 N097 „Knopf und sanftes Einrasten“; Auftrag runde13-gestaltung Paket G14, G14-E2 to E4).
+// Gentle snap after the mouse wheel (r13-g14, V395 N088, V418 N097; Auftrag runde13-gestaltung Paket G14, G14-E2 to E4).
 // When a run of wheel events has ended, the board may glide the last few pixels to the nearest week boundary – the top of a week
 // flush under the column heads, where "Aktuelle KW" puts it. Pure rules here; the web hook (src/ui/board/wheelSnap.web.ts) decides
 // when a run has ended and drives the glide.

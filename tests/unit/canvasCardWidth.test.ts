@@ -1,5 +1,4 @@
-// The width limits of pinboard cards (r14-pw, Auftrag runde14-1.0.2-teil-c Paket PW, E28; Robin N214 „aber die Breite, die
-// maximale, wieso?“, N237 with the accepted catch, N079 Datenerhalt): the READ limit 4000 of every kind (validateCanvasCard – sync,
+// The width limits of pinboard cards (r14-pw, Auftrag runde14-1.0.2-teil-c Paket PW, E28; N214, N237 with the accepted catch, N079 Datenerhalt): the READ limit 4000 of every kind (validateCanvasCard – sync,
 // import, merge, actions), CARD_SIZES[kind].maxWidth unchanged as the write limit of today, the condition after a sync run
 // (devicesReadWide: every device active in the last 90 days from 1.0.2 on, numerically per part; empty or unreadable = old), the
 // write limit (writesWideCards, cardWriteMaxWidth) and every write path with it – „nie schmaler“ for a pull and „Größe ändern“.

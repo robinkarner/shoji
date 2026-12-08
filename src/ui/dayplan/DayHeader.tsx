@@ -1,5 +1,5 @@
-// The head of the day plan (r14-tp2, Auftrag runde14-1.1-tagesplan Paket TP2, TP-E12; Robin N291 „einfügen in das Gesamtkonzept“,
-// N292 „definitiv Bengara ruhig“). Three quiet rows on the table tone, no surface of its own:
+// The head of the day plan (r14-tp2, Auftrag runde14-1.1-tagesplan Paket TP2, TP-E12; N291,
+// N292). Three quiet rows on the table tone, no surface of its own:
 //  1. „HEUTE · KW 49“ (else „GEPLANT“, „VERGANGEN“) over „Mittwoch, 2. Dezember“ (phone „Mi, 2. Dezember“); the date is the button to
 //     the app's window „Springen zu“ (JumpPicker, as the calendar's title); on the right ‹ Heute › – the calendar's group (CalendarNav).
 //  2. The week strip Mo to So: weekday, number and up to five points in the columns' colours (the phone: three, the weekday alone and

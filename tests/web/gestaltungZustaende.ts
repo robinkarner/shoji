@@ -326,7 +326,7 @@ async function durationChoiceOpen(ctx: StepContext): Promise<void> {
  * The rows of Z3 open the details on the right: the overlay (below 1328 px) then lies beside the card, never over it.
  */
 async function writeIn(ctx: StepContext, card: Locator): Promise<void> {
-  // r14-et (Robin N310, L-78): one press writes on every device – the second tap at the touch (r14-al1, E40 (2)) is gone
+  // r14-et (N310, L-78): one press writes on every device – the second tap at the touch (r14-al1, E40 (2)) is gone
   await press(ctx, card, { x: 24, y: 10 });
   await titleField(ctx.page).waitFor({ state: 'visible', timeout: WAIT });
   await settle(ctx.page);
@@ -415,7 +415,7 @@ async function weekAfterCurrent(page: Page, offset: number): Promise<string> {
 }
 
 /**
- * r14-al1 (E47, Robin N283; the mock-up `.werkstatt/varianten-teil-d/anlegen/1-wochenboard-hell.png`): a tap or click on the free
+ * r14-al1 (E47, N283; the mock-up `.werkstatt/varianten-teil-d/anlegen/1-wochenboard-hell.png`): a tap or click on the free
  * area of a cell – with the mouse KW +2 · Sport with its row 330 px from the top (as the mock-up), at the touch KW +1 · Familie &
  * Freunde – below its last card, above its foot.
  */
@@ -464,8 +464,7 @@ async function openNewSheet(ctx: StepContext): Promise<void> {
 }
 
 /**
- * r14-al2 (E51, Robin N283; the mock-up `.werkstatt/varianten-teil-d/anlegen/2-kalender-dunkel.png`, „Klick in Sa 28. ·
- * Nachmittag“): a click or tap on the free area of „Nachmittag“ – the sixth shown day (Saturday in the week) or, fewer shown, the
+ * r14-al2 (E51, N283; the mock-up `.werkstatt/varianten-teil-d/anlegen/2-kalender-dunkel.png`): a click or tap on the free area of „Nachmittag“ – the sixth shown day (Saturday in the week) or, fewer shown, the
  * last – at the middle of the range, else the nearest free point; the ghost with „Aufgabe“, „Termin“ and the column's chip.
  */
 async function chooseCalendarPlace(ctx: StepContext): Promise<void> {
@@ -617,7 +616,7 @@ async function heldCard(ctx: StepContext): Promise<Locator> {
 const HOLD_MISSING = 'mit der Maus öffnet der Rechtsklick dasselbe Menü am Zeiger (unverändert, E26)';
 
 /**
- * r14-hw (E38; Robin N215-7, N273): at the phone an element held until it lifts and pulled to the right – the strips of the
+ * r14-hw (E38; N215-7, N273): at the phone an element held until it lifts and pulled to the right – the strips of the
  * neighbour weeks have slid in over both edges of the page. The finger stops 8 px before the right edge zone (EDGE.activeWidth
  * 44 px from the page's edge, the page measured: across it stands between the safe areas), so no week turns, and stays down for
  * the picture (`heldTouch`); `heldDragEnd` cancels with Esc and lifts it (nothing moved).
@@ -1002,7 +1001,7 @@ async function libraryDocument(ctx: StepContext): Promise<void> {
 }
 
 /**
- * r14-ma1 (E52; Robin N283): one element chosen alone – its ring without the open title: the board's card (a click, with the mouse Esc
+ * r14-ma1 (E52; N283): one element chosen alone – its ring without the open title: the board's card (a click, with the mouse Esc
  * ends the title the click opened). The phone's tap opens the details' page, so there one element is chosen in „Mehrere auswählen“.
  */
 async function chooseOne(ctx: StepContext): Promise<void> {
@@ -1118,7 +1117,7 @@ interface WeekStepCase {
 }
 
 /**
- * r14-ws (Auftrag runde14-1.0.2-teil-c Paket WS, E36; Robin N266): the chosen element in the middle of a week step. The first
+ * r14-ws (Auftrag runde14-1.0.2-teil-c Paket WS, E36; N266): the chosen element in the middle of a week step. The first
  * picture of a case places it (`first`; the very first chooses it), later ones bring the board back to that place (the step before
  * was taken back by `weekStepUndone`); each presses „Woche vor“ / „Woche zurück“ in the details and holds the page's frames `frames`
  * frames after the element's week changed – the glide runs on requestAnimationFrame, the picture shows that moment. Nachbesserung
@@ -1211,7 +1210,7 @@ async function releaseFrames(ctx: StepContext): Promise<void> {
 }
 
 /**
- * r14-gp (Auftrag runde14-1.0.2-teil-c Paket GP, E35; Robin N265): the mouse over an element – its corner dots show only then. The
+ * r14-gp (Auftrag runde14-1.0.2-teil-c Paket GP, E35; N265): the mouse over an element – its corner dots show only then. The
  * picture is taken where the step left the pointer (keepPointer).
  */
 async function hoverOver(ctx: StepContext, target: Locator): Promise<void> {
@@ -1378,7 +1377,7 @@ export const STATES: readonly StateRow[] = [
     panelSide: { board: 'right' },
     steps: [{ key: 'Z2b', title: '„Team-Runde“ gewählt, Details rechts', run: (ctx) => chooseCard(ctx, boardCard(ctx.page, 'el-team-runde')) }],
   },
-  // r14-dz (E45, E46; Robin N268, N283): the details from „Zeit“ to their end – an appointment with a clock time (1440, 820t), a
+  // r14-dz (E45, E46; N268, N283): the details from „Zeit“ to their end – an appointment with a clock time (1440, 820t), a
   // routine (1440) and the duration's choice open (1440); the phone's rows are the item page's (view „element“, Z2d)
   {
     view: 'wochenboard',
@@ -1402,7 +1401,7 @@ export const STATES: readonly StateRow[] = [
     devices: ALL,
     steps: [{ key: 'Zausn', title: 'Routine „Laufen“, „Ausnahmen“ im Bild (am Handy ihre Seite)', run: routineExceptions }],
   },
-  // r14-ws (E36, Robin N266): the element in the middle of a week step – three moments of the same step (after 2, 5 and 8 frames)
+  // r14-ws (E36, N266): the element in the middle of a week step – three moments of the same step (after 2, 5 and 8 frames)
   // forward at the board's foot with the scroll (Zw1–Zw3) and back into the current week in view, its target in „Heute“, gliding
   // over that cell's elements (Zw4–Zw6; Nachbesserung R14-WS-B3, R14-WS-G1), at 1440 and 820t
   // (`npm run bildblatt -- --zustaende Zw --breiten 1440,820t wochenboard`)
@@ -1526,7 +1525,7 @@ export const STATES: readonly StateRow[] = [
     missing: 'ab 768 px stehen die Ansichten als Reiter in der Leiste',
     steps: [{ key: 'Z4u', title: 'Umschalter offen', run: (ctx) => openViewMenu(ctx, /^Ansicht wechseln/) }],
   },
-  // r14-hw (Auftrag runde14-1.0.2-teil-d Paket HW, E38; Robin N215-7, N273): the strips of the neighbour weeks only while dragging
+  // r14-hw (Auftrag runde14-1.0.2-teil-d Paket HW, E38; N215-7, N273): the strips of the neighbour weeks only while dragging
   {
     view: 'wochenboard',
     state: 'Zrand',
@@ -1538,7 +1537,7 @@ export const STATES: readonly StateRow[] = [
     touchOnly: true,
     steps: [{ key: 'Zrand', title: 'Kasterl gehalten und an den rechten Rand gezogen', run: liftToRightEdge, after: heldDragEnd }],
   },
-  // r14-ma1 (E52; Robin N283): the sign of the choice – one element with its ring, three with the ring and the strong left edge
+  // r14-ma1 (E52; N283): the sign of the choice – one element with its ring, three with the ring and the strong left edge
   // (`npm run bildblatt -- --zustaende Zein,Zdrei`)
   {
     view: 'wochenboard',
@@ -1585,7 +1584,7 @@ export const STATES: readonly StateRow[] = [
     devices: ALL,
     steps: [{ key: 'Z4v', title: 'Blatt „Verschieben nach“ eines Kasterls', run: async (ctx) => moveSheet(ctx, await heldCard(ctx)), after: closeMenu }],
   },
-  // r14-al1 (E47 to E49; Robin N283, N214, N215-8): a chosen free area with „Aufgabe“ and „Termin“ (1440, 820t), the sheet „Neu“ of
+  // r14-al1 (E47 to E49; N283, N214, N215-8): a chosen free area with „Aufgabe“ and „Termin“ (1440, 820t), the sheet „Neu“ of
   // the one „+“ (820t, 390), an empty section at the phone (390) – `npm run bildblatt -- --zustaende Zfl,Zneu,Zleer`
   {
     view: 'wochenboard',
@@ -1659,7 +1658,7 @@ export const STATES: readonly StateRow[] = [
       },
     ],
   },
-  // r14-kf (Auftrag runde14-1.0.2-teil-c Paket KF, E32, E33; Robin N257): the details of „Kino mit Tim“ (its column „Familie &
+  // r14-kf (Auftrag runde14-1.0.2-teil-c Paket KF, E32, E33; N257): the details of „Kino mit Tim“ (its column „Familie &
   // Freunde“ has no categories) – the field of a new category open with a typed name (Zk, at 1440, 820t and 390), and the window
   // „Kategorien · Familie & Freunde“ (Zkf, at 1440 and 390: the phone's sheet); on the phone the item's page
   // (`npm run bildblatt -- --zustaende Zk,Zkr,Zkf --breiten 1440,820t,390 wochenboard`). Sammelrunde 1.1-M (R14-KG1-B1): with the
@@ -1694,7 +1693,7 @@ export const STATES: readonly StateRow[] = [
   },
   // ------------------------------------------------------------------------------------------------ Kalender
   { view: 'kalender', state: 'Z1', title: 'Ruhe', path: '/calendar', devices: ALL, steps: [rest] },
-  // r14-ma1 (requirement 1a; Robin N283): the ring of the one chosen element – a block, then a chip of the tray
+  // r14-ma1 (requirement 1a; N283): the ring of the one chosen element – a block, then a chip of the tray
   {
     view: 'kalender',
     state: 'Zein',
@@ -1707,7 +1706,7 @@ export const STATES: readonly StateRow[] = [
       { key: 'Zeinc', title: 'Chip der Ablage gewählt', run: chooseTrayChip },
     ],
   },
-  // r14-gp (E35): the corner dots showed with the mouse only while it was over an element; r14-gk (E41, Robin N293): the calendar
+  // r14-gp (E35): the corner dots showed with the mouse only while it was over an element; r14-gk (E41, N293): the calendar
   // has none – the row stays as the picture that hovering shows the block's frame alone, no dots
   {
     view: 'kalender',
@@ -1718,7 +1717,7 @@ export const STATES: readonly StateRow[] = [
     missing: 'am Touch gibt es kein Darüberfahren',
     steps: [{ key: 'Zh', title: 'Maus über dem ersten Block', run: (ctx) => hoverOver(ctx, calendarBlock(ctx.page, 0)), keepPointer: true }],
   },
-  // r14-ka1 (Auftrag runde14-1.0.2-teil-b Paket KA1, E14; Robin N235 Frage 1 „Woche“): the week on the phone, about 49 px a day –
+  // r14-ka1 (Auftrag runde14-1.0.2-teil-b Paket KA1, E14; N235 Frage 1): the week on the phone, about 49 px a day –
   // before the row „Stunden“ (Z5), whose choice the context keeps
   {
     view: 'kalender',
@@ -1752,7 +1751,7 @@ export const STATES: readonly StateRow[] = [
       },
     ],
   },
-  // r14-kr2 (Auftrag runde14-1.0.2-teil-d Paket KR2, E57 (2); Robin N310): the window „Kategorien · Projekte“ from the tray – beside it
+  // r14-kr2 (Auftrag runde14-1.0.2-teil-d Paket KR2, E57 (2); N310): the window „Kategorien · Projekte“ from the tray – beside it
   // at 1440, at 390 the sheet (`npm run bildblatt -- --zustaende Zka --breiten 1440,390 kalender`)
   {
     view: 'kalender',
@@ -1870,7 +1869,7 @@ export const STATES: readonly StateRow[] = [
       { key: 'Z3b', title: 'zweiter Block im Bild', run: (ctx) => pressTitle(ctx, calendarBlock(ctx.page, 1)).then(() => settle(ctx.page)), after: discard },
     ],
   },
-  // r14-kf (Auftrag runde14-1.0.2-teil-c Paket KF, E32; Robin N257): the detail card of an item whose column has no categories –
+  // r14-kf (Auftrag runde14-1.0.2-teil-c Paket KF, E32; N257): the detail card of an item whose column has no categories –
   // „Ohne Kategorie“ and „+ Kategorie“ (`npm run bildblatt -- --zustaende Zkd --breiten 1440 kalender`)
   {
     view: 'kalender',
@@ -1893,7 +1892,7 @@ export const STATES: readonly StateRow[] = [
       },
     ],
   },
-  // r14-al2 (E51; Robin N283, N214): a chosen place with „Aufgabe“, „Termin“ and the column's chip (1440, 820t, 390), its chip's
+  // r14-al2 (E51; N283, N214): a chosen place with „Aufgabe“, „Termin“ and the column's chip (1440, 820t, 390), its chip's
   // menu (1440) – `npm run bildblatt -- --zustaende Zfl,Zsp --breiten 1440,820t,390 kalender`
   {
     view: 'kalender',
@@ -2245,7 +2244,7 @@ export const STATES: readonly StateRow[] = [
 ];
 
 // ---------------------------------------------------------------------------------------------------- Prüfprofil „voll“ (r14-gf12)
-// Auftrag runde14-1.0.1 Paket GF12 requirement 2 (Robin N218 „von Haus aus robust arbeiten“, N222 „nicht robust in jedem Format“):
+// Auftrag runde14-1.0.1 Paket GF12 requirement 2 (N218, N222):
 // the same views with the test profile „voll“ (src/core/store/seedVoll.ts, `?seed=voll`) – every view and every panel, the panels
 // scrolled to their end in the picture sheet (Step.scroll). The picture sheet takes them with --voll, the guard spec
 // tests/web/waechter-voll.spec.ts walks them. The ids below are the profile's (seedVoll.ts FULL_ITEM_ID …; this file is read
@@ -2455,7 +2454,7 @@ export const VOLL_STATES: readonly StateRow[] = [
         // r14-ka1 (requirement 5): on the phone through the menu „Ansicht“ (calendarHours)
         run: calendarHours,
       },
-      // below 768 px a block opens the details as a page (the rows „element“): no detail card. r14-kl (Robin N224 question 9, E4):
+      // below 768 px a block opens the details as a page (the rows „element“): no detail card. r14-kl (N224 question 9, E4):
       // the card's „⋯“ is gone (überholt: the step „V2m“, its menu) – its ways stand as the sections „Wiederholen“ and „Aktionen“ at
       // the card's end: the card page by page to its end (V2k, V2ks2 …)
       {

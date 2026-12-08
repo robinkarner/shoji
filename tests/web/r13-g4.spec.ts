@@ -1,12 +1,11 @@
-// Paket r13-g4 – die aktuelle Woche dunkler statt im Akzentton (Auftrag runde13-gestaltung, Paket G4; Robin V419, N098: „farbe
-// akutelle woche in wocheboard bitte nicht orangeton sonder etwas dunkler als zukünftige wochen“). Board am Desktop (1440 × 900,
+// Paket r13-g4 – die aktuelle Woche dunkler statt im Akzentton (Auftrag runde13-gestaltung, Paket G4; V419, N098). Board am Desktop (1440 × 900,
 // Maus), hell und dunkel (Theme „Auto“ folgt colorScheme). Szene: die erste Spalte als „Wochentage“ Mo–So, damit jede Zeile Fächer
 // (Mulden) trägt.
 // - In Ruhe: in KW 41 sind Bahn der Zelle, Tisch (KW-Spalte), Mulde und die Fuge über und unter dem Band genau die Token
 //   laneCurrent, groundCurrent, slotFillCurrent und borderCurrent (aus src/ui/theme/tokens.ts gelesen, nicht abgeschrieben); in
 //   KW 42 lane, ground, slotFill und border. Jede Fläche des Bandes ist dunkler als ihr Gegenstück in KW 42 und neutral (Rot−Blau
 //   und Rot−Grün höchstens 1 über dem Gegenstück – kein Akzentton); die Fuge nie heller, in Lite eine Stufe dunkler (Deep = border).
-//   Überholt durch r14-wt (E37, Robin N267, N271; L-78): die Fuge ist in jeder Woche dieselbe Linie weekLine (2 px).
+//   Überholt durch r14-wt (E37, N267, N271; L-78): die Fuge ist in jeder Woche dieselbe Linie weekLine (2 px).
 // - Der Punkt „Heute“ neben „KW 41“ bleibt im Akzent (G4-E4).
 // - Seitwärts gescrollt (acht Spalten): die gefrorene KW-Scheibe der KW 41 trägt denselben Tisch-Ton und die Fuge des Bandes.
 // Beide Fälle legen ein Bild von KW 40 bis 42 (KW-Spalte und zwei Spalten) in ihren Ausgabeordner – Beleg für den Nachweis.
@@ -236,7 +235,7 @@ for (const scheme of ['light', 'dark'] as const) {
       expect(rgb(now.cell).hex, 'lane of the band').toBe(t.laneCurrent);
       expect(rgb(now.table).hex, 'table (KW column) of the band').toBe(t.groundCurrent);
       expect(rgb(now.hollow).hex, 'hollow of the band').toBe(t.slotFillCurrent);
-      // r14-wt (E37, Robin N267, N271; L-78 – before: borderCurrent above and below the band, border elsewhere): one line for
+      // r14-wt (E37, N267, N271; L-78 – before: borderCurrent above and below the band, border elsewhere): one line for
       // every week, weekLine
       expect(now.joint, 'a joint at the band\'s foot').not.toBeNull();
       expect(rgb(now.joint!).hex, 'joint below the band').toBe(t.weekLine);

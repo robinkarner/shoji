@@ -1,4 +1,4 @@
-// r14-wo (Auftrag runde14-1.0.2-teil-a, Paket WO, requirements 1, 2 and 6 (a); Robin N224 question 10, E5): the „Woche im Blick“ –
+// r14-wo (Auftrag runde14-1.0.2-teil-a, Paket WO, requirements 1, 2 and 6 (a); N224 question 10, E5): the „Woche im Blick“ –
 // the board's topmost row more than half in view (half visible, KW 53, the turn of the year), the calendar's week of its first
 // day, where the calendar begins in a week it is handed, with the local day. The board's rule is also the one of its create
 // commands without a field (r14-gf5 K1; its cases moved here from addReveal.test.ts, where it was `weekAtTop` with „at least half“).

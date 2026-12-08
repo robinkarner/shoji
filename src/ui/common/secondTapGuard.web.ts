@@ -1,4 +1,4 @@
-// Second-tap guard (r12s/p08, Robin N046): the details open WITH the first tap on a card or block, and the view glides under
+// Second-tap guard (r12s/p08, N046): the details open WITH the first tap on a card or block, and the view glides under
 // the pointer (in-flow panel, 260 ms). A second tap within DOUBLE_TAP_MS and DOUBLE_TAP_DIST is the second half of a double tap
 // on the FIRST element (tapSequence) – whatever lies there by then: a neighbouring card's checkbox (measured: it toggled „Erledigt“
 // with a toast), a chip in the details, free space. One capture-phase listener at the window – before Gesture Handler, RN-Web's
@@ -17,7 +17,7 @@
 // jitter selected it). P08-B10 rest: a taken press does not expire while it is held – only the trailing events after its
 // release are bounded by TRAIL_MS (before: held longer than 700 ms, its pointerup and click reached the page without their
 // pointerdown, and the calendar cleared the selection).
-// r12s/p10 (Robin N024): the first tap opens the title edit already; the taken second tap keeps it running and marks the word the
+// r12s/p10 (N024): the first tap opens the title edit already; the taken second tap keeps it running and marks the word the
 // first tap hit (cardTap.editFirstTapped – the PC variant of the double click where the board glided away under the pointer).
 // Because the pointerdown is prevented, no mousedown moves the focus: the card's field stays focused.
 // r12c/p15a (Anf. 3): what the taken second tap does is the visible view's double action (secondTapAction.ts, registered by the

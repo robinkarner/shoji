@@ -1,4 +1,4 @@
-// The camera follows the line being written (r13-u3 requirement 4, Robin N061 V349, RA h) 5.): while a note's or a document's text
+// The camera follows the line being written (r13-u3 requirement 4, N061 V349, RA h) 5.): while a note's or a document's text
 // is written in its card, the line with the caret stays in what is visible – above the on-screen keyboard (iPad: the visual
 // viewport shrinks while it shows), above the view's bottom when the text grows downwards (a note typed past the bottom of the
 // view). It looks at the caret when the selection or the visual viewport changes (once per change, in the next frame – never per

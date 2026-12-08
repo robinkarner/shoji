@@ -1,5 +1,4 @@
-// Exceptions, pausing, deleting and the goal of a series (W4 requirements 3 to 6; W-E5 to W-E9, V346 „datum x in der zukunft
-// ausgenommen“; r13-w4). Everything here plans rows; the store writes them as ONE undo entry each (G2 no. 4) and runs weekPlan on
+// Exceptions, pausing, deleting and the goal of a series (W4 requirements 3 to 6; W-E5 to W-E9, V346; r13-w4). Everything here plans rows; the store writes them as ONE undo entry each (G2 no. 4) and runs weekPlan on
 // the result in the same entry (W-E9: a week without a due day loses its untouched week item, a touched one stays).
 // - „Diesen Tag auslassen“ sets `skipped` on the occurrence's day entry (its original date, RECURRENCE-ID), „Diese Woche
 //   auslassen“ (x times a week, without a day) on the week's entry; „Zurücknehmen“ clears the field and keeps the entry (G2 no. 2),

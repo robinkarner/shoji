@@ -10,7 +10,7 @@
 // - Sammelrunde Los 1.0.2-A (R14-SCHLUSS-N1): the submenu „Zeitbereich“ shows the bounds whole (`trail`) – a name too long for its
 //   widest (440 px, never wider than the free side) gives way instead (before at 400 px: „07:00–11:…“).
 // The full profile's menu guard (waechter-voll, „Detailkarte und ihr Menü“) checks the „K…“ case with long names in every format.
-// r14-bg (Auftrag runde14-1.0.2-teil-c Paket BG, E31; Robin N224 on question 11, N237; R14-GF17-G6): one word per thing – the
+// r14-bg (Auftrag runde14-1.0.2-teil-c Paket BG, E31; N224 on question 11, N237; R14-GF17-G6): one word per thing – the
 // shortcuts dialog says „Element“ and „Detailkarte“ (no „Kasterl“, no „Block“), the menus' hints are keys (no „Klick“ at „Titel
 // bearbeiten“, no „Doppelklick“ at „Umbenennen“), the calendar's card closes by „Detailkarte schließen“ (its tooltip stays
 // „Schließen“), the settings and the measuring display say „Element“; at the touch the settings' words read whole (390 and 820).

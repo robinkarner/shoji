@@ -1,5 +1,5 @@
 // Holding opens the element's menu at the touch – the calendar (Paket r14-mt, Auftrag runde14-1.0.2-teil-c Paket MT requirements
-// 1, 3, 4 and 7 (a); E26, E24; Robin N235 „wie man am iPad arbeitet normalerweise“). The calendar as the iPad app renders it
+// 1, 3, 4 and 7 (a); E26, E24; N235). The calendar as the iPad app renders it
 // (jest-expo renders as iOS, 820 × 1180 held upright: the tray is the drawer there): a block of today's all-day row and the
 // drawer's chips are driven as Gesture Handler calls the shared hold gesture natively – the hold lifts, the finger lets go without
 // a move. Then exactly one menu request comes, with the element's window rectangle (measure: one fixed rectangle here); in the

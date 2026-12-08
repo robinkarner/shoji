@@ -28,7 +28,7 @@ describe('Chip', () => {
     const chip = screen.getByRole('button', { name: 'Erledigte' });
     expect(chip).toBeSelected();
     expect(screen.getByTestId('icon-Check', HIDDEN)).toBeOnTheScreen();
-    // r14-fa (ME4, Robin N292 „Bengara ruhig“; L-78 – before: an accent wash): the edge in accent on the button's own face
+    // r14-fa (ME4, N292; L-78 – before: an accent wash): the edge in accent on the button's own face
     // (on the face, not on the invisible button)
     expect(faceOf(chip)).toMatchObject({ backgroundColor: theme.c.controlBg, borderColor: theme.c.accent });
   });
@@ -168,7 +168,7 @@ describe('Chip', () => {
     expect(faceOf(chip)).toMatchObject({ width: 34, minHeight: 34 });
   });
 
-  // r12fs/fs6 (Robin N056 point 3, V285; KZ-2): the topbar tab's buttons. Überholt durch N056: `align="start"` (P15-V128-B1) –
+  // r12fs/fs6 (N056 point 3, V285; KZ-2): the topbar tab's buttons. Überholt durch N056: `align="start"` (P15-V128-B1) –
   // no reserved width, no hole; the content stays centered.
   it('fs6: the content stays centered in its face', async () => {
     await render(<Chip label="Erledigte" theme={theme} height={34} onPress={() => {}} />);
@@ -301,7 +301,7 @@ describe('Chip', () => {
     expect(hit.minWidth).toBeUndefined();
   });
 
-  // r14-gf8 (Überläufe Fund 5, Robin N222 „brutale Schlitzer“): natively a chip is at most as wide as its place – button and face
+  // r14-gf8 (Überläufe Fund 5, N222): natively a chip is at most as wide as its place – button and face
   // take at most 100 %, the label shrinks into „…“ (one line), the trail (a range's bounds) never shrinks
   it('r14-gf8: Taste und Fläche höchstens 100 % breit, das Label gibt nach (eine Zeile), der Zusatz „trail“ nie', async () => {
     await render(<Chip label="Früher Morgen vor der Arbeit und Sport" trail="05:00–06:45" accessibilityLabel="Früher Morgen vor der Arbeit und Sport 05:00–06:45" theme={theme} onPress={() => {}} />);

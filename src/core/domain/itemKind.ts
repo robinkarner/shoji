@@ -1,5 +1,4 @@
-// Task or appointment (r13-u6, Auftrag runde13-oberflaeche U-E10; Robin N061 V329: „evenutell auch todo zu normalen termin dann in
-// wochenboard etc ohne hakenfeld“, N072 question 11: „ja denk mal durch und setz das gut um“). One item type with one mark
+// Task or appointment (r13-u6, Auftrag runde13-oberflaeche U-E10; N061 V329, N072 question 11). One item type with one mark
 // (`Item.kind`, r13-u5w1): absent = a task with its check, 'event' = an appointment. A new item is a task unless it is created as one
 // (r13-g11: „+ Termin“ in a board cell, Umschalt+N; its title freshTitle) – r13-kd4 (KD-E5 A): in the calendar by its place, with a
 // clock time an appointment, else a task (calendarCreate createKindAt); otherwise an item becomes an appointment by hand

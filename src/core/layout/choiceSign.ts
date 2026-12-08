@@ -1,5 +1,4 @@
-// How a chosen element shows it (r14-ma1, E52; Robin N283 „auf der linken Seite von einem Element bisschen was, dass es ausgewählt
-// ist. So ein bisschen ein dickerer Rahmen“ and „erstens einmal ist der verpackt, glaube ich“). Pure TypeScript, deterministic.
+// How a chosen element shows it (r14-ma1, E52; N283 and). Pure TypeScript, deterministic.
 // Two signs, the same in the week board, on the phone and in the calendar:
 // - the ring (chosen, alone or together): one stroke of 2 px on the element's edge, 1 px outside and 1 px inside it (SELECT_RING).
 //   Until r14-ma1 it was two things, a 1-px border and a 1-px shadow around it: a calendar block showed only the shadow's 1 px on its

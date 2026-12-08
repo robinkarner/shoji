@@ -12,7 +12,7 @@ Drei Geräte (iPad legt an, PC und Mac treten bei), verschlüsselt wie in der Ap
 
 ## 1.0.0-neue-kennung
 
-Derselbe Arbeitsbereich wie 1.0.0, nur nennt `manifest.json` die Kennung von heute (`kalender-kanban-sync` statt `boardi-sync`, Paket r13-rb1 nach Robin N191); einmal aus demselben Erzeuger geschrieben, ebenso eingefroren und mit denselben Prüfungen in `syncVersions.test.ts`. Der Ordner 1.0.0 bleibt mit der alten Kennung als Beleg, dass sie lesbar bleibt.
+Derselbe Arbeitsbereich wie 1.0.0, nur nennt `manifest.json` die Kennung von heute (`kalender-kanban-sync` statt `boardi-sync`, Paket r13-rb1 nach N191); einmal aus demselben Erzeuger geschrieben, ebenso eingefroren und mit denselben Prüfungen in `syncVersions.test.ts`. Der Ordner 1.0.0 bleibt mit der alten Kennung als Beleg, dass sie lesbar bleibt.
 
 ## Erzeuger
 

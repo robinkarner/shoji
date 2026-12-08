@@ -1,5 +1,4 @@
-// „+ Element“ shown only where it is wanted (r13-u0, Robin N065 „bei hovern mit der maus geht ganz dezent aber schnell im feld ein
-// + element los zum drücken, sonst mechanik bleibt“; U-E5): the rules behind the field's face, without React or a platform. The
+// „+ Element“ shown only where it is wanted (r13-u0, N065; U-E5): the rules behind the field's face, without React or a platform. The
 // field keeps its place, its size and its hit area in every state – only its face fades. Mouse: the field of the cell under the
 // pointer (its cards included); touch: the field of the cell last tapped, until a tap elsewhere, a scroll or a drag; the keyboard
 // focus and a screen reader show it too. While a card is lifted no field shows „+ Element“ – only the armed cell its delete zone.
@@ -15,13 +14,12 @@ export const ADD_REVEAL_IN_MS = 90;
 /** Fade-out after the pointer has left (U-E5 „in etwa 160 ms aus“): a little slower, so a pass across the board stays calm. */
 export const ADD_REVEAL_OUT_MS = 160;
 
-// r13-g11 (Robin V393 „+ element aufteilen in plus termin und plus aufgabe“, V410 „Zwei Knöpfe“; G11-E1, G11-E2): the field is
+// r13-g11 (V393, V410; G11-E1, G11-E2): the field is
 // two buttons side by side in the same strip – „Aufgabe“ left, „Termin“ right, 4 px between their faces. r14-al1 (E47 „zwei gleich
-// große Knöpfe … mit den Zeichen, die auch die Elemente tragen“; Robin N214 „wieso ein Icon ein Plus ist und das andere ein Kalender
-// Plus“): always equal halves, each with the symbol its elements carry (the task's circle, the appointment's calendar); what they
+// große Knöpfe … mit den Zeichen, die auch die Elemente tragen“; N214): always equal halves, each with the symbol its elements carry (the task's circle, the appointment's calendar); what they
 // show depends on the room, measured with the font (labelWidth): A both with text, C both only their symbols. Stage B („+ Aufgabe“
 // with text, „+ Termin“ a bare symbol of its own width) is gone with the equal halves – where the longer text fits its half, the
-// shorter fits too. Nachbesserung r14-al1 (R14-AL1-G3; Robin N283 „habe ich eben Aufgaben und Termin angezeigt“): the word goes
+// shorter fits too. Nachbesserung r14-al1 (R14-AL1-G3; N283): the word goes
 // before the symbol – where symbol and word do not fit but the word does (W, the 1024-px board), the symbol gives way; a circle
 // alone in a framed button read as an empty check box.
 
@@ -86,7 +84,7 @@ export function addFaceTarget(shown: boolean, armedHere: boolean, dragging: bool
  * A press on a field: at the touch a field that was not showing when the finger went down only chooses its cell (r14-al1, E40 (1),
  * E47: the first tap chooses the area and shows „Aufgabe“ and „Termin“, a second one on a button creates; a tap where nothing could
  * be seen must not create an item); everywhere else – the mouse (its pointing shows the buttons, E40 (4)), a showing field, the
- * keyboard – it creates (Robin N044: every press one more).
+ * keyboard – it creates (N044: every press one more).
  */
 export function addFieldPress(touch: boolean, shownAtPressIn: boolean): 'create' | 'select' {
   return touch && !shownAtPressIn ? 'select' : 'create';

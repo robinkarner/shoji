@@ -1,4 +1,4 @@
-// The demo version („Werbe-Version“, r13-ad1, Auftrag runde13-los-m Paket AD1 requirement 4; Robin V479): the same checked web
+// The demo version („Werbe-Version“, r13-ad1, Auftrag runde13-los-m Paket AD1 requirement 4; V479): the same checked web
 // version as start-web.bat (8085), on a port of its own (8086, own browser data), with example data for pictures and videos.
 // Node built-ins only, no build at start.
 //

@@ -1,5 +1,5 @@
-// Streak, record, rate and goal of a series (W1 requirement 3 c; W-E4 „bricht, aber nachsichtig“, Robin N071 question 9; W-E5,
-// Robin N070 question 7; r13-u5w1). Computed from sections, day entries and week items, never stored (G2 no. 3): a check added
+// Streak, record, rate and goal of a series (W1 requirement 3 c; W-E4 „bricht, aber nachsichtig“, N071 question 9; W-E5,
+// N070 question 7; r13-u5w1). Computed from sections, day entries and week items, never stored (G2 no. 3): a check added
 // later (Nachtragen) counts like one on time. Only a missed due occurrence breaks the streak; today and the running week while
 // open, skipped days, pauses, days not due and a wholly skipped or paused week never do; a partly skipped or paused week counts
 // when the rest is done and otherwise does not break. Pure TypeScript, deterministic.

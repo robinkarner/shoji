@@ -1,4 +1,4 @@
-// The calendar's tray in groups (r14-kr2, Auftrag runde14-1.0.2-teil-d Paket KR2, E57 (3); Robin N310 to N211): every column the filter
+// The calendar's tray in groups (r14-kr2, Auftrag runde14-1.0.2-teil-d Paket KR2, E57 (3); N310 to N211): every column the filter
 // shows has its group with „+ Aufgabe“ and „Kategorien …“ – first the columns with elements, then those without, each in the order of
 // the columns. Kept apart on purpose:
 // - `filled` are the groups as before r14-kr2. Only they are packs to sort in (Calendar trayPlan); an empty column is no place to

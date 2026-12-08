@@ -1,4 +1,4 @@
-// r14-kl (Auftrag runde14-1.0.2-teil-a, Paket KL requirement 7 (b); Robin N224 question 7, E3): the calendar's „Löschen“ bar in the
+// r14-kl (Auftrag runde14-1.0.2-teil-a, Paket KL requirement 7 (b); N224 question 7, E3): the calendar's „Löschen“ bar in the
 // iOS app (jest-expo), the routes rendered as liftNetSites.test.tsx renders them, with the test profile „voll“:
 // - the lift measures the bar and shows it (owner 1 and deleteCell ≥ 0 – the bar's own rule, DeleteBar), the release elsewhere
 //   takes it away again;

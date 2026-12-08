@@ -1,4 +1,4 @@
-// r13-g13 (Robin V395): the board corner natively (jest-expo renders as iOS, the iPad app) – the align button is there from the
+// r13-g13 (V395): the board corner natively (jest-expo renders as iOS, the iPad app) – the align button is there from the
 // start, without web marks, and unusable until the corner reports that the current week is off its place (the state itself is
 // decided on the UI thread: tests/unit/currentWeekCue.test.ts and tests/web/r13-g13.spec.ts). Its hit area at the touch is 44 × 44
 // inside the corner, its face 28 × 28; the place follows alignButtonPlace (beside "WOCHE" in the 104-px corner, in its place in

@@ -1,5 +1,5 @@
-// Paket r13-g11 – zwei Knöpfe „+ Aufgabe“ und „+ Termin“ im Board (Robin V393 „+ element aufteilen in plus termin und plus aufgabe“,
-// V410 „Zwei Knöpfe“; Auftrag runde13-gestaltung, Paket G11, Abnahmen). Geprüft im Browser:
+// Paket r13-g11 – zwei Knöpfe „+ Aufgabe“ und „+ Termin“ im Board (V393,
+// V410; Auftrag runde13-gestaltung, Paket G11, Abnahmen). Geprüft im Browser:
 // desktop und tablet (Maus): das Zeigen zeigt beide Knöpfe nebeneinander (4 px zwischen den Flächen, die Trefferflächen stoßen ohne
 // Lücke aneinander, jeder Knopf hat sein eigenes Hover); „+ Termin“ legt einen Termin an (`kind: 'event'` im Speicher, Termin-Zeichen
 // statt Kreis, „Neuer Termin“ ganz markiert), „+ Aufgabe“ eine Aufgabe „Neue Aufgabe“; N und Umschalt+N; die Tab-Reihenfolge

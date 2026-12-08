@@ -44,7 +44,7 @@ describe('DatePicker, week or day (r13-g30)', () => {
     expect(onPick).toHaveBeenLastCalledWith({ date: '2026-10-28' });
   });
 
-  // r14-fa (ME2, ME3; Robin N292 „Bengara ruhig“): the picked day is a filled face (accentFill, its number accentContrast), the
+  // r14-fa (ME2, ME3; N292): the picked day is a filled face (accentFill, its number accentContrast), the
   // picked week a band that says it alone (accentWash); no accentSoft any more in the picker
   it('r14-fa: the picked day filled in accentFill, the picked week’s band in accentWash, no accentSoft', async () => {
     await render(<DatePicker mode="weekOrDay" today={TODAY} value="2026-10-07" week="2026-W41" onPick={onPick} />);

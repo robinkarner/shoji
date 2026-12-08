@@ -20,7 +20,7 @@
 // moves within its week only (the lock in its drag source, W-E10).
 // r14-zz (KE14): the time line takes the circle's column (the circle stands beside the title) and shows what fits whole – the note's
 // sign goes first, then the category, then the end of the time (core/layout/secondLine blockLine); never a half sign or time.
-// r14-gk (E41, Robin N293: „Das sind halt einfach Einträge“): a block carries no corner dots (r14-gp had them in its padding) –
+// r14-gk (E41, N293): a block carries no corner dots (r14-gp had them in its padding) –
 // with the mouse, at the touch, in every width; hovering shows its frame alone, as before r14-gp.
 
 import { memo, type ReactElement, type ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -571,7 +571,7 @@ function Block({ item, column, theme, drag, onSelect, style, pxPerMin = 1, compa
   const editing = useTitleEdit((st) => st.editingId === item.id);
   const stopEdit = useTitleEdit((st) => st.stop);
   const grip = drag.mode === 'grip';
-  // r14-ks (E22, Robin N236, ADR 0024): the whole block lifts in every input mode – in the mobile web after the hold, as natively
+  // r14-ks (E22, N236, ADR 0024): the whole block lifts in every input mode – in the mobile web after the hold, as natively
   // (until then only its grip); its body keeps pan-y there, a swipe scrolls, and from the lift the listener on the block keeps the
   // page still (holdPageScroll.ts)
   const gesture = useMemo(() => Gesture.Exclusive(pan, tap), [pan, tap]);
@@ -662,7 +662,7 @@ function Block({ item, column, theme, drag, onSelect, style, pxPerMin = 1, compa
   // Form nach Platz (Stundenraster): schmale Blöcke (Überlappung) einzeilig mit „…“ und nur Startzeit, schmal UND kurz nur
   // der Titel (Peer-Befund 3); kurze Blöcke (< 44 px) als eine Zeile „Titel  14:15“ (Peer-Befund 4); sonst Titel mit so
   // vielen Zeilen, wie neben der Zeitzeile Platz ist. Kompakte Blöcke (Ganztägig, Abschnitt) messen an ihrem Platz.
-  // r13-u2 (U-E6, Robin N069): in the hour grid the block is as tall as its duration; from 44 px title and time stand one below
+  // r13-u2 (U-E6, N069): in the hour grid the block is as tall as its duration; from 44 px title and time stand one below
   // the other, the title wrapping over every line with room; below that one row, the title one step smaller, without the time;
   // narrow blocks (under 84 px) use the height the same way, without the time (core/layout/blockTextLayout). Compact blocks in
   // the flow (all-day row, sections) keep one title line here (their height after the title: U2 requirement 2).
@@ -806,7 +806,7 @@ function Block({ item, column, theme, drag, onSelect, style, pxPerMin = 1, compa
   // r13-kd7 (KV-09): the estimate „~1 h“ where the one height source found room for it (compactItemSize, it costs no line)
   const estimate = size?.duration ?? '';
   // R13-KH1-B1: without a time line the signs stand on the title's first line (the circle's line), one title line high – a title
-  // of several lines no longer puts `Repeat` between its lines (V527 „wenn das noch irgendwo anders … auftreten sollte“)
+  // of several lines no longer puts `Repeat` between its lines (V527)
   const signsOnTitle = shortBlock || !timeShown;
   // r14-ka1 (requirement 6): in a narrow day (a compact block under 56 px, the week on the phone) the signs give way like the
   // label's – the title needs every pixel there (compactTextWidth reckons the same); the card and the assistive name keep them
@@ -1009,7 +1009,7 @@ function Block({ item, column, theme, drag, onSelect, style, pxPerMin = 1, compa
             styles.block,
             compact ? styles.blockCompact : null,
             shortBlock ? styles.blockRow : null,
-            // r14-ma1 (1a, Robin N283): the ring is one outline on the edge, as at the card (no jump of the content) – until then a
+            // r14-ma1 (1a, N283): the ring is one outline on the edge, as at the card (no jump of the content) – until then a
             // 1-px border and a 1-px shadow, of which the left edge with the column's colour showed only the shadow; sonst leiser
             // Kasterl-Schatten.
             // Hover (KAL-16, Zustandsleiter Plan §7.1, wie das Kasterl am Board): Fläche bleibt, Rahmen borderStrong und Schatten shadow2
@@ -1713,7 +1713,7 @@ const styles = StyleSheet.create({
   blockCompact: { paddingVertical: BLOCK_PAD_Y_COMPACT },
   blockRow: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 0 },
   blockTitle: { fontSize: TYPE.chip, lineHeight: LINE.block },
-  // r13-u2 (U-E6): the one-row form of a short block, one type step smaller (Robin's picture „Anrufen & Essendafsdf…“)
+  // r13-u2 (U-E6): the one-row form of a short block, one type step smaller (Robin's picture)
   blockTitleSmall: { fontSize: TYPE.eyebrow, lineHeight: LINE.blockMeta },
   // Titelfeld beim Bearbeiten: füllt die Breite, mindestens 44 px breit; r13-k1: as tall as its lines, in the sheet below
   blockEditor: { alignSelf: 'stretch', minWidth: 44, minHeight: LINE.block },

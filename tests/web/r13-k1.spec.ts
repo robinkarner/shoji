@@ -1,5 +1,4 @@
-// Paket r13-k1 – Titel wächst beim Tippen (Auftrag runde13-kleinpaket, Paket K1; Robin N093 „wenn multiline bitte eifnach die box
-// nach unten wachsen lassen“, K-E1, Befund BOARD-1). Geprüft im Browser, Maus 1440 × 900, iPad hoch (Touch) und Handy 390 × 844:
+// Paket r13-k1 – Titel wächst beim Tippen (Auftrag runde13-kleinpaket, Paket K1; N093, K-E1, Befund BOARD-1). Geprüft im Browser, Maus 1440 × 900, iPad hoch (Touch) und Handy 390 × 844:
 // - Board: 120 Zeichen getippt und 300 eingefügt – das Kasterl wächst nach unten, das Feld scrollt nicht (scrollHeight =
 //   clientHeight), keine Zeile ist abgeschnitten, die Kasterl darüber bleiben stehen; beim Speichern springt die Höhe in keinem
 //   Frame (± 1 px). Render-Probe: ohne Zeilenwechsel rendern nur das Feld und der gespiegelte Titel der Details, mit Zeilenwechsel
@@ -26,7 +25,7 @@ const CUR = `${SCENE} [data-calpage="current"]`;
 const WORDS = ' und danach gleich die Hausverwaltung wegen der Heizung im Stiegenhaus anrufen, dann den Zahnarzt auf Montag verschieben und Anna schreiben';
 /** 300 characters with line breaks, as if pasted from a mail. */
 const PASTE = Array.from({ length: 20 }, (_, i) => `Zeile ${String(i + 1).padStart(2, '0')} Text`).join('\n').padEnd(300, ' x').slice(0, 300);
-/** R13-K1-B1: a shopping list with blank lines, as pasted from a note (Robin N093 „text reinballert“). */
+/** R13-K1-B1: a shopping list with blank lines, as pasted from a note (N093). */
 const LIST = ['Einkauf', 'Milch', 'Brot', 'Eier', 'Käse', 'Äpfel', 'Nudeln', 'Reis', 'Tee', 'Salz', 'Öl', 'Mehl', 'Honig', 'Senf', 'Zimt', 'Kaffee', 'Butter', 'Sahne', 'Joghurt'].join('\n\n');
 /** R13-K1-B1: words typed with two spaces between them. */
 const DOUBLE_SPACED = ['Milch', 'Brot', 'Eier', 'Käse', 'Äpfel', 'Nudeln', 'Reis', 'Tee', 'Salz', 'Öl', 'Mehl', 'Honig', 'Senf', 'Zimt', 'Kaffee', 'Butter'].join('  ');
@@ -406,7 +405,7 @@ test.describe('r13-k1 Titel wächst beim Tippen – Board, iPad hoch (Touch)', {
   });
   test.use({ viewport: { width: 820, height: 1180 }, hasTouch: true, isMobile: true });
 
-  // r13-g6 (Anf. 4; Robin N083/V408): the board's overlay stands on the right since r13-g5 – the card it does not cover lies left of
+  // r13-g6 (Anf. 4; N083/V408): the board's overlay stands on the right since r13-g5 – the card it does not cover lies left of
   // its 320 px now (before: in the right half, beside the overlay on the left); a covered card is edited in the details (G5-E4)
   test('a tapped card beside the overlay (left of it) grows with 120 typed characters, no scroll field, the same height after Enter', async ({ page }) => {
     await gotoReady(page, '/');
@@ -414,7 +413,7 @@ test.describe('r13-k1 Titel wächst beim Tippen – Board, iPad hoch (Touch)', {
     const c = (await cardsInView(page, { minX: 60, rightGap: 320 + 24 }))[0];
     expect(c, 'a card left of the overlay').toBeTruthy();
     await page.touchscreen.tap(rim(c).x, rim(c).y);
-    // r14-et (Robin N310, L-78): the first tap writes (a second tap from r14-al1 until then, E40 (2))
+    // r14-et (N310, L-78): the first tap writes (a second tap from r14-al1 until then, E40 (2))
     const f = cardField(page, c.id);
     await expect(f).toBeFocused();
     await page.waitForTimeout(600);
@@ -728,8 +727,7 @@ test.describe('r13-k1 Titel wächst beim Tippen – Kalender, Maus 1440', { tag:
     const m = await expectNoScroll(f);
     expect(m.value).toBe(cut(`Datenanalyse${WORDS}`));
     expect((await boxOf(f)).height, 'the field grew with its lines').toBeGreaterThan(60);
-    // the card never covers the sheet while it grows: below it while it fits there whole, else beside it (R14-GF6-B3, Robin N214-7
-    // „wieso man … überhaupt scrollen muss“ – before: it stayed below and scrolled inside, L-78)
+    // the card never covers the sheet while it grows: below it while it fits there whole, else beside it (R14-GF6-B3, N214-7 – before: it stayed below and scrolled inside, L-78)
     const sheetBox = await boxOf(block(page, 'k1-hour').locator('[data-blockedit]'));
     const cardBox = await boxOf(detailCard(page));
     const clear = cardBox.y >= sheetBox.y + sheetBox.height - 0.5 || cardBox.x >= sheetBox.x + sheetBox.width - 0.5 || cardBox.x + cardBox.width <= sheetBox.x + 0.5;

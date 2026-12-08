@@ -36,7 +36,7 @@ export function setBoardSelectMode(on: boolean, phone: boolean): void {
 }
 
 /**
- * „Auswählen“ in the element's menu (r14-ma1, E53; Robin N283 „wie heute“, Durchsicht KF row 7): the multiple choice starts with this
+ * „Auswählen“ in the element's menu (r14-ma1, E53; N283, Durchsicht KF row 7): the multiple choice starts with this
  * element. At the touch the mode of „Mehrere auswählen“ begins with it alone – what the details showed is not taken along: the finger
  * named this one, and the other may stand out of sight. With the mouse it is a Strg-click: the element comes into the choice (the
  * one chosen alone so far with it) without a mode; a chosen one goes out of it („Abwählen“). The details close as with both.

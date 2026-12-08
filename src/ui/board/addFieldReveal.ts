@@ -1,4 +1,4 @@
-// Which cell's „+ Element“ shows (r13-u0, Robin N065; rules in core/layout/addReveal.ts). One value for the one board: the key of
+// Which cell's „+ Element“ shows (r13-u0, N065; rules in core/layout/addReveal.ts). One value for the one board: the key of
 // the revealed cell (`<week>/<column id>`, '' = none). Every field's style mapper compares it with its own key, so a change of the
 // revealed cell runs the mappers once – no React render, and nothing per mouse move: the value only changes when the pointer goes
 // over another cell (web: delegated `pointerover`, which fires at element boundaries, not per move) or when a finger taps one.
@@ -12,8 +12,7 @@
 // pointercancel (the browser took the touch over for a scroll); the cell's own tap reveals it again (WeekRow CellBackground).
 // Natively the cell's tap reveals, a tap on the table, on a card, the start of a scroll and a lift clear it (WeekRow, cardTap, Board).
 // A screen reader (natively; the web cannot tell) keeps every field visible.
-// r14-al1 (E40, E47; Robin N283 „Immer wenn ich es ausgewählt habe, habe ich eben Aufgaben und Termin angezeigt. Und ein weiterer
-// Klick macht dann das, was es ist“): the chosen area – the free area of a cell or compartment a first tap OR click chose
+// r14-al1 (E40, E47; N283): the chosen area – the free area of a cell or compartment a first tap OR click chose
 // (core/layout/addArea.ts) – is a value of its own: `chosenArea` for the mappers (the cell's tone and ring, the frame's, the buttons'
 // face), `useChosenArea` for the two fields whose buttons change their look (they render, nothing else). With the mouse the
 // pointing above still shows the quiet buttons (addRevealKey, E40 (4) „durch das Hovern ergibt sich das Feld dann eh“); at the touch

@@ -1,5 +1,4 @@
-// The real formats as a small @smoke set (r14-gf12, Auftrag runde14-1.0.1 Paket GF12 requirement 6; Robin N222 „nicht robust in
-// jedem Format“; Systemanalyse Überläufe Fund 13: Split View and Stage Manager give the iPad any width). With the test profile
+// The real formats as a small @smoke set (r14-gf12, Auftrag runde14-1.0.1 Paket GF12 requirement 6; N222; Systemanalyse Überläufe Fund 13: Split View and Stage Manager give the iPad any width). With the test profile
 // „voll“ (`?seed=voll`): every view at rest in 1180 × 820 touch (iPad across), 744 × 1133 touch (iPad mini, split screen) and
 // 600 × 900 with a mouse – no error in the browser (fixtures.ts), the view stands, the page never scrolls sideways; and the iPad
 // upright with an element open going to 600 (split screen) and back to 820: no error, each width stands, the details are back at
@@ -106,7 +105,7 @@ test.describe('Formate · iPad (Touch)',{ tag: ['@ipad', '@smoke', '@waechter'] 
   });
 
   // Measured in r14-gf12 (×8, annotations of the case above): at 600 the phone's board showed and the element's details did not.
-  // r14-fo (E11, AS-47 answered, N222 „Funktionen überall gleich“): the element's page opens at 600 as after a tap on the phone –
+  // r14-fo (E11, AS-47 answered, N222): the element's page opens at 600 as after a tap on the phone –
   // the address is the item's route, its details show; back at 820 the panel stands with the same element. Before: test.fixme
   // R14-GF12-B6, the question to Robin.
   test('Wechsel 820 → 600 → 820: die Details des offenen Elements bleiben sichtbar', async ({ page }) => {
@@ -168,7 +167,7 @@ test.describe('Formate · iPhone quer (Touch)', { tag: ['@mobile', '@waechter'] 
   });
 });
 
-// R14-FO-G1 (G5 „Kontextfest“, Robin N222 „nicht robust in jedem Format“): a desktop window lower than 500 px has the phone's
+// R14-FO-G1 (G5 „Kontextfest“, N222): a desktop window lower than 500 px has the phone's
 // operation – the board's list and the item's page stand in the middle at most 840 px wide, as the settings do (before: cards and the
 // week stepper over 1375–1400 px)
 test.describe('Formate · Fenster 1440 × 480 mit Maus', { tag: ['@desktop'] }, () => {

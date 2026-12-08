@@ -1,5 +1,4 @@
-// The app's mark in the top bar (r14-ze, ME8; Robin N291 „natürlich auch das Logo ist noch alt“, N276 „das A aufgedruckt …
-// Schaut am geilsten aus“): the small form of the icon's folded sheet (assets/marke/klein-32.svg: three pages, the bright band
+// The app's mark in the top bar (r14-ze, ME8; N291, N276): the small form of the icon's folded sheet (assets/marke/klein-32.svg: three pages, the bright band
 // of the current week), flat – no tile, no fibre, no floor shadow. Art direction (.werkstatt/varianten-kopfzeile/ART-DIREKTION.md
 // „Marke links“): in the 22 box a drawing 21 × 19 – three pages of 7 px, the folds upright on whole pixels, the fold offset 3 px,
 // the band 4 px high and 6 px below a page's top edge; flush left and centred upright. Every corner stands on a whole pixel

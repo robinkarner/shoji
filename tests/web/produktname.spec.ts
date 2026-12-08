@@ -1,4 +1,4 @@
-// Produktname Shoji (r13-sn1, Robin N177): Was Menschen lesen, heißt „Shoji“ – die Marke in der Kopfzeile, die Versionszeile im
+// Produktname Shoji (r13-sn1, N177): Was Menschen lesen, heißt „Shoji“ – die Marke in der Kopfzeile, die Versionszeile im
 // Konto-Menü, die Texte unter „Sync & Geräte“ und die Web-Hülle (Manifest, Titel am Home-Bildschirm, Symbole). Am Touch
 // (820 und 390 px) ganz lesbar und bedienbar (tests/web/lesbarkeit.ts). Die gespeicherten Namen bleiben
 // (tests/unit/storedNames.test.ts); die Breite der Marke misst tests/web/topbar.spec.ts.

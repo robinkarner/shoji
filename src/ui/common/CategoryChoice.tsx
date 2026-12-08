@@ -1,5 +1,4 @@
-// The data and the sign of „Kategorie“ in the details (r14-kg1, Auftrag runde14-1.1-marke-2 Paket KG1, ME13 form E; Robin N319 „das
-// Farbige gefällt auf gar keinen Fall“, N314 „Da soll man es ja nur hinzufügen und auswählen können“). Taken from the mock-up branch
+// The data and the sign of „Kategorie“ in the details (r14-kg1, Auftrag runde14-1.1-marke-2 Paket KG1, ME13 form E; N319, N314). Taken from the mock-up branch
 // varianten/n314 (218fa17a, CategoryVariants.tsx: useCategories, useCategoryField, menuRows, ToneTile) without its variants.
 // - useCategories: the item's column's categories, the chosen one, the column's tone and the limit of 12 (the column's own).
 // - useCategoryField: the field of a new category behind „+“ – LabelChips' rules (E32): it answers the menus' „Neue Kategorie …“

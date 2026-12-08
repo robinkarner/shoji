@@ -16,7 +16,7 @@ import {
   yToMinute,
 } from '@/core/layout/timeRangeLayout';
 
-// r14-ka1 (E12, Robin N215, N224, N235 Ansatz A R2; L-78): the strip replaces the axis by the longest name (axisWidthFor, 88 to 160 px)
+// r14-ka1 (E12, N215, N224, N235 Ansatz A R2; L-78): the strip replaces the axis by the longest name (axisWidthFor, 88 to 160 px)
 describe('rangeStripWidth (E12)', () => {
   it('is 44 px at the touch and 36 px with a mouse, whatever the names', () => {
     expect(rangeStripWidth(true)).toBe(44);

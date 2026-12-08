@@ -81,7 +81,7 @@ describe('ConfirmDialog', () => {
     expect(onConfirm).toHaveBeenCalledTimes(1);
   });
 
-  // r14-fa (ME4, Robin N292 „Bengara ruhig“): a question whose answer is no deletion has a filled main button (accentFill, white
+  // r14-fa (ME4, N292): a question whose answer is no deletion has a filled main button (accentFill, white
   // label); a deletion keeps its danger button in the error red
   it('r14-fa: the accent answer is a filled main button, „Löschen“ stays in the error red', async () => {
     const faceOf = (name: string) => {

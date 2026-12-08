@@ -25,7 +25,7 @@
 // ever; its floating toolbar (outside the card's box) is neither. Two fingers stay the camera's. R13-U3-B2: the card written in
 // lies above every other card and their controls (WRITING_Z). R13-U3-B6: at touch the band reaches on outside the card to 44
 // screen px (WriteBandRing) – over free space only, below the other cards (R13-U3-B11).
-// r13-gk4 (Robin N187, SPEZ §6.4 „im Werkzeug verschiebt der Pan der Karte nicht, er zieht einen Pfeil; am Touch der Hauptweg“):
+// r13-gk4 (N187, SPEZ §6.4):
 // with the tool „Pfeil“ the card's moving pans are left out of its gestures (the card never moves); a pull from its body belongs
 // to the pad over it (CanvasEdgeTools PullPad, CanvasCardControls) – mouse and touch alike, at the touch without the hold. The
 // switch happens when the tool changes (one render of each card then), never by a value read per frame.

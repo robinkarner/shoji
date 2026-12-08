@@ -1,6 +1,4 @@
-// The calendar's detail card in the form of the details (r14-kg2, Auftrag runde14-1.1-marke-2 Paket KG2, ME14; Robin N319 „wieso so
-// ein krasser Unterschied zwischen Handy und normal, verstehe ich auch nicht. Warum habe ich da keine Trenner?“, N321 „keine ahnung
-// entscheide selbst“):
+// The calendar's detail card in the form of the details (r14-kg2, Auftrag runde14-1.1-marke-2 Paket KG2, ME14; N319, N321):
 // - the order: title and short note with „Erledigt“ (an appointment „Termin“) on the right, Spalte, line, Stufe/Fach, line, KATEGORIE,
 //   line, Tag, line, Zeitangabe, Dauer, Wiederholen (a routine's week line under the rule), Dokumente (only with documents), line,
 //   AKTIONEN; the lines in borderStrong

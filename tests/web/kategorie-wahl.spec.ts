@@ -1,6 +1,5 @@
-// Stufe und Kategorie in den Details, Form E (r14-kg1, Auftrag runde14-1.1-marke-2 Paket KG1, ME13; Robin N321 „ja gegenentwurf“,
-// N319 „einfach ein Plus als immer letztes Symbol“ · „das Farbige gefällt auf gar keinen Fall“, N314 „nicht zu viel höher … flexibel
-// ist von der Breite“):
+// Stufe und Kategorie in den Details, Form E (r14-kg1, Auftrag runde14-1.1-marke-2 Paket KG1, ME13; N321,
+// N319 ·, N314):
 // - Höhen der Tabelle im Paketabschnitt (von der Unterkante der Spalten bis zum Feld „Woche“, ± 1 px; die Ausnahme +38 / +44 für das
 //   Feld in eigener Reihe), nie höher als heute;
 // - Reihen: höchstens zwei, „+“ zuletzt und nie allein, „Ohne“ und die gewählte immer zu sehen, der Rest unter „n weitere“; die

@@ -1,6 +1,4 @@
-// The calendar's tray beside or as a drawer, the grid beside the details (r14-ka2; Auftrag runde14-1.0.2-teil-b Paket KA2; Robin
-// N214 „es ist irgendwie schon komisch, dass das nicht seitlich angezeigt wird“, N224 „Logischerweise muss die Ablage dann rechts
-// sein oder links, je nachdem.“, N235 Wahl A, Frage 3; E15, E16):
+// The calendar's tray beside or as a drawer, the grid beside the details (r14-ka2; Auftrag runde14-1.0.2-teil-b Paket KA2; N214, N224, N235 Wahl A, Frage 3; E15, E16):
 // - (b) the handle opens and closes the drawer, Esc and the drawer's own head close it; the grid stands still (± 0.5 px); the
 //   drawer is never wider than the window less 88 px; details opened with the drawer open → it stays; details on the left → it goes
 // - (c) a chip lifted in the drawer and drawn into a day: the drawer glides away, the same drag lands in the day, the drawer stays
@@ -348,7 +346,7 @@ test.describe('kalender-schublade – Filter als ein Wähler (Anf. 5)', { tag: [
   });
 });
 
-// Nachbesserung r14-ka2 (R14-KA2-B4, G5; Robin N224 „Das Problem heute sieht man quer vom Kalender nichts.“; Attrappe A
+// Nachbesserung r14-ka2 (R14-KA2-B4, G5; N224; Attrappe A
 // `kalender-A-Z1ablage-844x390`): across, lower than 500 px, the drawer is mostly list – its head 48 + 1 px with the filter as a
 // symbol (the tray's week in its menu, no „⋯“), no filter row: three items under the head instead of one
 test.describe('kalender-schublade – die Schublade quer (unter 500 px)', { tag: ['@kalender'] }, () => {

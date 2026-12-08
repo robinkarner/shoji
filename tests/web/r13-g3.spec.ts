@@ -1,6 +1,5 @@
 // Paket r13-g3 – the words „Kategorien“ and „Fächer“, „Eigene“ on top, „Wie funktionieren Fächer?“ (Auftrag runde13-gestaltung,
-// Paket G3; Robin N091 V398 „etiketten in kategorien umbenannt“, V400 „facherarten zu Fächer. eigene ganz oben.“, V401 „das fächer
-// arten ansehen zu "Wie funktionieren Fächer?"“, N096 question 1 V412 „„Kategorien“, Spalten bleiben „Spalten““). Checked in the
+// Paket G3; N091 V398, V400, V401, N096 question 1 V412). Checked in the
 // browser, mouse 1440 × 900 and the phone (390 × 844, touch):
 // - the board's window: title „Fächer und Kategorien · <Spalte>“ (its button says so), headings „Fächer“ and „Kategorien“, the
 //   question „Möchtest du sehen, wie Fächer funktionieren?“, the cards in the order Eigene · Projekt · Wochentage (a fresh column's
@@ -10,7 +9,7 @@
 //   „Kategorie“, delete with the question – each with its toast.
 // - the settings: the ICS sentence names no „Kategorie“ for a column (G3-E5).
 // - the phone: the same in the column manager of the settings, with 44-px targets.
-// r13-fk1 (FK1-E1, FK1-E2, FK1-E5; Robin N159 V519): the compartments and the categories have a window each – „Fächer · <Spalte>“
+// r13-fk1 (FK1-E1, FK1-E2, FK1-E5; N159 V519): the compartments and the categories have a window each – „Fächer · <Spalte>“
 // (heading „Fächer“ of the kinds) and „Kategorien · <Spalte>“ (the window's title names them, no heading of its own) –, each opened by
 // its half of the row; on the phone each by its trigger, as a sheet. The old cases of the one window „Fächer und Kategorien“ follow
 // that (L-78).

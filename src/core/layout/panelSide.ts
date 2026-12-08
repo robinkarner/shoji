@@ -1,5 +1,4 @@
-// The side of the element panel per view as a choice of the device (r13-kl1, Auftrag runde13-los-m Paket KL1, KL1-E1 to E4; Robin
-// N125 V481: „standard positionierung detailansicht wochenboard bitte schon noch links. bzw finde ich die einstellung garnicht.“).
+// The side of the element panel per view as a choice of the device (r13-kl1, Auftrag runde13-los-m Paket KL1, KL1-E1 to E4; N125 V481).
 // The defaults and the rule are core/layout/breakpoints (PANEL_SIDE_DEFAULTS, sideEdge); here the flag store's keys and values (one
 // key per view, `view.panelSide.<view>`, value 'left' or 'right'; absent or anything else = the default), the start value from
 // the flag and the test switch (src/dev/panelSideSwitch.ts), and the names the menu „Ansicht“ and Einstellungen › Darstellung

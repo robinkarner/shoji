@@ -1,6 +1,4 @@
-// Corner dots on larger devices (Paket r14-gp, Auftrag runde14-1.0.2-teil-c Paket GP, E35; Robin N265: „diese 2 Reihen vertikalen
-// Punkte, ganz oben dezent im Eck, ganz klein … kaum Breite nehmend … für alle größeren Devices, beziehungsweise Handy vielleicht
-// ausgenommen“). The form before r14-ks (2 × 2 dots of 2 px), no grip: they lie in the element's padding and take no press.
+// Corner dots on larger devices (Paket r14-gp, Auftrag runde14-1.0.2-teil-c Paket GP, E35; N265). The form before r14-ks (2 × 2 dots of 2 px), no grip: they lie in the element's padding and take no press.
 // - Mouse (desktop 1440): the dots of a board card, a calendar block and a tray chip show only while the pointer is over it.
 // - Touch from 768 px (ipad 820 × 1180 and 1180 × 820): quiet at rest (0.35) on board cards, on blocks that have room for them and
 //   on tray chips; never a target (a press at their place reaches what lies beneath).
@@ -11,8 +9,7 @@
 // The baseline is written only on purpose – before a deliberate change of the elements' layout (L-78), against the build before
 // it: ECKPUNKTE_VORHER=schreiben with PW_WORKERS=1 (the projects one after the other) puts each project's boxes into the JSON beside
 // this spec instead of comparing (r14-gp: the copied test build of 7333124 served on 8121, APP_TEST_PORT/APP_TESTFASSUNG).
-// r14-gk (Auftrag runde14-1.0.2-teil-d Paket GK, E41; Robin N293: „Kalender würde ich sie eher ganz weglassen, tatsächlich sogar …
-// Das sind halt einfach Einträge. Im Wochenboard hat man etwas mehr Platz“; L-78): the calendar carries no dots any more – no block,
+// r14-gk (Auftrag runde14-1.0.2-teil-d Paket GK, E41; N293; L-78): the calendar carries no dots any more – no block,
 // all-day item, section item, tray chip or drag ghost, at rest, while hovered and at the touch; its text boxes stay those before
 // r14-gp (the same baseline). The board keeps its dots exactly as after r14-gp (its cases here unchanged; its ghost the counter case).
 // Nacharbeit Los 1.1-K (r14-kw, KE12; L-78): the all-day row's items begin and end on the lines of the items below them – in
@@ -44,7 +41,7 @@ interface ElementBoxes {
 }
 
 /**
- * r14-zz (KE14, KE15; Robin N300, L-78): the clock time of the second line is drawn anew – a card draws only the parts that fit (its
+ * r14-zz (KE14, KE15; N300, L-78): the clock time of the second line is drawn anew – a card draws only the parts that fit (its
  * hidden weekday is gone), a block's time is as wide as its text. Its boxes keep their place (left and top as in the baseline; what
  * stands there at which width: zweite-zeile.spec.ts); every other box – each title – equals the baseline on all four sides.
  */
@@ -334,7 +331,7 @@ test.describe('Eckpunkte: Touch ab 768 px (E35)', { tag: ['@ipad', '@board', '@k
     if ((await check.count()) > 0) await expectTouchZiel(check.first(), 44);
   });
 
-  // r14-gk (E41, Robin N293; L-78: r14-gp put the dots here at rest with 0.35, all on one line outer 1 px from the right, R14-GP-G2):
+  // r14-gk (E41, N293; L-78: r14-gp put the dots here at rest with 0.35, all on one line outer 1 px from the right, R14-GP-G2):
   // at the touch from 768 px no block, all-day item, section item or tray chip carries dots – across with the tray beside the grid,
   // upright; nor does the ghost of a lifted block or chip, while the board's card ghost keeps them (the counter case)
   test('iPad quer und hoch: kein Element des Kalenders trägt Punkte, auch der Geist beim Heben nicht; der Geist eines Kasterl schon (E41)', async ({ page }) => {

@@ -1,12 +1,12 @@
-// The topbar's stages (r13-gk3; Robin N187 „Also die Menüleiste oben ist Katastrophe“, N197 K1; docs/runde13/n187/SPEZ.md §2.4,
+// The topbar's stages (r13-gk3; N187, N197 K1; docs/runde13/n187/SPEZ.md §2.4,
 // docs/runde13/n197/NOTIZ.md §4/§5): eight stages from „all names 15 px, centred“ to „symbols only“, from measured Inter widths with
 // the widest case (the longest name chosen), 8 px reserve and 16 px hysteresis only while the window grows; the stage depends only
 // on the width, the pointer and „Fertig“. Where the views stand (A4), the tools on the right (SPEZ §2.2) and the phone (§2.6).
 // r14-ru (E29, N237): ↷ at the touch below 1024 px where the stage keeps with it (touchRedoFrom, topbarRedo).
-// r14-ze (ME19; Robin N315 „markdown statz markdown-editor“): the name „Markdown“ is 50 px shorter (15 px; dense 47) – every
+// r14-ze (ME19; N315): the name „Markdown“ is 50 px shorter (15 px; dense 47) – every
 // threshold of the stages 1–5 moves down by that, 6 and 7 by 25 (the widest case is „Wochenboard“ now); no width gets a poorer
 // stage (pinned below against the runs before), ↷ at the touch from 1005 instead of 996. The phone shows the full name everywhere.
-// r14-ph (ME20, L-78 with N314 „eine Comes Later … Zwar mit dem Namen, ich bin mir noch unsicher“): six views with „Fotos“ and a
+// r14-ph (ME20, L-78 with N314): six views with „Fotos“ and a
 // tighter look of „all names“ (14 px, padding 10, gap 5) in two new stages 3 (centred, full brand) and 7 (left, the mark alone) –
 // ten stages; the numbers below are the six views' (the runs, the targets, the mode, ↷ from 1004). Überholt: the five views'
 // runs and numbers of r14-ze (RUNS_BEFORE, 684/633, stage 1 in the mode at 1440, ↷ from 1005).
@@ -119,10 +119,9 @@ describe('textWidth (Inter 14 px, measured advance widths)', () => {
 });
 
 describe('the views in the bar (SPEZ §2.3, §5)', () => {
-  // r14-gf7 (Robin N214-9 „Wochenboard und Kalender tauschen bitte im Menü oben“): the order only – the stages stay, the group's
+  // r14-gf7 (N214-9): the order only – the stages stay, the group's
   // width does not depend on it (the test below and „only the chosen one with its name“).
-  // r14-ro (Robin N262 „Tagesplan und Kalender tauschen, das ist logischer … Kalender will man dennoch eher links haben … Das
-  // Wochenboard ist halt so in der Mitte“; überholt: N214-9's „Tagesplan · Wochenboard · Kalender“): the calendar first
+  // r14-ro (N262; überholt: N214-9's): the calendar first
   // r14-ph (ME20, ADR 0025): „Fotos“ at the end, its name from the one constant
   it('six views in the order Kalender · Wochenboard · Tagesplan · Pinnwand · Markdown · Fotos', () => {
     expect(VIEW_KEYS).toEqual(['calendar', 'board', 'dayplan', 'canvas', 'library', 'photos']);
@@ -236,7 +235,7 @@ describe('the views in the bar (SPEZ §2.3, §5)', () => {
     expect(LAST_STAGE).toBe(10);
   });
 
-  // r14-ph (ME20, Robin N314 via the lead): the tighter look „all names“ (14, padding 10, gap 5) once centred with the full brand
+  // r14-ph (ME20, N314 via the lead): the tighter look „all names“ (14, padding 10, gap 5) once centred with the full brand
   // right after the dense centred stage, once left with the mark alone right after the dense one with the mark
   it('ME20: stage 3 = tight, centred, full brand (after 2); stage 7 = tight, left, the mark alone (after 6)', () => {
     expect(TOPBAR_STAGES[2]).toEqual({ labels: 'all', size: 'dense', brand: 'full', anchor: 'center' });
@@ -328,7 +327,7 @@ describe('the stages at the target widths (SPEZ §2.4, A4)', () => {
     }
   });
 
-  // R13-GK3-B1, R13-GK3-G1 (decision of the lead after Robin N197 „zentral passt es gut“, mock-up k-820-ipad.png): the stage with
+  // R13-GK3-B1, R13-GK3-G1 (decision of the lead after N197, mock-up k-820-ipad.png): the stage with
   // only the chosen name (6, since r14-ph 8) stands centred for the view shown. Überholt: „in stage 6 the left edge stays when the
   // view changes (placed like the widest case)“ (A6)
   it('stage 8: the group stands centred ± 1 for every view (820 and 834 px), inside the room the widest case leaves', () => {
@@ -381,8 +380,7 @@ describe('the stages at the target widths (SPEZ §2.4, A4)', () => {
   });
 
   // Nachbesserung r14-ph (R14-PH-B2): with six views and „Fertig“ of 60 px, 1440 px keeps stage 1 in the mode again (it needs 1434
-  // without the reserve) – entering the mode moves no tab at Robin's width; the 24-px gaps stay everywhere. Überholt: „at 1440 px
-  // stage 2“ (r14-ph before the Nachbesserung, „Fertig“ with its check needed 1482)
+  // without the reserve) – entering the mode moves no tab at Robin's width; the 24-px gaps stay everywhere. Überholt (r14-ph before the Nachbesserung, „Fertig“ with its check needed 1482)
   it('R13-GK3-B2: entering the columns edit mode keeps the stage where it fits without the reserve (1920 and 1440 px) – „Fertig“ may use the reserve, never the 24-px gaps', () => {
     expect(topbarStage({ width: 1920, touch: false, done: true, prev: 1, prevWidth: 1920 })).toBe(1);
     expect(topbarStage({ width: 1440, touch: false, done: true, prev: 1, prevWidth: 1440 })).toBe(1);
@@ -513,7 +511,7 @@ describe('hysteresis (SPEZ §2.4): a better stage only 16 px above its threshold
   });
 });
 
-// r14-ru (E29; Robin N237 to VARIANTEN-2 question 1; N280 „iPad hoch ohne ↷“): at the touch below 1024 px ↷ stands only where the
+// r14-ru (E29; N237 to VARIANTEN-2 question 1; N280): at the touch below 1024 px ↷ stands only where the
 // bar keeps its stage with it, from the smallest width from which that holds up to 1023 – reckoned from the measures (touchRedoFrom)
 describe('↷ at the touch below 1024 px (r14-ru, E29)', () => {
   /** ↷ of a fresh start at the touch (no hysteresis), with the stage of a fresh start. */

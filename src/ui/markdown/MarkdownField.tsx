@@ -9,7 +9,7 @@
 // (RN-Web's onContentSizeChange reports scrollHeight, which never shrinks below the field).
 // Blur (U-E1 „Wegklicken = speichern und lesen“): the field says where the focus went – to its own toolbar ('own': writing goes on),
 // out of the window ('window': the place stays for the return) or anywhere else ('away').
-// r13-u14 (U-E16, Robin N069 „Gestaltet, Zeichen leise“): the field writes styled – on the web CodeMirror 6
+// r13-u14 (U-E16, N069): the field writes styled – on the web CodeMirror 6
 // (CodeMirrorField.web.tsx), natively the same TextInput with styled Text pieces instead of `value` (StyledMarkdownText.tsx, up to
 // NATIVE_STYLED_MAX characters, above it the plain field). The way back to the textarea on the web: styledField.web.ts.
 // r13-g10 (G10-E2): `frame="card"` – the details write in the read card's frame (the toolbar appears above it while writing).
@@ -64,7 +64,7 @@ const TOOLBAR: readonly Tool[] = [
   { key: 'heading', a11y: 'Überschrift: Zeile als H1, H2, H3 oder Text (Strg+1/2/3)', action: { edit: cycleHeading }, Icon: Heading, title: 'Überschrift (Strg+1/2/3)' },
   { key: 'list', a11y: 'Liste einfügen', action: { insert: '\n- Punkt' }, Icon: List, title: 'Liste (Tab rückt ein, Umschalt+Tab rückt aus)' },
   { key: 'task', a11y: 'Checkbox einfügen', action: { insert: '\n- [ ] Aufgabe' }, Icon: CheckSquare },
-  // r13-g16 (G16-E6; Robin N098 V420): by touch there is no Tab – the item one level deeper or up; outside a list nothing happens
+  // r13-g16 (G16-E6; N098 V420): by touch there is no Tab – the item one level deeper or up; outside a list nothing happens
   { key: 'indent', a11y: 'Einrücken', action: { edit: (s) => indentLines(s, false) ?? s }, Icon: ListIndentIncrease, touch: true, group: 'indent' },
   { key: 'outdent', a11y: 'Ausrücken', action: { edit: (s) => indentLines(s, true) ?? s }, Icon: ListIndentDecrease, touch: true, group: 'indent' },
   { key: 'table', a11y: 'Tabelle einfügen', action: { insert: '\n| A | B |\n| --- | --- |\n| 1 | 2 |\n' }, Icon: Table },

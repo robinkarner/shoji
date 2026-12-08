@@ -1,4 +1,4 @@
-// Stages of a project column (r13-u8; Robin N061 V354, V356, V357, N072 questions 13 and 14; U-E12; FT §2.3; ADR 0011).
+// Stages of a project column (r13-u8; N061 V354, V356, V357, N072 questions 13 and 14; U-E12; FT §2.3; ADR 0011).
 // WHERE a card stands stays the one derivation of slots.ts (effectiveSlotId: a done task in the last stage, else its stored stage
 // when that is not the last, else the first; an appointment never in the last). This module only says what each action writes so
 // that the derivation gives the place the user asked for – nothing here stores a place a second time:

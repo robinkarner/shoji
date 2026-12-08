@@ -1,9 +1,7 @@
 // Fläche wählen im Kalender (r14-al2; Auftrag runde14-1.0.2-teil-d Paket AL2, Abnahme (c) und (e); E51 mit E40 (1) und (4), E48;
-// Robin N283 „Immer wenn ich es ausgewählt habe, habe ich eben Aufgaben und Termin angezeigt. Und ein weiterer Klick macht dann das,
-// was es ist“, N214 „dieses Feld, das muss viel deutlicher sein“, N214-16 „Aber es ergibt keinen Sinn, die Ablage damit zu
-// verknüpfen“; SA-K4, SA-K5):
+// N283, N214, N214-16; SA-K4, SA-K5):
 // - desktop (Maus): der erste Klick auf freie Fläche legt nichts an, er setzt den Geist (Kante accent durchgezogen, accentSoft, Ort)
-//   mit „Aufgabe“, „Termin“ („Aufgabe“ immer links, R14-AL2-L1, Robin N313) und dem Spalten-Chip; der zweite Klick auf „Termin“ legt einen Termin in
+//   mit „Aufgabe“, „Termin“ („Aufgabe“ immer links, R14-AL2-L1, N313) und dem Spalten-Chip; der zweite Klick auf „Termin“ legt einen Termin in
 //   der Spalte des Chips an; der Chip öffnet die Spalten als Menü, die Wahl gilt sofort und für das nächste Anlegen; der
 //   Ablage-Filter auf eine andere Spalte ändert die Spalte nicht; Esc und ein Klick daneben verwerfen (0 Elemente); Aufziehen legt
 //   wie heute sofort an, in der zuletzt sichtbar gewählten Spalte; Knöpfe und Chip bleiben im Tag.
@@ -393,7 +391,7 @@ test.describe('Kalender Maus: der erste Klick wählt die Fläche, der zweite leg
     expect(await created(page, before)).toHaveLength(0);
   });
 
-  // R14-AL2-L1 (Robin N313, L-78): before, „Termin“ stood left in „Stunden“
+  // R14-AL2-L1 (N313, L-78): before, „Termin“ stood left in „Stunden“
   test('Stunden: der Geist nennt die Uhrzeit, „Aufgabe“ links, „Termin“ passt; Aufziehen legt wie heute sofort einen Termin in der zuletzt gewählten Spalte an', async ({ page }) => {
     await scene(page);
     await hours(page);
@@ -544,7 +542,7 @@ test.describe('Kalender Maus: der erste Klick wählt die Fläche, der zweite leg
     const block = await boxOf(page.locator(`${CUR} [data-itemid="kf-block"]`).first());
     const ring = await boxOf(geistRing(page));
     expect(ring.y + ring.height, 'der Ring reicht über den Block').toBeGreaterThan(block.y + 8);
-    // R14-AK-G1, G3 (N224 „welches Feld gerade selected ist“): the time stands in the free strip above the block, whole; the edge is
+    // R14-AK-G1, G3 (N224): the time stands in the free strip above the block, whole; the edge is
     // full in the accent only there, over the block quiet
     await expect(geistRing(page)).toContainText('10:15');
     const time = await geistRing(page).getByText('10:15').evaluate((el) => ({ cut: el.scrollWidth > el.clientWidth, bottom: el.getBoundingClientRect().bottom }));

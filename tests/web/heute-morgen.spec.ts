@@ -1,5 +1,4 @@
-// „heute“ und „morgen“ im Wochenboard (Paket r14-gf9; Auftrag runde14-1.0.1 Paket GF9; Robin N220: „in so einer Ansicht wie
-// Wochenboard will ich nicht Montag, sondern heute, wenn das heute ist“). Feste Uhren nach M7 (drei Anker): Montag 2. November 2026
+// „heute“ und „morgen“ im Wochenboard (Paket r14-gf9; Auftrag runde14-1.0.1 Paket GF9; N220). Feste Uhren nach M7 (drei Anker): Montag 2. November 2026
 // 10:00 (KW 45), Sonntag 8. November 2026 23:59:30 (die Tagesuhr dreht zur nächsten vollen Minute) und Montag 28. Dezember 2026
 // 10:00 (KW 53, über den Jahreswechsel).
 // - Board (Maus 1440): das Kasterl von heute zeigt „heute · 09:00–10:00“, das von morgen „morgen“, gestern und übermorgen ihren
@@ -337,7 +336,7 @@ const MORE_COLUMNS = [
 /**
  * Monday's scene with cards that fill their meta line: a long category, a time of tomorrow or Wednesday and a short note (its
  * sign). `more` columns after the two: at the iPad's 820 px from four columns on every column is at its least width (150 px
- * touch), the cards as narrow as on the board with many columns (Robin's „Fr 12:1…“); at 1440 from eight on.
+ * touch), the cards as narrow as on the board with many columns; at 1440 from eight on.
  */
 function fullScene(more = 0): Scene {
   const data = mondayScene();

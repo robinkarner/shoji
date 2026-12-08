@@ -1,24 +1,23 @@
-// Round checkbox on board cards, calendar blocks and tray chips (Robin N038 Punkt 1, N042; r12s/p04): where it sits, how
+// Round checkbox on board cards, calendar blocks and tray chips (N038 Punkt 1, N042; r12s/p04): where it sits, how
 // large its hit area is and how much room the title leaves for it. Pure geometry shared by the views and the board's title
 // measurement – if both did not use the same numbers, the board would wrap titles at a different width than the card renders
 // them and spring after loading (Runde 11 D9).
 //
-// Placement (r12fs/fs7, Robin N056 Punkt 1: „hackensymbol nicht vertikal in feld zentriert … eveutell auch etwas größer“; FS-E1):
+// Placement (r12fs/fs7, N056 Punkt 1; FS-E1):
 // on the board card, the phone card and the pinboard's item card in the vertical middle of the card at the right, whatever its
 // height – the views centre it by flex layout, no measurement; in the tall calendar block at the top right on the first title
 // line; in one-row forms (short block, tray chip) centred at the end of the row. Overrides the r12s/p04 placement „bottom right
-// like the original done tick“ (Robin N038 „ich fand das orginal mit den hacken perfekt“; Z14) – the circle stays at the right.
-// r14-ks (E22, Robin N236: „dieses Punkteformat … wertvolle Breite wegnimmt … überleg, ob es nicht generell weggehört“): no grip
+// like the original done tick“ (N038; Z14) – the circle stays at the right.
+// r14-ks (E22, N236): no grip
 // any more – no dots, no 44-px grip of the mobile web, none in calendar blocks and tray chips. The circle stands where it stood
 // natively and with the mouse (17 px in) in every input mode, and the title runs up to it (reserve 32, before 61 in the mobile web).
 // r13-u6 (U-E10): an appointment shows a quiet calendar sign in the same box on cards and chips (same title width), and nothing
 // in calendar blocks (the title takes the width: blockTextLayout `checkbox: false`, compactTextWidth `checkbox: false`).
-// r14-gp (E35, Robin N265: „diese 2 Reihen vertikalen Punkte, ganz oben dezent im Eck, ganz klein … kaum Breite nehmend … für alle
-// größeren Devices“): the corner dots come back from 768 px on, in the form before r14-ks (2 × 2 dots of 2 px, 2 px apart) but
+// r14-gp (E35, N265): the corner dots come back from 768 px on, in the form before r14-ks (2 × 2 dots of 2 px, 2 px apart) but
 // without any grip: they lie in the element's padding and take no width – title, checkbox and line breaks stay exactly as after
 // r14-ks (gripDotsPlace and the forms below; their visibility gripDotsOpacity). Where the corner keeps no 2 px of air to text and
 // checkbox, there are none.
-// r14-gk (E41, Robin N293: „Kalender würde ich sie eher ganz weglassen … Das sind halt einfach Einträge“): the calendar carries no
+// r14-gk (E41, N293): the calendar carries no
 // dots any more (blocks, all-day items, sections, tray chips, its drag ghost) – its forms are gone (blockGripDots, blockSignRows,
 // chipGripDots, GRIP_DOTS_INSET_CALENDAR); the board's cards keep theirs (cardGripDots, outer 7–13 px from the right).
 // Offsets are measured from the host's outer edges (border included), the way an absolutely positioned sibling sees them.
@@ -250,7 +249,7 @@ export function chipTextReserve(): number {
 
 // ---------------------------------------------------------------------------------------------- corner dots (r14-gp, E35)
 
-/** The dots (GripDots): 2 × 2 dots of 2 px with 2 px between – a 6 × 6-px box (the form before r14-ks, Robin V040). */
+/** The dots (GripDots): 2 × 2 dots of 2 px with 2 px between – a 6 × 6-px box (the form before r14-ks, V040). */
 export const GRIP_DOTS_SIZE = 6;
 /**
  * Their place in a corner: 6 px inside the border, so outer 7–13 px from the top (or the bottom) in every form, and from the right on

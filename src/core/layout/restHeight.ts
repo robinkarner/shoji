@@ -1,9 +1,8 @@
-// The rest height of a board card (r13-kh1, KH1-E2 to KH1-E4; Robin N162 V528: „wenn ich einen großen Bildschirm habe, wäre es
-// vielleicht zu überlegen, … an eine gewisse Höhe Standardhöhe festzulegen, weil es ja dann schon sehr flach aussieht“). In a large
+// The rest height of a board card (r13-kh1, KH1-E2 to KH1-E4; N162 V528). In a large
 // layout – the density „kompakt“ with a fine pointer in a window of at least 1024 px – every card of a cell without compartment
 // frames is at least as tall as a card with one title line and its meta line (R1 = cardHeight(1, true, 'compact'), 48 px), so the
 // cards of a week stand in few, calm heights. Small layouts (touch – also with the density „kompakt“ chosen in the settings – and
-// windows below 1024 px: Robin's „sehr kompakte Layouts“) and every cell with frames (a compartment's with its „Allgemein“, a
+// windows below 1024 px) and every cell with frames (a compartment's with its „Allgemein“, a
 // project's stages, „Heute“ in today's week: „in ein Fach lege … kann es wieder angebracht sein“) keep the heights of before.
 // One rule, in the cell layout (core/layout/cellColumns layoutCell, a worklet): the layout raises each place of a plain cell to
 // the rest height, so the rest layout, the drag's gap and landing place, the holds and the keyboard lift follow it without a second

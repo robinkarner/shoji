@@ -1,5 +1,4 @@
-// Where the calendar's detail card stands (r13-u2, Auftrag runde13-oberflaeche U-E7; Robin N069 question 1: „eigenes detailmenü
-// vl nach unten aufklappend (nicht seitlich rechts, wenn unmöglich dann einfach wie google) wo dann alles vollständig ist“):
+// Where the calendar's detail card stands (r13-u2, Auftrag runde13-oberflaeche U-E7; N069 question 1):
 // below the event, flush with its left edge (pushed into the area where the event stands near its right end); where the room below
 // does not suffice it floats beside the event like Google Calendar's card – right, else left – moved vertically into the area;
 // where that does not fit either, in the middle of the area. Width min(360, area − 2 × margin), height at most area − 2 × margin
@@ -40,7 +39,7 @@ export interface CardPlacementInput {
    */
   keep?: CardSide;
   /**
-   * R14-GF6-B3 (N214-7 „wieso man … überhaupt scrollen muss“): the side is kept only where the whole content fits there – else the
+   * R14-GF6-B3 (N214-7): the side is kept only where the whole content fits there – else the
    * card chooses anew (below, right, left, middle) instead of shrinking into a scrolling card (natively: the keyboard came).
    */
   keepWhole?: boolean;
@@ -92,7 +91,7 @@ export function areaAboveKeyboard(area: CardRect, windowHeight: number, keyboard
 }
 
 /**
- * r14-gf6 (N214-7 „wieso man in so einer nicht befüllten Kalendereintrag überhaupt scrollen muss“, Robin's picture 6): the card's
+ * r14-gf6 (N214-7, Robin's picture 6): the card's
  * content height natively – its head's frame and its body's content (the scroll view's content size) with the border; never the
  * card's own frame, which the last max height clamps (it could only shrink: a new item's card measured while its sheet hid the
  * title row, then had to scroll with room below).
@@ -171,7 +170,7 @@ export interface SheetInDay extends SheetSpread {
 }
 
 /**
- * r14-gf6 (Robin N214-5 „die neue Aufgabe ist komplett verpackt irgendwie im Vortag“, his pictures 1 and 7: on his iPad across the
+ * r14-gf6 (N214-5, his pictures 1 and 7: on his iPad across the
  * sheet of a new item reached 33 pt into the day before, though the day held 131 pt for its title): the sheet of the open title
  * stays in the block's OWN day. It takes the free room of the day beside the block (the hour grid's lanes; right first, what the
  * right cannot hold the left gives) until the title has `minText`; where that is not enough, the checkbox leaves the sheet while the
@@ -204,8 +203,7 @@ export interface TitleWritePlaceInput {
 }
 
 /**
- * R14-GF6-G1, G2, B1 (Robin N214-5 „die neue Aufgabe ist komplett verpackt irgendwie im Vortag“, N218 „Bitte da von Haus aus robust
- * arbeiten“): where the title of an item opened at the touch is written. In its block, where its own day gives the field the
+ * R14-GF6-G1, G2, B1 (N214-5, N218): where the title of an item opened at the touch is written. In its block, where its own day gives the field the
  * readability floor (`inDay.fits`, 120 px: GEMEINSAM „Lesbarkeit und Touch“) and every word of the title a line of its own – never
  * over the day before, never a word broken without a hyphen (a text field draws no syllable breaks). Else in the card's head, which
  * stands right below it (as Apple's calendar on the iPad), or in the details' title – the open panel, below 768 px the details page

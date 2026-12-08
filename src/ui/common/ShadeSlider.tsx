@@ -1,6 +1,4 @@
-// The shade slider of a category (r13-g20, Auftrag runde13-los-m Paket G20 requirement 1, G20-E2; Robin N096 V413 „Regler Stufe
-// 1–10 (Empfehlung)“, N091 V399 „vorsicht was hier für farbtöne zugelassen werden, alle sollten noch zum gesamtdesign fürs
-// wochenboard passen, gleichzeitg aber dem nutzer flexiblität gewähren“): ten fields in the real tones of the shades 1–10 of the
+// The shade slider of a category (r13-g20, Auftrag runde13-los-m Paket G20 requirement 1, G20-E2; N096 V413, N091 V399): ten fields in the real tones of the shades 1–10 of the
 // column's colour (theme.catShade, G19's ladder – nothing else can be chosen), the chosen one with a ring in `accent`, a dot under
 // each field where another category of the column stands, and at the left a narrow field „ohne“ in the tone without a category that
 // cannot be chosen. The whole band (28 px with the mouse, 44 at the touch) is the target (core/layout/shadeSlider.ts).

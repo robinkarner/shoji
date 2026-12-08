@@ -1,4 +1,4 @@
-// The date bar's head and today's mark (r13-kk2, Robin N098 V419 and N110, KK2-E1): today in the calendar as the current week in
+// The date bar's head and today's mark (r13-kk2, N098 V419 and N110, KK2-E1): today in the calendar as the current week in
 // the board (r13-g4). The head (Google pattern, Plan §6.4: weekday as an eyebrow, the number in a 28-px circle) marks today with the
 // weekday and the number in ink, the number on a quiet disc of the band's table tone and the 6-px today dot in the accent beside the
 // weekday (as beside „KW 41“) – no filled accent circle. Today's column carries the band's lane in its head and all-day cell
@@ -117,7 +117,7 @@ export interface DayHeaderProps {
   inline?: boolean;
   /** The head stands on the shown page (default). */
   current?: boolean;
-  /** „3 Tage“ and „Woche“: a tap or click opens this day (E59; Robin N310). Absent in „Tag“ – the head has no action there. */
+  /** „3 Tage“ and „Woche“: a tap or click opens this day (E59; N310). Absent in „Tag“ – the head has no action there. */
   onOpen?: OpenDayPress;
   /** The click the browser still sends after a drag with the mouse (useCalendarDrag consumeCreateClick). */
   consume?: () => boolean;

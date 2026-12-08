@@ -1,4 +1,4 @@
-// r14-na (Auftrag runde14-1.0.2-teil-a, Paket NA Anf. 1 and 4 (a); R14-L1; Robin N222 „Schlitzer“): the width the board hyphenates
+// r14-na (Auftrag runde14-1.0.2-teil-a, Paket NA Anf. 1 and 4 (a); R14-L1; N222): the width the board hyphenates
 // and counts a card's title with equals the width the card draws it in, for every kind of section – a compartment's frame, a
 // project's stage, „Allgemein“ below the frames, a cell without compartments (one and two sub-columns), a routine's week item –,
 // from one function (boardTitleWidth: sectionSlotWidth, the layout's own, and the card's insets). The board's layout lays the card

@@ -1,4 +1,4 @@
-// What the calendar tells its topbar (r13-gk3; Robin N187; docs/runde13/n187/SPEZ.md §3): the opener of its menu „Ansicht“
+// What the calendar tells its topbar (r13-gk3; N187; docs/runde13/n187/SPEZ.md §3): the opener of its menu „Ansicht“
 // (ViewMenu: done items, the side of the details, the columns and – in the mode Zeitbereiche – „Zeitbereiche bearbeiten …“) with
 // the dot while done items or columns are hidden. Renders nothing.
 // r13-gk2: the choice Zeitbereiche | Stunden stands in the calendar's head. Überholt durch N187 (r13-gk3): „Ansicht ▾“ als Chip im

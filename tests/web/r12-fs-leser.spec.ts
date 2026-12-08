@@ -1,5 +1,4 @@
-// r12fs/fs9 (Auftrag runde12-feinschliff, Paket fs9; Robin N056 point 10, V292: „bei dokument in seitenansicht komischer abstand
-// oberhalb der ersten textzeile bei lesemodus.“; FS-E14, G2 „Lesekarte 12/12“): the read card in the real browser.
+// r12fs/fs9 (Auftrag runde12-feinschliff, Paket fs9; N056 point 10, V292; FS-E14, G2): the read card in the real browser.
 // - V292a: frame → first text line and last text line → frame are equal within ±4 px – with a heading in front („Jahresziele“
 //   begins with „# Jahresziele“) and with a paragraph in front („Gedanken zur Wochenplanung“): „Editor & Dateien“ at 1440 and
 //   1024, the details at 1440 (in flow) and 820 (overlay, touch), the document route at 390.

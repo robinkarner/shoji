@@ -1,5 +1,4 @@
-// The sheet „Verschieben nach“ (r14-mw, Auftrag runde14-1.0.2-teil-c Paket MW, Abnahme 7 (a) to (d), (h); E23 to E25; Robin N222
-// „So kleine Menüs dann verschachtelt“, N237 Wahl Menüs A; R14-GF17-G2, -G5).
+// The sheet „Verschieben nach“ (r14-mw, Auftrag runde14-1.0.2-teil-c Paket MW, Abnahme 7 (a) to (d), (h); E23 to E25; N222, N237 Wahl Menüs A; R14-GF17-G2, -G5).
 // - (a) desktop: in board, calendar, tray and pinboard „Verschieben nach …“ opens the sheet (no submenu); KW + 1 moves the element
 //   and the sheet stays open showing it, Strg+Z takes back exactly that pick; so day, time range, clock time and column; Esc closes,
 //   the focus goes back to the element; clicks up to „KW + 1“: board 3, pinboard 3 (from the chosen card's „⋯“). Keys: Tab from
@@ -357,8 +356,7 @@ async function partMeasures(scope: Locator): Promise<Record<string, number | str
     const rangeFace = range?.firstElementChild ?? null;
     const rangeText = range?.querySelector('div[dir="auto"], span');
     return {
-      // the sections: the Section around each part (head, part, what follows). r14-dz (E45, Robin N283; L-78, überholt: the section
-      // „Zeit“ as high as the sheet's): the details' „Zeit“ is a form with a name column and no heading, the sheet keeps its section
+      // the sections: the Section around each part (head, part, what follows). r14-dz (E45, N283; L-78, überholt: the section as high as the sheet's): the details' „Zeit“ is a form with a name column and no heading, the sheet keeps its section
       // (Was gleich bleibt 3) – their switch, range chips, fonts and radii stay alike below
       tagSection: day?.parentElement?.getBoundingClientRect().height ?? -1,
       dayTrackHeight: track?.getBoundingClientRect().height ?? -1,

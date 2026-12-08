@@ -1,4 +1,4 @@
-// r14-ak (Auftrag runde14-1.0.2-teil-d Paket AK, E62, Abnahme (a); Robin N283, N214; R14-AL2-B1, -G1, -B6, -B7, -B8): the one form of
+// r14-ak (Auftrag runde14-1.0.2-teil-d Paket AK, E62, Abnahme (a); N283, N214; R14-AL2-B1, -G1, -B6, -B7, -B8): the one form of
 // the chosen place in the calendar – the ring (its free stretch, what it fills, whether its place stands in it), the bar's one size
 // (156 to 240 px, two rows, the column's name whole) and its side (the first that covers no element). The scenes: every ring width
 // the calendar has, each with a free area, a range with a block, „Ganztägig“ empty and full, „Stunden“ 15 min before a block, the

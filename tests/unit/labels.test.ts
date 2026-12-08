@@ -306,7 +306,7 @@ describe('labelPlacesKey: what the board layout reads of the labels (r13-g20)', 
   });
 });
 
-// r13-fk1 (FK1-E3, FK1-E4; Robin N159 V520 „als automatisierte kategorie vorschlag, prioritäten standardmäßig 3 level.“): the
+// r13-fk1 (FK1-E3, FK1-E4; N159 V520): the
 // suggestion „Prioritäten“ – names, symbol and shades per number of levels, when it shows, when „Übernehmen“ is shut, and the
 // labels it makes (one action: newLabels).
 describe('the suggestion „Prioritäten“ (r13-fk1)', () => {

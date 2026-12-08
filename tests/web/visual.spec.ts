@@ -36,7 +36,7 @@ for (const scheme of ['light', 'dark'] as const) {
       await expect(page).toHaveScreenshot(`calendar-${scheme}.png`, SHOT);
     });
 
-    // r13-gk3 (Robin N187 „wie das dann vielleicht aussieht, wenn ich eine Seitenleiste im Wochenboard offen habe“; Auftrag GK3
+    // r13-gk3 (N187; Auftrag GK3
     // Anf. 8): the bar with an open side panel – the board's details on the left, the calendar's on the right – and at the iPad across
     test(`Board mit Details links ${scheme} @visual`, { tag: '@desktop' }, async ({ page }) => {
       await gotoReady(page, `/?item=${SEED_ITEM}`);
@@ -86,7 +86,7 @@ for (const scheme of ['light', 'dark'] as const) {
   });
 }
 
-// r13-u14 (U-E16, Robin N069 „Gestaltet, Zeichen leise“): the same document written – the styled field (CodeMirror 6) with its
+// r13-u14 (U-E16, N069): the same document written – the styled field (CodeMirror 6) with its
 // headings, bold, lists, tasks, quote, code and table; the marks quiet (the screenshot hides the caret)
 for (const scheme of ['light', 'dark'] as const) {
   test(`Editor schreiben ${scheme} @visual`, { tag: ['@desktop', '@dokument'] }, async ({ page }) => {
@@ -200,7 +200,7 @@ for (const scheme of ['light', 'dark'] as const) {
   });
 }
 
-// r13-u11 (U11 requirement 3, Robin N072 question 12 „Zeichen und Name“): labels on the board – symbol (ink2) and name first in the
+// r13-u11 (U11 requirement 3, N072 question 12): labels on the board – symbol (ink2) and name first in the
 // meta line, before the date of a task with a day, alone in its own meta line on a task without one (the board counts that line into
 // the card's height); the stripe and the card's style unchanged. Two labels of the first column written to the database, given to
 // two open tasks of KW 41 before the board loads.
@@ -279,7 +279,7 @@ for (const scheme of ['light', 'dark'] as const) {
 // panel stands on the right since r13-g7). r13-gk4 (N187, SPEZ §6.3; überholt: the grip pills on the ring): the ring 3 px out,
 // ONE corner grip, no points. The mouse rests outside the card. Sammelrunde r13-rb4 (R13-GK4-B2, Leitung 2026-11-15; überholt:
 // „⋯“ inside the corner): „⋯“ above the top-right corner, flush with the right edge, 4 px above the ring – the text whole, as at
-// rest (the clip keeps 40 px above the card for it). r14-pw (E27, Robin N214; überholt: ONE corner grip): the two pills on the ring
+// rest (the clip keeps 40 px above the card for it). r14-pw (E27, N214; überholt: ONE corner grip): the two pills on the ring
 // again, right and bottom in the middle of the edges (note 5 has no connection) – references taken anew.
 for (const scheme of ['light', 'dark'] as const) {
   test(`Pinnwand Auswahl ${scheme} @visual`, { tag: ['@desktop', '@pinnwand'] }, async ({ page }) => {
@@ -299,7 +299,7 @@ for (const scheme of ['light', 'dark'] as const) {
   });
 }
 
-// r13-gk4 (Robin N187, SPEZ §6.4): the tool „Pfeil“ – the toolbar with „Pfeil P“ chosen, the hint above it, the card under the
+// r13-gk4 (N187, SPEZ §6.4): the tool „Pfeil“ – the toolbar with „Pfeil P“ chosen, the hint above it, the card under the
 // mouse with its ring in accentLine and its four points (no other card has any); dark at 1440.
 test('Pinnwand Werkzeug Pfeil dark @visual', { tag: ['@desktop', '@pinnwand'] }, async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });

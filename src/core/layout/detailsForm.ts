@@ -1,5 +1,4 @@
-// The details' form from „Zeit“ on (r14-dz, Auftrag runde14-1.0.2-teil-d Paket DZ, E45; Robin N268 „als hätte man einfach die
-// Buttons da reingeworfen“, N283 „C, aber etwas noch krasser verbessert“): one row per thing – „Zeitangabe“, „Bereich“ or
+// The details' form from „Zeit“ on (r14-dz, Auftrag runde14-1.0.2-teil-d Paket DZ, E45; N268, N283): one row per thing – „Zeitangabe“, „Bereich“ or
 // „Uhrzeit“, „Dauer“, „Wiederholen“ – with the name in a column of its own left of the control. The column is as wide as the
 // longest name (never a fixed 100 px); where the time switch „Nur Tag · Zeitbereich · Uhrzeit“ would have to cut a label beside it
 // (the phone at 360, a column of the two-column panel, a narrow touch panel), every name of the block stands above its control

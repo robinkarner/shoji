@@ -1,4 +1,4 @@
-// The month to jump from the calendar's head (r13-kk1, Robin N113 „Ja, mit dem neuen Wähler“, KD-E14 A, V466; ADR 0020): a press
+// The month to jump from the calendar's head (r13-kk1, N113, KD-E14 A, V466; ADR 0020): a press
 // on the title „KW 45 · November 2026“ opens the date picker in „week or day“; what it shows and where a pick leads is decided
 // here (KK1-E1). Pure TypeScript, deterministic.
 

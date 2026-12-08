@@ -1,7 +1,4 @@
-// Pinnwand: Pfeil-Punkte nur an der gewählten Karte, aufgezogenes Feld wird Notiz (Paket r13-pw1; Robin N148 V497 „das pfeile
-// framwork bitte in pinnwand mehr verstecken. nicht direkt konstanz bei jeder notiz die vier punkte anzeigen.“, V498 „feld
-// aufziehen (ohne eine notiz zu erwischen, da select beibehalten) wird zu neuem feld mit genau dieser größe dieses aufgezogenen
-// felds.“). Checked in the browser on the default pinboard's row of notes:
+// Pinnwand: Pfeil-Punkte nur an der gewählten Karte, aufgezogenes Feld wird Notiz (Paket r13-pw1; N148 V497, V498). Checked in the browser on the default pinboard's row of notes:
 // PW1-E1 – the four connection points show only at the ONE chosen card: with the mouse while the pointer stands in its zone (on
 //   the way from the card's middle to a point in every step), at touch while it is chosen; never on a hovered card that is not
 //   chosen, with two or more chosen, or while a note is written; a pull from a point still connects (r13-z0 Anf. 4).

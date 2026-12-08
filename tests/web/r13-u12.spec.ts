@@ -1,4 +1,4 @@
-// Paket r13-u12 – Mehrfachauswahl (Robin N061 V332, N073 Frage 17; U-E14; Auftrag runde13-oberflaeche, Paket U12, Anforderung 8).
+// Paket r13-u12 – Mehrfachauswahl (N061 V332, N073 Frage 17; U-E14; Auftrag runde13-oberflaeche, Paket U12, Anforderung 8).
 // desktop (Maus 1440): Strg- und Umschalt-Klick nehmen Kasterl auf und heraus, die Details schließen bei mehreren, ein einfacher
 // Klick wählt wieder eines; die Leiste ab zwei („2 ausgewählt · Erledigt · Verschieben … · Löschen · Fertig“) – Erledigt, Verschieben
 // nach Woche und Löschen mit einer Rückfrage, je ein Rückgängig für alle; Entf fragt für alle, Esc hebt die Auswahl auf, ein Zug zieht

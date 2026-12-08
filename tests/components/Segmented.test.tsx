@@ -76,10 +76,9 @@ describe('Segmented', () => {
     expect(faceOf(inactive).boxShadow).toBeUndefined();
   });
 
-  // r13-gk2 (Robin N187 „vom Design abweichen“; SPEZ §4.1, Q1): ONE recipe – quiet raises its chosen face like primary (navActive
-  // with shadow1 on the track navTrack), in the dark lighter than the track, never pressed in; no accent. r13-gk5 (Robin N195
-  // „genauso hässlich“, R7-E2 fashion b): the track carries a 1-px frame in controlBorder inside its edge – 1 frame + 0 padding +
-  // the cell's 1 keep the face 2 px from the edge. Überholt durch N195: „quiet ohne Rahmen“ (the track's frame; the face still has none)
+  // r13-gk2 (N187; SPEZ §4.1, Q1): ONE recipe – quiet raises its chosen face like primary (navActive
+  // with shadow1 on the track navTrack), in the dark lighter than the track, never pressed in; no accent. r13-gk5 (N195, R7-E2 fashion b): the track carries a 1-px frame in controlBorder inside its edge – 1 frame + 0 padding +
+  // the cell's 1 keep the face 2 px from the edge. Überholt durch N195 (the track's frame; the face still has none)
   // r14-fm2 (L-78 with N309, ME12): the track a control (4), the chosen face a part (2) – überholt: 8 and 6
   it.each(['lite', 'deep'] as const)('%s: Lautstärken – primary und quiet heben die Wahl (navActive + Schatten auf der Spur navTrack), die Spur mit 1-px-Rahmen controlBorder', async (name) => {
     const t = makeTheme(name);
@@ -152,7 +151,7 @@ describe('Segmented', () => {
     expect(onChange).toHaveBeenCalledWith('2026-11-01');
   });
 
-  // r14-gf8 (Robin N218-1, Bild 9 from the iPad app: „Sa 21“ and „So 22“ over the heading „ZEIT“): natively the day row stands in
+  // r14-gf8 (N218-1, Bild 9 from the iPad app and over the heading): natively the day row stands in
   // rows of their own from the first frame (`widthHint`, before onLayout) – never flex wrapping with percentage bases, which Yoga
   // resolved only in its second pass (six cells in the first line, two outside the track). onLayout lays it out again
   it('r14-gf8 nativ: Tag-Wahl in eigenen Zeilen – 4 + 4 bei 288 px ab dem ersten Bild, eine Zeile ab 352 px; kein Umbruch, keine Prozent-Basis', async () => {

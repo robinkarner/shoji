@@ -82,7 +82,7 @@ test.describe('Ansichten als Reiter (D2)', { tag: ['@desktop', '@navigation', '@
     await expectAddress(page, '/calendar');
   });
 
-  // r12fs/fs5 (Robin N056 point 2, V284): new Soll – each view keeps its own selection over back/forward (before: it dropped
+  // r12fs/fs5 (N056 point 2, V284): new Soll – each view keeps its own selection over back/forward (before: it dropped
   // „wie beim Reiterwechsel“); the frame-by-frame check is in r12-fs-zustand.spec.ts
   test('Browser-Zurück/Vor zwischen Ansichten mit Auswahl: bleibt in der App, jede Ansicht behält ihre eigene Auswahl', async ({ page }) => {
     await gotoReady(page, '/');
@@ -111,7 +111,7 @@ test.describe('Ansichten als Reiter (D2)', { tag: ['@desktop', '@navigation', '@
     await expect(page.locator(`[data-tabscene="active"] [data-panel="details"][data-detailsitem="${id}"]`), 'nie die Details des Boards (V061)').toHaveCount(0);
   });
 
-  // r14-wo (Robin N224 zu Frage 10 „Ich würde es synken“, E5): seither nimmt der Kalender die Woche des Boards mit – vorher blätterte
+  // r14-wo (N224 zu Frage 10, E5): seither nimmt der Kalender die Woche des Boards mit – vorher blätterte
   // dieser Fall den Kalender eine Woche vor und erwartete das Board unverändert. Hier bleibt es beim Kern (montiert, bei gleicher
   // Woche unverändert); das Mitnehmen einer anderen Woche prüft woche-im-blick.spec.ts.
   test('die Ansichten bleiben montiert: Board-Scroll und Kalender-Woche überstehen einen Wechsel, nichts baut sich neu auf', async ({ page }) => {
@@ -298,7 +298,7 @@ test.describe('Tastatur: Esc-Ebenen, Menüs, Wiederholen (D18)', { tag: ['@deskt
 // ── Kopfzeile: D16, D3 ──
 
 test.describe('Kopfzeile: Spalte anlegen und Hell/Dunkel', { tag: ['@desktop', '@kopfzeile', '@spalten'] }, () => {
-  // r12s/p06 (Robin N038 Punkt 4: „+ spalte weg alles in bearbeiten“): kein „+ Spalte“ mehr; die Grenze von acht (D16) meldet der
+  // r12s/p06 (N038 Punkt 4): kein „+ Spalte“ mehr; die Grenze von acht (D16) meldet der
   // Bearbeitungsmodus erst beim Versuch (tests/web/round11-board.spec.ts), hier der Weg über das Spalten-Menü
   test('kein „+ Spalte“ in der Kopfzeile; das Spalten-Menü legt nichts an, sondern führt in „Bearbeiten“', async ({ page }) => {
     await gotoReady(page, '/');
@@ -526,7 +526,7 @@ test.describe('iPad quer: Tipp öffnet die Details und sie bleiben offen', { tag
   });
   test.use({ viewport: { width: 1180, height: 820 }, hasTouch: true, isMobile: true });
 
-  // R13-G5-B7 (r13-g6, Anf. 4; Robin N083/V408): the overlay stands on the right since r13-g5 – the cards beside it are the ones
+  // R13-G5-B7 (r13-g6, Anf. 4; N083/V408): the overlay stands on the right since r13-g5 – the cards beside it are the ones
   // left of its 320 px (before: right of it, „Spalte 2–4“ beside the overlay on the left); a covered card would be edited in the
   // details' title (G5-E4), which is not this case
   test('Kasterl neben dem Overlay (links davon): der Geisterklick schließt das eben geöffnete Overlay nicht', async ({ page }) => {
@@ -553,7 +553,7 @@ test.describe('iPad quer: Tipp öffnet die Details und sie bleiben offen', { tag
       await page.waitForTimeout(900);
       await expect(page.getByRole('button', { name: 'Schließen', exact: true }), `Details offen nach Tipp auf ${id}`).toBeVisible();
       await expectAddress(page, `/?item=${id}`);
-      // r12s/p10 (Robin N024): the tap also opened the title in the card – the first Esc ends that edit, the second closes
+      // r12s/p10 (N024): the tap also opened the title in the card – the first Esc ends that edit, the second closes
       await page.keyboard.press('Escape');
       await page.keyboard.press('Escape');
       await expect(page.getByRole('button', { name: 'Schließen', exact: true })).toHaveCount(0);

@@ -1,10 +1,8 @@
-// Paket r14-gf7 – das Wochenboard vor dem Kalender, das „+“ in der Ecke (Robin N214-9 „Wochenboard und Kalender tauschen bitte im
-// Menü oben“; N215-6 „es ist, glaube ich, eher das größte Problem, dass es nicht ganz unten in der Ecke ist“ – wie bei Google, in
+// Paket r14-gf7 – das Wochenboard vor dem Kalender, das „+“ in der Ecke (N214-9; N215-6 – wie bei Google, in
 // jedem Format; Auftrag runde14-1.0.1 Paket GF7, E5; Systemanalyse F-6). Geprüft im Browser:
 // - die Reihenfolge der Ansichten wörtlich (nicht aus VIEW_KEYS abgeleitet): die Reiter bei 1440 (Stufe 1) und 1024 (seit r14-ze
 //   Stufe 4) mit der Maus, am iPad hoch (Stufe 6) und quer (seit r14-ze Stufe 1), im Umschalter des Handys – seit r14-ro Kalender ·
-//   Wochenboard · Tagesplan · Pinnwand · Markdown (Robin N262 „Tagesplan und Kalender tauschen, das ist logischer … Kalender will
-//   man dennoch eher links haben“; überholt: N214-9's Tagesplan · Wochenboard · Kalender; der Name seit r14-ze, N315). Nacharbeit
+//   Wochenboard · Tagesplan · Pinnwand · Markdown (N262; überholt: N214-9's Tagesplan · Wochenboard · Kalender; der Name seit r14-ze, N315). Nacharbeit
 //   Los 1.1-M (L-78 with r14-ph, ME20, ADR 0025): „Fotos“ the sixth view at the end; the stages since r14-ph: 1440 stage 1,
 //   1024 stage 7, the iPad upright stage 8 (only the chosen name), across stage 3;
 // - das schwebende Paar in der Ecke: das „+“ 16 px vom rechten und vom unteren Rand (Materials Abstand; Chrome hat keine sichere
@@ -27,7 +25,7 @@ import { boxOf, expect, gotoReady, test } from './fixtures';
 import { expectLesbar, expectTouchZiel } from './lesbarkeit';
 
 const SCENE = '[data-tabscene="active"]';
-/** Robin N262 (überholt N214-9): the order of the views, word for word; r14-ph (Robin N314): „Fotos“ at the end. */
+/** N262 (überholt N214-9): the order of the views, word for word; r14-ph (N314): „Fotos“ at the end. */
 const ORDER = ['Kalender', 'Wochenboard', 'Tagesplan', 'Pinnwand', 'Markdown', 'Fotos'];
 /** Material's margin of the floating button (core/layout/fabCorner FAB_MARGIN). */
 const MARGIN = 16;

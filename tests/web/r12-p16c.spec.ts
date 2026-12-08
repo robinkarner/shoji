@@ -1,5 +1,4 @@
-// r12c/p16c (Auftrag runde12-los-c, Paket 16c; Robin N001 „markdown viewer … markdown schreiben/einfügen“, Konzept §17 „Nie hinter Pro:
-// Datenexport“): Markdown files in and out of „Editor & Dateien“.
+// r12c/p16c (Auftrag runde12-los-c, Paket 16c; N001, Konzept §17): Markdown files in and out of „Editor & Dateien“.
 // - Import: the topbar button „Importieren“ opens the file dialog (several files; .md, .markdown, .txt); two files → two documents in
 //   ONE undo step with the toast „2 Dokumente importiert“, the title from the first level-1 heading or else the file name, the text
 //   without BOM and with \n; the first file lies on top and opens beside the editor; undo takes both, redo (Strg+Y) brings both back.

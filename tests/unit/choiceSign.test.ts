@@ -1,4 +1,4 @@
-// r14-ma1 (E52; Robin N283): the geometry of a chosen element's signs (core/layout/choiceSign.ts). The edge's contrast against every
+// r14-ma1 (E52; N283): the geometry of a chosen element's signs (core/layout/choiceSign.ts). The edge's contrast against every
 // tone: tests/unit/contrast.test.ts „Rand der Mehrfachauswahl“.
 
 import { describe, expect, it } from 'vitest';

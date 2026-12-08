@@ -1,6 +1,5 @@
 // Letting go of a lifted element at its own place (Paket r14-gf3, Auftrag runde14-1.0.1 Paket GF3 requirement 1, decision E1;
-// Robin N215-3 „wenn man dann das wieder loslässt … dann ist er automatisch in der Detail-View der Aufgabe. Das ist auch komplett
-// unerwünscht“): with the mouse a click, at the touch a cancel. The controllers that use the rule: the board, the phone and the
+// N215-3): with the mouse a click, at the touch a cancel. The controllers that use the rule: the board, the phone and the
 // calendar (their native order in tests/components/liftReleaseWeekEdge.test.tsx and holdGestureSites.test.tsx).
 // Sammelrunde Los 1.0.2-A (R14-NA-B2): the travel is the farthest way from the press point over the gesture (farthestTravel).
 

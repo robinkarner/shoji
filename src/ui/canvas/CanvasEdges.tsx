@@ -1,4 +1,4 @@
-// The connections between pinboard cards (r13-z0 requirements 2 and 3; Auftrag runde13-zeichnen Z-E2, Z-E6; Robin N069 „Pfeile“):
+// The connections between pinboard cards (r13-z0 requirements 2 and 3; Auftrag runde13-zeichnen Z-E2, Z-E6; N069):
 // two layers in the surface's world view, below the card shapes and every card (Z-E2 „Verbindungen liegen unter allen Karten“).
 //
 // Resting layer (CanvasEdgeLayer): every connection whose two cards rest, drawn in ONE drawing in world units – a straight line

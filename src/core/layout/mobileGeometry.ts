@@ -47,8 +47,7 @@ interface PageMetrics {
 export const MOBILE_PAGE: Readonly<PageMetrics> = { padTop: 8, sectionGap: 12, headerH: 44, cardGap: 8, emptyListH: 48 };
 
 /**
- * r14-hw (Auftrag runde14-1.0.2-teil-d Paket HW, E38; Robin N215-7 „… nimmt auch was von der wertvollen Breite oft vielleicht
- * weg“, N273 „diese hässliche vertikale Linie“): the strips of the neighbour weeks stand only while an element is dragged. `shown`
+ * r14-hw (Auftrag runde14-1.0.2-teil-d Paket HW, E38; N215-7, N273): the strips of the neighbour weeks stand only while an element is dragged. `shown`
  * (0 at rest … 1 slid in) gives where the strip of `side` (-1 left, 1 right; `width` px wide) stands – `shift`, its translateX
  * from its place at the page's edge: at rest wholly beyond that edge – and how much of the page it lies over (`cover`): at rest
  * nothing, the page's whole width belongs to the elements; slid in it lies over the edge, never beside the elements, so nothing

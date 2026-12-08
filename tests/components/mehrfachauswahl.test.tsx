@@ -1,5 +1,4 @@
-// The multiple choice as the iPad app shows it (Paket r14-ma1, Auftrag runde14-1.0.2-teil-d Paket MA1, E52, E53; Robin N283 „auf der
-// linken Seite von einem Element bisschen was, dass es ausgewählt ist. So ein bisschen ein dickerer Rahmen“, N217-1). jest-expo
+// The multiple choice as the iPad app shows it (Paket r14-ma1, Auftrag runde14-1.0.2-teil-d Paket MA1, E52, E53; N283, N217-1). jest-expo
 // renders as iOS; the real board with the item menu's host. A card held and let go opens its menu; „Auswählen“ there starts the mode
 // with this element alone; every element chosen together with others carries the strong left edge (4 px in the accent, over the
 // stripe), one chosen alone only the ring; the ghost and the landing place carry no edge. The iPhone app: the same row, the same edge.

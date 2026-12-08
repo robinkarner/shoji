@@ -1,5 +1,4 @@
-// The sheet „Verschieben nach“ (r14-mw, Auftrag runde14-1.0.2-teil-c Paket MW, E23 to E25; Robin N222 „So kleine Menüs dann
-// verschachtelt“, N237 Wahl Menüs A; R14-GF17-G2, -G5): a press on „Verschieben nach …“ of the item menu or of a pinboard card's menu
+// The sheet „Verschieben nach“ (r14-mw, Auftrag runde14-1.0.2-teil-c Paket MW, E23 to E25; N222, N237 Wahl Menüs A; R14-GF17-G2, -G5): a press on „Verschieben nach …“ of the item menu or of a pinboard card's menu
 // replaces the menu by this sheet with every target at once – Woche, Tag, Zeit, Spalte – in the parts of the details (PlaceParts:
 // day choice, time switch with range chips or clock fields and the durations, column chips); new is only the week bar (five weeks
 // in the build of the day choice, ‹ › page by five, „Andere …“ the week dialog). Each pick is one store action with one undo entry

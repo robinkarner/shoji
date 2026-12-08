@@ -18,9 +18,9 @@ test.describe('Routen am Desktop', { tag: ['@desktop', '@navigation'] }, () => {
     await expectAddress(page, '/');
   });
 
-  // r12fs/fs5 (Robin N056 point 2): new Soll – the calendar still shows no details of the board (V061, owner 2026-10-10), and back
+  // r12fs/fs5 (N056 point 2): new Soll – the calendar still shows no details of the board (V061, owner 2026-10-10), and back
   // on the board its own details stand open again (before: „zurück am Board auch nicht“)
-  test('Wechsel Board → Kalender: keine Details im Kalender, zurück am Board die eigenen wieder (Robin N056)', async ({ page }) => {
+  test('Wechsel Board → Kalender: keine Details im Kalender, zurück am Board die eigenen wieder (N056)', async ({ page }) => {
     await gotoReady(page, `/?item=${SEED_ITEM}`);
     await expect(closeButton(page)).toBeVisible();
     await page.getByRole('tab', { name: 'Kalender', exact: true }).click();
@@ -89,7 +89,7 @@ test.describe('Routen am Desktop', { tag: ['@desktop', '@navigation'] }, () => {
     await card.click();
     await expectAddress(page, `/?item=${id}`);
     await expect(closeButton(page)).toBeVisible();
-    // r12s/p10 (Robin N024): the first Esc ends the title edit the click opened in the card, the second clears the selection
+    // r12s/p10 (N024): the first Esc ends the title edit the click opened in the card, the second clears the selection
     // (wie „Schließen“, r12s/p08)
     await page.keyboard.press('Escape');
     await expectAddress(page, `/?item=${id}`);
@@ -115,16 +115,11 @@ test.describe('Routen am Desktop', { tag: ['@desktop', '@navigation'] }, () => {
     await expect(page.locator('[data-calsidehead]').getByText(/^Ablage · \d+( offen)?$/)).toBeVisible();
   });
 
-  // r13-gk3 (Robin N187 „eine neue Page quasi, die leer ist … das soll dann die erste sein, dann kommt Kalender, dann kommt
-  // Wochenboard, dann Pinnwand und dann Editor und Dateien. Und Editoren und Dateien bitte nur zu Markdown-Editor umbenennen“;
+  // r13-gk3 (N187;
   // SPEZ §5, §9 A14, R5-E1, R5-E2): /tagesplan shows the badge and the sentence word for word, / stays the week board.
-  // r14-gf7 (Robin N214-9 „Wochenboard und Kalender tauschen bitte im Menü oben“; überholt: „dann kommt Kalender, dann kommt
-  // Wochenboard“): the week board before the calendar.
-  // r14-ro (Robin N262 „Tagesplan und Kalender tauschen, das ist logischer … Kalender will man dennoch eher links haben … Das
-  // Wochenboard ist halt so in der Mitte“; überholt: N214-9's „Tagesplan · Wochenboard · Kalender“): the calendar first, the start
-  // stays the week board. r14-ze (Robin N315 „markdown statz markdown-editor“): „Markdown“. r14-ph (L-78 with N314 „eine Comes
-  // Later“, ME20): „Fotos“ last (its page: fotos-platzhalter.spec.ts). r14-tp2 (L-78 with N284, N291 „einfügen in das
-  // Gesamtkonzept“; überholt: „Plakette und Text wörtlich“, „kein Knopf, Menü gesperrt“ – that page stays only behind DAYPLAN_LIVE
+  // r14-gf7 (N214-9; überholt): the week board before the calendar.
+  // r14-ro (N262; überholt: N214-9's): the calendar first, the start
+  // stays the week board. r14-ze (N315): „Markdown“. r14-ph (L-78 with N314, ME20): „Fotos“ last (its page: fotos-platzhalter.spec.ts). r14-tp2 (L-78 with N284, N291; überholt: „Plakette und Text wörtlich“, „kein Knopf, Menü gesperrt“ – that page stays only behind DAYPLAN_LIVE
   // false, tests/components/dayplanLive.test.tsx): /tagesplan shows the day plan of 1.1 with the head of today, its menu can be pressed
   test('A14: /tagesplan zeigt den Tag mit seinem Kopf, / bleibt das Wochenboard, die Reiter in der Reihenfolge Kalender · Wochenboard · Tagesplan · Pinnwand · Markdown · Fotos', async ({ page }) => {
     await gotoReady(page, '/');
@@ -167,7 +162,7 @@ test.describe('Routen am Desktop', { tag: ['@desktop', '@navigation'] }, () => {
     await expect(await onScreen(page.getByText('KW 41', { exact: true }))).toBeVisible();
   });
 
-  // r12fs/fs5 (Robin N056 point 2): new Soll – the board's selection is parked, not dropped: the keys on the pinboard do not reach
+  // r12fs/fs5 (N056 point 2): new Soll – the board's selection is parked, not dropped: the keys on the pinboard do not reach
   // it, and back on the board it stands with its details and ?item= (before: „zurück am Board ohne ?item=“)
   test('Pinnwand: Kürzel erreichen die geparkte Board-Auswahl nicht, zurück am Board steht sie wieder mit ?item=', async ({ page }) => {
     await gotoReady(page, `/?item=${SEED_ITEM}`);

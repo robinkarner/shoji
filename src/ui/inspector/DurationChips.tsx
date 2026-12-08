@@ -1,5 +1,4 @@
-// The duration in the details' „Zeit“ (r13-kd7, Auftrag runde13-los-m Paket KD7 requirement 4; KD-E8 A, KD7-E2; Robin N112 „Ja,
-// wahlweise, mit Füllstand (Empfehlung)“): for every stage – before only beside a clock time (`DURATIONS` in Inspector.tsx). An
+// The duration in the details' „Zeit“ (r13-kd7, Auftrag runde13-los-m Paket KD7 requirement 4; KD-E8 A, KD7-E2; N112): for every stage – before only beside a clock time (`DURATIONS` in Inspector.tsx). An
 // item without a clock time takes an estimate („ohne“, 15, 30, 45, 60, 90, 120 or its own: „90“, „1:30“, „1 h 30“, „1,5 h“), one
 // with a clock time changes its end (the start stays; a duration past 23:59 is shown but takes no press, Plan §5.2). Each choice
 // is one undo entry (itemCommands setItemDuration). The field takes the focus when the card's „Dauer › Eigene …“ asks for it
@@ -28,15 +27,14 @@ import { detailsRowHeight } from './detailsRow';
 
 /**
  * The field's width: „1 h 30“ and its placeholder „eigene“ whole (R13-KD7-B1; 76 px cut both): room for seven characters of the
- * mono font (advance 0.6 em, one for the caret) plus the padding beside the text (2 × 9) – r14-gf8 (Robin N218-2): the field is a
+ * mono font (advance 0.6 em, one for the caret) plus the padding beside the text (2 × 9) – r14-gf8 (N218-2): the field is a
  * small chip of the row (ChipField, mono 13), 73 px instead of the 92 px of a 40-px field.
  */
 const MONO_ADVANCE_EM = 0.6;
 const FIELD_W = Math.ceil(7 * MONO_ADVANCE_EM * TYPE.chip) + 2 * 9;
 
 /**
- * Nachbesserung r14-sl1 (R14-SL1-G2; Auftrag SL1 requirement 1 „Dauer in jeder Stufe einzeilig“, Robin N214 „echt ganz minimal
- * bemessen“; Attrappe B: one row, 4-px gaps): „no duration“ shows as the day choice's „kein Tag“ above it – „–“ (the name stays
+ * Nachbesserung r14-sl1 (R14-SL1-G2; Auftrag SL1 requirement 1 „Dauer in jeder Stufe einzeilig“, N214; Attrappe B: one row, 4-px gaps): „no duration“ shows as the day choice's „kein Tag“ above it – „–“ (the name stays
  * „Ohne Dauer“) – and the chips stand 4 px apart (the 4-px grid; before 6). With the mouse „–“, the six numbers and „eigene“ need
  * 336 px – one row in the narrow stage's 351 (before 374: „eigene“ wrapped alone). At the touch eight 44-px targets cannot stand
  * in 351 px with „eigene“ (73): it keeps its own row there (Nachweis, Offen). Überholt: „ohne“ (r13-kd7, r14-gf8), gap 6.

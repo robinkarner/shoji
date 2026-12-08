@@ -119,7 +119,7 @@ test.describe('r13-s5 Export und Import als Paket', { tag: ['@desktop', '@einste
     await pickForImport(page, 'Mein Tresor.zip', zipSync(vault));
     const block = page.getByTestId('import-summary');
     await expect(block.getByText('4 Markdown-Dateien → 4 Dokumente')).toBeVisible();
-    // r13-s6 (Robin N061 V322, media): pictures the notes point at become media; this vault's one is an SVG – it stays a reference
+    // r13-s6 (N061 V322, media): pictures the notes point at become media; this vault's one is an SVG – it stays a reference
     await expect(block.getByText('1 SVG-Bild bleibt als Verweis (SVG wird noch nicht unterstützt)')).toBeVisible();
     await expect(block.getByRole('button', { name: 'Art des Imports: Ersetzen' })).toHaveCount(0); // Markdown only adds
     await block.getByRole('button', { name: 'Importieren', exact: true }).click();

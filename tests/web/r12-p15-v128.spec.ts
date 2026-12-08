@@ -1,12 +1,12 @@
-// r12c/p15-v128 (Robin N024, V128: "da ist wieder der abstand oben nicht gleich zu dem seitenabstand"): the inner spacing of the
-// top bar's group is the same above its first element and at its sides. r13-gk3 (Robin N187, N197 K1; docs/runde13/n187/SPEZ.md
+// r12c/p15-v128 (N024, V128: "da ist wieder der abstand oben nicht gleich zu dem seitenabstand"): the inner spacing of the
+// top bar's group is the same above its first element and at its sides. r13-gk3 (N187, N197 K1; docs/runde13/n187/SPEZ.md
 // §2.2, docs/runde13/n197/NOTIZ.md §4): the group is the five views on their track in `surface` – 3 px inside on every side, radius
 // 11 = the tabs' 8 + 3 – measured with getBoundingClientRect at 1440, 1024, 820 (touch), in light and dark, on board and calendar
 // (the bar is the same in every view, A6). Two levels: the tab (the target, 36 / 44 px) and what is drawn at rest inside the chosen
 // tab (its symbol and name, 14 px in at 15-px names, 12 at the dense ones – SPEZ §2.2). The menu „Ansicht“ open: its button shows
 // its pressed face on the same pixels. The phone has no group (its switcher, SPEZ §2.6): only its picture.
 // Überholt durch N187 (L-78): der Reiter mit den Seitenaktionen, dessen Innenabstand V128 maß (r12c/p15, r13-kz1) – V128 gilt jetzt
-// für die Spur der Ansichten. r14-kz (E39 nach Robin N287 „darf es nicht rund sein“, N289 „C“; L-78): die Spur ist eine Mulde mit
+// für die Spur der Ansichten. r14-kz (E39 nach N287, N289; L-78): die Spur ist eine Mulde mit
 // Radius 4 (vorher 11 = 8 + 3), die gewählte Ansicht eine Karte mit Radius 2 ohne Rand; die 3 px und der Innenabstand bleiben.
 
 import type { Page } from '@playwright/test';

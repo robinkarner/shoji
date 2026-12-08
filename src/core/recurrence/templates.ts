@@ -56,7 +56,7 @@ export function templatePattern(key: TemplateKey, anchor: IsoDate): RecurrencePa
     case 'weekNoDay':
       return { unit: 'week', every: 1, from: anchor };
     case 'thisWeekDaily':
-      // N061 „für die ganze woche“: daily up to the Sunday of the anchor's week
+      // N061: daily up to the Sunday of the anchor's week
       return { unit: 'day', every: 1, from: anchor, until: weekRange(isoWeekOf(anchor)).sunday };
   }
 }

@@ -1,5 +1,4 @@
-// A field in a row of small chips (r14-gf8, Auftrag runde14-1.0.1 Paket GF8 requirement 2; Robin N218-2 „Wieso genau eigene so
-// viel größer ist als … 30, 45“): the duration's „eigene“ looks like the chips 15 to 120 beside it – the face of a chip (`height`
+// A field in a row of small chips (r14-gf8, Auftrag runde14-1.0.1 Paket GF8 requirement 2; N218-2): the duration's „eigene“ looks like the chips 15 to 120 beside it – the face of a chip (`height`
 // px high, radius RADIUS.control, a 1-px frame in controlBorder on controlBg, the chips' mono 13) – and wraps with them as one more
 // chip of the row. At the touch the field is at least 44 px high (D7), its face in the middle, like a chip's button around its
 // face; the whole field takes the tap. Focused, the frame turns accent (the chosen chip's edge) with the field's ring on the web.

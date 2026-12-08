@@ -1,5 +1,4 @@
-// The day plan's page in 1.0 (r13-gk3; Robin N187 „eine neue Page quasi, die leer ist, wo einfach, wenn man die öffnet, steht, this
-// will be implemented in the future version … das soll dann diese Tagesansicht sein, dieser Tagesfokus, ähnlich zu Structured“;
+// The day plan's page in 1.0 (r13-gk3; N187;
 // SPEZ N187 §5, R5-E1): on the table tone, centred a little above the middle – a quiet sketch of a day (a timeline with four blocks
 // in the categories' soft fills, no text, the now line with its dot and „frei · 1 h 15“; hidden from screen readers), the badge
 // „Kommt in einer späteren Version“, the heading (not on the phone: the switcher names the view) and one sentence of what the view

@@ -70,7 +70,7 @@ describe('TitleField (r12s/p10 Nachbesserung)', () => {
     expect(screen.getByLabelText(INPUT)).toBeOnTheScreen();
   });
 
-  // r14-gf5 (requirement 4, Robin N215-4): natively a new item's title is marked whole when the field takes the focus (UIKit's
+  // r14-gf5 (requirement 4, N215-4): natively a new item's title is marked whole when the field takes the focus (UIKit's
   // selectAll) – no selection set before the focus (it was lost, the first letter was appended); the first change uses it up
   it('natively a new item’s title marks itself on the focus (selectTextOnFocus), until the first change; a request with the caret does not', async () => {
     await render(<Host initial="all" />);

@@ -1,4 +1,4 @@
-// r14-gf1 (Auftrag runde14-1.0.1 Paket GF1 requirement 2; Robin N214 „Pinwand stürzt einfach die App ab.“, N215-13: what does
+// r14-gf1 (Auftrag runde14-1.0.1 Paket GF1 requirement 2; N214, N215-13: what does
 // not run natively must be recognised before a delivery): every view of the iOS app rendered as the app renders it natively –
 // jest-expo with Platform ios and the .native files – with the beispiel data, at iPad landscape, iPad portrait and iPhone. The
 // six tab views (r14-ph: with „Fotos“), the settings and the detail route of an item; each one is laid out (every view with an onLayout handler gets
@@ -340,8 +340,7 @@ describe('native views (iOS)', () => {
   routeCases('beispiel');
 });
 
-// r14-fo (Auftrag runde14-1.0.2-teil-b Paket FO requirement 3, 5 and 7 (c), (e); E11, Robin N224 „Das Problem heute sieht man quer
-// vom Kalender nichts.“, N235 Ansatz A R1 „Ränder 47/47/21“): the iPhone across – 844 × 390 with the notch on a side (47 px left
+// r14-fo (Auftrag runde14-1.0.2-teil-b Paket FO requirement 3, 5 and 7 (c), (e); E11, N224, N235 Ansatz A R1): the iPhone across – 844 × 390 with the notch on a side (47 px left
 // and right) and the home indicator (21 px below). Every route renders without an exception; the views of the bar show the
 // phone's form (its view switcher, no tabs of the wide bar); no control and no text lies in the safe area: each stands inside a
 // view that pads the sides (or is placed beyond them), and nothing placed at the bottom edge lies under the home indicator. Jest
@@ -512,7 +511,7 @@ describe('native views (iOS), Profil „voll“', () => {
 
   routeCases('voll');
 
-  // r14-gf15 (Auftrag runde14-1.0.1 Paket GF15 requirement 2; Robin's pictures 4 and 9 are native: „28. Dez 2026 – 3. Jän 2027“ ran
+  // r14-gf15 (Auftrag runde14-1.0.1 Paket GF15 requirement 2; Robin's pictures 4 and 9 are native ran
   // over „KW 1“): natively each KW cell draws its range in the stage the core chose for its width (core/layout/kwLabel), at most two
   // lines – the row is that tall (RowModel.minHeight), the same rule as in the web
   for (const d of DEVICES.filter((x) => x.width >= 768)) {
@@ -862,7 +861,7 @@ describe('r14-sl1: the board’s panel in stages at the iPad (iOS)', () => {
     const columns = rows[0].queryAll((i) => typeof i.type === 'string' && typeof styleOf(i).width === 'number' && (styleOf(i).width as number) > 300 && (styleOf(i).width as number) < 400);
     const right = columns.find((c) => holds(c, 'WOCHE'));
     const left = columns.find((c) => holds(c, 'AKTIONEN'));
-    // r14-dz (E45, Robin N283; L-78, überholt: the heading „ZEIT“): „Zeit“ is the form with its row names (Dauer, Wiederholen)
+    // r14-dz (E45, N283; L-78, überholt: the heading): „Zeit“ is the form with its row names (Dauer, Wiederholen)
     expect(right && holds(right, 'TAG') && holds(right, 'Dauer') && holds(right, 'Wiederholen') && !holds(right, 'AKTIONEN')).toBe(true);
     expect(left && holds(left, 'DOKUMENTE') && !holds(left, 'WOCHE')).toBe(true);
     expect(edges()).toHaveLength(0);

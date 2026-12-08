@@ -93,8 +93,7 @@ export function kwRangeLabel(week: IsoWeek, kwWidth: number): KwRange {
 }
 
 /**
- * r14-wt (Auftrag runde14-1.0.2-teil-d Paket WT, E37; Robin N267 „Es muss ein bisschen entweder dicker, größer, dunkler,
- * whatever“, N271 „A mit großer KW-Nummer“): the KW number of every week in the mono semibold face, 16 px (TYPE.kwNumber) where the
+ * r14-wt (Auftrag runde14-1.0.2-teil-d Paket WT, E37; N267, N271): the KW number of every week in the mono semibold face, 16 px (TYPE.kwNumber) where the
  * column has room for the widest label with the today dot beside it, else at the size it had before – 13 px in the narrow column
  * (TYPE.chip, D8), 14 px in a wide one (TYPE.control) –, never cut. Its line stays KW_LABEL_LINE: no row changes its height.
  * tests/unit/kwLabel.test.ts holds the sizes equal to the tokens.

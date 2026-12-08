@@ -1,13 +1,12 @@
 // What a new item of the calendar starts as (r13-kd4, Auftrag runde13-los-m Paket KD4; Durchsicht KV-01, KV-02, KV-15, CAL-20;
-// Robin N098 „das anlegen ist noch nicht gut auf die akutelle version mit terminin und kategorien angepasst zb auch das ganze mit
-// den spalten“). One pure rule for every way in – a click or a drawn span on the calendar, „+ Aufgabe“ and „+ Termin“ in its head,
+// N098). One pure rule for every way in – a click or a drawn span on the calendar, „+ Aufgabe“ and „+ Termin“ in its head,
 // the touch pair, the keys N and Umschalt+N, „+ Aufgabe“ of a tray group:
 // - Kind by place (KD-E5 A, KV-15): with a clock time (a click into the hour grid, a drawn span, „+ Termin“) an appointment; in a
 //   time range, in „Ganztägig“ and in the tray a task. The card shows it before the first character and switches it (KD3).
 // - Column (KD4-E2, KV-01): a fixed one (a tray group's „+ Aufgabe“, the chip of a chosen place), else the column chosen last
 //   where one sees it (the place's chip, the sheet „Neu“, a calendar item's card or details – the session's calendarMemory), else
-//   the first visible column. r14-al2 (E51, Robin N214-16 „Aber es ergibt keinen Sinn, die Ablage damit zu verknüpfen“, SA-K5): the
-//   tray's filter no longer counts. Überholt durch N214-16: „else the tray's filter while it is visible“ (KD4-E2, CAL-20).
+//   the first visible column. r14-al2 (E51, N214-16, SA-K5): the
+//   tray's filter no longer counts. Überholt durch N214-16 (KD4-E2, CAL-20).
 // - r14-al2 (E51): a chosen place offers both kinds, „Aufgabe“ left at every place (CREATE_KINDS, R14-AL2-L1) – the kind a press on
 //   „Aufgabe“ or „Termin“ names wins over the place's (createDefaults `kind`).
 // - Category empty; compartment by the column's own rule for „+ Aufgabe“ (KD4-E4: slotCreateFields, in „Wochentage“ from the date
@@ -36,7 +35,7 @@ export function createKindAt(spot: CreateSpot): KindChoice {
 
 /**
  * r14-al2 (E51): both kinds a chosen place offers, in a fixed order – „Aufgabe“ left, „Termin“ right, at every place (R14-AL2-L1,
- * Robin N313, V1059; before: the one that fits the place first, so „Stunden“ showed „Termin“ left).
+ * N313, V1059; before: the one that fits the place first, so showed left).
  */
 export const CREATE_KINDS: readonly [KindChoice, KindChoice] = ['task', 'event'];
 

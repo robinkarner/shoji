@@ -1,5 +1,4 @@
-// r14-gf5 (Auftrag runde14-1.0.1 Paket GF5 „Anlegen am Touch“; Robin N214-2 „manchmal, wenn ich einfach in ein leeres Feld drücke
-// … kommt es einfach nicht. Ist das Feld zu flach?“, „Das getippte Feld soll sich dezent abheben“; diagnosis anlegen-touch): the
+// r14-gf5 (Auftrag runde14-1.0.1 Paket GF5 „Anlegen am Touch“; N214-2; diagnosis anlegen-touch): the
 // board's creating at the touch as the iOS app renders it (jest-expo, iOS) – what Chrome never showed:
 // - the field's two buttons hit at rest (expectHitTestable: no ancestor below opacity 0.01, which UIKit leaves out of the hit test
 //   with its subtree) and take the lower 44 px of an empty cell; only their faces rest at opacity 0;
@@ -11,7 +10,7 @@
 // r14-al1 (Auftrag runde14-1.0.2-teil-d Paket AL1, E40, E47, Abnahme (b) und (e); L-78 with N283): the first tap – on a cell's free
 // area or on its hidden field – chooses the area (tone, ring, the two buttons framed), a tap on a button of the chosen area creates
 // there and lets the area go, so a quick second tap only chooses again; a tap beside lets it go.
-// r14-et (Auftrag runde14-1.1-marke-1 Paket ET; Robin N310, L-78): the first tap on an element from 768 px writes – until then
+// r14-et (Auftrag runde14-1.1-marke-1 Paket ET; N310, L-78): the first tap on an element from 768 px writes – until then
 // (r14-al1, E40 (2)) it only chose and the second wrote.
 
 import { readFileSync } from 'node:fs';
@@ -282,7 +281,7 @@ describe('Anlegen am Touch (r14-gf5, iOS)', () => {
     expect(chosenArea.value).not.toBe('');
   });
 
-  // r14-et (Auftrag runde14-1.1-marke-1 Paket ET, Abnahme (a); Robin N310 „Der erste Tipp schreibt, überall“; L-78 with N310): from
+  // r14-et (Auftrag runde14-1.1-marke-1 Paket ET, Abnahme (a); N310; L-78 with N310): from
   // r14-al1 until here (E40 (2)) the first tap only chose and a second one wrote
   it('the first tap on an element from 768 px writes: chosen, its title open in the card, no further tap', async () => {
     setBoard();

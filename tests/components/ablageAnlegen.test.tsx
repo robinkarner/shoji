@@ -1,8 +1,8 @@
 // Tasks and categories from the calendar's tray in the iOS app (r14-kr2, Auftrag runde14-1.0.2-teil-d Paket KR2 Abnahme (b), E57;
-// Robin N310 to N211; jest-expo renders as iOS, the real store over fake-indexeddb):
+// N310 to N211; jest-expo renders as iOS, the real store over fake-indexeddb):
 // - one tap on „+ Aufgabe“ makes exactly one task in this column and the tray's week – a column with elements and one without, beside
 //   the grid (iPad across) and in the drawer (iPad upright, iPhone); the button stands there without a tap that only shows it
-// - r14-kg2 (ME16, Robin N319): „+ Kategorie“ puts a field in place of the line (44 px at the touch); Enter makes the category in this
+// - r14-kg2 (ME16, N319): „+ Kategorie“ puts a field in place of the line (44 px at the touch); Enter makes the category in this
 //   column with the toast „Kategorie „Reise“ in „<Spalte>“ angelegt“, the same name (case aside) makes none – „… gibt es schon“; no
 //   window, nothing makes a column (überholt: „Kategorien …“ with the column's window beside the tray or as the sheet)
 // What Jest cannot show – the finger, the keyboard over the new title – is in tests/HANDTESTS.md (H-185).
@@ -147,7 +147,7 @@ describe('r14-kr2, r14-kg2: „+ Aufgabe“ and „+ Kategorie“ in the tray na
       }
     });
 
-    // r14-kg2 (ME16; Robin N319 „Anlegen. Das ist eh dasselbe.“): „+ Kategorie“ makes the category in a field of the group itself –
+    // r14-kg2 (ME16; N319): „+ Kategorie“ makes the category in a field of the group itself –
     // no window any more (überholt: „Kategorien …“ with the column's window, r14-kr2 E57 (2))
     it(`${f.name}: „+ Kategorie“ opens a field in place of the line; Enter makes the category in this column, the same name no second; no window, no new column`, async () => {
       await show(f);

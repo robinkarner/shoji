@@ -113,7 +113,7 @@ test.describe('r12c/p15a: Rückgängig über alle Ansichten (C-E2) @desktop', { 
     await expect(redoButton(page)).toBeDisabled();
   });
 
-  // r13-gk3 (Robin N187, SPEZ §3.2, R5-E3): „Bearbeiten“ became the row „Spalten bearbeiten …“ of the board's menu „Ansicht“; the
+  // r13-gk3 (N187, SPEZ §3.2, R5-E3): „Bearbeiten“ became the row „Spalten bearbeiten …“ of the board's menu „Ansicht“; the
   // page actions come from the views as rows of their own menu (the pinboard's list, the file list's import); the bar draws none.
   // Überholt durch N187: „Bearbeiten“, „Liste“ und der Import als Knöpfe der Leiste
   test('„Spalten bearbeiten …“ stands only in the board`s menu (the one view with an edit mode); the menu of every page comes from the view', async ({ page }) => {
@@ -143,7 +143,7 @@ test.describe('r12c/p15a: Rückgängig über alle Ansichten (C-E2) @desktop', { 
     const id = (await block.getAttribute('data-itemid'))!;
     await block.click();
     await active(page).getByRole('button', { name: 'Element löschen' }).click();
-    // r14-ru (E30; Robin N237, L-78): the bin deletes a single element without a question (überholt: fs8 „asks first“)
+    // r14-ru (E30; N237, L-78): the bin deletes a single element without a question (überholt: fs8 „asks first“)
     await expect(page.getByRole('alert')).toContainText('Element gelöscht');
     await expect(page.getByRole('alertdialog')).toHaveCount(0);
     await expect(shown(page, id)).toHaveCount(0);
@@ -190,7 +190,7 @@ test.describe('r12c/p15a: the bar in all views at 1440, 1024, 820 and 390', { ta
 });
 
 test.describe('r12c/p15a: details at 820 touch – an overlay, not the route @ipad', { tag: ['@details', '@navigation'] }, () => {
-  // r13-g5, r13-g6 (Robin N083/V408): the overlay of board and calendar stood on the right; r13-kl1 (Robin N125 V481): without a
+  // r13-g5, r13-g6 (N083/V408): the overlay of board and calendar stood on the right; r13-kl1 (N125 V481): without a
   // choice the board's stands on the left again, the calendar's stays on the right
   test('board and calendar: a tap opens the overlay (board on the left, calendar on the right); the address keeps the view (pinboard and library select nothing yet)', { tag: '@ipad' }, async ({ page }) => {
     await gotoReady(page, '/');
@@ -211,7 +211,7 @@ test.describe('r12c/p15a: details at 820 touch – an overlay, not the route @ip
     // r13-u2 (U-E7): the tap opens the block's detail card – its „Details“ opens the overlay and writes ?item=
     await active(page).locator(`[data-detailcard="${bid}"]`).getByRole('button', { name: 'Details', exact: true }).tap();
     await expectAddress(page, `/calendar?item=${bid}`);
-    // r12fs/fs5 (Robin N056 point 2): the board's overlay stays open in its hidden scene – the calendar's own is the one shown
+    // r12fs/fs5 (N056 point 2): the board's overlay stays open in its hidden scene – the calendar's own is the one shown
     await expect(active(page).locator('[data-overlay="details"]')).toHaveAttribute('data-overlaystate', 'open');
     await expect(active(page).locator('[data-overlay="details"]')).toHaveAttribute('data-overlayedge', 'right');
   });

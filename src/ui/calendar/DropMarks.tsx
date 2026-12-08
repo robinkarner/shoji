@@ -42,7 +42,7 @@ export function SnapGhost({ dayIndex, drag, theme }: { dayIndex: number; drag: C
 const SECTION_MARK_INSET = 1;
 
 /**
- * Time ranges (r12fs/fs3 Anf. 2, Robin N056 point 9, FS-E8, G5/G6): the target section only as an outline (1 px accent, no fill)
+ * Time ranges (r12fs/fs3 Anf. 2, N056 point 9, FS-E8, G5/G6): the target section only as an outline (1 px accent, no fill)
  * and the landing place – a dashed place of one compact block below the section's last block, where the item will stand after the
  * drop (rangeDockRect). Both lie below the blocks and the „+ n weitere“ line (drawn before them), cover nothing and take no
  * pointer; position and size come from SharedValues written on a target change only (applyTarget), never per frame and never by

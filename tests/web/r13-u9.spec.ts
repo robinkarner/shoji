@@ -1,12 +1,10 @@
-// Paket r13-u9 – leere Fächer schmal, nur die Zielzelle geht auf (Auftrag runde13-oberflaeche, Paket U9 Anf. 2, 3 und 6; Robin
-// N073 Frage 16, U-E13; Vorgabe docs/nachweise/runde13/r13-u9a/VORGABE.md §1). Anlauf: das Board ab 768 px, Maus 1440 × 900 und
+// Paket r13-u9 – leere Fächer schmal, nur die Zielzelle geht auf (Auftrag runde13-oberflaeche, Paket U9 Anf. 2, 3 und 6; N073 Frage 16, U-E13; Vorgabe docs/nachweise/runde13/r13-u9a/VORGABE.md §1). Anlauf: das Board ab 768 px, Maus 1440 × 900 und
 // iPad 820 × 1180 (Touch). Szene: die erste Spalte des Boards wird „Wochentage“ Mo–So; in KW 41 steht nur am Mittwoch ein
 // Kasterl, die übrigen Kasterl der Zelle stehen ohne Datum in „Allgemein“.
 // - In Ruhe: jedes leere Fach ist eine 20-px-Zeile mit waagrechtem Namen, ein Fach mit Kasterl ist höher und trägt den Namen
 //   gedreht; in jeder Woche.
 // - Ziehen: ein Kasterl der zweiten Spalte erst senkrecht auf die Höhe des Samstags, dann waagrecht hinein – der Samstag ist das
-//   Ziel und bleibt, wo er stand (das Ziel flieht nicht); die leeren Fächer darüber und, seit r13-k2 (K-E2, AS-32 (b) Robin N094:
-//   „leere Fächer zwischen Zeiger und Ziel gehen nicht auf, bevor der Zeiger sie erreicht“), auch die darunter bleiben schmal –
+//   Ziel und bleibt, wo er stand (das Ziel flieht nicht); die leeren Fächer darüber und, seit r13-k2 (K-E2, AS-32 (b) N094), auch die darunter bleiben schmal –
 //   vorher gingen die darunter auf volle Ablagehöhe (26 Maus, 40 Touch), und ein Ziel weiter unten rückte weg (R13-U9-B4); alle
 //   Zellen außer der Zielzelle bleiben schmal; keine Zeile wird kürzer. Das Heben aus einer anderen Spalte öffnet hier nichts.
 // - Ablegen: das Kasterl landet im Samstag (Datum Sa 10. Okt), das Fach trägt danach seinen Namen gedreht, die übrigen leeren

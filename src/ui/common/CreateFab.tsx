@@ -1,12 +1,11 @@
 // The floating „+“ with its column choice (Plan §6.3, R11 D13 „FAB-Menü“): until r13-u0 part of the phone board, since then shared
-// with the touch board (r13-u0, Robin N065 „iphone wird irgendwie unten ein fixer + element … wie bei tasks google app recht unten
-// viereck +“; U-E5 (1) – at the iPad and the iPhone in landscape the board's fields rest invisible, this is the one visible way to
+// with the touch board (r13-u0, N065; U-E5 (1) – at the iPad and the iPhone in landscape the board's fields rest invisible, this is the one visible way to
 // create). One look on both: a rounded square (RADIUS.fab) in `accentFill` bottom right, the choice as chips above it on a scrim. The
 // host decides what a press does (phone: the shown week; board: the chosen card's cell, else the current week); this component
 // owns whether the choice is open, draws the buttons and the choice, closes it on Esc, Android's back and a tap on the scrim, and
 // keeps the toast above the open choice (handy-11). Closing when the page goes out of view is the host's (phone: the route's focus;
 // board: its scene) through the handle – no router here, so the board stays renderable without one (tests/components/BoardNative).
-// r13-g12 (Robin V410 „Zwei Knöpfe“, G12-E1 to E6): a pair – the „+“ (56 px, a task) and left of it, centred, 12 px apart, a
+// r13-g12 (V410, G12-E1 to E6): a pair – the „+“ (56 px, a task) and left of it, centred, 12 px apart, a
 // smaller „Termin“ (44 px, surface with a hairline and shadow2, CalendarPlus in accentInk). A press on either creates its kind as
 // the „+“ did (the host's answer), or opens the choice for that kind: its heading names the kind, the pressed button becomes the
 // X, the other fades out. The open state lives here, not in the host: a press that only opens the choice renders this component,
@@ -16,8 +15,8 @@
 // beside an open overlay on the right (useSideCoverRight) – shifted left by its width, gliding with it. r14-gf13: natively too one
 // tap is enough – no scrim lies over the view any more, the pair and its choice carry keepOpen's native mark (KEEP_OPEN_TOUCH) in
 // place of `data-createfab`, so the press creates and the details follow the new item, as in the web.
-// r14-al1 (E48; Robin N214-12 „ergibt logisch schon mal keinen Sinn, wieso ein Icon ein Plus ist und das andere ein Kalender Plus“,
-// N214 „Ich würde auf jeden Fall das Plus unten in irgendeiner Form lassen … Es ist auf jeden Fall hässlich“, N215-8): with `sheet`
+// r14-al1 (E48; N214-12,
+// N214, N215-8): with `sheet`
 // (the touch board and the phone) ONE „+“ in the bauart of the pair's „+“, exactly at its place (fabCorner, GF7); a press opens the
 // sheet „Neu“ (NewSheet: the columns as chips, „Aufgabe“ and „Termin“). r14-al2 (E51): the calendar takes the one „+“ as well
 // (CalendarCreateFab). Nachbesserung r14-al2 (R14-AL2-B4): no host drew the pair any more – it is gone with its choice (its
@@ -46,7 +45,7 @@ import type { Theme } from '@/ui/theme/useTheme';
 import { WEB_TRANSITION_MS, webTransition } from '@/ui/theme/webTransition';
 
 /**
- * Size of the floating „+“ and its place (r14-gf7, Robin N215-6 „ganz unten in der Ecke“): Material's 16 px from the right edge,
+ * Size of the floating „+“ and its place (r14-gf7, N215-6): Material's 16 px from the right edge,
  * and from the bottom edge 16 px or the safe area's edge where that is higher – one rule in core/layout/fabCorner (fabBottom),
  * shared with the delete bar, the multiple choice bar, the toast above the button and the scroll room below the last row.
  * Before r14-gf7: 20 px from the right and 20 px above the safe area.

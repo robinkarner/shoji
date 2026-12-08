@@ -1,5 +1,5 @@
-// r13-g10 (Robin N082 V388 „die integration von dokumente naja mit leese und schrebein einfügen is noch eher suboptiomal“, N095
-// V411 Frage 4 „Ein Feld, Umschalter weg (Empfehlung)“; Auftrag runde13-gestaltung, Paket G10, G10-E1 to E6): the document in the
+// r13-g10 (N082 V388, N095
+// V411 Frage 4; Auftrag runde13-gestaltung, Paket G10, G10-E1 to E6): the document in the
 // details is one field without a switch. At rest it reads (without text: the empty area „Noch kein Dokument – klicken zum
 // Schreiben“), a click writes at the place it hit, Esc or a click beside reads again (an empty document too); reading and writing
 // share the read card's frame (the border accent while writing), the toolbar stands only while writing, and the clicked line stays

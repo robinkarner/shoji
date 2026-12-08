@@ -54,7 +54,7 @@
 // r13-kd6a/r13-kd6b (KV-12): sorting in a tray group, a time-range section and an all-day cell, and an item from elsewhere taking
 // an index in a section, live in useSortDrag.ts (its head comment); the controller asks it per hit (traySort), at the lift
 // (trayLift), the drop (sortDrop: `CalendarDropIntent.sort` / `at`, the calendar saves the sortKey) and the landing (sortLanding).
-// r14-kl (Robin N224 question 7, E3; the phone's bar as the model, useMobileDrag): while a block or a tray chip is lifted the „+“
+// r14-kl (N224 question 7, E3; the phone's bar as the model, useMobileDrag): while a block or a tray chip is lifted the „+“
 // gives way to the „Löschen“ bar at the bottom (DeleteBar, measured at the lift). The bar is fixed on the screen and wins over every
 // target, the day edges and the auto-scroll – hit at the finger against the rectangle measured at the lift (core fixedZoneHit);
 // the body's bottom auto-scroll band sits right above it (viewEndAbove). Over the bar there is no target (no snap, no label) and
@@ -1546,7 +1546,7 @@ export function useCalendarDrag(opts: CalendarDragOptions): CalendarDragControll
     [phase, swipeX, pageX, swipeWidth, swipeStep, swipeBegan, pageSettled, createActive],
   );
   /**
-   * r13-gk5 (Robin N195 „es soll bitte auch funktionieren, dass man mit Maus ziehen in die nächste Woche kommt“; SPEZ-N195 §9.1 to
+   * r13-gk5 (N195; SPEZ-N195 §9.1 to
    * §9.3): paging by dragging with the mouse – the date bar with the all-day row (`head`: active from 8 px sideways, failed after 16
    * px up or down first) and the free area of the day body (`body`: from 12 px sideways while under 8 px up or down; creating takes
    * a drag from 8 px up or down, so whoever reaches its threshold first wins and the other is out for this press). The track
@@ -1661,7 +1661,7 @@ export function useCalendarDrag(opts: CalendarDragOptions): CalendarDragControll
         if (swipeBody) blocked.push(swipeBody);
         pan.blocksExternalGesture(...blocked);
       } else if (mode === 'mouse') pan.minDistance(GESTURE.mouseMinDistance).mouseButton(MouseButton.LEFT).activeCursor('grabbing');
-      // r14-ks (E22, Robin N236, ADR 0024): in the mobile web the whole block or chip lifts after the hold (until then a grip from
+      // r14-ks (E22, N236, ADR 0024): in the mobile web the whole block or chip lifts after the hold (until then a grip from
       // 2 px) – a swipe before it scrolls or pages (the pan fails beyond 15 px), a stylus lifts from 4 px
       const stylusLift = mode === 'grip';
       // r14-gf3 (E1): only a lift of the mouse let go in place is a click
@@ -1941,7 +1941,7 @@ export function useCalendarDrag(opts: CalendarDragOptions): CalendarDragControll
           // hängt nicht am Tag: ein Ablage-Chip zurück in die Ablage ist ein Leerdrop, außer er sortiert (r13-kd6a).
           const atHome = flips.value === 0 && sameCalendarTarget({ kind, day, section, startMin }, home.value);
           const same = sorted ? false : kind === CAL_TRAY ? source.kind === CAL_TRAY : atHome;
-          // r14-mt (E26, Robin N235): a lift of a hold let go without a move since the lift – the item stays at its place (a drawer
+          // r14-mt (E26, N235): a lift of a hold let go without a move since the lift – the item stays at its place (a drawer
           // that glided away comes back with it, KA2 requirement 4) and its menu opens at it; a stylus of the mobile web lifts by
           // moving, like the mouse, and opens none
           const held = mode === 'touch' || (stylusLift && e.pointerType !== PointerType.STYLUS);

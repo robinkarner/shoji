@@ -351,7 +351,7 @@ export function syncTabLocks(): LockManagerLike | undefined {
 /** Stored name (S-E4, tests/unit/storedNames.test.ts) – stays literally: Robin's folder handle on 8085 lies in it (R6-E3). */
 export const SYNC_HANDLE_DB_NAME = 'boardy-sync';
 /**
- * Id of the folder picker (r13-rb1, Robin N191; R6-E4: neutral and fixed): Chrome only remembers per id where the dialog starts –
+ * Id of the folder picker (r13-rb1, N191; R6-E4: neutral and fixed): Chrome only remembers per id where the dialog starts –
  * with the new id it opens once at its default place. Until 1.0 the id was the database's name.
  */
 export const SYNC_PICKER_ID = 'sync-folder';

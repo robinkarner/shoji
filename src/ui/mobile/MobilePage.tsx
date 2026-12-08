@@ -15,22 +15,22 @@
 // Abschnittshintergrund wächst über drei Teile (Kappe oben, Körper per scaleY, Kappe unten per translateY), damit das
 // React-Layout während des Drags in Ruhe bleibt. Der Platzhalter ist das gehobene Kasterl im Zustand §7.4 „placeholder“
 // (gestrichelter neutraler Rahmen, 40 %, ohne Füllung) wie am Board; er kommt über LiftedCardContext (MobileBoard).
-// r12s/p13 (Robin N038 point 6, requirement 5 „Handy-Board ebenso“): a column with compartments is one panel with a frame per
+// r12s/p13 (N038 point 6, requirement 5): a column with compartments is one panel with a frame per
 // compartment (its name small on its side) and its cards without one below; each is a section of the page geometry
-// (pageSections) – the phone's hit test, gap and landing work on them unchanged (SubSection). r12fs/fs2 (Robin N056 point 7,
+// (pageSections) – the phone's hit test, gap and landing work on them unchanged (SubSection). r12fs/fs2 (N056 point 7,
 // V289a/b): a frame is a quiet hollow like on the board (slotFill, no visible edge, RADIUS.card) and has no „+“; the dashed
 // area of an empty „Allgemein“ stays the phone's „+ Element“ of the column (creates without a compartment; since r13-g12 two areas).
 // r13-u8 (requirements 6 and 7 „auch am Handy“, R13-U8-B5): a project shows the board's quiet line „2 offen aus KW 43 · holen“ in
 // the current week between its head and its first stage (CarryLine; its height is part of the first section's list offset), and
 // in a past week its last stage folded – a narrow row „✓ Done · 5“ whose tap opens it for the session (openStageFold); its done
 // tasks are not laid out (MobileBoard foldDone). At the touch both are 44 px tall (their faces are buttons, the web has no hit slop).
-// r13-g12 (Robin V410 „Zwei Knöpfe“, G12-E3, E4): two ways to create everywhere on the page – the head carries the symbols Plus
+// r13-g12 (V410, G12-E3, E4): two ways to create everywhere on the page – the head carries the symbols Plus
 // („Aufgabe anlegen“) and CalendarPlus („Termin anlegen“), 44 px each, in the board's order; an empty section and an empty
 // „Allgemein“ show two dashed areas side by side, „+ Aufgabe“ and „+ Termin“ with their text (AddPair), as tall as before.
-// r14-al1 (E49; Robin N215-8, N283 „weiter über das Plus unten im Eck zu bleiben“): one way to create – the one „+“ in the corner and
+// r14-al1 (E49; N215-8, N283): one way to create – the one „+“ in the corner and
 // its sheet „Neu“ (MobileBoard, CreateFab); the head has no create buttons, an empty list is one quiet area (EmptyArea) without a
 // press, a tap on a section's free space chooses nothing.
-// r13-g22 (G22-E2; Robin V390, V414 „Nur in der aktuellen Woche sichtbar“): a page reads each column as the cell of its week – a
+// r13-g22 (G22-E2; V390, V414): a page reads each column as the cell of its week – a
 // „Heute“ column carries `today` (withTodayView) and shows „Heute · Mi 4.“ (marked as today's day) above „Allgemein“ only on the
 // page of today's week; on every other page it is a column without compartments. An open task of an earlier day in „Heute“ says
 // „seit Mo“ as on the board (todaySince → MobileCard `since`), the gap's placeholder too.
@@ -178,8 +178,7 @@ type PressState = PressableStateCallbackType & { hovered?: boolean };
 const EMPTY_MARK = (Platform.OS === 'web' ? { dataSet: { emptysection: '1' } } : {}) as object;
 
 /**
- * An empty list (r14-al1, E49; Robin N215-8 „Du hast in einem leeren Zustand, hast du Aufgabe, Termin und dann in der Ecke nochmal
- * plus Aufgabe, Termin“, N283 „weiter über das Plus unten im Eck zu bleiben“): one quiet area as tall as before (EMPTY_LIST_H, V101 –
+ * An empty list (r14-al1, E49; N215-8, N283): one quiet area as tall as before (EMPTY_LIST_H, V101 –
  * the gap's model counts on it), nothing in it and no press – creating is the one „+“ in the corner. Until r14-al1 the two areas
  * „+ Aufgabe“ and „+ Termin“ (r13-g12, G12-E4). Nachbesserung r14-al1 (R14-AL1-G6; G4 „kein Rahmen im Rahmen“, E49 „ruhige
  * Fläche“): filled like an empty stage (slotFill, no edge) – the dashed edge was a frame in the section's frame and the sign of
@@ -594,7 +593,7 @@ function SectionImpl({
             </Text>
           </Pressable>
         )}
-        {/* r14-al1 (E49; N215-8 „in dieser Zeile von den Spaltenüberschriften weg damit“): no create buttons in the head any more
+        {/* r14-al1 (E49; N215-8): no create buttons in the head any more
             – until then r13-g12 (G12-E3) „+“ and the calendar-plus, each a 44-px target */}
       </View>
       {collapsed ? null : subs !== undefined ? (
@@ -750,7 +749,7 @@ function CarryLine({ text, columnId, height, theme }: { text: string; columnId: 
  * with the panel's head above it: pageSections' offsets), moves by its shift within the panel and its frame grows with its gap
  * (reflowSectionShift/-Growth – transforms and the frame's own bottom, the React layout rests during a drag). The frame a drag
  * targets shows the wash (accentWash, r14-fa) with the accent edge.
- * r13-u9 (U9 requirement 5, Robin N073 question 16, N065 „gleichwertig“; U-E13, VORGABE r13-u9a §2): an empty compartment is one
+ * r13-u9 (U9 requirement 5, N073 question 16, N065; U-E13, VORGABE r13-u9a §2): an empty compartment is one
  * narrow row with its name across (its list SLOT_EMPTY_LIST_H, corner RADIUS.block) – the gap of a drag opens only in the section
  * under the finger and turns the name on its side; with cards the frame is at least as tall as its name on its side (its list's
  * floor, slotListFloor – the gap model counts on it, PageGeom.floors). The hollow is the cards' column widened by 4 px on the left

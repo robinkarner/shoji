@@ -1,6 +1,5 @@
 // Kalender: Zeitbereiche als Streifen, Woche in jedem Format, eine Zeile im Querformat (r14-ka1; Auftrag runde14-1.0.2-teil-b
-// Paket KA1; Robin N215 „Oder man automatisch einen Kürzel hat für diese Sachen“, N224 „Das Problem heute sieht man quer vom
-// Kalender nichts.“, N235 Ansatz A, Fragen 1 und 2; E12, E13, E14). Abnahme in Zahlen:
+// Paket KA1; N215, N224, N235 Ansatz A, Fragen 1 und 2; E12, E13, E14). Abnahme in Zahlen:
 // - (b) the strip is 44 px at the touch (ipad, mobile) and 36 px with a mouse (desktop, tablet), ± 0.5; every band at least as
 //   long as its turned label and 16 px; its short name drawn, the full name in its assistive name;
 // - (c) edge, divider, band, the shown „+ Bereich“ of a gap and „+ Bereich“ (R14-KA1-B7: in the date bar's cell above the strip)
@@ -118,7 +117,7 @@ test.describe('Streifen der Zeitbereiche (E12, E13)', { tag: ['@kalender'] }, ()
     expect(Math.abs((await boxOf(axis(page))).width - 44)).toBeLessThanOrEqual(0.5);
     await expectTouchZiel(zone(page, 'Beginn von Vormittag ziehen'), 44, { name: 'Kante' });
     await expectTouchZiel(bandLabel(page, 'Vormittag'), 44, { name: 'Band' });
-    // Sammelrunde Los 1.0.2-B (R14-KA1-B7, V098 „+bereich unten nicht im sichtfeld“; L-78): in the date bar's cell above the strip
+    // Sammelrunde Los 1.0.2-B (R14-KA1-B7, V098; L-78): in the date bar's cell above the strip
     // as with the mouse – seen at rest, over the strip, above the bands (before: below the last band, under the window's edge)
     const add = page.locator(`${SCENE} [data-rangeadd="1"]`);
     await expect(add).toBeInViewport();

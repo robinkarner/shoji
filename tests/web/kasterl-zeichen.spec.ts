@@ -1,5 +1,4 @@
-// kasterl-zeichen (r13-kh1, Auftrag runde13-feinschliff Paket KH1 Anf. 1 bis 3 and 7; Robin N162 V527 „das Wiederholungssymbol,
-// also diese Pfeile, die sind irgendwie da noch in der Ecke … muss dieses Symbol auch in die Mitte und schön zentriert werden“):
+// kasterl-zeichen (r13-kh1, Auftrag runde13-feinschliff Paket KH1 Anf. 1 bis 3 and 7; N162 V527):
 // `Repeat` on the axis of its sign (KH1-E1, core/layout/routineCard repeatPlace).
 // - Cases (Ist-Stand of the package): (a) a routine with one day and a meta line („Wocheneinkauf“ Sa 10:00–11:00), (b) one without a
 //   day and without a meta line, (c) with points in the current week, (d) with points in another week, (e) an appointment series
@@ -134,7 +133,7 @@ async function signFacts(page: Page, sid: string, week = W41): Promise<SignFacts
     // the date: the first text of the meta line (its weekday), at least two letters drawn
     let dateShown: boolean | null = null;
     for (const x of after[0] ? [after[0], ...after[0].querySelectorAll('*')] : []) {
-      // the text node that starts with the weekday („Sa 10:00–11:00“: „Sa “ before the time's own span); r14-gf9 (Robin N220): today
+      // the text node that starts with the weekday („Sa 10:00–11:00“: „Sa “ before the time's own span); r14-gf9 (N220): today
       // and tomorrow by their word („morgen · 10:00–11:00“)
       const node = [...x.childNodes].find((nd) => nd.nodeType === 3 && /^(Mo|Di|Mi|Do|Fr|Sa|So|heute|morgen)\b/.test((nd.textContent ?? '').trim()));
       if (!node) continue;
@@ -150,7 +149,7 @@ async function signFacts(page: Page, sid: string, week = W41): Promise<SignFacts
     const repeatEl = el.querySelector(`[data-routinesigns="${id}"]`)!;
     const mark = wrap.querySelector('[data-checkfor] > div') ?? wrap.querySelector('[data-eventmark] svg') ?? wrap.querySelector('[data-routinedisplay] > div');
     const today = wrap.querySelector('[data-routinecheck] > div');
-    // r14-gp (E35, Robin N265; L-78): the corner dots in the card's padding (`data-gripdots`) are no grip – apart, they must not
+    // r14-gp (E35, N265; L-78): the corner dots in the card's padding (`data-gripdots`) are no grip – apart, they must not
     // cover `Repeat` either
     const grip = [...el.querySelectorAll('div'), ...wrap.querySelectorAll('[aria-label="Griff zum Verschieben"] div')]
       .filter((d) => {
@@ -180,7 +179,7 @@ function expectOnAxis(f: SignFacts, kind: 'mark' | 'head', o: { density: Density
   for (const t of [...f.titleText, ...f.metaText]) expect(overlaps(f.repeat, t), `${o.name}: z2 Repeat überdeckt keinen Text`).toBe(false);
   if (f.mark) expect(overlaps(f.repeat, f.mark), `${o.name}: z2 Repeat neben dem Kreis`).toBe(false);
   if (f.today) expect(overlaps(f.repeat, f.today), `${o.name}: z2 Repeat über dem Kreis der Heute-Zeile`).toBe(false);
-  // r14-ks (E22, Robin N236; L-78: before „Repeat beside the grip dots“): no grip dots, in every input mode; r14-gp (E35, N265): the
+  // r14-ks (E22, N236; L-78: before): no grip dots, in every input mode; r14-gp (E35, N265): the
   // corner dots stand apart from `Repeat`
   expect(f.grip, `${o.name}: keine Griff-Punkte`).toHaveLength(0);
   if (f.corner) expect(overlaps(f.repeat, f.corner), `${o.name}: Repeat neben den Eckpunkten`).toBe(false);

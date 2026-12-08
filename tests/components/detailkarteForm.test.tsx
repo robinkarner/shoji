@@ -1,5 +1,4 @@
-// The calendar's detail card in the form of the details in the iOS app (r14-kg2, Auftrag runde14-1.1-marke-2 Paket KG2, ME14; Robin N319
-// „wieso so ein krasser Unterschied zwischen Handy und normal … Warum habe ich da keine Trenner?“; jest-expo renders as iOS, the real
+// The calendar's detail card in the form of the details in the iOS app (r14-kg2, Auftrag runde14-1.1-marke-2 Paket KG2, ME14; N319; jest-expo renders as iOS, the real
 // store over fake-indexeddb, the iPad held across):
 // - the order: title, short note, „Erledigt“ in the same top row, then Spalte, Stufe, KATEGORIE, Tag, Zeitangabe, Dauer, Wiederholen,
 //   Dokumente (only with documents), AKTIONEN – one build for a task, an appointment and a series' week item

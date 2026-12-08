@@ -1,5 +1,5 @@
 // Paket r13-k2 – leere Fächer rutschen nicht unter dem Zeiger durch (Auftrag runde13-kleinpaket, Paket K2 Anf. 2 bis 4; K-E2;
-// Befund R13-U9-B3, Entscheidung AS-32 (b) Robin N094). Anlauf: die Handy-Seite 390 × 844 (Touch). Szene wie die Prüfung 1 von
+// Befund R13-U9-B3, Entscheidung AS-32 (b) N094). Anlauf: die Handy-Seite 390 × 844 (Touch). Szene wie die Prüfung 1 von
 // U9: „Freunde“ (zwei Kasterl) über „Sport“ als „Wochentage“ Mo–So (Di 6. „Klettern“, Fr 9. „Yoga“), darunter „Projekt“ und
 // „Medizin“; die Fächer von „Sport“ stehen bei etwa 300 px.
 // Die Hand von r12-p13 gripDrag (Griff halten, zum Ziel, ein Blick, nachfassen, loslassen – keine weiteren Griffe):

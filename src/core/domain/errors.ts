@@ -1,4 +1,4 @@
-// Error helpers (Aufräumen, Robin N048, CODE-14): the same two expressions used to be written out in eight places.
+// Error helpers (Aufräumen, N048, CODE-14): the same two expressions used to be written out in eight places.
 // Pure TypeScript, no platform import.
 
 /** Message of a thrown value: `Error.message`, otherwise `String(e)`. */

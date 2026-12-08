@@ -13,7 +13,7 @@
 // height while it holds cards (a compartment as tall as its name on its side, R13-U9A-B5) – `emptyHeights`/`floors` per section
 // in makeReflowSpec. The growth of a section is then the change of max(floor, content) (an empty list: its empty height); without
 // them everything is as before.
-// r13-k2 (K-E2, AS-32 (b) Robin N094: „Was der Zeiger anpeilt, bleibt, wo es war, bis der Zeiger es erreicht“): while the finger
+// r13-k2 (K-E2, AS-32 (b) N094): while the finger
 // moves, a spec may carry holds – extra growth per section (ReflowSpec.holds) that keeps what lies above the target from shrinking
 // under the finger (holdAboveTarget). Growth and shift count them. The ghost lands where the card stands without them
 // (withoutHolds); a drop with a commit keeps them until the commit's rebase lets them go (ReflowSpec.released), any other end of

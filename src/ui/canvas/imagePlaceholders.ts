@@ -1,5 +1,5 @@
-// The placeholders of pictures on their way onto the pinboard (r13-g15, G15-E2; Robin N083 V391 „flawless wie bei joplin“, N097
-// V417 „mit sofortiger Vorschau“): as soon as the sizes of all pictures of a paste or drop are known, each stands at its final place
+// The placeholders of pictures on their way onto the pinboard (r13-g15, G15-E2; N083 V391, N097
+// V417): as soon as the sizes of all pictures of a paste or drop are known, each stands at its final place
 // and size – the picture itself from the file (a local `blob:` address), „wird eingefügt …“ at its foot – until its image card takes
 // exactly that rectangle. A small view store, apart from the app's data: never stored, never synced, not choosable, not draggable.
 // Its layer (CanvasImagePlaceholders) renders only when one comes or goes, never per frame of a pan or a zoom.

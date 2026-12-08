@@ -47,7 +47,7 @@ export const OAUTH_RETURN_PATH = '/oauth';
 export const OAUTH_MAX_AGE_MS = 15 * 60_000;
 /**
  * The global the script in public/index.html puts the return's query and fragment into (same name there; both come from one
- * build). r13-rb1 (Robin N191; R6-E4): neutral and fixed, until 1.0 `__BOARDI_OAUTH_RETURN__`; it lives one page load only.
+ * build). r13-rb1 (N191; R6-E4): neutral and fixed, until 1.0 `__BOARDI_OAUTH_RETURN__`; it lives one page load only.
  */
 export const OAUTH_EARLY_GLOBAL = '__APP_OAUTH_RETURN__';
 

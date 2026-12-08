@@ -1,4 +1,4 @@
-// How much of a view's right edge the open details overlay covers (r13-g5, G5-E5, Robin N083/V408: the element panel on the
+// How much of a view's right edge the open details overlay covers (r13-g5, G5-E5, N083/V408: the element panel on the
 // right). DetailsSide provides it around the view; what stands at the view's right edge and must stay reachable beside the
 // overlay reads it – the touch board's floating „+“ pair (CreateFab) shifts left by it and glides with the overlay. A context,
 // not a prop of the view: opening and closing the overlay render only its readers, never the board (no render per frame either –

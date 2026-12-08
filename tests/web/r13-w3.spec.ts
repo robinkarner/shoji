@@ -294,7 +294,7 @@ test.describe('r13-w3: Handy @mobile', { tag: ['@mobile', '@handy'] }, () => {
       expect(box.width).toBeGreaterThanOrEqual(44);
       expect(box.height).toBeGreaterThanOrEqual(44);
     }
-    // r13-g26 (Robin V431): the start is no text field any more – its trigger opens the date picker as a sheet, a tap on a day
+    // r13-g26 (V431): the start is no text field any more – its trigger opens the date picker as a sheet, a tap on a day
     // takes it (before: the field took the focus and stayed in view above the keyboard, then „12.10.2026“ was typed)
     const field = editor.locator('[data-datebutton="Beginn"]');
     await field.scrollIntoViewIfNeeded();

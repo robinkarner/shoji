@@ -10,7 +10,7 @@ import type { Theme } from '@/ui/theme/useTheme';
 import { Eyebrow } from './Eyebrow';
 
 /**
- * `strong` (r14-dz, E45, E46; Robin N268 „Entweder sind die Trenner zu dezent“): the line above in `borderStrong` (1,68:1 hell,
+ * `strong` (r14-dz, E45, E46; N268): the line above in `borderStrong` (1,68:1 hell,
  * 1,80:1 dunkel) instead of the hairline `border` – every section of the details (r14-nf, E65; until then only from „Zeit“ on).
  */
 export function Section({

@@ -14,7 +14,7 @@
 // reading), an item card's title is a field in the card (CanvasItemTitle) mirrored live into the details. r13-u3 (U-E4): a
 // document is written in its card the same way – eyebrow, its own title if it is not the text's first line, and the field, which
 // grows up to DOCUMENT_WRITE_FIELD_MAX and then scrolls inside (requirement 2); afterwards the preview by its content again.
-// r13-g1 (G1-E1, Robin N098 V421): no card gets lower when its writing begins – the field's least and largest height come from
+// r13-g1 (G1-E1, N098 V421): no card gets lower when its writing begins – the field's least and largest height come from
 // writeFieldBounds (a fixed height: the field fills the card and scrolls inside; by content: at least the height before, a
 // document shown whole without the 560 cap).
 // R13-U3-B1 (calm, no jumps): the field has no frame of its own and stands where the reader stood, in the reader's face (a note

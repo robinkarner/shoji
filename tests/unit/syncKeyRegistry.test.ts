@@ -1,7 +1,7 @@
 // The registry of this installation's key store entries (r13-sic1 requirement 4, P-SIC1-3, G6): a keychain that keeps everything
 // over deleting the app and cannot list its items – after the first start's cleanup nothing of an earlier installation reads,
 // not even under a name the new installation could not know; before it, nothing changes.
-// r13-rb1 (Robin N191; R6-E6): the native prefix is neutral (`keys.`); a probe app before 1.0 left items under `boardy-keys.`
+// r13-rb1 (N191; R6-E6): the native prefix is neutral (`keys.`); a probe app before 1.0 left items under `boardy-keys.`
 // with its own registry. The first start reads that old registry once and deletes what it names, the known old names and the old
 // registry itself (discardRegistry; natively keyStore.discardEarlier over a stand-in of expo-secure-store).
 

@@ -1,6 +1,6 @@
 // Zeilen-Layout als Worklet (Plan §5.4/§5.5): dieselbe Funktion rechnet das volle Layout auf JS
 // und das Delta beim Zielwechsel im UI-Thread. Eingabe sind kompakte Modelle (IDs + Höhen).
-// r13-k2 (K-E2, AS-32 (b) Robin N094: „Was der Zeiger anpeilt, bleibt, wo es war, bis der Zeiger es erreicht“): in a cell with
+// r13-k2 (K-E2, AS-32 (b) N094): in a cell with
 // compartments only the target frame takes the gap – an empty frame below the pointer stays a narrow row until the pointer reaches
 // it (slotOpenFrom; the lift's own opening of the source cell stays) – and a target change within the cell holds what lies above
 // the new target (holdFramesAboveTarget, MoveSpec.frameHolds): the frame under the pointer only widens around it.
@@ -171,7 +171,7 @@ export interface MoveSpec {
    */
   holdHeights?: readonly number[];
   /**
-   * r12fs/fs2 (Robin N056 point 5, FS-E4): the target cell, when it has compartments, keeps this much room below its frames for
+   * r12fs/fs2 (N056 point 5, FS-E4): the target cell, when it has compartments, keeps this much room below its frames for
    * „Allgemein“ (the band; freeBandReserve) – whichever of its sections the card goes into. Absent = none.
    */
   freeReserve?: number;
@@ -214,7 +214,7 @@ export function isRemovalMove(move: MoveSpec | null): boolean {
  * on, so the band „Allgemein“ and „Löschen“ stand from the lift on where they stay for the drag (r13-u9, R13-U9-B2 looked at:
  * deferring that opening to the first target change moved both away from where the hand saw them at the lift). Within the same cell
  * (`prev` targets it with that opening) the opening stays, from the topmost compartment reached so far.
- * r13-k2 (K-E2, AS-32 (b) Robin N094: „leere Fächer zwischen Zeiger und Ziel gehen nicht auf, bevor der Zeiger sie erreicht“):
+ * r13-k2 (K-E2, AS-32 (b) N094):
  * entering any other cell opens none – the target frame takes the card's gap (taller than an opened empty frame) and every other
  * empty frame stays a narrow row, so nothing below the pointer moves away before the pointer gets there (R13-U9-B4: before, every
  * empty frame below the entry opened, 6 px each with the mouse and 20 px at the touch, and the frame aimed at fled). As on the phone,
@@ -385,7 +385,7 @@ function sectionEdge(c: CellSlots, s: number, edge: number): number {
 }
 
 /**
- * r13-k2 (K-E2, AS-32 (b) Robin N094; R13-U9-B3 at the board): `next` – the drag's new target, without holds – with what lies above
+ * r13-k2 (K-E2, AS-32 (b) N094; R13-U9-B3 at the board): `next` – the drag's new target, without holds – with what lies above
  * its section held against `prev` (the state shown so far, with its holds), when both target the same cell with compartments; else
  * `next` itself. The section under the pointer only ever widens around it: its top never moves down and its bottom never moves up.
  * The frames above the new target keep as much of the height they showed as the target grows less than they give back – first what

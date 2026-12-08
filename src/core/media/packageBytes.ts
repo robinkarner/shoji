@@ -1,4 +1,4 @@
-// The stored bytes of the media for a data package (r13-s6 requirement 7, R13-S6-B7, Robin V318 „portabilität“): what this
+// The stored bytes of the media for a data package (r13-s6 requirement 7, R13-S6-B7, V318): what this
 // device holds goes in as it is; a stored image only the sync target holds – a device that synced but never opened it has the
 // preview only (the original comes on opening, requirement 6) – is fetched first, a few at a time, with progress. A picture
 // neither here nor in the target stays out; the caller names their number. The result follows the order of the records, whatever

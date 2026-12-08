@@ -4,7 +4,7 @@
 //   a touchmove sits only on the elements a drag can begin at (board card body, phone card body, calendar block and tray chip, band
 //   of the axis, calendar create layer).
 // - Touch: a swipe on a card scrolls, the hold lifts and the page stands still while the card is dragged (iPad and phone: hold
-//   250 ms on the card's body – r14-ks, E22, Robin N236, ADR 0024, L-78: the phone's grip is gone, before it lifted after 150 ms
+//   250 ms on the card's body – r14-ks, E22, N236, ADR 0024, L-78: the phone's grip is gone, before it lifted after 150 ms
 //   and the body only tapped).
 // - ZH1-E2 (R13-U8-B5): a second card pressed while the first one's landing spring runs lifts as soon as the first drop's data
 //   stand, the first card lands undisturbed; no React render per drag frame (render probe with its counter case).
@@ -547,7 +547,7 @@ async function phonePair(page: Page): Promise<{ a?: Awaited<ReturnType<typeof ph
   return { a, b };
 }
 
-// r14-ks (E22, Robin N236, ADR 0024; L-78): the phone card lifts by the hold on its body, as natively and on the iPad – before only
+// r14-ks (E22, N236, ADR 0024; L-78): the phone card lifts by the hold on its body, as natively and on the iPad – before only
 // its grip lifted (after 150 ms) and a hold on the body scrolled („Nicht jetzt“ in SCOPE until N235/N238)
 test.describe('Ziehen am Touch: Handy (Halten am Körper hebt)', { tag: ['@mobile', '@handy'] }, () => {
   test('Wischen auf dem Kartenkörper scrollt (≥ 80 %), auch wenn es 100 ms nach dem Druck beginnt (vor der Haltezeit) – nichts hebt', async ({ page }) => {

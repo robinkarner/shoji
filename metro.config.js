@@ -63,7 +63,7 @@ config.resolver.resolveRequest = (context, moduleName, platform) => {
   return result;
 };
 
-// Working folders live inside the repo (Robin N048: workshop .werkstatt/, git worktrees .worktrees/) next to the checked
+// Working folders live inside the repo (N048: workshop .werkstatt/, git worktrees .worktrees/) next to the checked
 // builds (.stable/, dist-native/). They are no app source; crawling their thousands of files made the dev server slower by
 // the hour (2026-10-21). Keep Metro's file map out of them. The patterns are anchored at this project's root: a git worktree
 // under .worktrees/<name>/ is a project root of its own, and an unanchored /.worktrees/ would block every one of its files.

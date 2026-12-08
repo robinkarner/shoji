@@ -1,6 +1,5 @@
 // Static guards (Paket r14-gf11, Auftrag runde14-1.0.1 Paket GF11; Systemanalyse M3 in
-// .werkstatt/r16/systemanalyse/methodik/BERICHT.md; Robin N222 „du sollst bitte solche Fehler finden und wenn möglich einfach
-// automatisiert gleich verbessern“). Part of npm run check (blocking): npm run check:statisch. Four rules over the native
+// .werkstatt/r16/systemanalyse/methodik/BERICHT.md; N222). Part of npm run check (blocking): npm run check:statisch. Four rules over the native
 // sources of src (TypeScript parser, syntax only, about 0.5 s), each for a class of fault the web and Jest never show:
 //
 //   tap-max-duration       Gesture.Tap() sets maxDuration in its chain, or a comment gives the reason. RNGH fails a tap held

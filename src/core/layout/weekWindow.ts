@@ -1,9 +1,8 @@
 // The weeks the board shows as rows. Pure TypeScript, deterministic.
-// History: Design-Runde 10 (Eigentümer 2026-10-10, N023: „standard scroll mehr bei akueller woche nicht sof vile. oberhalb..
-// sonst weiter einfach“) cut the rows to two weeks before the current one (PAST_WEEKS_SHOWN = 2) – weeks before that were out
-// of reach. r12fs/fs2 (Robin N056 point 12: „bitte etwas mehr in die vergangenheit zulassen zb jahrenanfang 2026“; V294, FS-E3):
+// History: Design-Runde 10 (Eigentümer 2026-10-10, N023) cut the rows to two weeks before the current one (PAST_WEEKS_SHOWN = 2) – weeks before that were out
+// of reach. r12fs/fs2 (N056 point 12; V294, FS-E3):
 // week 1 of the current ISO year, at least 8 weeks back – in January only 8 weeks. r14-gf15 (Auftrag runde14-1.0.1 Paket GF15
-// requirement 4; Systemanalyse N3, Robin N222-2 „Funktionen überall gleich“): the board from 768 px reaches at least 52 weeks back,
+// requirement 4; Systemanalyse N3, N222-2): the board from 768 px reaches at least 52 weeks back,
 // as the phone board and the calendar reach every week; a jump to an older element widens the window (appStore reachBoardWeek).
 // „Nicht so viel oberhalb“ is the start position: the current week stands at the top (Board's start anchor), the rows above are
 // reached by scrolling. One source (W14): the store loads the board from here (loadedFrom), so the rows, the keyboard drag's limit
@@ -50,7 +49,7 @@ export function windowWith(win: { from: IsoWeek; to: IsoWeek }, week: IsoWeek): 
 }
 
 /**
- * r14-wo (R14-WO-B1, B2; Robin N224 question 10, E5): the window widened so that `week` can stand at the top of a view `viewH` px
+ * r14-wo (R14-WO-B1, B2; N224 question 10, E5): the window widened so that `week` can stand at the top of a view `viewH` px
  * tall, as after „Aktuelle KW“ – it holds the week and enough weeks after it to fill the view even when they are empty (every row
  * at least `rowFloor` tall). A week the calendar hands over from beyond the rows gets its row; one near their end no longer stops
  * lower, where the end of the rows holds the scroll (the board then read an earlier week as its own, and the next switch moved
@@ -68,7 +67,7 @@ export const WINDOW_BLOCK_WEEKS = PAST_WEEKS_MIN;
 
 /**
  * r14-hw (Auftrag runde14-1.0.2-teil-d Paket HW, E43; Systemanalyse N3 „Das Fenster beim Erreichen des Rands und beim Sprung (N2)
- * erweitern; die Startlage bleibt die aktuelle Woche“; Robin N222-2 „Funktionen überall gleich“): the window `from`…`to` when the
+ * erweitern; die Startlage bleibt die aktuelle Woche“; N222-2): the window `from`…`to` when the
  * rows in view reach from `first` to `last` – grown by `block` weeks at each end the rows in view have come within `edge` weeks of
  * (so the board from 768 px reaches every week by scrolling, as the phone board and the calendar do); the same object otherwise.
  * It only ever grows; the rows in view keep their place (the board's reading anchor, as for a jump: reachBoardWeek).

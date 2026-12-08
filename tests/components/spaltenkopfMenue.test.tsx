@@ -1,5 +1,4 @@
-// The column head's menu in the iOS app (r14-kg1, Auftrag runde14-1.1-marke-2 Paket KG1, ME15; Robin N319 „krasser Unterschied
-// zwischen Handy und normal“; jest-expo, iOS, the seed on the real store over fake-indexeddb):
+// The column head's menu in the iOS app (r14-kg1, Auftrag runde14-1.1-marke-2 Paket KG1, ME15; N319; jest-expo, iOS, the seed on the real store over fake-indexeddb):
 // - the menu shows „Fächer bearbeiten“ and „Kategorien bearbeiten“ between two lines; on the phone without „Spalten bearbeiten“;
 // - a row opens the column's window only once the menu is gone (two modals at once fail on iOS): in the commit of the press the menu
 //   goes and no window stands yet, one frame later the window stands – in the phone's layout as the sheet with „Schließen“;

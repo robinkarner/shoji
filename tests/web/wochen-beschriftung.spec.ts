@@ -1,6 +1,5 @@
 // Weeks in the week board: their labels and their reach (r14-gf15, Auftrag runde14-1.0.1 Paket GF15; Systemanalyse K19, F-10,
-// Überläufe 1 and 12, Navigation N3; Robin N222 „diese Overflows … brutale Schlitzer … nicht robust in jedem Format“, N222-2
-// „Funktionen überall gleich“).
+// Überläufe 1 and 12, Navigation N3; N222, N222-2).
 // - The KW cell (requirements 1 and 2): at the turn of the year (test profile „voll“: KW 52, 53 and 1 at the fixture clock) each
 //   range is the stage the core chose for the cell's width (core/layout/kwLabel), on at most two lines broken after the dash (the
 //   narrow column: always two whole dates), „1.“ never apart from its month, and the whole range inside its row – at 1440 and

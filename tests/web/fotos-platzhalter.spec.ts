@@ -1,6 +1,4 @@
-// The sixth view „Fotos“ (r14-ph, ME20, ADR 0025; Robin N314 „Und dann fügst du noch jetzt einmal in der 1.1 eine Comes Later, wie
-// wir es ursprünglich auch dann in Tagesplan hatten … Zwar mit dem Namen, ich bin mir noch unsicher“, N319 „das Foto ist mir
-// wurscht“): a page that only says it comes later – reachable through the bar, the phone's menu and its address /fotos; browser
+// The sixth view „Fotos“ (r14-ph, ME20, ADR 0025; N314, N319): a page that only says it comes later – reachable through the bar, the phone's menu and its address /fotos; browser
 // back and forward; Rückgängig as in every view; `/` stays the week board; the page mounts only when it is opened. Its sketch,
 // badge, heading (not on the phone) and sentence word for word; no button; the menu „Ansicht“ disabled; the sketch hidden from
 // screen readers. Readable and 44-px targets at 820 (iPad) and 390 (phone).

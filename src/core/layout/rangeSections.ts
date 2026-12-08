@@ -1,5 +1,4 @@
-// Time-range sections of a calendar day column (Plan §6.4; r12fs/fs3 Anf. 2–3, Robin N056 point 9, V291: „muss es sich unten
-// anschmieden aber das feld darf nicht komplett … den ganzen zeitbereichs … verdecken“): which items a section holds and in
+// Time-range sections of a calendar day column (Plan §6.4; r12fs/fs3 Anf. 2–3, N056 point 9, V291): which items a section holds and in
 // which order, how tall a compact block is, how many fit, where a dragged item will land (the landing place, FS-E8) and which
 // sortKey makes a dropped item the last one without a time. One source for the day column (DayColumn), the calendar's drag
 // geometry (Calendar → calendarDock) and the drop (Calendar.onDrop): preview and result cannot drift apart (W16).

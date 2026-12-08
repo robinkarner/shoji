@@ -1,6 +1,4 @@
-// The phone's week strips and its week picker natively (Paket r14-hw, Auftrag runde14-1.0.2-teil-d E38, E43; Robin N215-7: „…
-// dass das permanent hier angezeigt wird, wo es in die nächste KW geht … ist beim Scrollen ständig im Weg“, N273: „diese hässliche
-// vertikale Linie KW 97, und KW 49 auf der rechten Seite“). jest-expo renders as iOS.
+// The phone's week strips and its week picker natively (Paket r14-hw, Auftrag runde14-1.0.2-teil-d E38, E43; N215-7, N273). jest-expo renders as iOS.
 // - WeekEdge: at rest wholly beyond its edge and transparent; once the lifted element is dragged (beyond HOLD_SLOP from the lift
 //   point) slid in over the edge, opaque; a hold that has not moved shows none (its release opens the menu, E26); after the drop
 //   it is out again. The reaction that drives it runs here at render (Reanimated's mock leaves useAnimatedReaction out); its
@@ -82,7 +80,7 @@ function Capture() {
 const owner = { value: 0 } as { value: number };
 const renders: string[] = [];
 
-/** Both strips as MobileBoard places them (r14-nf, Robin N305: the next week right; wochenkante.test.tsx); `n` changes the preview (a new array: the memo lets the change in). */
+/** Both strips as MobileBoard places them (r14-nf, N305: the next week right; wochenkante.test.tsx); `n` changes the preview (a new array: the memo lets the change in). */
 function strips(n: number) {
   const preview = Array.from({ length: n }, () => 'blue' as const);
   return (

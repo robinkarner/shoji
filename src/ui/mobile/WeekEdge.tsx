@@ -1,8 +1,7 @@
 // Wochen-Kanten (Plan §6.3): beim Lift 44 px / 100 %; Füllung läuft in 350 ms von unten nach oben.
 // Vorschau (R21): je Element der Nachbarwoche ein 2 × 10-px-Strich in Spaltenfarbe, untereinander, max. 12.
 // Optik (Design-Runde 2 §6): Papier (surface2) mit tragender 1-px-Kante borderStrong, Label mono 12 ink2.
-// r14-hw (Auftrag runde14-1.0.2-teil-d Paket HW, E38; Robin N215-7 „… dass das permanent hier angezeigt wird … ist beim Scrollen
-// ständig im Weg“, N273 „diese hässliche vertikale Linie KW 97, und KW 49 auf der rechten Seite“): at rest no strip – before, 20 px
+// r14-hw (Auftrag runde14-1.0.2-teil-d Paket HW, E38; N215-7, N273): at rest no strip – before, 20 px
 // of it stood at 30 % over each edge of the page. It slides in over the page's edge once the lifted element is dragged
 // (core/physics/liftRelease liftShowsWeekStrips: beyond HOLD_SLOP from the lift point, or an edge counting – a hold let go without a
 // move opens the menu without strips) and out again at the drop or the cancel: the edge spring (SPRINGS.edge, ζ 1, 95 % of the way

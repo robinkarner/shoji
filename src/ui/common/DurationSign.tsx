@@ -1,4 +1,4 @@
-// The estimate „~1 h“ at an item (r13-kd7, Auftrag runde13-los-m Paket KD7 requirement 5; KV-09, V141 „im Board gleich“): small,
+// The estimate „~1 h“ at an item (r13-kd7, Auftrag runde13-los-m Paket KD7 requirement 5; KV-09, V141): small,
 // in the time's mono face and tone – the tilde tells the estimate from a fixed time („09:00–10:00“). One view for the calendar's
 // block (BlockSigns, where compactItemSize found room: durationSignFits), the tray chip, and the board's and the phone's meta line
 // (CardView). Hidden from assistive technology: the item's label says „Dauer etwa 1 h“ (duration.ts estimateSpoken).

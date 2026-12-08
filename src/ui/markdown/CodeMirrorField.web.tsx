@@ -1,4 +1,4 @@
-// The styled writing field on the web (r13-u14 requirement 1; U-E16, Robin N069 „Gestaltet, Zeichen leise“): CodeMirror 6 in
+// The styled writing field on the web (r13-u14 requirement 1; U-E16, N069): CodeMirror 6 in
 // the place of the textarea. The text is the document's Markdown exactly as typed – nothing hidden, nothing converted, what is
 // saved is byte for byte what the field holds. Line breaks are `\n` as in the textarea: a pasted `\r\n` (the Windows clipboard)
 // becomes `\n` as the textarea's value does, and as the app keeps every document (normalizeImported in markdownImport.ts) – so
@@ -136,7 +136,7 @@ function css(l: TextLook): Record<string, string> {
 function lookTheme(theme: Theme, look: MarkdownLook, minHeight: number, maxHeight: number | undefined, bare: boolean, card: boolean) {
   const c = theme.c;
   // r13-u3 `bare`: the text where the card's reader stood – no border, ground, padding or ring (the card is the field)
-  // r13-g1 (G1-E4, Robin N098 V422): the text cursor over all of the field – its lines, empty lines and the free space below the
+  // r13-g1 (G1-E4, N098 V422): the text cursor over all of the field – its lines, empty lines and the free space below the
   // last one – whatever its host shows around it (a pinboard card written in shows the hand, which CSS would hand down to it)
   const frame: Record<string, string> = bare
     ? { color: look.base.color, backgroundColor: 'transparent', boxSizing: 'border-box', minHeight: px(minHeight), cursor: 'text' }

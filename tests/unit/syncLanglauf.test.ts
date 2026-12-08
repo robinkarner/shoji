@@ -1,5 +1,4 @@
-// Long run of the sync (r13-st1 requirement 4, AZ-6; Robin N181 „robust syncing sollte ein gerät mal lange kein internet gehabt
-// haben“): three devices on the store path with their media (syncMediaDevice.ts), random sequences by seed – rename, note, move,
+// Long run of the sync (r13-st1 requirement 4, AZ-6; N181): three devices on the store path with their media (syncMediaDevice.ts), random sequences by seed – rename, note, move,
 // remove, new items, document text, images, a device offline 0 to 100 days, app restarts, compaction, a clock ahead or behind
 // (also beyond the drift limit) – then the clocks right and every device runs until quiet. Checked per seed: 0 deviation (every
 // device the same data), 0 loss (every text a person wrote stands in the data, unless the same device replaced or removed it

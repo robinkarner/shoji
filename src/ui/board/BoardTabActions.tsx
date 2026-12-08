@@ -1,11 +1,10 @@
-// What the week board tells its topbar (r13-gk3; Robin N187 „Dann hast du einfach Ansicht bearbeiten, dieses Feld ganz nach links
-// geschoben, ohne Grund“, „Macht da einfach ein Standard-Einstellungsmenü, das sich pro Seite einfach ändert, ganz rechts“;
+// What the week board tells its topbar (r13-gk3; N187;
 // docs/runde13/n187/SPEZ.md §3, R5-E3): the opener of its menu „Ansicht“ (ViewMenu: „Spalten bearbeiten …“, at the touch
 // „Mehrere auswählen“, done items, short notes, the side of the details, the columns) with the dot while done items or columns
 // are hidden, and the columns edit mode while it runs – then „Fertig“ stands 12 px before Rückgängig (SPEZ §3.3). Renders nothing;
 // a component of its own so that the toggles re-render only this, not the board screen.
 // Überholt durch N187 (r13-gk3): `Ansicht ▾ · (touch: Auswählen) · Bearbeiten` als Knöpfe im Reiter der Kopfzeile (r13-u12, r13-u13,
-// fs6; V129 „ganz rechts, links von zurück“) – „Bearbeiten“ und „Auswählen“ sind Zeilen im Menü „Ansicht“.
+// fs6; V129) – „Bearbeiten“ und „Auswählen“ sind Zeilen im Menü „Ansicht“.
 
 import { useMemo } from 'react';
 

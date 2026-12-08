@@ -1,4 +1,4 @@
-// Handy-Board im Mobile-Web (390 × 844, Touch). r14-ks (E22, Robin N236, ADR 0024; L-78): kein Griff mehr – das Kasterl hebt durch
+// Handy-Board im Mobile-Web (390 × 844, Touch). r14-ks (E22, N236, ADR 0024; L-78): kein Griff mehr – das Kasterl hebt durch
 // Halten am Körper wie nativ (bis dahin nur am immer sichtbaren 44-px-Griff, Plan §6.7 Nr. 2); wer beim Scrollen darüber wischt,
 // scrollt. Touch-Bewegung über CDP Input.dispatchTouchEvent (Plan §11), Halten bis der Geist erscheint (holdUntilLifted, L-42).
 

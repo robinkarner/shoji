@@ -1,4 +1,4 @@
-// Round checkbox (Plan §7.4: round = state; Robin N038 Punkt 1, r12s/p04): one building block for the board card, the phone
+// Round checkbox (Plan §7.4: round = state; N038 Punkt 1, r12s/p04): one building block for the board card, the phone
 // card, the calendar block, the tray chip, their drag ghosts and the details. Open = ring, done = `good` fill with a tick in
 // `goodContrast`; the change runs as the spring SPRINGS.toggle (only opacity and transform, no React render per frame): 99 % of
 // the way after ≈ 156 ms by the formula; measured in Chrome 138–141 ms from its first frame, 176–191 ms from the click (the
@@ -13,8 +13,7 @@
 // Face (r12fs/fs7): a `size × size` view without a border holds the ring and the fill as absolute layers over its full box, the
 // tick centred in the fill at `checkTickSize` – whole-pixel coordinates natively and on the web (before, the fill sat at
 // −1.5 px inside the ring's border and an odd tick in an even circle left half a pixel, ≈ 0.7 px too high).
-// r13-u8 (U8 requirement 2; Robin N061 „statt dem haken ist immer ein pfleil nach unten … im letzten dann in abgekrüuzelten
-// zustand“): in an open stage of a project the same ring carries an arrow down (`advance`) and the press moves the card into the
+// r13-u8 (U8 requirement 2; N061): in an open stage of a project the same ring carries an arrow down (`advance`) and the press moves the card into the
 // next stage – a button „Weiter nach „Do““, not a checkbox; in the last stage it is the checkbox again. The same Pressable stays
 // mounted when the arrow leads into the last stage, so the fill springs in over the arrow as on any check.
 

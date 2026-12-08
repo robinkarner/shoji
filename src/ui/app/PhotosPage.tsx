@@ -1,10 +1,9 @@
-// The photos page in 1.1 (r14-ph, ME20, ADR 0025; Robin N314 „Und dann fügst du noch jetzt einmal in der 1.1 eine Comes Later, wie
-// wir es ursprünglich auch dann in Tagesplan hatten“, N319 „das Foto ist mir wurscht. Ja, mach einfach irgendwas halbwegs hin.“):
+// The photos page in 1.1 (r14-ph, ME20, ADR 0025; N314, N319):
 // only a page that says the view comes later – the one PlaceholderPage of the day plan with a sketch of a timeline with picture
 // tiles (the mock-up .werkstatt/n314/fuer-robin/5-platzhalter.png, drawn by .werkstatt/n314/symbole/platzhalter.mjs): three days
 // (Sa, So, Mi) on the same rail, each with a few tiles in the categories' soft fills – a sun and one hill line in the category's
 // colour, one tile a video with a play sign – and under the first row a note bar like a block. No photo function, no permission,
-// no data. Name, sentence and sketch are proposals of the lead, unconfirmed (Robin: „egal“).
+// no data. Name, sentence and sketch are proposals of the lead, unconfirmed.
 
 import { StyleSheet, View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';

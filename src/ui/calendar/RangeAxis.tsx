@@ -18,7 +18,7 @@
 // mapping (yToMinute, every band has its own scale since KV-08), snap and hold it in SharedValues; the lines follow per
 // translateY at minuteToY of that minute, so line and pointer never part. React renders during a drag only the guide
 // (RangeEdgeGuide) and only when the snapped minute (or Alt) changes (scheduleOnRN); the axis renders with the new set.
-// r14-ka1 (E12, E13; Robin N215, N224, N235 Ansatz A R2): the axis is a strip – 44 px at the touch, 36 with a mouse
+// r14-ka1 (E12, E13; N215, N224, N235 Ansatz A R2): the axis is a strip – 44 px at the touch, 36 with a mouse
 // (rangeStripWidth). Every band shows its short name (rangeShortNames, E13) in the semibold face and below it its start time,
 // both turned by −90° round their centre like a compartment's name in the week board (WeekRow); where the band's height does
 // not hold the longer of the two lines with 16 px of air, the short name stands alone. Its full name stays in the window, the

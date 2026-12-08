@@ -1,4 +1,4 @@
-// The calendar head's title as the way to any week (r13-kk1, Robin N113 „Ja, mit dem neuen Wähler (Empfehlung)“, KD-E14 A, V466;
+// The calendar head's title as the way to any week (r13-kk1, N113, KD-E14 A, V466;
 // ADR 0020): „KW 45 · November 2026“ (tight head and phone: „KW 45“) is a button; a press opens the date picker under it in
 // „week or day“ (r14-kw: JumpPicker, the window of the week board too) – the shown week as a band (in „Tag“ and „3 Tage“ the first
 // shown day as the face), busy days dotted – and on the phone as a sheet. A pick jumps there (KK1-E1, core/domain/calendarJump) the way ‹ › page
@@ -11,7 +11,7 @@
 // r13-gk2 (N187, docs/runde13/n187/SPEZ.md §4.2): as high as every surface of the head (34 / 44); „KW 46“ in JetBrains Mono 600
 // 18/24 and the month in Inter 500 18/24, both ink, the open-arrow 16 in ink2, 10 px between them; its text stands 16 px after the
 // switch (8 px padding of its own after the row's gap). Überholt durch N187: der Monat in ink2 und die nach links gezogene Fläche.
-// r13-gk5 (Robin N198 „zuerst KWs 46 November 26, dann … die Bedienung vorwärts, rückwärts“): the title stands FIRST (after the
+// r13-gk5 (N198): the title stands FIRST (after the
 // tray's handle), the week control right after it; its place is fixed per level for the widest month and KW 53 (`width`), the
 // text left in it. Where the head is tight the month shows its short name without the year („Nov“, K7: never gone).
 

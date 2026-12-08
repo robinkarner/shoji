@@ -1,4 +1,4 @@
-// r13-kk2 (Robin N098 V419 „bitte nicht orangeton sonder etwas dunkler als zukünftige wochen“, N110; KK2-E1): today in the calendar
+// r13-kk2 (N098 V419, N110; KK2-E1): today in the calendar
 // as the current week in the board (r13-g4) – no filled accent circle; today's day column one step darker in the band's tones. The
 // roles of the palette in one place for the date bar's head, the all-day cell and the body's tone (TodayMark.tsx, DayColumn.tsx)
 // and for the contrast test (tests/unit/contrast.test.ts, „Heute im Kalender“).

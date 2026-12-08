@@ -2,7 +2,7 @@
 // exception in eight weeks with „+ Datum“ – weekly on one day: the week's item is gone, daily: its point shows „–“, the streak
 // stays, after a reload as well; a week paused and resumed, the streak the same; deleting on three ways (bin, menu, Entf), each with
 // exactly one window and one undo; the drop on „Löschen“ without a window; a right click on a point skips the day. At the iPad:
-// Nachtragen in the grid (cells 44 px); on the phone the grid with its week labels on the details page. r13-g29 (Robin V431): „+ Datum“
+// Nachtragen in the grid (cells 44 px); on the phone the grid with its week labels on the details page. r13-g29 (V431): „+ Datum“
 // and „Pausieren bis“ are typed in the date picker's window instead of a text field (the picker itself: tests/web/r13-g29.spec.ts).
 // Test data: `?seed=42&weeks=6&cols=2&perCell=3&routines=3` (today Friday 2026-10-09, KW 41) – rt-1 to rt-3 daily since Monday
 // 2026-09-14 with „Als Routine zählen“, past days checked by chance; the weekly rules of a test are written into the database.
@@ -177,7 +177,7 @@ async function scrollBoardTo(page: Page, week: string, dy = 600): Promise<void> 
 }
 
 /**
- * „+ Datum“ for a day far ahead. r13-g29 (G29-E2, Robin V431): the chip opens the date picker – the day is typed in its field and
+ * „+ Datum“ for a day far ahead. r13-g29 (G29-E2, V431): the chip opens the date picker – the day is typed in its field and
  * taken with Enter (a tap on a cell is tests/web/r13-g29.spec.ts); the text field „Datum der Ausnahme“ with „Auslassen“ is gone.
  */
 async function addException(page: Page, sid: string, date: string): Promise<void> {
@@ -229,7 +229,7 @@ test.describe('r13-w4: Ausnahmen, Pausieren, Löschen @desktop', { tag: ['@deskt
     await openDetails(page, `rt-1~${W41}`);
     await historyReady(page, 'rt-1');
     await details(page).locator('[data-routinepauseopen]').click();
-    // r13-g29 (G29-E3, Robin V431): „bis“ is the date picker's trigger – typed in its window, taken with Enter; „Pausieren“ pauses
+    // r13-g29 (G29-E3, V431): „bis“ is the date picker's trigger – typed in its window, taken with Enter; „Pausieren“ pauses
     await details(page).locator('[data-routinepause="form"] [data-datebutton]').click();
     const input = page.locator('[data-datepicker] [data-dpinput]');
     await input.fill('18.10.');
@@ -244,7 +244,7 @@ test.describe('r13-w4: Ausnahmen, Pausieren, Löschen @desktop', { tag: ['@deskt
     await details(page).locator('[data-routineresume]').click();
     await expect(toast(page)).toContainText('Fortgesetzt');
     await expect.poll(async () => (await weekIds(page, 'rt-1')).includes(`rt-1~${W42}`)).toBe(true);
-    // r14-gf9 (Robin N220): „heute“ without the weekday (before: „heute Fr“)
+    // r14-gf9 (N220): „heute“ without the weekday (before: „heute Fr“)
     await expect(scene(page).locator('[data-routinetoday="rt-1"]')).toHaveAttribute('data-todaylabel', /^heute · /);
     await expect(flame(page, 'rt-1')).toHaveAttribute('data-routineflame', streak ?? '');
   });

@@ -1,5 +1,4 @@
-// Heute im Kalender ohne Orangeton (r13-kk2; Auftrag runde13-los-m, Paket KK2; Robin N098 V419 „farbe akutelle woche in
-// wocheboard bitte nicht orangeton sonder etwas dunkler als zukünftige wochen“, N110; Durchsicht §0, Abweichung 6: Ja).
+// Heute im Kalender ohne Orangeton (r13-kk2; Auftrag runde13-los-m, Paket KK2; N098 V419, N110; Durchsicht §0, Abweichung 6: Ja).
 // KK2-E1 – today as the board's current week: weekday and number in ink, the number on a quiet disc in the band's table tone
 // (groundCurrent) instead of the filled accent circle; today's day column (head, all-day, body) in the band's lane tone
 // (laneCurrent); in the range view the gaps between the bands in the band's table tone (groundCurrent) and the bands' edges in

@@ -32,7 +32,7 @@ export const CATEGORY_COLOR_KEYS: readonly CategoryColorKey[] = [
 export type Weekday = 1 | 2 | 3 | 4 | 5 | 6 | 7;
 
 /**
- * Compartment („Fach“, r12s/p13, Robin N038 point 6) of a column: a frame in every cell of the column, in every week. A label
+ * Compartment („Fach“, r12s/p13, N038 point 6) of a column: a frame in every cell of the column, in every week. A label
  * that names a weekday binds it to that day (`weekday`, derived from the label when it is set – src/core/domain/slots.ts).
  */
 export interface ColumnSlot {
@@ -140,8 +140,7 @@ export const LABEL_ICONS = [
 export type LabelIcon = (typeof LABEL_ICONS)[number];
 
 /**
- * A label („Kategorie“ on the surface since r13-g3, „Etikett“ before; r13-u5w1, U-E11; Robin N072 question 12 „Etiketten je
- * Spalte“): stored app-wide as a kind of its own and bound to a column (`columnId`; absent = valid everywhere, without a
+ * A label („Kategorie“ on the surface since r13-g3, „Etikett“ before; r13-u5w1, U-E11; N072 question 12): stored app-wide as a kind of its own and bound to a column (`columnId`; absent = valid everywhere, without a
  * surface today), so a later „überall gleich“ needs no rebuild. An item carries at most one (`Item.labelId`).
  */
 export interface Label {
@@ -259,7 +258,7 @@ export interface CanvasCard {
   updatedAt: Millis;
 }
 
-/** Shapes of a note (Z-E9; Robin N061 „klassich paar formen“). Stored values – never rename one. */
+/** Shapes of a note (Z-E9; N061). Stored values – never rename one. */
 export const CANVAS_CARD_SHAPES = ['rect', 'rounded', 'ellipse', 'diamond'] as const;
 export type CanvasCardShape = (typeof CANVAS_CARD_SHAPES)[number];
 
@@ -268,7 +267,7 @@ export const CANVAS_EDGE_ENDS = ['end', 'both', 'none'] as const;
 export type CanvasEdgeEnds = (typeof CANVAS_EDGE_ENDS)[number];
 
 /**
- * A connection between two cards of one pinboard (r13-u5w1, Z0 „Datenanteil“; Robin N069). The id is deterministic from the
+ * A connection between two cards of one pinboard (r13-u5w1, Z0 „Datenanteil“; N069). The id is deterministic from the
  * pinboard and the unordered pair of cards (canvasEdgeId, src/core/canvas/cardRules.ts): at most one connection per pair and
  * pinboard, and two devices that connect the same pair make the same record. `fromCardId` and `toCardId` travel as one group
  * (reversing swaps both). A card that is missing is not drawn – the connection is never removed silently (EDGE_CARD_MISSING).
@@ -365,7 +364,7 @@ export type RecurrenceMonthBy = (typeof RECURRENCE_MONTH_BY)[number];
 export const RECURRENCE_GOAL_AT = ['continue', 'end'] as const;
 export type RecurrenceGoalAt = (typeof RECURRENCE_GOAL_AT)[number];
 
-/** Goal of a routine (W-E5, Robin N070 question 7): `target` done occurrences from `since`, optionally by `by`. */
+/** Goal of a routine (W-E5, N070 question 7): `target` done occurrences from `since`, optionally by `by`. */
 export interface RecurrenceGoal {
   target: number;
   since: IsoDate;
@@ -470,7 +469,7 @@ export interface Settings {
   collapsedColumnIds: Id[]; // eingeklappte Abschnitte am Handy-Board (Plan §6.3)
   trayCollapsed: boolean | null; // Ablage-Zeile im Kalender eingeklappt; null = automatisch (am Handy zu, am Desktop offen)
   hud: boolean; // Perf-HUD (nur Entwicklung)
-  // `inspectorCollapsed` (44-px-Leiste, Plan §6.5) entfiel mit r12s/p08 (Robin N038 Punkt 8): die Details sind nur offen oder zu;
+  // `inspectorCollapsed` (44-px-Leiste, Plan §6.5) entfiel mit r12s/p08 (N038 Punkt 8): die Details sind nur offen oder zu;
   // ältere Exporte und Datensätze tragen das Feld noch, mergeSettings/Import lassen es fallen
   seedQuery: string | null; // zuletzt geladene Testdaten-Parameter (Plan §9), für den Perf-Export; null = keine
 }
@@ -484,7 +483,7 @@ export const DEFAULT_SETTINGS: Settings = {
   snapMinutes: 15,
   defaultDurationMin: 60,
   hourHeightPx: 64,
-  // r14-nf (Robin N305 „links vorherige Woche, rechts nächste Woche“): the right edge is the next week (the default until Teil D;
+  // r14-nf (N305): the right edge is the next week (the default until Teil D;
   // between r14-hw and r14-nf it was the left one). Settings are stored as a whole (putSettings): a device that saved its settings
   // once keeps the value it had
   weekEdgeDirection: 'rightIsNext',
@@ -509,18 +508,15 @@ export interface Patch {
  * /pinnwand) and „Editor & Dateien“ (route /dateien). Undo entries persist them (`UndoEntry.view`), so these values are fixed
  * from here on – never rename one; an unknown stored value reads as 'board'. The register with routes and labels is
  * src/ui/app/views.ts.
- * r13-gk3 (Robin N187 „eine neue Page … das soll dann die erste sein, dann kommt Kalender, dann kommt Wochenboard, dann Pinnwand
- * und dann Editor und Dateien“; SPEZ N187 §5): the day plan (`dayplan`, route /tagesplan) is the first view; the order of this
+ * r13-gk3 (N187; SPEZ N187 §5): the day plan (`dayplan`, route /tagesplan) is the first view; the order of this
  * list is the order of the topbar. A new key is harmless for stored undo entries (undo.ts reads unknown keys as 'board'); the
  * existing four keep their values.
- * r14-gf7 (Robin N214-9 „Wochenboard und Kalender tauschen bitte im Menü oben“; überholt: „dann kommt Kalender, dann kommt
- * Wochenboard“ of N187): the week board before the calendar – in every stage of the bar, in the phone's menu of views. Only the
+ * r14-gf7 (N214-9; überholt of N187): the week board before the calendar – in every stage of the bar, in the phone's menu of views. Only the
  * order changes: keys, routes and the start (`/`, the week board) stay; nothing stores the order or an index into it.
- * r14-ro (Robin N262 „Tagesplan und Kalender tauschen, das ist logischer … Kalender will man dennoch eher links haben, weil links
- * Aussagekraft am wichtigsten … Das Wochenboard ist halt so in der Mitte, so Balance“; überholt: N214-9's Tagesplan · Wochenboard ·
+ * r14-ro (N262; überholt: N214-9's Tagesplan · Wochenboard ·
  * Kalender): Kalender · Wochenboard · Tagesplan · Pinnwand · Markdown. Again only the order: keys, routes, the start and the
  * stages of the bar (core/layout/topbarFit reckons with the sum, the longest or the chosen name and the count) stay.
- * r14-ph (ME20, ADR 0025; Robin N314 „eine Comes Later, wie wir es ursprünglich auch dann in Tagesplan hatten“): a sixth view
+ * r14-ph (ME20, ADR 0025; N314): a sixth view
  * `photos` (route /fotos) at the end – a page that only says it comes later. An older version reads `photos` in its undo log as
  * 'board' (undo.ts storedViewKey); no data stage.
  */

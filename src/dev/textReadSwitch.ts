@@ -1,4 +1,4 @@
-// Test switch of the documents' texts (package r13-pw1, Anf. 6 (c); Robin N159 V521): `globalThis.__APP_TEXT_READ__ = { hold:
+// Test switch of the documents' texts (package r13-pw1, Anf. 6 (c); N159 V521): `globalThis.__APP_TEXT_READ__ = { hold:
 // true }`, set before the app loads (Playwright addInitScript, tests/web/pinnwand-notiztext.spec.ts), holds the result of every
 // read of a document's text (documentSlice preloadDocument) back until the spec lets them go – `window.__appTextRead.release()`
 // – and `reloadStore()` loads the store anew in between (the start's load once more: the index is built again, the texts'

@@ -45,7 +45,7 @@ describe('wrapLineCount (Umbruch wie der Browser, D9)', () => {
     expect(wrapLineCount('Rezept abholen', 140, mono)).toBe(1);
   });
 
-  // r14-kt (KE11, Robin N300; L-78): also after „/“ before a letter – the text shell draws a <wbr> there; a field breaks there as
+  // r14-kt (KE11, N300; L-78): also after „/“ before a letter – the text shell draws a <wbr> there; a field breaks there as
   // before, as Chrome by itself does not
   it('bricht nach dem Bindestrich vor Buchstabe und Ziffer, nach dem Schrägstrich vor einem Buchstaben', () => {
     expect(wordPieces('App-Konzept')).toEqual(['App-', 'Konzept']);
@@ -88,7 +88,7 @@ describe('schmales Board und Spalten nach Platz (D8)', () => {
     expect(boardMetricsFor(900, false).minColumnWidth).toBe(COLUMN_MIN_WIDTH);
   });
 
-  // r14-ks (E21, Robin N222 „Schlitzer“; L-78: before four at 768 and 820) – wider columns at the touch, the rest scroll sideways
+  // r14-ks (E21, N222; L-78: before four at 768 and 820) – wider columns at the touch, the rest scroll sideways
   it('drei Spalten passen ins kleinste iPad hoch (768 px) und bei 820; vier nicht (seitwärts blättern)', () => {
     expect(columnsThatFit(768, boardMetricsFor(768, true))).toBe(3);
     expect(columnsThatFit(820, boardMetricsFor(820, true))).toBe(3);
@@ -122,7 +122,7 @@ describe('schmales Board und Spalten nach Platz (D8)', () => {
 });
 
 describe('Details-Platzierung nach Platz (D11)', () => {
-  // Überholt durch r14-sl1 (E19, Robin N235 Frage 4 „eher Nein“, L-78): „1024–1327 px in-flow, wenn jede Spalte neben der Leiste
+  // Überholt durch r14-sl1 (E19, N235 Frage 4, L-78): „1024–1327 px in-flow, wenn jede Spalte neben der Leiste
   // ihre Mindestbreite behält“ (inspectorPlacement mit Spaltenzahl) – the board's panel stands beside it from 768 px on, whatever
   // the number of columns; the calendar keeps the overlay 768–1327 (E16)
   it('r14-sl1: the board beside its panel from 768 px at every column count; the calendar over its grid 768–1327', () => {
@@ -236,7 +236,7 @@ describe('Store: Spalten (D10, D16) und frische Elemente (D6/D17)', () => {
     expect(state().columns).toHaveLength(MAX_COLUMNS);
   });
 
-  it('addFreshItem opens the title; every call adds one more item and an unchanged one stays (r12s/p10, Robin N044)', async () => {
+  it('addFreshItem opens the title; every call adds one more item and an unchanged one stays (r12s/p10, N044)', async () => {
     const col = state().columns[0].id;
     const item = await state().addFreshItem(week, col, 'inline');
     expect(item?.title).toBe(FRESH_ITEM_TITLE);

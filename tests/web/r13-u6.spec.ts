@@ -1,4 +1,4 @@
-// Paket r13-u6 – Termin ohne Haken (Auftrag runde13-oberflaeche, Paket U6; U-E10; Robin N061 V329, N072 Frage 11). Geprüft im
+// Paket r13-u6 – Termin ohne Haken (Auftrag runde13-oberflaeche, Paket U6; U-E10; N061 V329, N072 Frage 11). Geprüft im
 // Browser, Maus 1440 × 900, dazu das Handy (390 × 844, Touch):
 // - Alle vier Wege machen ein Kasterl zum Termin und zurück: Rechtsklick › „Als Termin“ / „Als Aufgabe“, Taste K, der Schalter
 //   „Aufgabe · Termin“ in den Details (Tooltip mit K; seit r13-g8 im Kopf statt unter der Spalte), der Knopf in der Detailkarte
@@ -283,7 +283,7 @@ test.describe('r13-u6 Maus: Schalter in den Details', { tag: ['@desktop', '@deta
     await page.setViewportSize({ width: 1440, height: 900 });
   });
 
-  // r13-g8 (G8-E1, Robin N095 V409 „In die Kopfzeile“): the switch moved from below the column into the details' head – the place
+  // r13-g8 (G8-E1, N095 V409): the switch moved from below the column into the details' head – the place
   // is checked in r13-g8.spec; here: it stands above the column chips, the tooltip, the sign instead of „Erledigt“
   test('„Aufgabe · Termin“ steht im Kopf über den Spalten, der Tooltip nennt K; als Termin zeigt die Titelzeile das Zeichen statt „Erledigt“', async ({ page }) => {
     await seed(page, '/');

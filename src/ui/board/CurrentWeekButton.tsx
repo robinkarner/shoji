@@ -1,4 +1,4 @@
-// "Aktuelle KW" (Robin N038 point 3, r12s/p06): replaces "Heute" in the top bar. In the current week nothing shows – the board's
+// "Aktuelle KW" (N038 point 3, r12s/p06): replaces "Heute" in the top bar. In the current week nothing shows – the board's
 // corner cell reads "WOCHE"; scrolled away, the same cell turns into this button with an arrow towards the current week (board:
 // up/down; phone pager: left/right). Two short lines ("Aktuelle" / "KW" plus arrow) so it fits the narrow KW column (64 px) as
 // well as the 104-px corner without crowding the first lane.
@@ -6,14 +6,14 @@
 // (core/layout/currentWeekCue, with hysteresis); only a change of that state renders – this small component, not the board.
 // The cross-fade "WOCHE" ↔ button runs as Reanimated opacity (CURRENT_WEEK_FADE_MS), no layout changes: both sit in one box.
 // Worklets capture single SharedValues only (CLAUDE.md rule 3). While a drag runs the pill stays frozen (no render mid-drag).
-// r13-g13 (Robin V395, N088): in view but not aligned (current week's top not flush under the heads) the corner adds a small
+// r13-g13 (V395, N088): in view but not aligned (current week's top not flush under the heads) the corner adds a small
 // button „Aktuelle Woche ausrichten“ beside "WOCHE" (or in its place where both do not fit); it fades in only once the board has
 // stood off its place for 250 ms (withDelay on the UI thread, restarted while the board still moves) and is usable only from
 // then on – the end of the delay renders this component once.
 // r14-hw (Auftrag runde14-1.0.2-teil-d Paket HW, E43; Systemanalyse N2): "WOCHE" is the button „Woche wählen“ – it opens the
 // calendar's window „Springen zu“ (WeekJump; its open state is the button's own, opening renders neither the corner nor the board).
 // It looks as before at rest and is usable only while the word shows; the pill and the align button stay as they were.
-// Nachbesserung r14-hw (R14-HW-B2; Robin N222 „Funktionen überall gleich“): while the pill stands in its place (after every jump)
+// Nachbesserung r14-hw (R14-HW-B2; N222): while the pill stands in its place (after every jump)
 // the same window opens from the board's menu „Ansicht“ › „Woche wählen …“ (WeekJump requestBoardWeekPick) – docked under the
 // menu's button, the focus back to it.
 // r14-nf (E63, R14-HW-G3): "WOCHE" carries the open-arrow ˅ of the calendar's title – beside the word (16 px) in the wide corner
@@ -271,7 +271,7 @@ export function CurrentWeekButton({ theme, arrow, onPress, interactive, accessib
   const textStyle = [styles.text, { fontSize, fontFamily: FONT.uiMedium, color: theme.c.ink }];
   const iconSize = small ? 11 : 12;
   const leading = arrow === 'left';
-  // r13-g10 (R13-K5-D11, Robin V090 „Aktuelle KW“): the pager's sideways arrow stands outside the name, beside both lines – in
+  // r13-g10 (R13-K5-D11, V090): the pager's sideways arrow stands outside the name, beside both lines – in
   // the second line „‹ KW“ it read „Aktuelle ‹ KW“; up and down (the board's corner) keep it after „KW“, which reads in order
   const side = arrow === 'left' || arrow === 'right';
   const hidden = a11yHidden(!interactive);
@@ -366,7 +366,7 @@ interface AlignButtonProps {
 }
 
 /**
- * r13-g13 (Robin V395): the small button „Aktuelle Woche ausrichten“ – the symbol `LocateFixed` on a quiet face like the pill's
+ * r13-g13 (V395): the small button „Aktuelle Woche ausrichten“ – the symbol `LocateFixed` on a quiet face like the pill's
  * (G13-E3): with the mouse 22 × 22 (face = hit), at the touch a 28-px face in a 44-px hit area. Fading is the caller's job.
  */
 function AlignButton({ theme, place, hitH, interactive, onPress, currentLabel, focusAfterHide }: AlignButtonProps) {
@@ -425,7 +425,7 @@ export interface CurrentWeekCornerProps {
    * Columns edit mode: no button; "WOCHE" gives way to the mode's name „Spalten bearbeiten“ in two short lines (r12s/p12, req. 5:
    * „statt WOCHE den Hinweis Spalten bearbeiten“; P12-B1). On the narrow board the first "+" field leaves 36 px of the corner:
    * the corner stays empty there – „Fertig“ in the top bar names the mode (the legend that carried the name below the corner went
-   * with r12fs/fs4, Robin N056 point 8).
+   * with r12fs/fs4, N056 point 8).
    */
   editing: boolean;
   /** Back to the current week (Board.scrollToWeek): the pill and the align button alike (G13-E7). */

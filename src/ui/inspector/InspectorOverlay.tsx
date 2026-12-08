@@ -1,5 +1,5 @@
 // Inspector als Overlay (Plan §6.5, 768–1327 px – r12s/p10, E-06 A: also the iPad in portrait, before only from 1024 –, wenn die
-// Spalten neben einer In-flow-Leiste zu schmal würden), mit shadow2 und Rundung zum Inhalt hin. Element-Leiste rechts (Robin N083,
+// Spalten neben einer In-flow-Leiste zu schmal würden), mit shadow2 und Rundung zum Inhalt hin. Element-Leiste rechts (N083,
 // N095, V408; r13-g5, r13-g6, r13-g7): the edge comes from sideEdge – on the board, in the calendar and on the pinboard the panel
 // stands at the right edge and slides in from there (translateX width → 0), rounded on its left (r12s/p08: one side per view, no
 // switching when the chosen card lies beneath – the pinboard's camera frees such a card beside it, core/canvas/camera.ts).
@@ -12,7 +12,7 @@
 // „+“ took two taps, nothing beside could scroll); the panel's row watches the touch (useTapBeside), what keeps the details open
 // carries keepOpen's mark (the panel itself too), VoiceOver's escape on the panel is „Details schließen“.
 // Nur offen oder zu (r12s/p08): kein eingeklappter Streifen mehr; Schließen (X, Esc, Tipp daneben) hebt die Auswahl auf.
-// r12fs/fs5 (Robin N056 point 2): the overlay of a hidden view stays open (its view keeps its selection) and ignores every tap
+// r12fs/fs5 (N056 point 2): the overlay of a hidden view stays open (its view keeps its selection) and ignores every tap
 // while hidden – a tap on the board does not close the pinboard's overlay left open behind it.
 // Same opening feel as the in-flow hull (r12s/p08 requirement 5): the panel slides in from its edge with the one duration
 // and curve (webTransition on transform, web only) – `open` turns true one painted frame after the mount (useSidePanel) and

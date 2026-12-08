@@ -1,13 +1,11 @@
-// r12fs/fs2 (Auftrag runde12-feinschliff, Paket fs2; Robin N056 point 4: „wenn ich element nehme in wochenboard logischerweise
-// nur akutelles feld wird zu löschen nicht jedes + element der ganze seite“, point 5: „wenn fächer erstellt abstand zu + element
-// nicht so groß“): board drag at the hand – one „Löschen“, the band „Allgemein“.
+// r12fs/fs2 (Auftrag runde12-feinschliff, Paket fs2; N056 point 4, point 5): board drag at the hand – one „Löschen“, the band „Allgemein“.
 // - Lifting a card turns exactly one field into „Löschen“: the source cell's (FS-E2); the others stay „+ Element“.
 // - Out of a compartment straight down (Frühprüfung (b), W1): the cell has no room below its frames at rest („+ Element“ right
 //   under the last frame); the lift opens the band „Allgemein“ before the zone's lift place is taken, so the card lands in
 //   „Allgemein“ (toast „Aus Fach … genommen · Datum entfernt“) and is never deleted there; on down onto „Löschen“ it is.
 //   Mouse 1440, touch 1024 and iPad 820 (touch).
 // - At a row's edge (W2, Z2) „Löschen“ stands at the hand and the gap where the card lands; releasing deletes nothing.
-// - The past (Robin N056 point 12, V294): the board starts with KW 41 at the top, its first row is 52 weeks back (2025-W41 since
+// - The past (N056 point 12, V294): the board starts with KW 41 at the top, its first row is 52 weeks back (2025-W41 since
 //   r14-gf15; before 2026-W01).
 // Setup of the critical case: one column (the seed with cols=1, its cell is the row's tallest), compartments Mo–Fr, the cards
 // of KW 41 without a compartment removed straight from the database before the board loads – what is left stands in frames, and
@@ -302,7 +300,7 @@ async function rowEdge(page: Page, hand: Hand): Promise<void> {
 }
 
 /**
- * V294 (Robin N056 point 12: „bitte etwas mehr in die vergangenheit zulassen zb jahrenanfang 2026“; FS-E3): the board starts with
+ * V294 (N056 point 12; FS-E3): the board starts with
  * KW 41 at the top (the fixture clock), its first row is 52 weeks back – 2025-W41 since r14-gf15 (Auftrag GF15 requirement 4,
  * Systemanalyse N3; before: 2026-W01); „Aktuelle KW“ leads back from there.
  */

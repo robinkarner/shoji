@@ -1,8 +1,5 @@
-// Paket r13-g12 – zwei Knöpfe am Handy und am schwebenden „+“ (Robin V410 „Zwei Knöpfe“, V364 „ux master auch wichtig“; Auftrag
-// runde13-gestaltung, Paket G12, Abnahmen). r14-al1 (Auftrag runde14-1.0.2-teil-d Paket AL1, E48, E49; L-78 mit Robin N214-12
-// „ergibt logisch schon mal keinen Sinn, wieso ein Icon ein Plus ist und das andere ein Kalender Plus“, N215-8 „Du hast in einem
-// leeren Zustand, hast du Aufgabe, Termin und dann in der Ecke nochmal plus Aufgabe, Termin“, N283 „weiter über das Plus unten im Eck
-// zu bleiben“): das Paar „+“ und „Termin“ ist ein einziges „+“ an der Stelle des bisherigen „+“; es öffnet das Blatt „Neu“ (Spalten
+// Paket r13-g12 – zwei Knöpfe am Handy und am schwebenden „+“ (V410, V364; Auftrag
+// runde13-gestaltung, Paket G12, Abnahmen). r14-al1 (Auftrag runde14-1.0.2-teil-d Paket AL1, E48, E49; L-78 mit N214-12, N215-8, N283): das Paar „+“ und „Termin“ ist ein einziges „+“ an der Stelle des bisherigen „+“; es öffnet das Blatt „Neu“ (Spalten
 // als Chips, „Aufgabe“ und „Termin“). Am Handy sind die Anlege-Knöpfe im Abschnittskopf und im leeren Abschnitt weg. Geprüft im
 // Browser:
 // mobile (Handy 390, Touch): das „+“ 56 px unten rechts, die letzte Zeile liegt frei darüber; das Blatt von unten, „Termin“ und
@@ -337,7 +334,7 @@ test.describe('r13-g12 Handy 390: das eine „+“ mit dem Blatt „Neu“, Absc
     await expect(sheet(page)).toHaveCount(0);
   });
 
-  // r14-al1 (E49, N215-8 „in dieser Zeile von den Spaltenüberschriften weg damit“; until then Plus and CalendarPlus, 44 px each)
+  // r14-al1 (E49, N215-8; until then Plus and CalendarPlus, 44 px each)
   test('Abschnittskopf: keine Anlege-Knöpfe mehr, der Titel bis an den Rand', async ({ page }) => {
     await gotoReady(page, '/');
     await expect(page.locator(`[data-mpage="${W41}"] [data-headadds]`)).toHaveCount(0);

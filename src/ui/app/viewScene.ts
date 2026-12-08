@@ -3,9 +3,7 @@
 // Moved here from Topbar.tsx, which had carried the navigation state (app-inspector-common:F03). The register itself
 // (views.ts) stays free of React, router and store; this module needs all three.
 //
-// Every switch keeps the state of the view left and brings back the target's (r12fs/fs5, Robin N056 point 2: „bei switch
-// zwischen wochenboard, kalender etc wird der zustand nicht gespeichert, natürlich soll die seitenliste in wochenboard etc nicht
-// geschließen wenn im menü hin und her“): enterView (viewMemory.ts) parks the selection, the columns edit mode and „nur Griffe“
+// Every switch keeps the state of the view left and brings back the target's (r12fs/fs5, N056 point 2): enterView (viewMemory.ts) parks the selection, the columns edit mode and „nur Griffe“
 // and restores the target's in the same step – on a tab switch, on browser back/forward and when undo switches to an entry's
 // view. V061 still holds: each view has its own selection, the calendar never shows the board's details. Overruled by N056:
 // „leaving a view drops what belongs to it“ (owner 2026-10-10, leaveView). A jump to an item (goToItem) replaces the target's

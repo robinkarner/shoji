@@ -1,5 +1,4 @@
-// Zurückziehen an den Start (r14-na, Auftrag runde14-1.0.2-teil-a Paket NA Anf. 2 and 4 (b); R14-L2; Robin N222 „eindeutige
-// Fehler … gleich verbessern“). The probe of r14-gf3's Prüfung 1 (.werkstatt/r16/r14-gf3-Pruefung1/probe-hinzurueck.spec.ts) as a
+// Zurückziehen an den Start (r14-na, Auftrag runde14-1.0.2-teil-a Paket NA Anf. 2 and 4 (b); R14-L2; N222). The probe of r14-gf3's Prüfung 1 (.werkstatt/r16/r14-gf3-Pruefung1/probe-hinzurueck.spec.ts) as a
 // spec: a lifted card dragged past the card below it and back to exactly where it started lands at its place – no reorder, no
 // „Umsortiert“ in the undo; 30 px (not past the neighbour) as before. Before r14-na the 80-px way reordered with the mouse
 // (1440) and the finger (iPad 820): the insertion rule compared the ghost with the neighbour's middle after it had moved into the

@@ -1,5 +1,4 @@
-// Stunden-Ansicht mit Zeitbereichen (r13-kf2; Auftrag runde13-los-m, Paket KF2, Variante A nach KF-E5; Robin V478 aus N123:
-// „überlegen ob funktion nicht beesser eleminiert“, V073). The hour grid shows only clock times – no bands, no containers, no range
+// Stunden-Ansicht mit Zeitbereichen (r13-kf2; Auftrag runde13-los-m, Paket KF2, Variante A nach KF-E5; V478 aus N123, V073). The hour grid shows only clock times – no bands, no containers, no range
 // zones (r13-kd8 removed); the items of a time range without a clock time stand in „Ganztägig“ with their range's name, after the
 // all-day items, by the range's start (sortHourAllDay). Dragged there to another day they keep their range (Anf. 5b); every other
 // item becomes all-day there as before; a block over a range takes the whole day column (Anf. 5c); the grid opens 30 min above the

@@ -1,6 +1,4 @@
-// The chosen place of the calendar (r14-ak, Auftrag runde14-1.0.2-teil-d Paket AK, E62 with E40 (1), (4) and E51; Robin N283 „Immer
-// wenn ich es ausgewählt habe, habe ich eben Aufgaben und Termin angezeigt. Und ein weiterer Klick macht dann das, was es ist“, N214
-// „dieses Feld, das muss viel deutlicher sein“): the first press on the free area – mouse or touch – sets a ring at the place, and at
+// The chosen place of the calendar (r14-ak, Auftrag runde14-1.0.2-teil-d Paket AK, E62 with E40 (1), (4) and E51; N283, N214): the first press on the free area – mouse or touch – sets a ring at the place, and at
 // the ring hangs the one bar of the calendar: „Aufgabe“ | „Termin“ (the one that fits the place first) and under them the column
 // („■ Arbeit ˅“, its menu the columns, one level, E23). A press on a kind creates (createFlow confirmCreateSpot); a press beside, Esc,
 // a scroll, another window size or another page, view or grid discards. The same bar in every width and at every place – never
@@ -241,7 +239,7 @@ function SpotRingView({ date, place, width, pxPerMin = 0, sections, inset = 0, h
           </Text>
         ) : null}
       </View>
-      {/* R14-AK-G1 (Robin N224 „welches Feld gerade selected ist“): over an element the edge is quiet (the ring's own line), full it is
+      {/* R14-AK-G1 (N224): over an element the edge is quiet (the ring's own line), full it is
           where the place is free – windows onto the same edge in the accent. All round full it read as „this element is chosen“ */}
       {edges.map((e) => (
         <View key={e.top} style={[styles.window, { top: e.top, height: e.bottom - e.top }]}>

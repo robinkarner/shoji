@@ -1,5 +1,5 @@
 // Ablage-Chip (Plan §6.4): kleines Kasterl in Spaltenfarbe, ziehbar in den Kalender. Am Touch 44 px hoch (Plan §7.2
-// Touch-Ziel). r14-ks (E22, Robin N236, ADR 0024): kein Griff mehr – der ganze Chip hebt, mit der Maus ab 4 px (Zeiger „grab“),
+// Touch-Ziel). r14-ks (E22, N236, ADR 0024): kein Griff mehr – der ganze Chip hebt, mit der Maus ab 4 px (Zeiger „grab“),
 // nativ und im Mobile-Web nach dem Halten; im Mobile-Web scrollt ein Wischen darüber die Ablage in beiden Achsen (touch-action
 // pan-x pan-y), ab dem Heben hält der Hörer am Chip die Seite still (holdPageScroll.ts).
 // Erledigt: durchgestrichen in ink2 mit rundem good-Haken (Entscheidung 10).
@@ -18,7 +18,7 @@
 // checkbox moves with the chip; never a render while the slot changes. The rest of KD6a: the source carries the insertion mark (2 px
 // in the column's colour beside its landing place, requirement 1); after a sorting drop the offsets rebase onto the new layout
 // (springShift, TrayShift.rebase); lifted by the keyboard (Space, trayKeyboard.ts) the chip is raised like the board's card.
-// r14-gk (E41, Robin N293: „Das sind halt einfach Einträge“): a chip carries no corner dots (r14-gp had them beside its circle) –
+// r14-gk (E41, N293): a chip carries no corner dots (r14-gp had them beside its circle) –
 // beside the grid and in the drawer, with the mouse and at the touch; hovering shows its frame alone, as before r14-gp.
 
 import { memo, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef } from 'react';

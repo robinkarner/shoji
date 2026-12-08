@@ -1,4 +1,4 @@
-// ChipField (r14-gf8, Robin N218-2 „Wieso genau eigene so viel größer ist als … 30, 45“): the duration's „eigene“ is a small chip
+// ChipField (r14-gf8, N218-2): the duration's „eigene“ is a small chip
 // of the row – the face 28 px high, radius 6, a 1-px frame in controlBorder on controlBg, mono 13 like the chips 15 to 120; at the
 // touch (Jest runs as iOS) the field itself is 44 px high, the face in its middle. Focused the frame turns accent; after Esc
 // (Field's onCancel) it rests again, without the blur reaching the caller.
@@ -22,7 +22,7 @@ function faceOf(field: { parent: unknown }): ViewStyle {
 }
 
 describe('ChipField', () => {
-  // r14-fm1 (Robin N309 „maßvoll“): the chips' corner is 4 now (before 6)
+  // r14-fm1 (N309): the chips' corner is 4 now (before 6)
   it('am Touch: das Feld 44 px hoch und durchsichtig, die Fläche eines kleinen Chips (28, Radius 4, controlBorder auf controlBg) mittig darin, Schrift 13', async () => {
     await render(<ChipField theme={theme} mono center width={73} value="" onChangeText={() => {}} placeholder="eigene" accessibilityLabel="Dauer eigene" />);
     const field = screen.getByLabelText('Dauer eigene');

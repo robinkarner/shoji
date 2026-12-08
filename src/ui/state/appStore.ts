@@ -170,7 +170,7 @@ export const LAST_COLUMN_HINT = 'Mindestens eine Spalte bleibt sichtbar';
 /** The undo label of an item's own short note (details, detail card; r13-g24: setItemNote). */
 export const NOTE_CHANGED_LABEL = 'Notiz geändert';
 /**
- * Titel eines eben angelegten Elements (Runde 11 D6): markiert, Tippen ersetzt ihn. r12s/p10 (Robin N044): unchanged it simply
+ * Titel eines eben angelegten Elements (Runde 11 D6): markiert, Tippen ersetzt ihn. r12s/p10 (N044): unchanged it simply
  * stays – `discardFreshItem` and its toast „Neues Element verworfen“ are gone. r13-g11 (G11-E5): a new task's title „Neue Aufgabe“
  * (until then „Neues Element“), on the phone too; a new appointment's is freshTitle('event').
  */
@@ -259,7 +259,7 @@ export interface AppState extends DocumentState, DocumentActions, CanvasState, C
    */
   setItemLabel(id: Id, labelId: Id | null, toast?: boolean): Promise<boolean>;
   /**
-   * r14-kf (Auftrag runde14-1.0.2-teil-c Paket KF, E32; Robin N257): a category named at the item – the field „+ Kategorie“ of the
+   * r14-kf (Auftrag runde14-1.0.2-teil-c Paket KF, E32; N257): a category named at the item – the field „+ Kategorie“ of the
    * details and the detail card. The name's label in the item's column (core labelForName): a label of the same name is chosen, else
    * a new one is made at the end of the column's list and chosen – the label row, the item's patch and, on a routine's week item, its
    * series (titleRows) in ONE undo entry, its undo takes all of it back. Empty name: nothing; the column full (12) and no such name:
@@ -289,7 +289,7 @@ export interface AppState extends DocumentState, DocumentActions, CanvasState, C
   /**
    * „Neues Element“ in einer Zelle anlegen und den Titel sofort zur Bearbeitung öffnen (Runde 11 D6/D17): `inline` im Kasterl,
    * `details` in den Details (das Titelfeld startet fokussiert und markiert; useTitleEdit.freshId). Each call adds one more item
-   * (r12s/p10, Robin N044); an unchanged one stays as „Neue Aufgabe“. undefined, wenn es ungültig wäre (der Toast nennt den Grund).
+   * (r12s/p10, N044); an unchanged one stays as „Neue Aufgabe“. undefined, wenn es ungültig wäre (der Toast nennt den Grund).
    * r13-g11 (G11-E5): `kind` 'event' creates an appointment („+ Termin“, Umschalt+N) titled „Neuer Termin“, otherwise the same way.
    */
   addFreshItem(week: IsoWeek, columnId: Id, where: 'inline' | 'details', slotId?: Id, kind?: KindChoice): Promise<Item | undefined>;
@@ -2770,7 +2770,7 @@ export const useAppStore = create<AppState>((set, get) => {
     },
 
     deleteItem(id, label = 'Element gelöscht') {
-      // r13-w4 (W-E7, Robin N038): a week item with its rule – the drop on „Löschen“ and every way without a question – deletes this
+      // r13-w4 (W-E7, N038): a week item with its rule – the drop on „Löschen“ and every way without a question – deletes this
       // week only („Nur diese Woche“, the week skipped as a whole, so weekPlan never brings it back); one undo entry
       const it = get().items[id];
       if (it?.recurrenceId && get().seriesSections.has(it.recurrenceId)) return get().deleteRecurring(id, 'only').then(() => undefined);

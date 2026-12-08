@@ -6,11 +6,11 @@
 // r12s/p05: a card dropped on a delete zone vanishes – the ghost fades (ghostOpacity) and shows a copy of the item
 // (ghostStore.vanishing) while the store has deleted it already; over a zone it shrinks towards the point it is held at, fades a
 // little and floats just above the zone, so the zone shows its bin and „Löschen“ (ghostHover, ghostHoverDy; P05-B2).
-// r14-ks (E22, Robin N236): the ghost draws no grip in any input mode – the card at rest has none either, so the title's line
+// r14-ks (E22, N236): the ghost draws no grip in any input mode – the card at rest has none either, so the title's line
 // breaks and the circle's place are the card's.
-// r14-gp (E35, Robin N265): the board's ghost carries the corner dots as the card at rest – at the touch quiet, with the mouse as
+// r14-gp (E35, N265): the board's ghost carries the corner dots as the card at rest – at the touch quiet, with the mouse as
 // while hovered (the pointer is on it), none in the phone's operation; at the card's place (CardView). Input and operation are read
-// once per lift, never per frame. r14-gk (E41, Robin N293): the calendar's chip ghost carries none, as its blocks and chips.
+// once per lift, never per frame. r14-gk (E41, N293): the calendar's chip ghost carries none, as its blocks and chips.
 
 import { useLayoutEffect, useMemo } from 'react';
 import { type LayoutChangeEvent, Platform, StyleSheet, useWindowDimensions, View } from 'react-native';

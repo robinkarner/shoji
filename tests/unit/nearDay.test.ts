@@ -1,5 +1,4 @@
-// r14-gf9 (Auftrag runde14-1.0.1 Paket GF9; Robin N220: „in so einer Ansicht wie Wochenboard will ich nicht Montag, sondern heute,
-// wenn das heute ist“; Systemanalyse K17, M7): one core function names today and tomorrow on the board – the card's meta line
+// r14-gf9 (Auftrag runde14-1.0.1 Paket GF9; N220; Systemanalyse K17, M7): one core function names today and tomorrow on the board – the card's meta line
 // (metaLabel), the compartment „Heute · Mi 4.“ (todayFrameLabel) and a routine's rows (routineFace). The date matrix of M7: today,
 // tomorrow, yesterday, midnight, Monday, Sunday, the turn of the year and the change of the clock (summer time), with the anchors
 // Monday, Sunday 23:59 and 28 December; and the store's day clock turning the word over midnight without a reload (H-88).

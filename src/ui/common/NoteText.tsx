@@ -1,5 +1,4 @@
-// The short note as text (r13-g9; Robin N084 V392 „kurznotiz muss weiter rauf“, N098 V433 „zu unauffällig … oder zumindest
-// weiter oben“, V434 „nicht permantentne schreibfeld“; G9-E1 to E4): ONE building block for the details (panel, overlay, the
+// The short note as text (r13-g9; N084 V392, N098 V433, V434; G9-E1 to E4): ONE building block for the details (panel, overlay, the
 // phone's page – variant „panel“) and the calendar's detail card (variant „card“, as it looked before, r13-u2).
 // At rest the note is text, an empty one says „Kurznotiz hinzufügen“. A click or tap without movement writes at the place it hit
 // (web, clickToWrite), a drag marks text and stays reading (U-E1); natively a tap writes at the end. Writing shows the same text
@@ -12,7 +11,7 @@
 // Panel (G9-E1): TYPE.body/LINE.body in ink (the detail card's type), at most PANEL_REST_LINES at rest with „…“, a quiet note sign before it; the text at rest is a tab
 // stop (button „Kurznotiz bearbeiten“, G9-E4): Enter or Space writes at the end, Enter and Esc in the field hand the focus back.
 // At the touch the row is at least 44 px high (a tap target), with the text in the same place while writing.
-// r13-g24 (G24-E2, E5; Robin N098 V434 „hier muss auch bei wh syncing ermöglicht werden wenn man das will“): at a week item of an
+// r13-g24 (G24-E2, E5; N098 V434): at a week item of an
 // existing series (`series`) the switch „Für alle Wochen“ stands under the field while writing (panel: left; card: right beside
 // the character hint, else left) – 28 px with the mouse, a 44-px target at the touch; a press on it never ends the writing (the
 // field keeps the focus; by Tab the focus may rest on it). Switched on while other weeks have a note of their own, it asks below

@@ -1,4 +1,4 @@
-// r12s/p13 requirement 0 (runde12-los-c Paket 15-0; Robin N001 „mehr die ausfallsicherheit“, V175): upgrade only after a backup,
+// r12s/p13 requirement 0 (runde12-los-c Paket 15-0; N001, V175): upgrade only after a backup,
 // in the real browser. Anlauf part: a database of version 1 (as the checked version on 8085 holds it today) is lifted to the
 // current version, and before that the backup with every row lies in `boardy-backups`; the normal start (same version) opens
 // the main database exactly once – as before the gate –, takes no backup and asks for no version (counted).

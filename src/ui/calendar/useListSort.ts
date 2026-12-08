@@ -5,7 +5,7 @@
 //   (trayCellIndex, the board's rule; the cell's hidden items keep their places), duplicate keys healed in the same action
 //   (keyForInsert).
 // - Section and all-day cell (r13-kd6b, KD6b-E2): a list shows items of several board cells in ONE order by their key (KD-E11 B,
-//   Robin N112), so the key comes from the neighbour rule (listInsertKey): exactly the shown place, in the board next to its
+//   N112), so the key comes from the neighbour rule (listInsertKey): exactly the shown place, in the board next to its
 //   nearest neighbour of its own cell, no other item moves in its cell (tied neighbours, CAL-22, get keys in the same action). An
 //   item from elsewhere dropped into a section takes the index shown (`at`), without one the end (V291-B, rangeKey).
 // One undo entry „Umsortiert“ (a move into a section keeps the drop's own label). The drop's offsets stay until the new order has

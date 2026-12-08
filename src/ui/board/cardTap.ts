@@ -1,15 +1,15 @@
-// Tipp auf ein Kasterl. r12s/p10 (Robin N024, E-06 A): ONE tap selects, opens the details (in the same commit, r12s/p08) and starts
+// Tipp auf ein Kasterl. r12s/p10 (N024, E-06 A): ONE tap selects, opens the details (in the same commit, r12s/p08) and starts
 // the title edit in the card with the caret at the end – „Sobald er auf uns klickt mit einem Klick, dann öffnet sich das Menü …
 // und gleichzeitig geht er in dem Feld auch in den Bearbeitungsmodus“. Before (Design-Runde 10, Runde 11 D4/D12), the first tap
 // only selected and a second tap within 350 ms edited the title. The double click stays as the „PC-Variante“: the second click
 // on the text marks the word at the click (or puts the caret there) – where the card still lies under the pointer, the browser
 // does that in the field itself; where the board glided away with the opening panel (in-flow, 1440 px), the second tap belongs to
 // the first card all the same (tapSequence, secondTapGuard.web.ts) and the word comes from the offset the FIRST click hit.
-// The overlay (768–1327 px) would lie over a card at its edge – since r13-g5 (Robin N083/V408, G5-E4) on the right, before in the
+// The overlay (768–1327 px) would lie over a card at its edge – since r13-g5 (N083/V408, G5-E4) on the right, before in the
 // first column: such a card is edited in the details' title instead (core/layout/titleEdit). Below 768 px the details are a route: the tap opens it, nothing is edited (the keyboard would cover the
 // page on every open).
 // r13-u12 (U-E14): a Strg/Cmd- or Umschalt-click, and every tap in the touch mode „Auswählen“, chooses instead (chooseByTap).
-// r14-et (Robin N310 „ja alles nach empfehlunh“, answer A „Der erste Tipp schreibt, überall“; N111): at the touch from 768 px the first
+// r14-et (N310, answer A; N111): at the touch from 768 px the first
 // tap writes as the mouse's click does, in the board as in the calendar (blockTap.ts). Between r14-al1 and r14-et (E40 (2)) it only
 // chose there and a second tap wrote – overtaken by N310.
 // Läuft gerade eine Bearbeitung (Spaltenname, Spalten-Bearbeitungsmodus), beendet ein Tipp nur sie (D6). A running TITLE edit is
@@ -181,8 +181,7 @@ export function handleCardTap(id: Id, x: number, y: number, onSelect: (id: Id) =
 /**
  * The second tap of a double tap on `id`'s card – on the card itself, on free space or anywhere the board glided under the
  * pointer (secondTapGuard.web.ts, WeekRow, the native shield in the details): the title edit runs (or starts) in the card, and
- * on its text the word the first tap hit is marked, or the caret stands there (Robin N024 „Doppelklick … im Bereich vom Text,
- * dann bearbeitet er direkt dort“). `whole` (r13-u4, R13-U4-B2): the third press of a triple tap – the whole title is marked
+ * on its text the word the first tap hit is marked, or the caret stands there (N024). `whole` (r13-u4, R13-U4-B2): the third press of a triple tap – the whole title is marked
  * (U-E8). Returns false when the item is gone.
  */
 export function editFirstTapped(id: Id, whole = false): boolean {

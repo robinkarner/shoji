@@ -1,5 +1,4 @@
-// The shared hold gesture (Paket r14-gf2, Auftrag runde14-1.0.1 Paket GF2 requirements 1 to 4 and 6; Robin N214: „dann freest es.
-// Dann kann ich nicht mehr Drag and Drop machen“). Natively an element no longer lifts by Pan.activateAfterLongPress (its iOS timer
+// The shared hold gesture (Paket r14-gf2, Auftrag runde14-1.0.1 Paket GF2 requirements 1 to 4 and 6; N214). Natively an element no longer lifts by Pan.activateAfterLongPress (its iOS timer
 // lifted after the pan had failed, without an end) but by a LongPress, and the pan takes over from the first move
 // (src/ui/drag/holdGesture.ts). First on the real board as the iPad app (jest-expo renders as iOS): its controller is taken from
 // the render and a card's gesture is driven as Gesture Handler calls it natively – the hold, then the pan. Then the gesture itself
@@ -219,10 +218,10 @@ describe('native board: the shared hold gesture lifts, the pan takes over (r14-g
     });
     expect(d.phase.value).toBe(PHASE_IDLE);
     expect(d.activeId.value).toBe('');
-    // r14-gf3 (E1, Robin N215-3): at the touch a lift let go in place is a cancel – nothing is chosen, no details (until then the
+    // r14-gf3 (E1, N215-3): at the touch a lift let go in place is a cancel – nothing is chosen, no details (until then the
     // long tap of rule D4 chose the card)
     expect(useAppStore.getState().selectedItemId).toBeUndefined();
-    // r14-mt (E26, Robin N235): … and the card's menu opens at the card – exactly one request, with its rest rectangle (E24)
+    // r14-mt (E26, N235): … and the card's menu opens at the card – exactly one request, with its rest rectangle (E24)
     expect(menus).toHaveLength(1);
     expect(menus[0]).toMatchObject({ itemId: 'it-1', inlineEdit: true, rect: restRect(d, 'it-1') });
     expect(menus[0].rect!.width).toBeGreaterThan(0);

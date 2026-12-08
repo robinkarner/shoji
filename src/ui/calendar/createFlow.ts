@@ -1,12 +1,8 @@
-// Creating in the calendar (r13-kd4, Auftrag runde13-los-m Paket KD4; Durchsicht KV-01, KV-02, KV-15, KV-19; Robin N098 „auch das
-// hinzufügen erstellen direkt im kalender ist kompletter müll noch. titel muss auch dort wachsen.“, N022 „ein klick muss reichen
-// um neues zu erstellen“, N111 „Vorschau, dann anlegen“). Every way in ends in the state after a click (KD-E6 A, KD3): the new
+// Creating in the calendar (r13-kd4, Auftrag runde13-los-m Paket KD4; Durchsicht KV-01, KV-02, KV-15, KV-19; N098, N022, N111). Every way in ends in the state after a click (KD-E6 A, KD3): the new
 // item stands at its place in the colour of its column, selected, its title open and marked (typing replaces it, the sheet grows)
 // and the detail card below shows kind, when, column · compartment and category – what it starts as comes from one pure rule
 // (core/domain/calendarCreate createDefaults). Below 768 px the details page opens with the title marked, as on the board.
-// - Free area (Body, AllDay), r14-al2 (Auftrag runde14-1.0.2-teil-d Paket AL2, E40 (1) and (4), E51; Robin N283 „Immer wenn ich es
-//   ausgewählt habe, habe ich eben Aufgaben und Termin angezeigt. Und ein weiterer Klick macht dann das, was es ist“, N214 „dieses
-//   Feld, das muss viel deutlicher sein“): with the mouse and at the touch alike the first press chooses the place – a clear ghost
+// - Free area (Body, AllDay), r14-al2 (Auftrag runde14-1.0.2-teil-d Paket AL2, E40 (1) and (4), E51; N283, N214): with the mouse and at the touch alike the first press chooses the place – a clear ghost
 //   (r14-ak, E62: a ring in the day and one bar at it) with the place in words, „Aufgabe“, „Termin“ (the one that fits the place
 //   first) and the column's chip (CreateSpotPreview.tsx, the layout core/layout/createSpot); a press on „Aufgabe“ or „Termin“
 //   creates that kind in the chip's column, a press anywhere else, Esc, a scroll, another window size, page, view or grid only
@@ -15,7 +11,7 @@
 //   as before (a deliberate gesture), in the remembered column. Überholt durch E51 (E40 (4)): „with the mouse a click creates
 //   (V091)“ and the touch preview „+ Termin 14:00“ / „+ Aufgabe · Nachmittag“ in the column's colour, the kind silently by the
 //   place (KD4-E3, KV-19).
-// - Column (E51, N214-16 „Aber es ergibt keinen Sinn, die Ablage damit zu verknüpfen“, SA-K5): the column chosen last where one
+// - Column (E51, N214-16, SA-K5): the column chosen last where one
 //   sees it – the ghost's chip, the sheet „Neu“, a calendar item's card or details (rememberCreateColumn) –, else the first visible
 //   one; the tray's filter no longer counts. A new item in the tray that its filter would hide shows it all (revealInTray).
 // - D6 stays: a click beside a running title or a selection ends that and creates nothing; Enter, Esc and a click away end the
@@ -112,7 +108,7 @@ export function dismissCreateSpot(): void {
 }
 
 /**
- * r14-gf6 (Auftrag runde14-1.0.1 GF6 requirement 5, Robin's picture 5: „+ Aufgabe · Nachmittagsschicht“ stood on while an item was
+ * r14-gf6 (Auftrag runde14-1.0.1 GF6 requirement 5, Robin's picture 5 stood on while an item was
  * dragged to Friday): an item is lifted – the ghost goes and no press chooses a place (or creates anything) until it has landed.
  * The lift already discarded it (picture 5 shows the ghost, so it ran): what stood there came after it, through the only way in, a
  * press on the free area during the drag. Set by the calendar's lift and its release (onGestureStart, onRelease – every end of a
@@ -296,7 +292,7 @@ export function useCalendarCreate(onSelect: (id?: Id) => void, ctx: RefObject<Ca
   useEffect(() => () => holdCreateSpot(false), []);
 
   // the click's rules – a tap and a hold released without a pull alike. Sammelrunde Los 1.0.1 (R14-GF5-B5; Leitung 2026-11-18 after
-  // N215-3 „nichts Ungewolltes nach Halten und Loslassen“ and N222, as the week board): a hold at the touch released without a pull
+  // N215-3 and N222, as the week board): a hold at the touch released without a pull
   // chooses the place as a tap does and creates nothing; a pull after the hold draws its span and creates as before (onCreateDrag
   // `span`). r14-al2 (E51, E40 (4)): the mouse's click chooses the place as well – it no longer creates at once
   const pressAt = useCallback(

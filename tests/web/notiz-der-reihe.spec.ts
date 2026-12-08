@@ -1,5 +1,4 @@
-// Kurznotiz für die ganze Wiederholung (r13-g24; Auftrag runde13-los-m, Paket G24, G24-E1 to E7; Robin N098 V434 „hier muss auch
-// bei wh syncing ermöglicht werden wenn man das will“). The series' note lives on its first section only; a week item shows its own
+// Kurznotiz für die ganze Wiederholung (r13-g24; Auftrag runde13-los-m, Paket G24, G24-E1 to E7; N098 V434). The series' note lives on its first section only; a week item shows its own
 // note, else the series'. While writing the note of a week item the switch „Für alle Wochen“ stands under the field (off by
 // default, on when the note shown is the series'); on, the text becomes the series' note and the week's own goes; switched on while
 // other weeks have their own, the app asks „n Wochen haben eine eigene Notiz“ with „Behalten“ (default) and „Ersetzen“. At rest a

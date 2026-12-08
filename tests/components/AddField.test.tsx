@@ -1,4 +1,4 @@
-// r13-g11 (Robin V393, V410 „Zwei Knöpfe“; Auftrag runde13-gestaltung, Paket G11): the board cell's field with its two buttons
+// r13-g11 (V393, V410; Auftrag runde13-gestaltung, Paket G11): the board cell's field with its two buttons
 // „Aufgabe“ and „Termin“, rendered natively (jest-expo renders as iOS): what each face holds (text, symbol), the names for assistive
 // tech, and which kind each press creates; at the touch a press on a field nobody could see creates nothing.
 // r14-al1 (E47, L-78 with N283 and N214-12): equal halves with the symbols the elements carry (circle, calendar) – stage B is gone;

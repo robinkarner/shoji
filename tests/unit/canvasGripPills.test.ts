@@ -1,5 +1,4 @@
-// The size pills of a pinboard card (r14-pw, Auftrag runde14-1.0.2-teil-c Paket PW, E27; Robin N214 „Diese schönen
-// Verzugssymbole, jeweils rechts und unten“): the pill's place on its edge (pillPlace: in the middle, beside the free middle where a
+// The size pills of a pinboard card (r14-pw, Auftrag runde14-1.0.2-teil-c Paket PW, E27; N214): the pill's place on its edge (pillPlace: in the middle, beside the free middle where a
 // connection begins or ends, left out below 10 px), the sides with a connection (edgeSidesOf from facingSides), which card has the
 // bottom pill (hasHeightPill) and the bands to pull (gripBands, the free middle left to the arrow). Nachbesserung: the right band
 // over the corner square (R14-PW-B3) and up to an item card's circle (bandInnerMax, R14-PW-B1).

@@ -1,6 +1,5 @@
-// Paket r13-u13 – Menü „Ansicht“ (Robin N061 V341, N074 Frage 18 „Menü „Ansicht““; U-E15), seit r13-gk3 das Menü jeder Seite
-// hinter dem nackten Symbolknopf rechts in der Kopfzeile (Robin N187 „Macht da einfach ein Standard-Einstellungsmenü, das sich pro
-// Seite einfach ändert, ganz rechts“; docs/runde13/n187/SPEZ.md §3). desktop (Maus 1440): das Menü von Board und Kalender hält
+// Paket r13-u13 – Menü „Ansicht“ (N061 V341, N074 Frage 18; U-E15), seit r13-gk3 das Menü jeder Seite
+// hinter dem nackten Symbolknopf rechts in der Kopfzeile (N187; docs/runde13/n187/SPEZ.md §3). desktop (Maus 1440): das Menü von Board und Kalender hält
 // „Erledigte anzeigen“ mit Zahl und jede Spalte mit Haken, rechtsbündig mit dem Knopf und 6 px unter der Haarlinie; ein Schalter
 // wirkt im offenen Menü, der Punkt am Knopf sagt, dass etwas ausgeblendet ist, und nichts in der Leiste rückt dabei; Tastatur und
 // Esc. ipad (Touch 820): Menü per Tipp mit 44-px-Zeilen, „Mehrere auswählen“ im Board-Menü. mobile (390): das Menü auch am Handy.

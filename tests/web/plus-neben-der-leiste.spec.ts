@@ -1,5 +1,4 @@
-// Nachbesserung r14-gf7 (Gestaltungsprüfung R14-GF7-G2, Kriterium G2 „Kanten fluchten; eine Ecke für alle Ansichten“; Robin N215-6
-// „schön unten perfekt in der Ecke, bei jedem Format“): mit den echten Bildlaufleisten des Browsers (Windows, Linux: eine 10-px-Spur
+// Nachbesserung r14-gf7 (Gestaltungsprüfung R14-GF7-G2, Kriterium G2 „Kanten fluchten; eine Ecke für alle Ansichten“; N215-6): mit den echten Bildlaufleisten des Browsers (Windows, Linux: eine 10-px-Spur
 // in der Bildlauffläche; L-94 – plus-in-der-ecke.spec.ts läuft mit Playwrights versteckten Leisten) steht das schwebende Paar in
 // Wochenboard und Kalender an derselben Stelle, 16 px neben der Leiste, und neben den offenen Details 16 px von deren Kante – die
 // Leiste liegt dort unter den Details und zählt nicht noch einmal. Vorher: das Wochenboard 31 px vom Rand (es hatte beim ersten

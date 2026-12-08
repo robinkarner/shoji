@@ -1,12 +1,10 @@
-// The sheet „Neu“ of the one floating „+“ (r14-al1, Auftrag runde14-1.0.2-teil-d Paket AL1, E48, E49; Robin N214 „Ich würde auf
-// jeden Fall das Plus unten in irgendeiner Form lassen, weil das ist dann die Notlösung“, N283 „Vom Gefühl her macht es da vielleicht
-// schon Sinn, weiter über das Plus unten im Eck zu bleiben“, N215-8): on top the columns as chips (the one offered first chosen –
+// The sheet „Neu“ of the one floating „+“ (r14-al1, Auftrag runde14-1.0.2-teil-d Paket AL1, E48, E49; N214, N283, N215-8): on top the columns as chips (the one offered first chosen –
 // core/layout/newSheet newSheetColumn), below two large buttons „Aufgabe“ and „Termin“ with the symbols the elements carry (the
 // task's circle, the appointment's calendar); a press creates in the shown week and the chosen column and closes the sheet. The build
 // of the sheet „Verschieben nach“ (MoveSheet: head with X, a section „Spalte“ with the details' column chips, frame and scrim) and its
 // place (E24, placeMoveSheet: over the „+“, else beside it; in the phone's operation from below over the whole width) – no rule of
 // its own. Esc, X and a press beside close it. It is the way that is always there (N214 „Notlösung“), never a pop-up on a tap on a
-// free area (N283 „für was brauche ich da direkt ein Pop-up?“).
+// free area (N283).
 
 import { Calendar, Circle, X } from 'lucide-react-native';
 import { useCallback, useState } from 'react';

@@ -1,4 +1,4 @@
-// Markdown files as documents (r12c/p16c, Auftrag runde12-los-c Paket 16c; Robin N001 „markdown schreiben/einfügen“, Konzept §15:
+// Markdown files as documents (r12c/p16c, Auftrag runde12-los-c Paket 16c; N001, Konzept §15:
 // a document holds at most 200 kB): which of the picked files become documents, with which title, what the toast says about the
 // others, and the file name of an export. Pure TypeScript – the platform hands the files over as { name, text, bytes }.
 

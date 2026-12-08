@@ -1,5 +1,4 @@
-// Paket r13-g16 – Mehrstufige Aufzählungen mit Tab (Auftrag runde13-gestaltung, Paket G16, G16-E1 to E7; Robin N098 V420 „tabs in
-// aufzählungen muss multilayer aufzählungen ermögöliceh in md.“). Checked in the browser:
+// Paket r13-g16 – Mehrstufige Aufzählungen mit Tab (Auftrag runde13-gestaltung, Paket G16, G16-E1 to E7; N098 V420). Checked in the browser:
 // (a) at all four places that write Markdown (Editor & Dateien, a document in the details, a pinboard note, a pinboard document):
 //     „- a“, Enter, Tab, „b“, Enter, Tab, „c“ gives „- a\n    - b\n        - c“, the focus stays; Umschalt+Tab and Enter in an
 //     empty sub-item lift one level each; reading shows `ul ul ul li` with „c“;

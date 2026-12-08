@@ -1,9 +1,9 @@
 // Wochen- bzw. Tagesnavigation des Kalenders (Design-Runde 10): EIN Steuerelement ‹ Aktuelle KW ›, dezent über dem Raster –
 // es steht dort, wo vorher das Wochen-Menü „Vorwoche | diese | Folgewoche“ der Ablage saß (Eigentümer 2026-10-10). Die Pfeile
 // blättern um die Schrittweite der Ansicht (Woche, 3 Tage, Tag); Wischen blättert ebenso.
-// r13-kk1 (Robin N025 „Hute oben rechts zu Akutelle KW“, V090, V418): the middle reads „Aktuelle KW“ – in the week it goes to the
+// r13-kk1 (N025, V090, V418): the middle reads „Aktuelle KW“ – in the week it goes to the
 // current week, in „Tag“ and „3 Tage“ to today; both scroll to the now line (Calendar `goToToday`, the same as T). The arrows
-// (Robin N017 „auch pfeile nächste vorherige woche größer“, V085, KK1-E2): the chevron 20 px.
+// (N017, V085, KK1-E2): the chevron 20 px.
 // r13-gk2 (N187, docs/runde13/n187/SPEZ.md §4.2): the recipe of the calendar head's surfaces – one group as high as every surface
 // of the head (34 with the mouse, 44 at the touch), frame controlBorder with the corner of a control (4; überholt: 8), ‹ and › square, the middle symbol 16 and
 // „Aktuelle KW“ in Inter 600 14/20 (padding 0 10, gap 6), dividers 1 px controlBorder; where the head is tight the middle is a

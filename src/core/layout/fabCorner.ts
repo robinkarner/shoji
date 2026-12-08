@@ -1,5 +1,4 @@
-// Where the floating „+“ stands (r14-gf7; Robin N215-6 „das größte Problem, dass es nicht ganz unten in der Ecke ist … wie bei
-// Google … in jedem Format“; Auftrag runde14-1.0.1 Paket GF7 requirement 2, E5): in the corner, the way Material places its
+// Where the floating „+“ stands (r14-gf7; N215-6; Auftrag runde14-1.0.1 Paket GF7 requirement 2, E5): in the corner, the way Material places its
 // floating action button – 16 px from the right and the bottom edge (Material's margin for the FAB) – and, where the system keeps
 // a zone at the bottom (home indicator: iPhone 34 pt, iPad 20 pt), standing on that zone's edge, never in it. Until r14-gf7 the
 // button stood 20 px ABOVE the safe area (iPad 40 pt from the screen's foot, iPhone 54 pt): Robin saw it float, not sit in the

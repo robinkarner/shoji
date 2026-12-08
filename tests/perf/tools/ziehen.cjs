@@ -103,7 +103,7 @@
 // - handy-kante (r14-hw, Auftrag runde14-1.0.2-teil-d Paket HW Abnahme (f) „Gate A an der Messfassung: Zug am Handy über den Rand in
 //   die nächste Woche“): the phone (FFS.handy, touch) with the standard seed on the page of the current week; a card wholly in view
 //   held at its title 400 ms (it lifts), drawn by touch in 40 moves over 640 ms to the right edge (x 385: the next week, r14-nf,
-//   Robin N305; the run of r14-hw drew to the left edge) – the strips of both neighbour weeks slide in (E38) and the edge counts – it stays until the page turns (KW 42 in the head, at most
+//   N305; the run of r14-hw drew to the left edge) – the strips of both neighbour weeks slide in (E38) and the edge counts – it stays until the page turns (KW 42 in the head, at most
 //   1.5 s), then 10 moves back into the middle, held 200 ms and released: the card lands in KW 42; Strg+Z, „Vorwoche“ back to the
 //   current week. Not in the default list.
 // Parameters (environment): BASE (an export :8091–:8099; the dev server only for orientation), RUNS (5), CPUS (1 | 1,4),

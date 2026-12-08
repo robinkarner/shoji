@@ -82,7 +82,7 @@ describe('worker formulas with the extra reserve', () => {
 
   it('Playwright: beside a big foreign process at most 4 runs, and the start line names reserve and limit', () => {
     const at17 = workersFor({ freeGB: 17.6, cores: 20, ci: false, foreign: daz });
-    expect(at17.workers).toBe(4); // the run of 2026-11-06: the reserve alone gave 7, capped at the measured 6 – now 4 (Robin N234)
+    expect(at17.workers).toBe(4); // the run of 2026-11-06: the reserve alone gave 7, capped at the measured 6 – now 4 (N234)
     expect(at17.reason).toBe('frei 17,6 GB, 20 Kerne: min(10, (17,6 − 4 − 4,3) / 1,3 = 7, gemessen höchstens 6, neben großen fremden Programmen höchstens 4); Zusatzreserve 4,3 GB für DAZStudio (8,6 GB privat)');
     expect(FOREIGN_MAX_RUNS).toBe(4);
     expect(workersFor({ freeGB: 9.5, cores: 20, ci: false, foreign: daz }).workers).toBe(1); // (9.5 − 4 − 4.3) / 1.3 = 0.9 → at least 1
@@ -113,7 +113,7 @@ describe('worker formulas with the extra reserve', () => {
   });
 });
 
-// r13-t3 Anf. 8 (Robin N137/N139): with the 16 GB page file the commit limit is 47.8 GB, so the formulas take the smaller of
+// r13-t3 Anf. 8 (N137/N139): with the 16 GB page file the commit limit is 47.8 GB, so the formulas take the smaller of
 // free physical and free commit memory; freeCommitBytes stays the crash wall (L-25).
 describe('free memory of the formulas: min(free physical, free commit)', () => {
   const none = { reserveGB: 0, big: [], note: null };
@@ -153,7 +153,7 @@ describe('free memory of the formulas: min(free physical, free commit)', () => {
   });
 });
 
-// r14-pr2 (Auftrag runde14-1.1-marke-1 Paket PR2 Anf. 1 and 5 (a); plan M2, Robin N225/N227): the load bound
+// r14-pr2 (Auftrag runde14-1.1-marke-1 Paket PR2 Anf. 1 and 5 (a); plan M2, N225/N227): the load bound
 // ⌊cores × (1 − load) / 1.4⌋ only lowers the count, a big run waits from 85 % for at most 5 min, a targeted run and the CI never.
 describe('CPU load (M2)', () => {
   const quiet = (percent: number) => ({ percent, source: 'Probe 1 s' });

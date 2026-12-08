@@ -1,4 +1,4 @@
-// Runde 11, KAL-08 „Menü über die Details“ – überholt durch Robin N056 Punkt 11 (V293, r12fs/fs8: „das ... menü rechts davon ist
+// Runde 11, KAL-08 „Menü über die Details“ – überholt durch N056 Punkt 11 (V293, r12fs/fs8: „das ... menü rechts davon ist
 // redudnant“): the details have no „⋯“ any more; iPad and phone (no right click) reach what only that menu offered in the panel
 // itself – „Aktionen“ (Duplizieren, Kopie nächste Woche, Auf Pinnwand legen …) and the week list behind the middle of the week stepper.
 // Checked in-flow (desktop 1440, board and calendar), as an overlay (iPad landscape 1180, touch) and as the full-screen route (phone
@@ -184,7 +184,7 @@ test.describe('Details ohne „⋯“ am iPad quer 1180 (neben dem Board, Touch)
     await tapAt(page, { x: cb.x + Math.min(30, cb.width * 0.25), y: cb.y + cb.height / 2 });
     const overlay = page.locator('[data-tabscene="active"] [data-side="details"]');
     await expect(overlay).toBeVisible();
-    // r12s/p08: the panel slides in (260 ms) – measure its buttons once it stands; r13-g5 (Robin N083/V408): at the right edge
+    // r12s/p08: the panel slides in (260 ms) – measure its buttons once it stands; r13-g5 (N083/V408): at the right edge
     await expect(overlay).toHaveAttribute('data-sidestate', 'open');
     await expect(page.locator('[data-overlay="details"]'), 'r14-sl1: no overlay over the board').toHaveCount(0);
     await expect.poll(async () => Math.round((await boxOf(overlay)).x)).toBe(1180 - 384);
@@ -331,16 +331,16 @@ test.describe('Tastenkürzel-Dialog: Überschriften, Touch-Hinweis, Fokus zurüc
     // r12s/p06: Gruppe „Bearbeiten (Spalten)“ für den Modus hinter dem Knopf „Bearbeiten“
     // r12c/p16a: „Editor & Dateien“ und „Markdown schreiben“ (Auftrag 16a Anf. 4b: Einträge im Tastenkürzel-Dialog)
     // r12c/p17b: „Pinnwand“ (Auftrag 17b Anf. 7: Tastenkürzel-Dialog ergänzt)
-    // r13-gk3: the view's name (Robin N187); r14-ze (N315): „Markdown“, and the group „Markdown schreiben“ is „Text schreiben“
+    // r13-gk3: the view's name (N187); r14-ze (N315): „Markdown“, and the group „Markdown schreiben“ is „Text schreiben“
     await expect(groups).toHaveText(['Allgemein', 'Ausgewähltes Element', 'Kalender', 'Markdown', 'Pinnwand', 'Text schreiben', 'Bearbeiten (Spalten)', 'Mit der Maus', 'Am Touch', 'Mit der Tastatur ziehen']);
     expect(await groups.evaluateAll((els) => els.map((e) => e.getAttribute('role')))).toEqual(Array(10).fill('heading'));
     // Name für Bedienhilfen und Text normal geschrieben, die Versalien setzt der Stil
     await expect(dialog.getByRole('heading', { name: 'Kalender', exact: true })).toBeVisible();
     await expect(groups.nth(2)).toHaveCSS('text-transform', 'uppercase');
     await expect(dialog.getByText('KALENDER', { exact: true })).toHaveCount(0);
-    // r12fs/fs8 (Robin N056 point 11): the touch's way is the details themselves, no „⋯“ any more
+    // r12fs/fs8 (N056 point 11): the touch's way is the details themselves, no „⋯“ any more
     // r14-gf17 (GF17 requirement 7, K16): the chips by the one table of names
-    // r14-kl (Robin N224 question 9, E4): the calendar's card carries them as well, with „Wiederholen“ (L-78: the old text without it)
+    // r14-kl (N224 question 9, E4): the calendar's card carries them as well, with „Wiederholen“ (L-78: the old text without it)
     await expect(dialog.getByText('Duplizieren · Kopie nächste Woche · Auf Pinnwand legen … · Wiederholen · Woche wählen (statt Rechtsklick)', { exact: true })).toBeVisible();
     await expect(dialog.getByText('Details', { exact: true })).toBeVisible();
     // r14-bg (E31, N237; L-78: the key before „Karte“): the calendar's card is the „Detailkarte“

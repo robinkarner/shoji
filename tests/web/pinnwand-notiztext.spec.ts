@@ -1,6 +1,4 @@
-// Pinnwand nach langer Pause: der Notiztext füllt die Karte (Paket r13-pw1, Anf. 6; Robin N159 V521 „wenn man lange nicht
-// geladen hat und auf pinnwand geht kann sein dass nur ein kleiner teil der ausgebreiteten gesamtfläche mit text befüllt, schnell
-// ... max erreicht. mit einmal doppelklick -> bearbeiten -> zurück wieder normal“).
+// Pinnwand nach langer Pause: der Notiztext füllt die Karte (Paket r13-pw1, Anf. 6; N159 V521).
 // Three notes on the default pinboard at 100 % (the full level): 40 lines with a fixed height of 600, 12 lines by content, one
 // line. Each way of Anf. 6 ends quiet (`settle`) and then asks: no note shows the index's preview rows (data-previewrow) at the
 // full level, the long one's text reaches its card's bottom (text bottom ≥ card bottom − padding − one line), the middle one shows
@@ -18,7 +16,7 @@
 //     (e2) the same with the pinboard open while the tab was hidden. R13-PW1-B3: the order of Anf. 6 – hide, the clock on, back.
 // Evidence (Befund V521): at the start view's 80 % (the preview level, 40–90 %, KONZEPT-LEINWAND §3) a note shows at most eight
 // preview rows ending in „…“ in its 600-high card – a double click flies the camera to 100 % for writing (r13-u3, WRITE_TEXT_MIN)
-// and after Esc the full level shows the whole text: Robin's „doppelklick -> bearbeiten -> zurück wieder normal“.
+// and after Esc the full level shows the whole text.
 // Console errors fail every case (fixtures.ts).
 
 import type { Page } from '@playwright/test';

@@ -1,6 +1,5 @@
 // Letting go without a target and dragging into another week (Paket r14-gf3, Auftrag runde14-1.0.1 Paket GF3 requirements 1 to 6;
-// Robin N215: „man bekommt es nicht hin, das in die nächste oder in die letzte Kalenderwoche zu schieben“ (N215-2) – „wenn man
-// dann das wieder loslässt … dann ist er automatisch in der Detail-View der Aufgabe. Das ist auch komplett unerwünscht“ (N215-3)).
+// N215 (N215-2) – (N215-3)).
 // The phone's drag controller is driven as Gesture Handler calls it natively (jest-expo renders as iOS): the shared hold gesture
 // lifts, the pan takes over at the first move, and per frame the controller's frame callback runs (edge paging, auto-scroll) with
 // the frame clock of the test. The page flip is the board's: onFlip asks for the next week, and the next page reports itself
@@ -316,7 +315,7 @@ describe('the phone: letting go and the week edge (r14-gf3, iOS order)', () => {
     // the ghost went back to the card's own place at full size
     expect(p.d.scale.value).toBe(1);
     expect(p.d.ghostY.value).toBeCloseTo(AREA_Y + 40, 0);
-    // r14-mt (E26, Robin N235): … and the card's menu opens at the card – one request with its rectangle, the title on its page
+    // r14-mt (E26, N235): … and the card's menu opens at the card – one request with its rectangle, the title on its page
     expect(menus).toEqual([{ itemId: 'a', x: 195, y: AREA_Y + 62, inlineEdit: false, rect: { x: 0, y: AREA_Y + 40, width: 390, height: 44 } }]);
   });
 

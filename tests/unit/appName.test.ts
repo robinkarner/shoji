@@ -1,5 +1,5 @@
-// Guard for the product name (r13-sn1 requirement 6, Robin N177): what people read says „Shoji“ from one source
-// (src/core/domain/appName.ts); what programs must find again has a neutral fixed name since r13-rb1 (Robin N191) – „boardy“ only
+// Guard for the product name (r13-sn1 requirement 6, N177): what people read says „Shoji“ from one source
+// (src/core/domain/appName.ts); what programs must find again has a neutral fixed name since r13-rb1 (N191) – „boardy“ only
 // where the browser keeps Robin's data (R6-E3), in the ICS UID (R6-E7) and in old spellings of legacyNames.ts; the internal
 // identifiers are neutral since r13-rb4, every kept pattern is limited to files (R6-E4). The guard over all files (comments,
 // Markdown, file names) is altname.test.ts. (a) no „boardy“/„boardi“ in any spelling

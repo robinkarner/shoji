@@ -1,4 +1,4 @@
-// r13-gk2 rework (R13-GK2-B1; Robin N187 „was ist, wenn das Seitenmenü offen ist“; docs/runde13/n187/SPEZ.md §6.1): the
+// r13-gk2 rework (R13-GK2-B1; N187; docs/runde13/n187/SPEZ.md §6.1): the
 // pinboard's tools and its zoom never overlap. Beside an open details overlay the free room shrinks to 448 px (768-px window),
 // 500 (820) and 514 (834): the tools step left of the room's middle just as far as it takes, the zoom steps back only where even
 // that does not fit. The widths are the ones the islands are drawn with (measured in the review: tools 203 / 171, zoom 158 / 142).

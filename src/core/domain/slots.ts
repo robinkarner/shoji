@@ -1,6 +1,4 @@
-// Compartments („Fächer“) of a column (r12s/p13; Robin N038 point 6: „in kategorie spalte anlegbar ordung: im extremfall will er
-// seine 5 arbeitstage (mo, di,...) anlegen also dann je in einer woche 5 kästcehn“; N042 „einfach so machen wie ich beschrieben
-// habe“). A column holds an ordered list of compartments; every cell of the column shows them as frames, in every week, and
+// Compartments („Fächer“) of a column (r12s/p13; N038 point 6; N042). A column holds an ordered list of compartments; every cell of the column shows them as frames, in every week, and
 // cards without a compartment stand below them. A label that names a weekday („Mo“, „Dienstag“ …) binds the compartment to
 // that day: dropping a card there sets its date to that day of the week, and a dated card stands in the compartment of its
 // weekday by itself.
@@ -21,7 +19,7 @@
 // (SlotSource), so the kind and the item's `doneAt` and `kind` take part in the one derivation; a plain list of compartments
 // stands for a column without `slotMode` (tests and old callers).
 //
-// The kind „Wochentage“ (r13-u7; Robin N061 V334 „Wochentage mit eindeutigem Datum“, FT §2.2): the days are switched on (Mo to So,
+// The kind „Wochentage“ (r13-u7; N061 V334, FT §2.2): the days are switched on (Mo to So,
 // fixed order), each compartment is bound to its day and named by it (daySlot); the frame shows the row's date („Mi 28.“,
 // slotFrameLabel). „Eigene“ (FT §2.1): a new or renamed compartment never binds a day, whatever its name says (plainSlot); old
 // compartments keep their binding (slotModeOf). A change of the kind keeps every date and time (slotKindPatches): a card stays in
@@ -29,9 +27,8 @@
 // kind (storedSlotMode). r13-g2: a change of the kind never ends without compartments – „Wochentage“ without a day that comes along
 // begin with Mo–Fr (planSlotKind); only removing the last compartment leaves a column without kind.
 //
-// The kind „Heute“ (r13-g17, G17-E2; Robin N083 V390 „hat ein fach dass heute hat aber als echten tag“): `slotMode` 'today' with
-// exactly one compartment „Heute“ without a weekday (columnSlotErrors). r13-g18 (G18-E1 to E3; N085 „ergibt nur in akuteller woche
-// sinn“, N096 V414/V415): which cards stand in it is derived like the stages from `doneAt` – from the date and `today`, a view field
+// The kind „Heute“ (r13-g17, G17-E2; N083 V390): `slotMode` 'today' with
+// exactly one compartment „Heute“ without a weekday (columnSlotErrors). r13-g18 (G18-E1 to E3; N085, N096 V414/V415): which cards stand in it is derived like the stages from `doneAt` – from the date and `today`, a view field
 // of the source (SlotColumn.today, never stored): a card of today's week stands in „Heute“ when it carries today's date or is an
 // open task (no appointment, no `doneAt`) dated earlier that week (todaySince: „seit Mo“); everything else in „Allgemein“. Only the
 // cell of today's week has the compartment (cellSlotSource); on Monday „Heute“ starts empty, open cards of last week stay in their
@@ -417,7 +414,7 @@ export function cellIndexForSectionInsert(sections: readonly number[], section: 
 }
 
 /**
- * Where „Fach“ in the details puts a card (r12fs/fs8 Anf. 7, Robin N056 point 7 „bzw (neu) in der seitenleiste definierbar“, W25):
+ * Where „Fach“ in the details puts a card (r12fs/fs8 Anf. 7, N056 point 7, W25):
  * the section of `target` (`null` = „Allgemein“, below the compartments; an id the column does not have counts as „Allgemein“) and
  * its end. `sections` = the section of each OTHER card of the cell in board order (without the card itself, as a drop spot counts),
  * so `index` is the number of those cards in that section – the card goes below the last of them (cellIndexForSectionInsert).
@@ -546,8 +543,7 @@ export function normalizeSlotPatch(item: Item, source: SlotSource): Partial<Item
  * - a card in a removed compartment comes to „Allgemein“ (below the compartments; date and time stay) or – when it has a date –
  *   stands in another compartment of that weekday, if the column has one; its reference goes;
  * - a card without a compartment moves into a new compartment of its date's weekday by itself (no patch).
- * Order (r12fs/fs4 Anf. 6; Robin N056 point 7 „dann darf aber nicht verloren gehen was in den einezlenn fächern drin war hald nur
- * ins allgemeine“, FS-E7): the cards that come to „Allgemein“ stand at its top, per cell in the order they had on the board
+ * Order (r12fs/fs4 Anf. 6; N056 point 7, FS-E7): the cards that come to „Allgemein“ stand at its top, per cell in the order they had on the board
  * (compartment by compartment, each in board order) – before, they fell in among the cards there by their old keys. They get new
  * keys right below the first card of „Allgemein“ (keysBelow, unique in the cell, I8) unless their keys already give exactly that
  * order. One patch per changed card (before/after for undo); cards that do not move get none.
@@ -618,9 +614,9 @@ export interface SlotKindPlan {
  * project (r13-u8, U8 requirement 1): the stages „Plan · Do · Done“ with new ids (`newStages`) in place of the compartments; every
  * card loses its compartment – an open one starts in the first stage, a done task stands in the last; dates and times stay. From a
  * project to „Eigene“ the stages keep their names as compartments and every card its place (slotsForKind); to „Wochentage“ they go.
- * r13-g2 (G2-E2; Robin N091 V400 „wenn eigene gewählt dann auf projekt wochentage das verhält sich noch komisch“): „Wochentage“ never
+ * r13-g2 (G2-E2; N091 V400): „Wochentage“ never
  * ends without a day – when no compartment of before carries or names one (own names, a project's stages), the days begin with
- * Mo–Fr (templateDays('workweek'), Robin N038 „seine 5 arbeitstage“; ids from `newId`), so a change of the kind never leaves an
+ * Mo–Fr (templateDays('workweek'), N038; ids from `newId`), so a change of the kind never leaves an
  * empty list (before: the list was stored empty, without a kind, while the window still showed „Wochentage“).
  * r13-g18 (G18-E3): to „Heute“ every compartment goes and the one compartment „Heute“ comes (`newId`); every card loses its
  * reference, dates and times stay – which cards stand in it the date says. From „Heute“ its compartment goes and the new kind
@@ -798,7 +794,7 @@ export function applySlotTemplate(existing: readonly ColumnSlot[], template: Slo
 /**
  * Fields of a card created in compartment `slotId` of a cell in `week` („+“ in an empty frame, the N key beside a chosen card): the
  * day's date for a weekday one. In a project column a new card starts in the first stage, whichever stage was chosen (r13-u8, U8
- * requirement 5, N072 question 14 „Neues landet in „Plan““) – no field. In „Heute“ (r13-g18, G18-E2) today's date, never a
+ * requirement 5, N072 question 14) – no field. In „Heute“ (r13-g18, G18-E2) today's date, never a
  * reference – only in the cell of today's week (elsewhere the cell has no compartment).
  */
 export function slotCreateFields(source: SlotSource, week: IsoWeek, slotId: Id): Pick<Item, 'date' | 'slotId'> {

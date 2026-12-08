@@ -1,4 +1,4 @@
-// The bin without a question in the iOS app (r14-ru, E30; Robin N237 to VARIANTEN-2 question 3 – V293 overruled for a single
+// The bin without a question in the iOS app (r14-ru, E30; N237 to VARIANTEN-2 question 3 – V293 overruled for a single
 // element; jest-expo, iOS, the seed with routines on the real store over fake-indexeddb). The element's page of the app (the route
 // item/[id], the Inspector's bin – the same DeleteButton as in the details of board, calendar and pinboard) at the iPhone:
 // - a single item (no series): the bin deletes it at once through the store's deleteItem with one undo entry „Element gelöscht“

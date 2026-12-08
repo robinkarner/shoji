@@ -1,5 +1,4 @@
-// Wochenwechsel im Kalender (r13-gk5; Robin N195, 2026-11-14: „wenn man auf Stunden geht, funktioniert einfach das
-// Kalenderwoche switchen nicht mehr … Und es soll bitte auch funktionieren, dass man mit Maus ziehen in die nächste Woche kommt“;
+// Wochenwechsel im Kalender (r13-gk5; N195, 2026-11-14;
 // N198 Reihenfolge; docs/runde13/n195/SPEZ-N195.md §9, §11 N1, N9, N10; Auftrag runde13-release-1.0, Paket GK5 Anf. 7 und 8).
 // Abnahme in Zahlen:
 // - Matrix (desktop): view {Zeitbereiche, Stunden} × tray {open, shut} × window {1440 × 900, 1229 × 584} × way {›, ‹, → ←,

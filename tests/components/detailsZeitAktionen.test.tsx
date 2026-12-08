@@ -1,5 +1,4 @@
-// The details from „Zeit“ on in the iOS app (r14-dz, Auftrag runde14-1.0.2-teil-d Paket DZ Abnahme (b), E45, E46; Robin N283 „C,
-// aber etwas noch krasser verbessert … Aktionen schon noch bitte in einem eigenen Bereich … so untereinander“; jest-expo, iOS, the
+// The details from „Zeit“ on in the iOS app (r14-dz, Auftrag runde14-1.0.2-teil-d Paket DZ Abnahme (b), E45, E46; N283; jest-expo, iOS, the
 // seed on the real store over fake-indexeddb). The element's page of the app (the route item/[id], the same Inspector as the
 // details of board, calendar and pinboard) at the iPhone:
 // - an appointment with a clock time shows the rows „Zeitangabe“, „Uhrzeit“, „Dauer“, „Wiederholen“ (no headings „Zeit“ and

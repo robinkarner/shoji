@@ -1,4 +1,4 @@
-// The things of one day in the day plan (r14-tp1, Auftrag runde14-1.1-tagesplan Paket TP1, TP-E1, TP-E5; Robin N284, N290, N291):
+// The things of one day in the day plan (r14-tp1, Auftrag runde14-1.1-tagesplan Paket TP1, TP-E1, TP-E5; N284, N290, N291):
 // one shape for a stored item and for a routine day, and the clock of the day shown. The day plan is a cut through the board
 // (TP-E1): it reads the items as they are and writes only the fields the board, the calendar and the details write (TP-E3).
 // A routine day comes in as a plain type – the UI maps its calendar item (src/ui/calendar/routineDays.ts) to it, because

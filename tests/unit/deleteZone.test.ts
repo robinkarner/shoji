@@ -1,4 +1,4 @@
-// r12s/p05 (Robin N038 point 2: „+ Element verwandelt sich zu löschen“): the delete zones of the board in the core.
+// r12s/p05 (N038 point 2): the delete zones of the board in the core.
 // - deleteZoneRect: the zone is exactly where the board draws the „+ Element“ field (WeekRow AddField), mouse and touch, and it
 //   never covers a card of its cell.
 // - zoneHit / armedDeleteCell (r12fs/fs2) / boardDropTarget: the armed zone under the pointer wins over the cell under the ghost's centre (requirement 2,

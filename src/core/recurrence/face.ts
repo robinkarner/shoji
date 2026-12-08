@@ -88,7 +88,7 @@ function shortDay(date: IsoDate): string {
 }
 
 /**
- * The today row (W2 requirement 2, Robin N061 V345 „der tag akutell dezent darunter in info zb tägliche wh. täglich abzuhaken“):
+ * The today row (W2 requirement 2, N061 V345):
  * `check` – today is due: „heute · täglich“ with the usual circle (`done` = today checked); `note` – today is not due: „nächster:
  * Sa“, or the week is through. Only in the current week.
  */

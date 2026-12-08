@@ -1,7 +1,7 @@
 // Design-Runde 8: Element-Details links am Wochenboard (seit Runde 9 nur mit Auswahl, weich und ohne Lese-Sprung),
 // Ablage im Kalender gleitet auf und zu und bleibt danach Drop-Ziel, Reiter-Trenner, neue Standard-Kategorien.
-// r13-g5 (Robin N083 V389 „element seitenmenü … bitte rechts“, N095 V408): die Element-Details standen im Board rechts.
-// r13-kl1 (Robin N125 V481 „standard positionierung detailansicht wochenboard bitte schon noch links“): ohne eigene Wahl stehen sie
+// r13-g5 (N083 V389, N095 V408): die Element-Details standen im Board rechts.
+// r13-kl1 (N125 V481): ohne eigene Wahl stehen sie
 // wieder links – die Spalten rücken nach rechts, die letzte bleibt im Fenster; rechts als Wahl prüft r13-g5.spec.ts.
 
 import type { Page } from '@playwright/test';
@@ -41,7 +41,7 @@ test.describe('Wochenboard: Element-Details links (Standard seit r13-kl1)', { ta
     // the last column stays in the window: the columns narrow, nothing slides beyond the right edge
     await expect.poll(async () => { const b = await boxOf(columnHeader(page, lastName)); return Math.round(b.x + b.width); }).toBeLessThanOrEqual(Math.round(lastBefore.x + lastBefore.width) + 1);
 
-    // r12s/p10 (Robin N024): the click also opened the title in the card – the first Esc ends that edit, the second clears the
+    // r12s/p10 (N024): the click also opened the title in the card – the first Esc ends that edit, the second clears the
     // selection (wie „Schließen“, r12s/p08)
     await page.keyboard.press('Escape');
     await page.keyboard.press('Escape');

@@ -1,4 +1,4 @@
-// Connections between pinboard cards (r13-z0 requirement 1; Auftrag runde13-zeichnen Z-E2, Z-E4, Z-E6; Robin N069 „Pfeile“): the
+// Connections between pinboard cards (r13-z0 requirement 1; Auftrag runde13-zeichnen Z-E2, Z-E4, Z-E6; N069): the
 // geometry of a connection from one card's side to the other's – which sides face each other (chosen anew from the two cards'
 // places), the two ends 6 world units before the sides' middles, angle and length, the arrow heads, the place of the label, the
 // distance of a point from the line (hits), the rectangle around it (culling) and the connections of a set of cards (lift, group,

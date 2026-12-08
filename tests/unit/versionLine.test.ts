@@ -92,7 +92,7 @@ describe('versionLine', () => {
   const checked = { kind: 'build', short: '1746014', clean: true, date: '31.10.2026' } as const;
 
   it('version, build number in brackets, state and date', () => {
-    // r13-sn1 (Robin N177): the product name is Shoji
+    // r13-sn1 (N177): the product name is Shoji
     expect(versionLine({ version: '1.0.0', build: '2', stand: checked })).toBe('Shoji 1.0.0 (2) · Stand 1746014 · 31.10.2026');
   });
 

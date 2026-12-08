@@ -1,5 +1,4 @@
-// The short note in the card (r13-g32, Auftrag runde13-gestaltung Paket G32, G32-E1 to E3; Robin N098 V433 „vl sogar in felder
-// einblenbar machen (könnte auch problematisch sein …“ – „vl“: a device's choice, off by default). What a board or phone card shows
+// The short note in the card (r13-g32, Auftrag runde13-gestaltung Paket G32, G32-E1 to E3; N098 V433 –: a device's choice, off by default). What a board or phone card shows
 // of its note: off, the quiet sign of G31 in the meta line; on, one line below the title – the start of the note in ink2, in the
 // meta line's size and line height, cut with „…“ – and the sign goes at that card. The line is a fixed addition to the card's
 // height through `extra` of core/layout/density cardHeight, like a routine's rows (core/layout/routineCard routineExtraHeight):

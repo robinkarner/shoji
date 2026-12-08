@@ -1,5 +1,5 @@
 // What the calendar's detail card says about an item's stage (r13-kd7; moved here from CardChips.tsx in r14-gf8): the clock time,
-// the time range with its short bounds, or „Ganztägig“. r14-gf8 (Überläufe Fund 5, Robin N222 „brutale Schlitzer“): as two
+// the time range with its short bounds, or „Ganztägig“. r14-gf8 (Überläufe Fund 5, N222): as two
 // texts – the name, which ends in „…“ where the card is narrow, and what follows it, which stays whole (the range's bounds or its
 // load). Pure, deterministic.
 

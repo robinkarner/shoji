@@ -1,6 +1,4 @@
-// The topbar's stages (r13-gk3; Robin N187 „Also die Menüleiste oben ist Katastrophe … Dieses ganze Design ist hässlich“, „Dass es
-// etwas präsenter ist … und etwas dominanter ist im Design. Und eventuell auch nicht ganz links, vielleicht zentriert“; N197
-// „vielleicht generell so ein bisschen eine Abgrenzung oben, dass das mehr wie ein Menü noch aussieht“). docs/runde13/n187/SPEZ.md
+// The topbar's stages (r13-gk3; N187; N197). docs/runde13/n187/SPEZ.md
 // §2.1–§2.6 with the combination K1 of docs/runde13/n197/NOTIZ.md: the bar is the brand on the left, the views (six since r14-ph) as the most
 // present element in the middle – on a track in `surface` (K1) – and on the right only the history, the menu „Ansicht“,
 // light/dark (mouse) and the account. Nothing of the bar reaches below its hairline (the „Übergang“ of r13-kz1 is gone).
@@ -14,7 +12,7 @@
 // takes over only FIT_HYSTERESIS above its threshold when the window grows step by step, a worse one at once when it shrinks; a
 // jump (turning a tablet, a split view) takes the stage a fresh start would (R13-GK3-B3). While „Fertig“ stands in the bar the
 // stage shown so far stays as long as it fits without the reserve: entering the mode moves no tab (R13-GK3-B2).
-// r14-ru (E29; Robin N237 „Alles so, wie du es standardmäßig gemacht hättest mit Empfehlung.“ to VARIANTEN-2 question 1): at the
+// r14-ru (E29; N237 to VARIANTEN-2 question 1): at the
 // touch below 1024 px ↷ stands where the bar has room for it without changing its stage. The stage is reckoned as before (without
 // ↷ below 1024, with the exception in stageFits); ↷ comes on top only from the smallest width from which, in every width up to
 // 1023, the stage of today (fresh, with and without „Fertig“) also fits with ↷ (tools 198 instead of 152, FIT_RESERVE) – more
@@ -22,7 +20,7 @@
 // r14-ph below): stage 5 needed 996 px with ↷, stage 6 863, stage 7 695, in the mode 791 – ↷ stood from 996 px. ↷ comes
 // FIT_HYSTERESIS above that width while the window grows, goes at once below it (topbarRedo). Überholt (SPEZ §2.2, §2.7 „Unter
 // 1024 entfällt ↷“), only that far.
-// r14-ph (ME20, ADR 0025; Robin N314 „eine Comes Later … Zwar mit dem Namen, ich bin mir noch unsicher“): six views with „Fotos“
+// r14-ph (ME20, ADR 0025; N314): six views with „Fotos“
 // at the end, and a tighter look of „all names“ (14 px, padding 10, gap 5 – `TAB_METRICS.tight`) in two new stages: centred with
 // the full brand right after the dense centred one (new 3), and left with the mark alone right after the dense one with the mark
 // (new 7). Ten stages now; the old 3–8 are 4, 5, 6, 8, 9, 10. Reckoned (Fotos measured 37.32 / 39.99 px): with a mouse 1 from
@@ -113,7 +111,7 @@ export const VIEW_NAME_WIDTHS: Readonly<Record<string, Readonly<Record<number, n
   Kalender: { 14: 60.96, 15: 65.32, 17: 74.03 },
   Wochenboard: { 14: 95.09, 15: 101.89, 17: 115.47 },
   Pinnwand: { 14: 66.89, 15: 71.67, 17: 81.22 },
-  // r14-ze (ME19, Robin N315): „Markdown“, measured the same way (.werkstatt/n314/ergebnis.json, sym requirement 5); before
+  // r14-ze (ME19, N315): „Markdown“, measured the same way (.werkstatt/n314/ergebnis.json, sym requirement 5); before
   // „Markdown-Editor“ 118.03 · 126.46 · 143.32
   Markdown: { 14: 71.75, 15: 76.88, 17: 87.13 },
   // r14-ph (ME20): „Fotos“, measured the same way at the test build (2026-12-04)
@@ -402,7 +400,7 @@ export interface NavPlacement {
 /**
  * The group's place (SPEZ §2.4, A4): centred (|middle − width/2| ≤ 1 after rounding to a whole pixel) or 24 px after the brand.
  * Stage 8 (only the chosen one with its name; before r14-ph stage 6) stands centred for the view shown, like the mock-up
- * k-820-ipad.png (R13-GK3-B1, R13-GK3-G1; decision of the lead after Robin N197 „zentral passt es gut“) – the stage fits centred
+ * k-820-ipad.png (R13-GK3-B1, R13-GK3-G1; decision of the lead after N197) – the stage fits centred
  * with the widest case, so every view's own group fits there too. Überholt: that stage placed like the widest case and anchored at
  * that left edge (A6 „Stufe 6/7 linker Rand fest“, SPEZ §2.4 text) – it stood up to 30 px left of the middle. The last stage
  * stands centred where it fits, else after the brand. `redoBelow`: ↷ stands at the touch below 1024 px (topbarRedo) – only the
@@ -461,7 +459,7 @@ export function phoneSwitcherSlack(view: ViewKey, width: number, done = false): 
 }
 
 /**
- * Nachbesserung r14-ka2 (R14-KA2-G3; Robin N222 „brutale Schlitzer“): does a view's lead of `lead` px (its gap included) leave the
+ * Nachbesserung r14-ka2 (R14-KA2-G3; N222): does a view's lead of `lead` px (its gap included) leave the
  * switcher its full name beside the tools? Where not, the lead gives way first (the calendar's handle without its count, 360 px) –
  * the view's name is never cut for it.
  */
@@ -470,7 +468,7 @@ export function phoneLeadFits(view: ViewKey, windowWidth: number, lead: number, 
 }
 
 /**
- * r14-ka1 (requirement 7, Robin N224 „Das Problem heute sieht man quer vom Kalender nichts.“, Attrappe A 844 × 390): does a view's
+ * r14-ka1 (requirement 7, N224, Attrappe A 844 × 390): does a view's
  * own part (`inline` px, the calendar's head: calendarHead phoneInlineNeed) fit into the phone's bar between the switcher with
  * `name` and the tools – one row instead of bar and head? `width`: the window without its safe sides. Only the calendar asks, and
  * only in the phone's operation lower than 500 px (the iPhone across); where it does not fit, bar and head stay two rows.

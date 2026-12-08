@@ -1,5 +1,4 @@
-// r13-g9 (Robin N084 V392: „aja kurznotiz muss weiter rauf in wochenboard seitenansicht aufnehmen“; N098 V433 „kurznotiz zu
-// unauffällig … oder zumindest weiter oben.“, V434 „… und nicht permantentne schreibfeld.“; Auftrag runde13-gestaltung, Paket G9,
+// r13-g9 (N084 V392; N098 V433, V434; Auftrag runde13-gestaltung, Paket G9,
 // G9-E1 to E5): the short note stands right under the title row, without a heading, as text at rest (a quiet note sign before it,
 // „Kurznotiz hinzufügen“ when empty, at most four lines with „…“). A click or tap without movement writes at the place it hit (the
 // same text at the same place, an accent line below), a drag marks text; Enter takes it over with one undo entry, Esc discards,

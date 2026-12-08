@@ -1,5 +1,4 @@
-// Abstufung je Kategorie (Paket r13-g19; Auftrag runde13-los-m, Paket G19; Robin N091 V399 „standardmäßig eine abstufung wählbar …
-// standard farbton ohne etikette bleibt so … im nachhinein änderbar pro etikette“, N096 V413 „Regler Stufe 1–10“). Geprüft im
+// Abstufung je Kategorie (Paket r13-g19; Auftrag runde13-los-m, Paket G19; N091 V399, N096 V413). Geprüft im
 // Browser, Maus 1440 × 900, dazu Handy 390 × 844 und iPad hoch 820 × 1180 (Touch):
 // - Ein Kasterl mit Kategorie trägt die ganze Fläche im Ton ihrer Stufe (`data-shade` = Stufe), eines ohne Kategorie 0 mit dem
 //   unveränderten Ton ohne Kategorie (liteSoft/deepSoft aus src/ui/theme/tokens.ts gelesen); zwei Kategorien einer Spalte haben
@@ -258,7 +257,7 @@ test.describe('Abstufung je Kategorie: Board, Kalender, Ändern (Maus 1440)', { 
     expect(others, 'andere Töne geändert').toEqual([]);
   });
 
-  // r14-kg1 (ME13 form E; Robin N319 „das Farbige gefällt auf gar keinen Fall“, N321; L-78): the dot before the symbol (G19-E4) is
+  // r14-kg1 (ME13 form E; N319, N321; L-78): the dot before the symbol (G19-E4) is
   // replaced by the small tile – the category's tone as its face, the symbol in it; „Ohne“ has no sign; the chip itself stays uncoloured
   test('Kategorie-Chips in den Details: Zeichenfeld im Ton der Stufe mit dem Symbol darin („Ohne“ ohne Zeichen); die Menüzeile „Kategorie ›“ ohne Punkt', async ({ page }) => {
     await scene(page, '/');

@@ -1,5 +1,4 @@
-// Safety net for a lift without an end (Paket r14-gf2, Auftrag runde14-1.0.1 Paket GF2 requirement 1; Robin N214: „dann freest
-// es. Dann kann ich nicht mehr Drag and Drop machen“).
+// Safety net for a lift without an end (Paket r14-gf2, Auftrag runde14-1.0.1 Paket GF2 requirement 1; N214).
 //
 // Gesture Handler 2.32 can lift a card natively and never send the end: the timer of Pan.activateAfterLongPress fires after the
 // pan has already failed in UIKit's arbitration, sends ACTIVE (onStart lifts), and the failed recognizer gets no further event

@@ -1,6 +1,6 @@
 // The element panel in stages narrow and wide, beside the board, remembered (r14-sl1, Auftrag runde14-1.0.2-teil-b Paket SL1
-// requirements 2 to 5 and Abnahme (b) to (e); E17, E19, E20; Robin N214 „echt ganz minimal bemessen“, N218 „sehr, sehr knapp“,
-// N222 „customizable … vor allem auf den Web-Versionen“, N235 Wahl B, Fragen 4 und 6):
+// requirements 2 to 5 and Abnahme (b) to (e); E17, E19, E20; N214, N218,
+// N222, N235 Wahl B, Fragen 4 und 6):
 // - the switch „Leiste breiter / schmaler“ in the panel's head left of the bin sets the stage widths of the table (± 0.5 px) – the
 //   board, the calendar and the pinboard; at 768–1023 px „breit“ fills the view under the topbar, X closes it, the switch leads back;
 // - the board's panel stands beside it from 768 px (never over it): panel and board apart, the chosen card's column wholly in view
@@ -44,7 +44,7 @@ async function openBoardCard(page: Page, skipRight = 0): Promise<{ id: string; c
   if (touchProject()) await page.touchscreen.tap(at.x, at.y);
   else await page.mouse.click(at.x, at.y);
   await expect(details(page)).toHaveAttribute('data-detailsitem', id);
-  // the press opened the title in the card – Esc ends it; r14-et (Robin N310, L-78): at the touch too (r14-al1, E40 (2): none there)
+  // the press opened the title in the card – Esc ends it; r14-et (N310, L-78): at the touch too (r14-al1, E40 (2): none there)
   // Nacharbeit Los 1.1-K: Esc only once the title holds the focus – under the whole suite's load an Esc before it closed the details
   // (the hull then stood at 0 px instead of 384)
   await expect.poll(() => page.evaluate(() => /^(TEXTAREA|INPUT)$/.test(document.activeElement?.tagName ?? '')), { message: 'the title open for writing' }).toBe(true);
@@ -381,7 +381,7 @@ test.describe('leiste-stufen: Board neben der Leiste am iPad', { tag: ['@board',
       const b = await boxOf(card);
       await page.touchscreen.tap(b.x + Math.min(24, b.width / 4), b.y + b.height / 2);
       await expect(details(page)).toBeVisible();
-      // r14-et (Robin N310, L-78): the touch's first tap opened the title – Esc ends it (r14-al1, E40 (2): none to end)
+      // r14-et (N310, L-78): the touch's first tap opened the title – Esc ends it (r14-al1, E40 (2): none to end)
       await page.keyboard.press('Escape');
       expect(Math.abs((await settledWidth(hull(page))) - 384)).toBeLessThanOrEqual(0.5);
       await page.waitForTimeout(500);

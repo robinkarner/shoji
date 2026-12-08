@@ -1,5 +1,4 @@
-// Text versions over the undo log (r12c/p15b requirement 3; Konzept §15, Robin's document: „Versionen über das Undo-Log
-// (Abschnitt 9), 50 Schritte“): no entry per autosave, but one entry per editing session of a document, holding the text before
+// Text versions over the undo log (r12c/p15b requirement 3; Konzept §15, Robin's document): no entry per autosave, but one entry per editing session of a document, holding the text before
 // and after (section `documents`, C-E12). A session ends on blur, on a switch to another document (or the editor going away), on
 // Esc, or after TEXT_SESSION_IDLE_MS without input. Pure TypeScript: the store keeps the open session and its timer.
 

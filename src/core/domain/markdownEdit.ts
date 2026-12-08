@@ -1,5 +1,4 @@
-// Writing comfort in the Markdown editor (r12c/p16a requirement 4b; Konzept §15, Robin's document: „Einfügen aus der
-// Zwischenablage (Text bleibt Markdown, HTML wird zu Markdown konvertiert)“, „Am Desktop Tastaturkürzel (Strg/Cmd+B usw.)“):
+// Writing comfort in the Markdown editor (r12c/p16a requirement 4b; Konzept §15, Robin's document):
 // pure edits of a text with its selection – bold, italic, link around the selection, continuing and ending a list on Enter,
 // indenting list lines on Tab, the current line as a heading (r13-u1, U-E2) – and HTML from the clipboard turned into Markdown
 // with an own tokenizer (no DOM, no package).
@@ -214,7 +213,7 @@ interface LineChange {
 }
 
 /**
- * Tab / Umschalt+Tab on list lines (r13-g16, G16-E1 to E3; Robin N098 V420): Tab makes the item a sub-item of the item above it
+ * Tab / Umschalt+Tab on list lines (r13-g16, G16-E1 to E3; N098 V420): Tab makes the item a sub-item of the item above it
  * – one level deeper, never more than one below it; without an item above at its level (the first item of a list) nothing
  * changes. Umschalt+Tab lifts the item one level; at the top nothing changes. An item moves with what belongs to it (its
  * sub-items, continuation lines), several touched items move together and keep their structure; when the first can not move,

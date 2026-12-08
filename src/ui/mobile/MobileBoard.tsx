@@ -1,16 +1,16 @@
 // Board am Handy (Plan §6.3): Spalten untereinander, Wochen-Pager, Wochen-Kanten mit Vorschau,
 // Halten + Ziehen → Spaltenwechsel vertikal (federnde Lücke) oder Wochenwechsel über die Kante (350 ms Verweilen).
-// r14-hw (Auftrag runde14-1.0.2-teil-d Paket HW; Robin N215-7, N273): the week edges stand only while an element is dragged (E38,
-// WeekEdge); which edge is the next week follows settings.weekEdgeDirection, by default the right one (Robin N305); the week title
+// r14-hw (Auftrag runde14-1.0.2-teil-d Paket HW; N215-7, N273): the week edges stand only while an element is dragged (E38,
+// WeekEdge); which edge is the next week follows settings.weekEdgeDirection, by default the right one (N305); the week title
 // in the head opens the calendar's window „Springen zu“ (E43, WeekTitleButton) – the arrows stay fixed (left = Vorwoche, P06-B1).
 // r14-nf (E63): the title carries the calendar title's ˅; where „Aktuelle KW“ beside it leaves no room, the ˅ gives way first
 // (core/layout/currentWeekCue weekTitleChevron).
 // Eingeklappte Abschnitte liegen in den Settings (collapsedColumnIds); der FAB fragt bei mehreren Spalten die Spalte ab.
 // „Heute“ und die aktuelle Woche ziehen über Mitternacht nach (useDayChange): stand die Seite auf der alten aktuellen
 // Woche, folgt sie der neuen.
-// r12s/p06 (Robin N038 Punkt 3): kein „Heute“ in der Kopfzeile mehr – außerhalb der aktuellen Woche steht im Wochenkopf neben
+// r12s/p06 (N038 Punkt 3): kein „Heute“ in der Kopfzeile mehr – außerhalb der aktuellen Woche steht im Wochenkopf neben
 // dem Pfeil, der zu ihr führt, der Knopf „Aktuelle KW ‹/›“ (in der aktuellen Woche nichts); Überblendung per Opacity.
-// r12s/p05 (Robin N038 Punkt 2): while a card is lifted the floating „+“ fades and the „Löschen“ bar (DeleteBar) takes its place
+// r12s/p05 (N038 Punkt 2): while a card is lifted the floating „+“ fades and the „Löschen“ bar (DeleteBar) takes its place
 // at the bottom; dropped there the card is deleted with the store's deleteItem (useMobileDrag). r13-g12: the „+“ is a pair with
 // „Termin“ beside it (CreateFab); both fade together.
 // r13-u8 (R13-U8-B5): projects as on the board – the current week's page shows the line „holen“ (carryLabels), a past week's page
@@ -227,7 +227,7 @@ export function MobileBoard({ onAddItem: addItem, onSelect: selectItem }: Mobile
   const toggleHidden = useAppStore((s) => s.toggleHiddenColumn);
   // released over the „Löschen“ bar (r12s/p05): the same store action as Entf and the menu – toast „Element gelöscht“ with undo
   const deleteItem = useAppStore((s) => s.deleteItem);
-  // Ursprung der Spur: Seite 0. Er bleibt, solange das Board lebt – jede Woche behält ihren Platz. r14-wo (Robin N224 question 10,
+  // Ursprung der Spur: Seite 0. Er bleibt, solange das Board lebt – jede Woche behält ihren Platz. r14-wo (N224 question 10,
   // E5): the week a switch handed the phone's board before it was mounted (its first visit) is its first page; else the current week
   const [origin] = useState<IsoWeek>(() => arrivalWeek('board') ?? currentWeek);
   // Zielwoche (Kopf, aktive Seite, Kanten, FAB) – gilt sofort beim Tipp bzw. Loslassen
@@ -336,7 +336,7 @@ export function MobileBoard({ onAddItem: addItem, onSelect: selectItem }: Mobile
   );
   const goToCurrentWeek = useCallback(() => goToWeek(useAppStore.getState().currentWeek), [goToWeek]);
 
-  // r14-wo (Robin N224 question 10, E5; requirements 1 and 2): the phone's week in view is the week it shows (the target page, as
+  // r14-wo (N224 question 10, E5; requirements 1 and 2): the phone's week in view is the week it shows (the target page, as
   // the arrows reckon); a switch that hands it another week shows that week at once – page, head and window in the commit of the
   // navigation, the track without a spring and without the tick of paging (the view is still hidden)
   const pageWRef = useRef(pageW);
@@ -540,8 +540,7 @@ export function MobileBoard({ onAddItem: addItem, onSelect: selectItem }: Mobile
     [viewportH, viewportW],
   );
 
-  // FAB (Plan §6.3): legt in der gezeigten Woche an. r14-al1 (E48, E49; Robin N215-8, N283 „weiter über das Plus unten im Eck zu
-  // bleiben“): the one „+“ opens the sheet „Neu“ (CreateFab, NewSheet) – the column of the topmost section wholly in view offered
+  // FAB (Plan §6.3): legt in der gezeigten Woche an. r14-al1 (E48, E49; N215-8, N283): the one „+“ opens the sheet „Neu“ (CreateFab, NewSheet) – the column of the topmost section wholly in view offered
   // first (core/layout/newSheet topWholeSection; the active page's geometry and scroll, read at the press – no render), else the one
   // chosen last, else the first; a button creates in the shown week. Until r14-al1 (r13-g12, G12-E2) a pair with the column choice.
   const columnIds = columns.map((c) => c.id);

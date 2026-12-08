@@ -1,5 +1,5 @@
 // Breakpoints und feste Maße des Boards (Plan §5.4, §6.5). Theme und Dichte sind eigene Achsen.
-// r14-fo (E11, Robin N224 „Das Problem heute sieht man quer vom Kalender nichts.“, N235 Ansatz A R1): the phone's operation follows
+// r14-fo (E11, N224, N235 Ansatz A R1): the phone's operation follows
 // the width AND the height – isPhoneLayout is the one place of that rule; every operation (form of a view, details as a page,
 // sheets, the phone's bar) asks it, through usePhoneLayout/phoneLayoutNow (src/ui/common/usePhoneLayout.ts). What only depends on
 // the room across (columns, axes, menu widths) keeps the width (Nachweis r14-fo, table; guard tests/unit/phoneLayoutGuard.test.ts).
@@ -20,7 +20,7 @@ const BREAKPOINT_WIDE = 1440;
 export const PHONE_HEIGHT_BELOW = 500;
 
 /**
- * R14-FO-G1 (r14-fo, G5 „Kontextfest“, Robin N222 „nicht robust in jedem Format“): the widest the phone's form of a page (the
+ * R14-FO-G1 (r14-fo, G5 „Kontextfest“, N222): the widest the phone's form of a page (the
  * item's page) and of the board's list stands; a wider window in the phone's operation (a desktop window lower than 500 px, 1440 ×
  * 480) shows it in the middle – as the settings (760) and the Markdown editor already do – instead of stretching a week stepper or
  * a card over 1400 px. 840: the widest iPhone across keeps its full width (956 − 2 × 62 px safe area = 832).
@@ -58,7 +58,7 @@ export const INSPECTOR_WIDTH = 320;
 export const KW_COLUMN_WIDTH_NARROW = 56;
 const BOARD_MARGIN_NARROW = 8;
 /**
- * Least width of a column at the touch (r14-ks, E21; Robin N222 „Schlitzer“, Überläufe Fund 4): 208 px (before 150, D8: four
+ * Least width of a column at the touch (r14-ks, E21; N222, Überläufe Fund 4): 208 px (before 150, D8: four
  * columns in the iPad 9.7″ held upright) – a card's title keeps at least 135 px and no word breaks in the middle in the profile
  * „voll“. More columns than fit: the board scrolls sideways, whole columns (overflowColumnWidth). With a mouse 168 as before.
  */
@@ -123,7 +123,7 @@ export const DETAILS_ROUTE_BELOW = BREAKPOINT_TABLET;
  * Wo die Details stehen: ab 1328 px in-flow, 768–1327 px als Overlay (r12s/p10: vorher erst ab 1024), in der Handy-Bedienung
  * (isPhoneLayout: schmaler als 768 px oder niedriger als 500 px, r14-fo E11) als Vollbild-Route. r14-sl1: the rule of the
  * calendar's details (E16); the board's stand beside it from 768 px on and the pinboard's over it (selectionPlacement). Überholt
- * durch r14-sl1 (E19, Robin N235 Frage 4 „eher Nein“): `columnCount` (Board, Runde 11 D11: 1024–1327 nach Platz in-flow oder
+ * durch r14-sl1 (E19, N235 Frage 4): `columnCount` (Board, Runde 11 D11: 1024–1327 nach Platz in-flow oder
  * Overlay) – das Board hat keine Leiste mehr über sich.
  */
 export function inspectorPlacement(width: number, height: number): 'inflow' | 'overlay' | 'route' {
@@ -194,12 +194,10 @@ export const PANEL_SIDE_VIEWS: readonly PanelSideView[] = ['board', 'calendar', 
 export type PanelSides = Readonly<Partial<Record<PanelSideView, SideEdge>>>;
 
 /**
- * The side of each element panel without a choice of the device (r13-kl1, KL1-E1). The board on the left (Robin N125 V481:
- * „standard positionierung detailansicht wochenboard bitte schon noch links.“ – overturns N083 V389 for the board, which G5 had put
+ * The side of each element panel without a choice of the device (r13-kl1, KL1-E1). The board on the left (N125 V481 – overturns N083 V389 for the board, which G5 had put
  * on the right); the calendar (G6: from the left tray | grid | details, its tray stays on the left) and the pinboard (G7: its camera
- * frees a chosen card beside the panel, core/canvas/camera.ts) on the right (N083 V389 „element seitenmenü … bitte rechts“, N095 V408
- * „Nur die Element-Leiste“). Without a choice board and calendar stand on different sides – the younger N125 against N037 „bitte
- * immer links … vereinheitlichen“ (V060); each view can be switched (menu „Ansicht“, Einstellungen › Darstellung). r14-tp2 (TP-E10):
+ * frees a chosen card beside the panel, core/canvas/camera.ts) on the right (N083 V389, N095 V408
+ * „Nur die Element-Leiste“). Without a choice board and calendar stand on different sides – the younger N125 against N037 (V060); each view can be switched (menu „Ansicht“, Einstellungen › Darstellung). r14-tp2 (TP-E10):
  * the day plan's on the right („Grundseite rechts“).
  */
 export const PANEL_SIDE_DEFAULTS: Readonly<Record<PanelSideView, SideEdge>> = { board: 'left', calendar: 'right', canvas: 'right', dayplan: 'right' };

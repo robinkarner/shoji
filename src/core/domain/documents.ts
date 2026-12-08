@@ -1,5 +1,4 @@
-// Documents as objects of their own (r12c/p15b; Konzept §15, Robin N001 „mehrere files sogar pro aufgabe … zwischen den
-// aufgaben verteilt oder ausgewählt werden“): limits, the derived row of the library index (metaOf, displayTitle), the key of a
+// Documents as objects of their own (r12c/p15b; Konzept §15, N001): limits, the derived row of the library index (metaOf, displayTitle), the key of a
 // link and how an undo section row of a document is applied (documentEditOutcome). Pure TypeScript.
 
 import { DOCUMENT_MAX_BYTES } from './limits';

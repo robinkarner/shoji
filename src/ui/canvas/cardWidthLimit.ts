@@ -1,4 +1,4 @@
-// The write limit of a pinboard card's width in the UI (r14-pw, Auftrag runde14-1.0.2-teil-c Paket PW, E28; Robin N214, N237): the
+// The write limit of a pinboard card's width in the UI (r14-pw, Auftrag runde14-1.0.2-teil-c Paket PW, E28; N214, N237): the
 // pill's pull and the marquee's note read it here – a selector on the sync store (selectCardsWide), so a component renders only when
 // the limit changes (a sync run's answer, a target connected or forgotten), never per frame; the worklets get it as a number.
 // Web: `window.__appSyncWidth` while the measurement is on (`?hud=1`) – the specs' way to put the sync store into a state.

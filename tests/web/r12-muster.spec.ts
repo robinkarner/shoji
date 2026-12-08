@@ -1,5 +1,4 @@
-// Bedienmuster je Ansicht (r12c/p15a Anf. 7, docs/wissen/bedienmuster.md; Robin N037: „bitte immer links solche sachen bitte
-// erkennen und vereinheitlichen“): one row per pattern and view – a difference between views is a finding. This package writes
+// Bedienmuster je Ansicht (r12c/p15a Anf. 7, docs/wissen/bedienmuster.md; N037): one row per pattern and view – a difference between views is a finding. This package writes
 // the rows for board and calendar (Esc sequence, Delete, creating, click/tap, the undo button and toast); 16a (Dateien), 16b, 17b
 // (Pinnwand, at the end), 17c and 18 add theirs; r13-u1 the row „Klick in Lesekarte“ (U-E1) at the very end; r13-u4 the rows
 // „Ziehen oder Text“ (BM-12, U-E8) and „Entf fragt“ (BM-13, U-E9) for board and calendar; r13-u3 (R13-U3-B7) BM-12 for the pinboard's item card.
@@ -9,9 +8,9 @@
 // r13-g1: BM-12 for a note and a document written in their pinboard cards (the mouse pointer: text cursor over the field).
 // r13-g11: BM-03 on the board with two kinds – „+ Aufgabe“, „+ Termin“, N and Umschalt+N; r13-kd4: the calendar the same (its head's
 // „+ Aufgabe“ and „+ Termin“, Umschalt+N, the kind by place – a click into the grid an appointment).
-// r13-g5: BM-06 – the board's element panel on the right (Robin N083 V389, N095 V408; overturns „bitte immer links“ of N037 for
+// r13-g5: BM-06 – the board's element panel on the right (N083 V389, N095 V408; overturns of N037 for
 // it), the library on the left; r13-g6: the calendar's on the right as well (its tray stays left); r13-g7: the pinboard's too.
-// r13-kl1 (Robin N125 V481 „standard positionierung detailansicht wochenboard bitte schon noch links“): without a choice of the
+// r13-kl1 (N125 V481): without a choice of the
 // device the board's element panel stands on the left again (in flow and as an overlay); calendar and pinboard stay on the right.
 // r13-g8: BM-04 – the details' bin in their head beside „Schließen“; BM-16 – the kind of a routine through the head's switch.
 // r13-g9: BM-22 – the short note at rest as text, a click writes at the place (details and detail card, one building block).
@@ -59,7 +58,7 @@ test.describe('Bedienmuster Board, Maus 1440 (BM-01 bis BM-08)', { tag: ['@deskt
     await expect(card(page, c.id).locator('textarea')).toBeFocused();
   });
 
-  // BM-06 (r13-kl1, Robin N125 V481; r13-g5 had it on the right after N083 V389): die Element-Leiste im Board ohne eigene Wahl
+  // BM-06 (r13-kl1, N125 V481; r13-g5 had it on the right after N083 V389): die Element-Leiste im Board ohne eigene Wahl
   // links, nur offen oder zu, ein X; je Ansicht umstellbar (leiste-seite.spec.ts); die Bibliothek bleibt links (Fall
   // „Seitenleiste und Rückgängig“ unter Dateien)
   test('Seitenleiste (BM-06): die Element-Leiste steht links am Fensterrand, nur offen oder zu, ein X', async ({ page }) => {
@@ -123,8 +122,7 @@ test.describe('Bedienmuster Board, Maus 1440 (BM-01 bis BM-08)', { tag: ['@deskt
     await expect(card(page, c.id)).toHaveCount(1);
   });
 
-  // r13-g8 (G8-E1, BM-04): the bin stands in the details' head beside „Schließen“ (before in the title row). r14-ru (E30; Robin
-  // N237, L-78): it deletes a single element without a question, as the menu and the drag do (überholt: fs8 „asks first“, V293)
+  // r13-g8 (G8-E1, BM-04): the bin stands in the details' head beside „Schließen“ (before in the title row). r14-ru (E30; N237, L-78): it deletes a single element without a question, as the menu and the drag do (überholt: fs8 „asks first“, V293)
   test('Löschen (r13-g8, r14-ru): der Mülleimer im Kopf der Details löscht ohne Frage, der Toast nimmt es zurück', async ({ page }) => {
     const c = await boardCard(page);
     await page.mouse.click(c.at.x, c.at.y);
@@ -137,7 +135,7 @@ test.describe('Bedienmuster Board, Maus 1440 (BM-01 bis BM-08)', { tag: ['@deskt
     await expect(card(page, c.id)).toHaveCount(1);
   });
 
-  // r13-g11 (Robin V410 „Zwei Knöpfe“, BM-03): the field holds „+ Aufgabe“ and „+ Termin“; a new task reads „Neue Aufgabe“ (before
+  // r13-g11 (V410, BM-03): the field holds „+ Aufgabe“ and „+ Termin“; a new task reads „Neue Aufgabe“ (before
   // „Neues Element“), a new appointment „Neuer Termin“ – the calendar the same since r13-kd4 (its rows below)
   test('Anlegen: „+ Aufgabe“ legt „Neue Aufgabe“ an, der Titel im Kasterl ganz markiert (die Details öffnen nicht von selbst)', async ({ page }) => {
     // by the kind's mark – r14-al1 (R14-AL1-B3, L-78 with N283): the names carry column and week („Aufgabe in Sport, KW 41 anlegen“)
@@ -214,7 +212,7 @@ test.describe('Bedienmuster Board, Maus 1440 (BM-01 bis BM-08)', { tag: ['@deskt
     await expect(toast(page).getByRole('button')).toHaveText(['Wiederholen']);
   });
 
-  // r13-u4 (U-E8, Robin N069 Frage 2): pull = drag, until the title writes – then the text's on the text, the card's beside it
+  // r13-u4 (U-E8, N069 Frage 2): pull = drag, until the title writes – then the text's on the text, the card's beside it
   test('Ziehen oder Text (BM-12): gewählt zieht ein Zug über den Titel das Kasterl; nach einem Klick in den Text markiert er Text', async ({ page }) => {
     const c = await boardCard(page);
     await page.mouse.click(c.at.x, c.at.y);
@@ -246,7 +244,7 @@ test.describe('Bedienmuster Board, Maus 1440 (BM-01 bis BM-08)', { tag: ['@deskt
     expect(await f.evaluate((el) => (el as HTMLTextAreaElement).selectionEnd - (el as HTMLTextAreaElement).selectionStart)).toBeGreaterThan(3);
   });
 
-  // r13-u4 (U-E9, Robin N061 V331): Entf and Rücktaste ask in the ready title; writing they delete letters
+  // r13-u4 (U-E9, N061 V331): Entf and Rücktaste ask in the ready title; writing they delete letters
   test('Entf fragt (BM-13): im bereiten Titel fragt die Rücktaste, Esc lässt ihn bereit; nach einer Pfeiltaste löscht sie einen Buchstaben', async ({ page }) => {
     const c = await boardCard(page);
     await page.mouse.click(c.at.x, c.at.y);
@@ -263,7 +261,7 @@ test.describe('Bedienmuster Board, Maus 1440 (BM-01 bis BM-08)', { tag: ['@deskt
     expect(await f.inputValue()).toBe(c.title.slice(0, -2) + c.title.slice(-1));
   });
 
-  // r13-u12 (U-E14, Robin N073 Frage 17): Strg-Klick chooses several, the details show one item only; Esc lets the choice go
+  // r13-u12 (U-E14, N073 Frage 17): Strg-Klick chooses several, the details show one item only; Esc lets the choice go
   test('Mehrfachauswahl (BM-18): Strg-Klick wählt ein zweites Kasterl, die Details schließen, die Leiste zeigt „2 ausgewählt“; Esc hebt auf', async ({ page }) => {
     const c = await boardCard(page);
     await page.mouse.click(c.at.x, c.at.y);
@@ -277,7 +275,7 @@ test.describe('Bedienmuster Board, Maus 1440 (BM-01 bis BM-08)', { tag: ['@deskt
     await expectAddress(page, '/');
     await expect(page.locator(`${SCENE} [data-selectionbar]`)).toContainText('2 ausgewählt');
     await expect(card(page, c.id)).toHaveAttribute('aria-label', /, ausgewählt/);
-    // r14-ma1 (E52, Robin N283): chosen together with others – the strong left edge; alone only the ring
+    // r14-ma1 (E52, N283): chosen together with others – the strong left edge; alone only the ring
     await expect(page.locator(`${SCENE} [data-choiceedge]`)).toHaveCount(2);
     await page.keyboard.press('Escape');
     await expect(page.locator(`${SCENE} [data-selectionbar]`)).toHaveCount(0);
@@ -310,7 +308,7 @@ test.describe('Bedienmuster Kalender, Maus 1440 (BM-01 bis BM-08)', { tag: ['@de
     await gotoReady(page, '/calendar');
   });
 
-  // r13-u2 (U-E7, Robin N069): in the calendar the click opens the block's detail card – the panel only on request (BM-01, BM-06);
+  // r13-u2 (U-E7, N069): in the calendar the click opens the block's detail card – the panel only on request (BM-01, BM-06);
   // r13-kd3 (V429, KD-E3 A): as on the board the click also opens the title in the block, the caret at its end
   test('Auswahl: ein Klick auf einen Block wählt, öffnet die Detailkarte und den Titel im Block (Cursor am Ende); die Leiste kommt mit „Details“ oder I', async ({ page }) => {
     const b = await calendarBlock(page);
@@ -337,7 +335,7 @@ test.describe('Bedienmuster Kalender, Maus 1440 (BM-01 bis BM-08)', { tag: ['@de
     await expect.poll(() => sideState(page)).toBe('open');
   });
 
-  // BM-06 (r13-g6, Robin N083 V389 „element seitenmenü … bitte rechts“, N095 V408): die Element-Leiste rechts wie im Board, die
+  // BM-06 (r13-g6, N083 V389, N095 V408): die Element-Leiste rechts wie im Board, die
   // Ablage bleibt links; nur offen oder zu, ein X
   test('Seitenleiste (BM-06): die Element-Leiste steht rechts am Fensterrand, die Ablage links, nur offen oder zu, ein X', async ({ page }) => {
     const b = await calendarBlock(page);
@@ -404,7 +402,7 @@ test.describe('Bedienmuster Kalender, Maus 1440 (BM-01 bis BM-08)', { tag: ['@de
     await expect(block(page, b.id)).toBeVisible();
   });
 
-  // r14-ru (E30; Robin N237, L-78): the card's bin as the board's – without a question, the toast takes it back (überholt: fs8,
+  // r14-ru (E30; N237, L-78): the card's bin as the board's – without a question, the toast takes it back (überholt: fs8,
   // r13-u2 „fragt erst“)
   test('Löschen (r13-u2, r14-ru): der Mülleimer in der Karte löscht ohne Frage wie im Board, der Toast nimmt es zurück', async ({ page }) => {
     const b = await calendarBlock(page);
@@ -417,7 +415,7 @@ test.describe('Bedienmuster Kalender, Maus 1440 (BM-01 bis BM-08)', { tag: ['@de
     await expect(block(page, b.id)).toBeVisible();
   });
 
-  // r14-kl (Robin N224 question 7, E3; BM-04): as on the board and the phone – while a block is lifted „Löschen“ stands at the bottom,
+  // r14-kl (N224 question 7, E3; BM-04): as on the board and the phone – while a block is lifted „Löschen“ stands at the bottom,
   // the drop there deletes without a question, the toast takes it back (tests/web/kalender-loeschen.spec.ts in every format)
   test('Löschen (r14-kl): Ziehen auf „Löschen“ unten löscht ohne Frage, der Toast nimmt es zurück', async ({ page }) => {
     const b = await calendarBlock(page);
@@ -492,7 +490,7 @@ test.describe('Bedienmuster Kalender, Maus 1440 (BM-01 bis BM-08)', { tag: ['@de
     }
   });
 
-  // r14-kr2 (E57; Robin N211, N310): the tray's groups carry „+ Aufgabe“ without pointing at them – one press creates, as the other
+  // r14-kr2 (E57; N211, N310): the tray's groups carry „+ Aufgabe“ without pointing at them – one press creates, as the other
   // ways – and beside it r14-kg2 (ME16, L-78 nach N319): „+ Kategorie“ with a field in place of the line (before: „Kategorien …“ with
   // the column's window)
   test('Anlegen: in der Ablage steht „+ Aufgabe“ bei jeder Spalte ohne Zeigen, ein Druck legt „Neue Aufgabe“ an; „+ Kategorie“ öffnet ein Feld, Esc schließt es', async ({ page }) => {
@@ -618,14 +616,14 @@ test.describe('Bedienmuster Tipp, iPad hoch 820 (BM-01, BM-06)', { tag: ['@ipad'
     await expectAddress(page, '/calendar');
     await detailCard(page, bid).getByRole('button', { name: 'Details', exact: true }).tap();
     await expectAddress(page, `/calendar?item=${bid}`);
-    // r12fs/fs5 (Robin N056 point 2): the board's overlay stays open in its hidden scene – the calendar's own is the one shown
+    // r12fs/fs5 (N056 point 2): the board's overlay stays open in its hidden scene – the calendar's own is the one shown
     await expect(page.locator(`${SCENE} [data-overlay="details"]`)).toHaveAttribute('data-overlaystate', 'open');
-    // BM-06 (r13-g6, Robin N083/V408): das Overlay des Kalenders steht rechts (bis G6 links; das des Boards seit r13-kl1 links)
+    // BM-06 (r13-g6, N083/V408): das Overlay des Kalenders steht rechts (bis G6 links; das des Boards seit r13-kl1 links)
     await expect(page.locator(`${SCENE} [data-overlay="details"]`)).toHaveAttribute('data-overlayedge', 'right');
   });
 
   // R13-U0-B3 (b): the board's row of BM-03 since r13-u0 – at the touch from 768 px the phone's „+“ stands at the bottom right;
-  // since r13-g12 (Robin V410, G12-E1/E2) beside it „Termin“, each opens the column choice for its kind
+  // since r13-g12 (V410, G12-E1/E2) beside it „Termin“, each opens the column choice for its kind
   // r14-al1 (E48, L-78 mit N214-12 und N283): one „+“ at the same place; it opens the sheet „Neu“ – the column and the kind together
   test('Anlegen (BM-03, r13-u0, r14-al1): unten rechts ein „+“ wie am Handy; es öffnet das Blatt „Neu“ mit Spalte, „Aufgabe“ und „Termin“', async ({ page }) => {
     await gotoReady(page, '/');
@@ -646,12 +644,12 @@ test.describe('Bedienmuster Tipp, iPad hoch 820 (BM-01, BM-06)', { tag: ['@ipad'
     await expect(sheet).toHaveCount(0);
   });
 
-  // r14-tz (E56, Robin N214-3): at the touch an open title keeps a hold on its text; beside the text the hold lifts the card
+  // r14-tz (E56, N214-3): at the touch an open title keeps a hold on its text; beside the text the hold lifts the card
   test('Ziehen oder Text (BM-12, r14-tz): ist der Titel offen, hebt Halten im Text nichts; Halten neben dem Text hebt das Kasterl', async ({ page }) => {
     await gotoReady(page, '/');
     const c = await onScreen(page.locator(`${SCENE} [data-itemid][data-inline="1"]:not([aria-label*=", erledigt"])`), { inset: { top: 200, bottom: 260 } });
     const id = (await c.getAttribute('data-itemid'))!;
-    // r14-et (Robin N310, L-78): the first tap opens the title (a second one from r14-al1 until then, E40 (2))
+    // r14-et (N310, L-78): the first tap opens the title (a second one from r14-al1 until then, E40 (2))
     await card(page, id).tap({ position: { x: 8, y: 8 } });
     const f = card(page, id).locator('textarea');
     await expect(f).toBeFocused();
@@ -682,7 +680,7 @@ test.describe('Bedienmuster Tipp, iPad hoch 820 (BM-01, BM-06)', { tag: ['@ipad'
     await page.getByRole('menuitem', { name: /^Details/ }).tap();
     await expectAddress(page, `/pinnwand?card=${id}`);
     await expect(page.locator('[data-overlay="details"]')).toHaveAttribute('data-overlaystate', 'open');
-    // BM-06 (r13-g7, Robin N083/V408): the pinboard's overlay stands on the right like the board's and the calendar's
+    // BM-06 (r13-g7, N083/V408): the pinboard's overlay stands on the right like the board's and the calendar's
     await expect(page.locator(`${SCENE} [data-overlay="details"]`)).toHaveAttribute('data-overlayedge', 'right');
   });
 });
@@ -757,7 +755,7 @@ test.describe('Bedienmuster Dateien, Maus 1440 (BM-01 bis BM-08)', { tag: ['@des
     await expect(library(page).getByRole('button', { name: /Schließen/ })).toHaveCount(0);
     await docRow(page, 'lib-5').click();
     await page.keyboard.press('Delete');
-    // r13-gk3: the view's name (Robin N187); since r14-ze „Markdown“ (N315)
+    // r13-gk3: the view's name (N187); since r14-ze „Markdown“ (N315)
     await expect(topbarUndo(page)).toHaveAccessibleName('Rückgängig: Dokument gelöscht (Markdown)');
     await topbarUndo(page).click();
     await expect(library(page).locator('[data-docrow="lib-5"]')).toHaveCount(1);
@@ -857,7 +855,7 @@ test.describe('Bedienmuster Pinnwand, Maus 1440 (BM-01 bis BM-08)', { tag: ['@de
     await openPinboard(page);
   });
 
-  // r13-u3 (U-E4, Robin N061 V349): a click chooses WITHOUT the details – they come with I or „⋯ › Details“ (BM-01/BM-06 are
+  // r13-u3 (U-E4, N061 V349): a click chooses WITHOUT the details – they come with I or „⋯ › Details“ (BM-01/BM-06 are
   // carried in docs/wissen/bedienmuster.md with the rest of U3)
   test('Auswahl: ein Klick auf eine Notiz wählt ohne Leiste; I öffnet die Details als Overlay im Lesen; die Kamera bleibt, die Fläche behält ihre Breite', async ({ page }) => {
     const c0 = await pinCamera(page);
@@ -871,7 +869,7 @@ test.describe('Bedienmuster Pinnwand, Maus 1440 (BM-01 bis BM-08)', { tag: ['@de
     await expect(pinOverlay(page).locator('[data-docstate]')).toHaveAttribute('data-docstate', 'read');
     expect(await pinCamera(page)).toEqual(c0);
     expect((await boxOf(page.locator(`${SCENE} [data-canvas]`))).width, 'BM-06: never in flow').toBe(surface.width);
-    // BM-06 (r13-g7, Robin N083/V408): on the right, flush with the window's edge, like the board's and the calendar's
+    // BM-06 (r13-g7, N083/V408): on the right, flush with the window's edge, like the board's and the calendar's
     await expect(pinOverlay(page)).toHaveAttribute('data-overlayedge', 'right');
     await expect.poll(async () => Math.round((await boxOf(pinOverlay(page))).x + (await boxOf(pinOverlay(page))).width)).toBe(Math.round(surface.x + surface.width));
     // a double click writes (BM-01)
@@ -908,7 +906,7 @@ test.describe('Bedienmuster Pinnwand, Maus 1440 (BM-01 bis BM-08)', { tag: ['@de
     expect(Math.abs((await boxOf(card)).x - x1), 'the card stayed').toBeLessThan(1);
   });
 
-  // r13-g1 (G1-E4, Robin N098 V422 „ständig handsymbol obwohl das schreibsymbol angebracht“): BM-12 for a note and a document
+  // r13-g1 (G1-E4, N098 V422): BM-12 for a note and a document
   // written in their cards – the mouse shows the text cursor over the field, the hand at the head band and the edge (a pull there
   // moves the card: r13-u3 requirement 5)
   test('Ziehen oder Text (BM-12): schreibt eine Notiz oder ein Dokument in der Karte, zeigt das Feld den Textcursor, Kopfband und Rand die Hand', async ({ page }) => {
@@ -948,7 +946,7 @@ test.describe('Bedienmuster Pinnwand, Maus 1440 (BM-01 bis BM-08)', { tag: ['@de
     await expect(pinOverlay(page)).toHaveCount(0);
   });
 
-  // r13-gk2 (N187, SPEZ §6.1): „+ Notiz“ is a tool of the pinboard's toolbar on the surface. Überholt durch N187: „in der Kopfzeile“
+  // r13-gk2 (N187, SPEZ §6.1): „+ Notiz“ is a tool of the pinboard's toolbar on the surface. Überholt durch N187
   test('Anlegen: N legt eine Notiz am Zeiger an, im Schreiben; „+ Notiz“ in den Werkzeugen der Pinnwand ebenso', async ({ page }) => {
     const surface = await boxOf(page.locator(`${SCENE} [data-canvas]`));
     await page.mouse.move(surface.x + 700, surface.y + 650);
@@ -999,17 +997,17 @@ test.describe('Bedienmuster Pinnwand, Maus 1440 (BM-01 bis BM-08)', { tag: ['@de
   });
 });
 
-// BM-08 (r12fs/fs6, Robin N056 point 3, V129; FS-E11): in every view [conditional] [view settings] [create] [mode] · ONE divider
+// BM-08 (r12fs/fs6, N056 point 3, V129; FS-E11): in every view [conditional] [view settings] [create] [mode] · ONE divider
 // right before Rückgängig · Rückgängig · Wiederholen – „Bearbeiten“ (only the board) the rightmost page action. Überholt:
 // „Ansichtsaktionen · Trenner · Bearbeiten“ (P15A-B6).
 // r13-u13 (U13 requirement 4, U-E15): board and calendar open with „Ansicht ▾“ – the same menu in both (done items, columns).
 // r13-kz1 (KZ1-E1 variant C): the tab stands right beside the view track and starts on the same pixel in all four views.
 // Überholt durch KZ1: „the divider and Rückgängig on the same pixel in all four views“ (the tab's content and with it the divider
 // follow the view).
-// r13-gk3 (Robin N187 „Macht da einfach ein Standard-Einstellungsmenü, das sich pro Seite einfach ändert, ganz rechts“; SPEZ §2.1,
+// r13-gk3 (N187; SPEZ §2.1,
 // §3, R5-E3) neu gefasst: BM-08 is now the bar's one order in every view – the views, then Rückgängig · Wiederholen · the menu
 // „Ansicht“ · Hell/Dunkel · Konto, the menu's button on the same pixel in all five views; the page actions are rows of that menu.
-// Überholt durch N187: „[Seitenaktionen] · ein Trenner direkt vor Rückgängig · Rückgängig · Wiederholen“ (fs6, KZ1).
+// Überholt durch N187 (fs6, KZ1).
 test.describe('Bedienmuster Kopfzeile, Maus 1440 (BM-08)', { tag: ['@desktop', '@kopfzeile'] }, () => {
   test('alle fünf Ansichten: Rückgängig · Wiederholen · Menü „Ansicht“ · Hell/Dunkel · Konto, kein Trenner, der Menüknopf am selben Pixel', async ({ page }) => {
     await gotoReady(page, '/');
@@ -1122,7 +1120,7 @@ test.describe('Bedienmuster Verbinden, Maus 1440 (17c: „Auf Pinnwand legen …
   });
 });
 
-// ── Klick in Lesekarte (r13-u1, U-E1; Robin V330, V352): one pattern in the details, „Editor & Dateien“ and the pinboard ──
+// ── Klick in Lesekarte (r13-u1, U-E1; V330, V352): one pattern in the details, „Editor & Dateien“ and the pinboard ──
 
 /** A point inside `word` (its character `offset`) of the rendered text in `root` – a click there writes right before it. */
 async function pointInRead(root: Locator, word: string, offset: number): Promise<Point> {
@@ -1219,7 +1217,7 @@ test.describe('Bedienmuster Klick in Lesekarte (U-E1), Maus 1440', { tag: ['@des
   });
 });
 
-// ── Kurznotiz (r13-g9, BM-22; Robin N084 V392, N098 V433/V434): at rest text, a click writes at the place it hit – the details
+// ── Kurznotiz (r13-g9, BM-22; N084 V392, N098 V433/V434): at rest text, a click writes at the place it hit – the details
 // and the calendar's detail card are one building block (NoteText); Esc discards in the details, saves in the card (U-E1) ──
 
 /** Gives item `id` the short note `note` (read and written straight in the database; the app reads it on its next start). */

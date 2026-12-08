@@ -28,13 +28,12 @@ afterEach(() => {
 });
 
 describe('view register', () => {
-  // r13-gk3 (Robin N187, SPEZ N187 §5): five views – the day plan first, „Markdown-Editor“ instead of „Editor & Dateien“; the four
+  // r13-gk3 (N187, SPEZ N187 §5): five views – the day plan first, „Markdown-Editor“ instead of „Editor & Dateien“; the four
   // keys of C-E1 keep their values (stored undo entries), `/` stays the week board and /dateien its address.
-  // r14-gf7 (Robin N214-9 „Wochenboard und Kalender tauschen bitte im Menü oben“): the week board before the calendar.
-  // r14-ro (Robin N262 „Tagesplan und Kalender tauschen, das ist logischer … Kalender will man dennoch eher links haben … Das
-  // Wochenboard ist halt so in der Mitte“; überholt: N214-9's order): Kalender · Wochenboard · Tagesplan; keys, routes and the start
+  // r14-gf7 (N214-9): the week board before the calendar.
+  // r14-ro (N262; überholt: N214-9's order): Kalender · Wochenboard · Tagesplan; keys, routes and the start
   // (`/`, the week board, R5-E2) stay.
-  // r14-ph (ME20, ADR 0025; Robin N314 „eine Comes Later“): a sixth view at the end – key `photos`, address /fotos, „Fotos“
+  // r14-ph (ME20, ADR 0025; N314): a sixth view at the end – key `photos`, address /fotos, „Fotos“
   it('lists the six views in topbar order with the fixed keys of C-E1, the day plan and the photos page', () => {
     expect(VIEW_KEYS).toEqual(['calendar', 'board', 'dayplan', 'canvas', 'library', 'photos']);
     expect(VIEWS.map((v) => [v.key, v.routeName, v.path, v.label])).toEqual([

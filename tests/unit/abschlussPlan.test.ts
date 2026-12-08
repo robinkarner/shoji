@@ -1,8 +1,8 @@
-// r13-h3b (Auftrag runde13-harness Paket H3b requirement 1; E8-A, Robin N104): plan and share of the closing run at the end
+// r13-h3b (Auftrag runde13-harness Paket H3b requirement 1; E8-A, N104): plan and share of the closing run at the end
 // of a package as pure functions in scripts/betroffen.mjs – changed specs ×3, @smoke once, the selection from the areas of
 // the changed source files only while it covers at most half of the cases. Counts come in as Playwright --list text; no
 // git, no browser, no server.
-// r13-t2 (Auftrag runde13-harness2 Paket T2 requirements 1–3; Robin N135 (3), H2-E4): stage (a) by cases – new and changed
+// r13-t2 (Auftrag runde13-harness2 Paket T2 requirements 1–3; N135 (3), H2-E4): stage (a) by cases – new and changed
 // cases ×3 in all projects, the other cases ×3 in mobile, ipad and tablet and ×1 in desktop; test bodies from the TypeScript
 // parser, changed lines from a git diff -U0 text.
 

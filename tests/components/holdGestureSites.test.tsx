@@ -1,5 +1,5 @@
 // The shared hold gesture at each of its nine places (Paket r14-gf2, Auftrag runde14-1.0.1 Paket GF2 requirements 2 and 4: „ein
-// Test je Stelle für die neue Halte-Geste“; Robin N214: „dann freest es. Dann kann ich nicht mehr Drag and Drop machen“). The iOS
+// Test je Stelle für die neue Halte-Geste“; N214). The iOS
 // app's views as nativeViews.test.tsx renders them – Wochenboard (iPad and iPhone), Kalender and Pinnwand with the test profile
 // „voll“ – and every element that lifts after a hold is checked where its view builds it: natively it is the shared hold gesture
 // (a LongPress with the hold time of its place and the place's pan with manual activation), the pan carries all of the place's
@@ -272,7 +272,7 @@ describe('the shared hold gesture at each of its nine places (r14-gf2, iOS app)'
         expect([s.site, g.entry.ran.includes('finalize')]).toEqual([s.site, true]);
         if (g.entry.had.includes('onEnd')) expect([s.site, g.entry.ran.filter((r) => r === 'end').length]).toEqual([s.site, 1]);
         if (s.phase) expect([s.site, afterStart]).toEqual([s.site, PHASE_LIFTED]);
-        // r14-gf3 (E1, Robin N215-3): an element lifted by the hold and let go in place is a cancel – nothing is chosen, no details
+        // r14-gf3 (E1, N215-3): an element lifted by the hold and let go in place is a cancel – nothing is chosen, no details
         // open (before: the long tap of rule D4 chose it on the board, the phone, in the calendar and on the pinboard)
         if (ELEMENTS.includes(s.site)) expect([s.site, chosen(), routerCalls()]).toEqual([s.site, { item: undefined, cards: [] }, routed]);
       }

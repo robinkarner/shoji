@@ -1,6 +1,5 @@
 // The multiple choice of the week board and the phone, seen and started (Paket r14-ma1, Auftrag runde14-1.0.2-teil-d Paket MA1, E52,
-// E53; Robin N283 „auf der linken Seite von einem Element bisschen was, dass es ausgewählt ist. So ein bisschen ein dickerer Rahmen“,
-// „erstens einmal ist der verpackt“, N217-1). The edge: 4 px in the accent inside the left edge of every element chosen together
+// E53; N283, N217-1). The edge: 4 px in the accent inside the left edge of every element chosen together
 // with others – with the mouse from the second, in the mode from the first –, over the whole height, without moving any text; the
 // ghost carries none. „Auswählen“ in the element's menu (right click, hold) starts the choice with it. The ring (1a): one ring on
 // card, block and chip, also with the keyboard's focus after Enter in the title. The bar's actions, Strg-/Umschalt-click and the mode

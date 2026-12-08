@@ -92,7 +92,7 @@ function libraryWordHits(file: SourceFile): Hit[] {
   return findAll(file.text, LIBRARY_WORD).filter((h) => !inComment(file.text, h.line, h.match));
 }
 
-/** r14-ze (ME19, Robin N315 „markdown statz markdown-editor“): the old name only inside comments (the history of a name). */
+/** r14-ze (ME19, N315): the old name only inside comments (the history of a name). */
 const OLD_LIBRARY_NAME = /Markdown-Editor/g;
 
 function oldLibraryNameHits(file: SourceFile): Hit[] {
@@ -115,7 +115,7 @@ function pointerEventsHits(file: SourceFile): Hit[] {
 /**
  * r13-gk1 (N187 R9; SPEZ §8.2): a textarea scrolls in the browser by itself (overflow auto) – react-native-web sets no overflow on
  * it (node_modules/react-native-web/dist/exports/TextInput/index.js). One px too little and Windows' Chrome draws a 15-px bar,
- * at a card title's height only its two arrows (Robin N187-5.png). So every `TextInput` with `multiline` in src/ui says on the web
+ * at a card title's height only its two arrows (N187-5.png). So every `TextInput` with `multiline` in src/ui says on the web
  * what happens to its overflow: in its own tag, or through a style (`styles.x`) or an UPPER_CASE constant of the same file whose
  * definition names `overflow`; otherwise it stands in MULTILINE_ALLOWLIST with its reason.
  */
@@ -283,7 +283,7 @@ describe('Grenzregeln Plan §4.2', () => {
     expect(found, 'Farben gehören nach src/ui/theme/tokens.ts').toEqual([]);
   });
 
-  // r14-fa (Robin N291 „das Orange … ist noch alt“, N292 „Bengara ruhig, also B“; Auftrag runde14-1.1-marke-2, „Abnahme in Zahlen“):
+  // r14-fa (N291, N292; Auftrag runde14-1.1-marke-2):
   // the seven values of the former accent family are gone from src, scripts, public and app.json
   it('r14-fa: no former accent value (#B4552D, #E28A5D, #9E441C, #EEE1D9, #3A2A1F, #DCBEAC, #6E452E) in src, scripts, public, app.json', () => {
     const OLD = /#(?:b4552d|e28a5d|9e441c|eee1d9|3a2a1f|dcbeac|6e452e)\b/gi;

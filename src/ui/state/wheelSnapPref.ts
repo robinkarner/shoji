@@ -1,5 +1,5 @@
 // The device's choice „Mausrad rastet an Wochen ein“ (r13-g14, Auftrag runde13-gestaltung Paket G14, G14-E5 and requirement 5;
-// Robin V418 N097 chose the snap; switching it off is a proposal of the Leitung, unconfirmed). Its own small store beside the app
+// V418 N097 chose the snap; switching it off is a proposal of the Leitung, unconfirmed). Its own small store beside the app
 // store, like slotKindsIntro.ts: the value is no setting – a key of the repository's flag store (WHEEL_SNAP_FLAG, absent = on),
 // never exported, never synced, no field in Settings (that would lift the sync schema). Web only (natively there is no wheel).
 // Read once at the start by StoreBoot, beside the store's init – StoreBoot shows the app only once it is read, so the board knows it

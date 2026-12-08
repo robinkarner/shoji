@@ -5,8 +5,7 @@
 // r14-kf, below).
 // r13-g3 (G3-E1): the surface word is „Kategorie“ (the row „Kategorie“, the chip „Ohne Kategorie“ in the detail card).
 // r13-g19 (G19-E4): each chip shows a dot in the tone its choice gives the card (the menu rows „Kategorie ›“ stay without).
-// r14-kf (Auftrag runde14-1.0.2-teil-c Paket KF, E32; Robin N257 „man muss da Kategorien natürlich, wenn man einen Termin erstellt
-// hat, auch erstellen können dort“): ONE building block for the details and the detail card, also where the column has no labels yet
+// r14-kf (Auftrag runde14-1.0.2-teil-c Paket KF, E32; N257): ONE building block for the details and the detail card, also where the column has no labels yet
 // („Ohne“ and the new chip). The last chip „+ Kategorie“ is one of the row (its height, frame and type; a plus where the others have
 // their dot). A press puts a field of the chips' height in its place, with the focus (placeholder „Name“) and ✓ beside it: Enter, ✓
 // or leaving the field with a name make the category in the item's column and choose it (createItemLabel: one action, one undo
@@ -138,7 +137,7 @@ const CHECK_ROOM = 28;
 const FIELD_PAD = 9;
 
 /**
- * The field's width (Sammelrunde Los 1.0.2-C, R14-KF-B2, R14-KF-G3; Robin N257 „auch erstellen können dort“): it opens as wide as
+ * The field's width (Sammelrunde Los 1.0.2-C, R14-KF-B2, R14-KF-G3; N257): it opens as wide as
  * the chip „+ Kategorie“ it replaces and grows with its text and ✓ inside it – a name of the highest length (24 characters) stands
  * whole; it wraps only where the rest of its row is too narrow for that width (before: 168 fixed – 24 characters did not fit, and in
  * the detail card the field and ✓ beside it broke into a row of their own at once).

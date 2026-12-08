@@ -1,5 +1,4 @@
-// The neighbour rule of sorting in a calendar list (r13-kd6b, Auftrag runde13-los-m Paket KD6b requirement 1; KD6b-E2 after Robin
-// N112 „würde eher gemeknsam aber wenn irgendwie möglich gut sortieren am board“): a time-range section and the all-day row show
+// The neighbour rule of sorting in a calendar list (r13-kd6b, Auftrag runde13-los-m Paket KD6b requirement 1; KD6b-E2 after N112): a time-range section and the all-day row show
 // items of several board cells (week × column) in ONE order by their board key (KD-E11 B: no day order of their own, no new
 // field), so a drop at a shown place has to find a sortKey that
 //   (1) puts the item exactly at the shown place of the list – also after a reload (preview = result);

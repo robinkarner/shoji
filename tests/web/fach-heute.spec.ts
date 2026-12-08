@@ -1,4 +1,4 @@
-// Fach „Heute“ im Wochenboard (Paket r13-g21; Auftrag runde13-los-m, Paket G21 mit G21-E1 bis E3; Robin V390, V414, V415). Feste
+// Fach „Heute“ im Wochenboard (Paket r13-g21; Auftrag runde13-los-m, Paket G21 mit G21-E1 bis E3; V390, V414, V415). Feste
 // Uhr: Mittwoch, 4. November 2026 (KW 45). Szene aus tests/web/heute.ts: „Uni“, „Alltag“ (Art „Heute“), „Sport“; in KW 45 in
 // „Alltag“ der Mittwoch, eine offene Aufgabe vom Montag mit Uhrzeit, Montag erledigt, ein Montags-Termin, Donnerstag und eine ohne
 // Datum; je ein Kasterl in KW 44 und KW 46.
@@ -198,7 +198,7 @@ async function expectRest(page: Page): Promise<void> {
   await expect(page.locator(card('h-mo-done'))).toContainText('Mo');
   await expect(page.locator(card('h-mo-done'))).not.toContainText('seit');
   await expect(page.locator(card('h-mo-event'))).not.toContainText('seit');
-  // r14-gf9 (Robin N220): today's card says „heute“, Thursday – tomorrow – „morgen“ (before: „Mi“, „Do“)
+  // r14-gf9 (N220): today's card says „heute“, Thursday – tomorrow – „morgen“ (before: „Mi“, „Do“)
   await expect(page.locator(card('h-mi'))).toContainText('heute');
   await expect(page.locator(card('h-do'))).toContainText('morgen');
 }

@@ -110,7 +110,7 @@ describe('camera moves (requirement 2 „Kamerafahrten“, requirement 6 „Kame
   });
 });
 
-// r13-g7 (G7-E2, Robin N083 V389 „element seitenmenü … bitte rechts“, N095 V408): the pinboard's panel on the right – a surface
+// r13-g7 (G7-E2, N083 V389, N095 V408): the pinboard's panel on the right – a surface
 // 1440 px wide with the panel's 346 px (inspectorWidthFor at 1440) from x 1094; at the iPad's 1180 its 320 px from 860.
 describe('camera beside a panel on the right (r13-g7, G7-E2)', () => {
   const at1440 = { edge: 'right', inner: 1440 - 346 } as const;

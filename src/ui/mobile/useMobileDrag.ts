@@ -37,7 +37,7 @@
 // flip. Abgelehnter Drop (Toast) oder No-op: Ziel zurück auf die Quelle, Ghost und Nachbarn
 // federn zurück (§5.6). Loslassen am Ort nach dem Heben (r14-gf3, E1, N215-3): mit der Maus ein Klick, am Touch ein Abbruch.
 //
-// Löschen (r12s/p05, Robin N038 Punkt 2): while a card is lifted the floating „+“ turns into the „Löschen“ bar at the bottom
+// Löschen (r12s/p05, N038 Punkt 2): while a card is lifted the floating „+“ turns into the „Löschen“ bar at the bottom
 // (DeleteBar, measured at the lift). The bar is fixed on the screen and wins over every section, the week edges and the
 // auto-scroll (core: fixedZoneHit); the auto-scroll band at the bottom sits right above it (viewEndAbove). Over the bar the card
 // is in no section – its source closes, no gap opens (closeSourceSpec, exactly the layout after the deletion) – and the ghost
@@ -46,7 +46,7 @@
 // rebases the closed source without a jump (onDataCommitted). A deletion that fails reopens the source and shows the card again.
 // New worklets here capture single SharedValues (DragShared destructured below), not `d`.
 //
-// Holds (r13-k2, K-E2, AS-32 (b) Robin N094): each target the finger hits (hit, gapMeasured) holds what lies above it against the
+// Holds (r13-k2, K-E2, AS-32 (b) N094): each target the finger hits (hit, gapMeasured) holds what lies above it against the
 // spec shown so far (core holdAboveTarget) – the section under the finger only widens around it, a gap that leaves a filled
 // compartment for an empty one below slides into it instead of letting it pass under the finger (R13-U9-B3). The ghost flies to
 // where the card stands without them (withoutHolds). A drop with a commit keeps them until dataCommitted: its rebase lets them go
@@ -1362,7 +1362,7 @@ export function useMobileDrag(opts: {
       const pan = Gesture.Pan().maxPointers(1);
       // the hold comes last (r14-gf2: liftAfterHold – natively the shared hold gesture, in the web Gesture Handler's own)
       if (mode === 'touch') pan.blocksExternalGesture(pageNative);
-      // r14-ks (E22, Robin N236): in the mobile web the whole card lifts after the hold, as on the board – a move before it (scrolling
+      // r14-ks (E22, N236): in the mobile web the whole card lifts after the hold, as on the board – a move before it (scrolling
       // with the thumb, swiping to the next week) lets the pan fail (Gesture Handler beyond 15 px); a stylus lifts from 4 px
       else if (mode === 'mouse') pan.minDistance(GESTURE.mouseMinDistance).mouseButton(MouseButton.LEFT).activeCursor('grabbing');
       const stylusLift = mode === 'grip';
@@ -1512,7 +1512,7 @@ export function useMobileDrag(opts: {
             deferDrop();
             return;
           }
-          // r14-mt (E26, Robin N235): a lift of a hold let go at its place without a move opens the card's menu at the card (it
+          // r14-mt (E26, N235): a lift of a hold let go at its place without a move opens the card's menu at the card (it
           // stays mounted at its place, invisible, while the ghost springs onto it); a stylus of the mobile web lifts by moving
           const held = mode === 'touch' || (stylusLift && e.pointerType !== PointerType.STYLUS);
           if (resolveDrop(itemId, e.velocityX, e.velocityY, d.pointerX.value - d.downX.value, d.pointerY.value - d.downY.value, held)) {

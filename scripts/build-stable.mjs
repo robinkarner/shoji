@@ -8,7 +8,7 @@
 // Nothing is ever renamed or overwritten: Windows locks folders a running start-web.bat reads from (EPERM, 2026-10-19).
 // The server reads the pointer on every page request, so a running start-web.bat shows the new version on reload.
 // Old version folders are removed best-effort; a locked one simply stays until the next run.
-// r13-k4 (Auftrag runde13-kleinpaket Paket K4, Robin N098: the checked web version is a delivery like iOS): stand.json also
+// r13-k4 (Auftrag runde13-kleinpaket Paket K4, N098: the checked web version is a delivery like iOS): stand.json also
 // names the version and the build number of app.json (`version`, `bau`; the account menu shows them), and the release check for
 // the web way runs first – red only warns, it never blocks (docs/anleitungen/RELEASE.md).
 

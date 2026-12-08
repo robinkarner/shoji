@@ -41,7 +41,7 @@ interface TitleEditState {
   editingId?: Id;
   /**
    * Eben angelegtes Element (Runde 11 D6): sein Titel „Neues Element“ startet vollständig markiert (Tippen ersetzt ihn) – im
-   * Element (with editingId) or in the details (with panelId). r12s/p10 (Robin N044): an unchanged new item is never discarded any
+   * Element (with editingId) or in the details (with panelId). r12s/p10 (N044): an unchanged new item is never discarded any
    * more – it stays as „Neues Element“; the mark only says „open the title fully selected“.
    */
   freshId?: Id;
@@ -159,7 +159,7 @@ interface TitleDraftState {
 }
 
 /**
- * The live mirror of an inline title edit (r12s/p10, Robin N024): the card's field writes every keystroke here, the details title
+ * The live mirror of an inline title edit (r12s/p10, N024): the card's field writes every keystroke here, the details title
  * reads it (one small subscriber; the board and the cards never read it – no render beyond the details' title per keystroke).
  */
 export const useTitleDraft = create<TitleDraftState>((set, get) => ({
@@ -259,7 +259,7 @@ export const useColumnMenu = create<ColumnMenuState>((set) => ({
 }));
 
 /**
- * r14-mt (E26, Robin N235): an element held at the touch until it lifted and let go without moving – its menu at its window
+ * r14-mt (E26, N235): an element held at the touch until it lifted and let go without moving – its menu at its window
  * rectangle `rect` (the drag controllers of the board, the phone and the calendar call it from the release, once per release).
  * The same menu as the right click there: ItemMenuHost shows it, and for a routine day of the calendar its day's menu. While its
  * title is being written, holding stays as it was (no menu, E26).
@@ -422,7 +422,7 @@ export const useRangeRemoveAsk = create<RangeRemoveAskState>((set) => ({
 
 interface ItemDeleteAskState {
   /**
-   * The item whose deletion the details' bin asks about (r12fs/fs8 Anf. 2, Robin N056 point 11), the bin's rectangle in the
+   * The item whose deletion the details' bin asks about (r12fs/fs8 Anf. 2, N056 point 11), the bin's rectangle in the
    * window (the question stands right-aligned below it) and, in the web, the bin itself (the focus goes back to it on „Abbrechen“).
    * undefined = closed. `owner`: the bin that asked (its useId) – the question goes with it (closeOf).
    * r13-u4 (U-E9): Entf and Rücktaste ask the same question at the card or block (`byKey`: a second Entf confirms); `choices`

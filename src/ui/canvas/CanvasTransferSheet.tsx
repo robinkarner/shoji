@@ -1,5 +1,4 @@
-// The sheet with the pinboards (r14-pt, Auftrag runde14-1.0.2-teil-d Paket PT, E61; Robin N222 „im Großen und Ganzen von den
-// Funktionen bleibt das ident“): „Auf Pinnwand kopieren …“ and „Auf Pinnwand verschieben …“ of the card menu open it in the menu's
+// The sheet with the pinboards (r14-pt, Auftrag runde14-1.0.2-teil-d Paket PT, E61; N222): „Auf Pinnwand kopieren …“ and „Auf Pinnwand verschieben …“ of the card menu open it in the menu's
 // place. One level: a row per pinboard; the one the cards lie on is dimmed („hier“). A press acts at once – one action, one undo
 // entry, the toast offers „Öffnen“ – and closes the sheet. Esc, X and a press beside close it without doing anything.
 // Build of the sheet „Verschieben nach“ (MoveSheet): head with name, what goes and X, scrim, its place at the card (E24,

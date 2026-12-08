@@ -1,4 +1,4 @@
-// Design-Token (Plan §7): Deep = thesoR-Dunkel 1:1, Lite = „Stein und Papier“ (r12fs/fs1-hell, Robin N056 point 13 / V295;
+// Design-Token (Plan §7): Deep = thesoR-Dunkel 1:1, Lite = „Stein und Papier“ (r12fs/fs1-hell, N056 point 13 / V295;
 // overrides Plan §7.1/§7.3 Lite). Theme ist Farbe; Dichte ist eine eigene Achse.
 // Keine Farbwerte außerhalb dieser Datei.
 
@@ -26,7 +26,7 @@ export interface Palette {
   ink2: string;
   muted: string;
   /**
-   * r14-fa (ME1, Robin N292 „Bengara ruhig, also B“): the accent as line, ring, edge, dot and symbol – Lite Bengara #AE4230,
+   * r14-fa (ME1, N292): the accent as line, ring, edge, dot and symbol – Lite Bengara #AE4230,
    * Deep the rosé #E7A794. Filled faces with text or a symbol on them take `accentFill`, washes `accentWash` or `accentSoft`.
    */
   accent: string;
@@ -79,7 +79,7 @@ export interface Palette {
   /** Lane-/Band-Fläche, Lane-Kopf, Handy-Abschnitt („Papier auf dem Tisch“). */
   lane: string;
   /**
-   * Past weeks (r12s/p07, Robin N038 point 7: „minimal veränderte hintergrundfarbe … vl minimal heller“): the whole band of the
+   * Past weeks (r12s/p07, N038 point 7): the whole band of the
    * past rows is one quiet step lighter with the same structure – lane fill (`lanePast`), lane edge (`laneEdgePast`) and the
    * table around the lanes (`groundPast`). Deep lifts all three; Lite keeps the lane (`lanePast` = `lane`, r12fs/fs1-hell) and
    * lifts the table and the edge. Never via opacity, never another font. Contrast test: tests/unit/contrast.test.ts.
@@ -94,7 +94,7 @@ export interface Palette {
   slotFill: string;
   slotFillPast: string;
   /**
-   * The current week's quiet band (r13-u9, Robin N061 V337 and N073, U-E13; VORGABE r13-u9a §3): each surface of the row one step
+   * The current week's quiet band (r13-u9, N061 V337 and N073, U-E13; VORGABE r13-u9a §3): each surface of the row one step
    * darker – the lane in the cell (`laneCurrent`, edges `laneEdge`), the table, the gaps and the KW column (`groundCurrent`), the
    * compartment's hollow (`slotFillCurrent`); no outline (N042). The week's joint above and below the band is `weekLine` (r14-wt);
    * `borderCurrent` is the edge of the calendar's today bands (todayTones.ts; `border` on `groundCurrent` stayed below the hairline
@@ -109,16 +109,14 @@ export interface Palette {
   slotFillCurrent: string;
   borderCurrent: string;
   /**
-   * The line between two weeks in the board (r14-wt, E37; Robin N267 „die Trennungslinien von den Kalenderwochen im Wochenboard,
-   * die sind zu dezent noch … dicker, größer, dunkler, whatever“, N271 „A mit großer KW-Nummer“): 2 px at each row's foot across
+   * The line between two weeks in the board (r14-wt, E37; N267, N271): 2 px at each row's foot across
    * the whole row – KW column, lanes, gaps, the frozen KW pane, the lane of the scroll bar – in one tone for every week (until
    * r14-wt `border`, at the current week's band `borderCurrent`), ≥ 1.7:1 against every surface beside it (lane, table, both bands,
    * the tapped cell); the heaviest hairline of the board. Contrast test: tests/unit/contrast.test.ts „Wochenfuge“.
    */
   weekLine: string;
   /**
-   * The tapped board cell at the touch (r14-gf5, Robin N214-2 „Das getippte Feld soll sich dezent abheben“, N214 „dass zumindest
-   * das Feld dann sich irgendwie leicht minimal abhebt“): one quiet step raised above its week's band – ONE tone for every week
+   * The tapped board cell at the touch (r14-gf5, N214-2, N214): one quiet step raised above its week's band – ONE tone for every week
    * (R14-GF5-G1): in Deep the lane's edge tone (`laneEdge`), apart from the lane, the current week's band and the past band (until
    * the Nachbesserung the surface tone, which stood almost exactly on the past band's tone), in Lite `surface` (white). No accent
    * (that is the drag's target), no edge; a value of the palette, no new tone. Text on it at least ink2 (muted stays below 4.5:1 in
@@ -149,8 +147,7 @@ export interface Palette {
    */
   segmentHover: string;
   /**
-   * The topbar's view choice „Karton“ (r14-kz, E39; Robin N287 „darf es nicht rund sein … professionell, elegant“, N289 „ich finde
-   * ehrlich C am besten“; Art-Direktion .werkstatt/varianten-kopfzeile/ART-DIREKTION.md Richtung C): a hollow let into the bar
+   * The topbar's view choice „Karton“ (r14-kz, E39; N287, N289; Art-Direktion .werkstatt/varianten-kopfzeile/ART-DIREKTION.md Richtung C): a hollow let into the bar
    * (`viewWell`, radius RADIUS.control, a 1-px shadow inside at the top `viewWellShadow`), the chosen view lies on it as a card
    * (`viewCard`, radius RADIUS.part, `viewCardShadow`: a fine shadow, in Deep with a 1-px light cut edge on top) – material, no
    * accent. A tab that is not chosen hovers in `viewHover` and is pressed in `viewPressed` (one step further). Every value but the
@@ -311,7 +308,7 @@ export const PALETTES: Record<ThemeName, Palette> = {
     codeAttribute: '#d7ab7d', // = codeNumber
   },
   lite: {
-    // Lite = „Stein und Papier“ (r12fs/fs1-hell, Robin N056 point 13 / V295 „etwas dunkler und kontrastreicher“; analysis
+    // Lite = „Stein und Papier“ (r12fs/fs1-hell, N056 point 13 / V295; analysis
     // docs/nachweise/runde12/los-feinschliff/analyse/design-hell.md §5): the same three layers as Deep – table (ground,
     // OKLCH L 0.913), sheet (lane/bar/bg/surface2, L 0.962) and raised (surface, controls, menus, cards: white) – warm but
     // low-chroma neutrals (hue 78–92°), so nothing reads beige or grey. The large surfaces are no longer pure white; hairlines
@@ -469,7 +466,7 @@ export function codeSyntaxColors(c: Palette): CodeSyntaxColors {
  * 8er-Kategoriepalette aus thesoRs --cat-*-Tönen (ohne Lime, mit Indigo). `liteSoft` = the card tint in Lite (r12fs/fs1-hell,
  * V295): the former 12 % mix on white lowered in OKLCH by ΔL 0.042 with chroma × 1.15 and the same hue – a mix on the new sheet
  * would turn the cool tones grey (design-hell.md §5.3). 1.18–1.25:1 against the lane, hue within 6° of the category.
- * `deepSoft` = the card tint in Deep (r13-kf1, Robin N123 V477 „konsistentes mappen“): one fixed value per colour, computed in
+ * `deepSoft` = the card tint in Deep (r13-kf1, N123 V477): one fixed value per colour, computed in
  * OKLCH – all eight equally light, L 0.365 (allowed 0.355–0.375, spread ≤ 0.010), chroma 0.022 (0.012–0.030), the hue of the
  * category's Deep tone ± 8°, never 35–95° (brown, khaki). The former 18 % mix on the warm surface pulled red and olive into
  * brown and khaki and greyed blue and petrol. ≥ 1.45:1 against lane, ≥ 1.30:1 against lanePast, ΔE (OKLab) ≥ 0.008 between any
@@ -537,8 +534,7 @@ export function categorySoft(key: CategoryColorKey, theme: ThemeName): string {
 }
 
 /**
- * The shades of a category (r13-g19, G19-E2; Robin N091 V399 „eine abstufung wählbar … alle sollten noch zum gesamtdesign fürs
- * wochenboard passen“, N096 V413 „Regler Stufe 1–10“): per column colour and theme a straight line in OKLab from the tone without a
+ * The shades of a category (r13-g19, G19-E2; N091 V399, N096 V413): per column colour and theme a straight line in OKLab from the tone without a
  * category (`categorySoft`, step 0, the quietest) away from the lane – Lite darker and more colourful, Deep lighter and more
  * colourful – at the base tone's hue. `phi` is the line's angle above the chroma axis (one per theme for all 8 colours), `dE` the
  * OKLab distance of one step: step s lies s · dE from the base. Both come from the feasibility script of r13-g19
@@ -629,14 +625,14 @@ function nearestHex(lab: readonly [number, number, number]): string {
 }
 
 /**
- * Corners by role (form language B „Maßvoll“, Robin N309; r14-fm1, .werkstatt/varianten-formsprache/DURCHSICHT.md §2 and §6).
+ * Corners by role (form language B „Maßvoll“, N309; r14-fm1, .werkstatt/varianten-formsprache/DURCHSICHT.md §2 and §6).
  * Elements and their place – they never change with the rest:
  * - `card` a board card and a pinboard card; `block` a calendar block and a tray chip; `slot` a compartment's hollow with cards –
  *   the card's corner plus the inset around it (8 + 4; r13-u9). Only the files of DURCHSICHT §4.6 use these three.
  * Everything else:
  * - `surface` what lies on or over the page and carries other things (menu, dialog, sheet, toast, island, box);
  * - `control` what you press or fill in (button, chip, field, a row with its own frame, a symbol button), and the topbar's view
- *   choice (its hollow, r14-kz, E39; Robin N287 „darf es nicht rund sein“);
+ *   choice (its hollow, r14-kz, E39; N287);
  * - `part` what sits inside a surface or control (menu row, chosen part, key, button in a field, colour square), and in the topbar
  *   the chosen view, its symbol buttons and „Fertig“; `fab` the big „+“.
  * Inner never rounder than outer; at the edge of a surface the fill is its corner minus the border, a ring outside its corner plus
@@ -691,7 +687,7 @@ export const TYPE = {
   input: 15.5,
   inputLineHeight: 1.62,
   /**
-   * r14-wt (E37, Robin N271 „A mit großer KW-Nummer“): the KW number in the board's KW column, semibold – where the column has
+   * r14-wt (E37, N271): the KW number in the board's KW column, semibold – where the column has
    * room for „KW 53 •“ (core/layout/kwLabel kwLabelSize; the narrow column keeps `chip`). Its line stays LINE.cardTitle.
    */
   kwNumber: 16,

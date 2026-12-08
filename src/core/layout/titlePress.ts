@@ -1,4 +1,4 @@
-// Ziehen oder Text (r13-u4, U-E8, Robin N069 Frage 2) and „Entf fragt“ (U-E9, Robin N061 V331): the three states of a card's
+// Ziehen oder Text (r13-u4, U-E8, N069 Frage 2) and „Entf fragt“ (U-E9, N061 V331): the three states of a card's
 // title, what moves it from one to the next, which keys ask for the deletion in which state, and whether a press belongs to the
 // title's text or to the card. Pure and deterministic; titlePressOwner and onTitleText also run as worklets (the card's pan asks
 // them in onTouchesDown – once per press, never per frame).
@@ -13,7 +13,7 @@
 //   short line, the meta line, the grip) drags the card. Ends with Enter, Esc, a click away or a switch of the view.
 // „Exactly on the text“: inside the rectangles of the drawn title lines, each as wide as its line, plus TEXT_HIT_TOLERANCE px;
 // the lines come from the same wrap as the card's height (core/layout/textWrap wrapLines).
-// r14-tz (E56, Robin N214-3): at the touch the text keeps a press on its lines as soon as the title is open (textKeepsPress); beside
+// r14-tz (E56, N214-3): at the touch the text keeps a press on its lines as soon as the title is open (textKeepsPress); beside
 // the text – inside the field too (besideTextRects) – holding lifts the element as without an open title.
 
 /** The state of a card's (or new calendar block's) title (U-E8). */
@@ -154,7 +154,7 @@ export function onTitleText(zone: TitleZone, x: number, y: number, toleranceOrDe
 /**
  * Does the open title's text keep a press on its drawn lines in `state` (r14-tz, E56)? While it writes always (U-E8). At the touch as
  * soon as its field is open: there a hold on the text is the system's (caret, loupe, marking), so only a hold beside the text lifts.
- * With the mouse an open title that is not written in yet leaves every pull to the card (U-E8, Robin N069 question 2).
+ * With the mouse an open title that is not written in yet leaves every pull to the card (U-E8, N069 question 2).
  */
 export function textKeepsPress(state: TitleState, touch: boolean): boolean {
   'worklet';

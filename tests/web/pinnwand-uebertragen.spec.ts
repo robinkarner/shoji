@@ -1,5 +1,4 @@
-// Cards onto another pinboard and „Alle auswählen“ (r14-pt, Auftrag runde14-1.0.2-teil-d Paket PT, E61, Abnahme (c); Robin N222 „im
-// Großen und Ganzen von den Funktionen bleibt das ident“):
+// Cards onto another pinboard and „Alle auswählen“ (r14-pt, Auftrag runde14-1.0.2-teil-d Paket PT, E61, Abnahme (c); N222):
 // - The card menu offers „Auf Pinnwand kopieren …“ and „Auf Pinnwand verschieben …“ for every kind of card (element, note, document,
 //   image) and for a choice of several – by right click, with „⋯“, at the touch by holding the card and letting go without moving
 //   (E26). Each opens one sheet with the pinboards: beside the card, in the phone's operation from below; the own pinboard is dimmed.

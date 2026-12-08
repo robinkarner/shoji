@@ -1,4 +1,4 @@
-// Kürzel der Zeitbereiche (r14-ka1, E13; Robin N215 „Oder man automatisch einen Kürzel hat für diese Sachen“, N235 Frage 2): the
+// Kürzel der Zeitbereiche (r14-ka1, E13; N215, N235 Frage 2): the
 // short name from the name alone – rules (0) to (4a) with the syllables of `hyphen` (de-1996), as the app loads them.
 import createHyphenator from 'hyphen';
 import patterns from 'hyphen/patterns/de-1996';

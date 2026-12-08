@@ -1,4 +1,4 @@
-// The format name of the sync folder (r13-rb1 requirements 2 and 4; Robin N191 „boardy clearen (vorsicht)“, R6-E5): a new
+// The format name of the sync folder (r13-rb1 requirements 2 and 4; N191, R6-E5): a new
 // workspace says the neutral name SYNC_FORMAT, a workspace made before 1.0 says LEGACY_SYNC_FORMAT – both are read, and no way of
 // the store (join, sync, write on) writes an existing manifest again. A build before r13-rb1 knows only the old name: it meets a
 // folder with the new one as a manifest with a name it does not know – here a name this build does not know either. Then the

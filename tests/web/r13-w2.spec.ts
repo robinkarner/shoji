@@ -137,7 +137,7 @@ async function expectNoPointsCards(page: Page): Promise<void> {
   expect(Math.abs(anyDay.title.width - plain.title.width), 'title width of the card without a day').toBeLessThanOrEqual(0.5);
   expect(counted.title.height).toBe(plain.title.height);
   for (const [name, f, text, meta] of [
-    // r14-gf9 (Robin N220): Friday is today – „heute“ (before: „Fr“)
+    // r14-gf9 (N220): Friday is today – „heute“ (before: „Fr“)
     ['wg', counted, '0/12', 'heute'],
     ['fr', anyDay, '0/100', 'jede Woche'],
   ] as const) {
@@ -211,7 +211,7 @@ test.describe('r13-w2: Routine im Wochenboard @desktop', { tag: ['@desktop', '@b
   test('Haken heute: der Kreis der Heute-Zeile hakt heute ab, Punkt und Toast folgen, Rückgängig nimmt es zurück', async ({ page }) => {
     await gotoReady(page, SEED);
     await routinesReady(page);
-    // r14-gf9 (Robin N220, K17): „heute“ as in the card's meta line (before: „heute Fr · täglich“)
+    // r14-gf9 (N220, K17): „heute“ as in the card's meta line (before: „heute Fr · täglich“)
     await expect(page.locator('[data-routinetoday="rt-1"]')).toHaveText('heute · täglich');
     const check = todayCheck(page, 'rt-1');
     await expect(check).toHaveAttribute('aria-checked', 'false');
@@ -627,7 +627,7 @@ test.describe('r13-w2: Wochenwechsel @desktop', { tag: ['@desktop', '@board'] },
     const after = await storedWeekItems(page);
     expect(Object.keys(after)).toHaveLength(39);
     expect(Object.values(after).every((n) => n === 1)).toBe(true);
-    // r14-gf9 (Robin N220): the today row says „heute“ without the weekday (before: „heute Mo“) – it stands in KW 42's card now
+    // r14-gf9 (N220): the today row says „heute“ without the weekday (before: „heute Mo“) – it stands in KW 42's card now
     await expect(page.locator('[data-routinerows="rt-1|2026-W42"] [data-routinetoday="rt-1"]')).toHaveAttribute('data-todaylabel', /^heute · /);
   });
 });
@@ -696,7 +696,7 @@ test.describe('r13-w2: schmales Kasterl am iPad @ipad', { tag: ['@ipad', '@board
       if (f.tick) expect(f.tick.right, `${id}: tick left of the circle`).toBeLessThanOrEqual(f.ring.left - 6 + 0.5);
       if (f.flame) expect(f.flame.right, `${id}: flame left of the goal`).toBeLessThanOrEqual(f.goal.left + 0.5);
       if (id === 'lg') {
-        // the weekday stays whole beside the signs; r14-gf9 (Robin N220): Friday is today – the word „heute“ stays whole as well
+        // the weekday stays whole beside the signs; r14-gf9 (N220): Friday is today – the word „heute“ stays whole as well
         expect(f.dateText).toBe('heute');
         expect(f.date.right).toBeLessThanOrEqual((f.flame ?? f.goal).left + 0.5);
       }
@@ -724,7 +724,7 @@ test.describe('r13-w2: Touch am iPad @ipad', { tag: ['@ipad', '@board'] }, () =>
     const title = card(page, `rt-1~${W41}`).locator('[data-cardtitle]');
     const lines = await title.evaluate((el) => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight)));
     expect(lines).toBe(1);
-    // r14-gf9 (Robin N220): „heute“ without the weekday (before: „heute Fr“)
+    // r14-gf9 (N220): „heute“ without the weekday (before: „heute Fr“)
     await expect(page.locator('[data-routinetoday="rt-1"]')).toHaveAttribute('data-todaylabel', /^heute · /);
   });
 

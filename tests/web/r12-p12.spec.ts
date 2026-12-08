@@ -1,13 +1,13 @@
-// r12s/p12 (Robin N025 „das einbleden augesybol zu einem x entfernen (mit bestätigungspopup)“, N024 Spalten färben und
-// umsortieren, N022 „oft ruckig“ beim Verlassen, N038 point 4): the columns edit mode complete – an X with a confirmation instead
+// r12s/p12 (N025, N024 Spalten färben und
+// umsortieren, N022 beim Verlassen, N038 point 4): the columns edit mode complete – an X with a confirmation instead
 // of the eye (empty column: „Entfernen“/„Abbrechen“; with elements „wohin?“), the colour dot opens the palette, a head is dragged
 // to reorder (mouse from 4 px, touch after holding 250 ms; Esc cancels), a hint top left instead of „WOCHE“, and entering or
 // leaving the mode moves no head and no lane. Nachbesserung after Prüfung 1: the mode's name stands in the corner and the legend
 // in the KW column covers no week label, also while scrolling (P12-B1); a lifted press let go without moving is a tap on the X,
 // the dot or the name (P12-B2, tap rule D4).
-// r12fs/fs4 (Robin N056 point 8: „ziene soritert x entfert weg damit warum?“): the legend is gone – its cases check that no
+// r12fs/fs4 (N056 point 8): the legend is gone – its cases check that no
 // legend shows (also while scrolling and on the narrow board), the corner still names the mode; Tab reaches the compartments
-// button under a head after its X (Robin N056 point 6).
+// button under a head after its X (N056 point 6).
 // r13-kb1 (KB1-E2, P12-B4 rest, V024 „oft ruckig“): at the touch (820, 1024, 1180) the name no longer jumps 16 px when the mode
 // begins or ends – measured per frame (rAF), it glides along BM-09; with the mouse (1440) it stays within 1 px; switching the mode
 // renders the board no more than before (render counter with counter-check).
@@ -75,7 +75,7 @@ async function glyphBox(locator: Locator): Promise<Box> {
   });
 }
 
-/** r12fs/fs4 (Robin N056 point 8): the legend of the KW column („Ziehen sortiert · X entfernt · Punkt färbt“) is gone. */
+/** r12fs/fs4 (N056 point 8): the legend of the KW column („Ziehen sortiert · X entfernt · Punkt färbt“) is gone. */
 async function expectNoLegend(page: Page, label: string): Promise<void> {
   await expect(page.locator('[data-tabscene="active"] [data-edithint]'), `${label}: no legend`).toHaveCount(0);
   for (const line of ['Ziehen sortiert', 'X entfernt', 'Punkt färbt']) await expect(page.getByText(line, { exact: true }), `${label}: „${line}“`).toHaveCount(0);
@@ -312,7 +312,7 @@ test.describe('r12s/p12 edit mode, mouse 1440', { tag: ['@desktop', '@spalten'] 
     expect(t.y, 'in the corner beside the heads').toBeGreaterThanOrEqual(first.y);
     expect(t.y + t.height, 'in the corner beside the heads').toBeLessThanOrEqual(first.y + first.height);
     expect(t.x + t.width, 'left of the first „+“ field, with air').toBeLessThanOrEqual(firstSlot.x - 4);
-    // r12fs/fs4 (Robin N056 point 8): no legend in the KW column any more
+    // r12fs/fs4 (N056 point 8): no legend in the KW column any more
     await expectNoLegend(page, 'at rest');
     // Tab order in a head: dot → name → X → its „Fächer“ button (r12fs/fs4) → next dot (the shortcut sheet says so)
     await nameField(page, SEED_COLUMNS[0]).click();
@@ -333,7 +333,7 @@ test.describe('r12s/p12 edit mode, mouse 1440', { tag: ['@desktop', '@spalten'] 
     await expect(layer).toHaveAttribute('aria-hidden', 'true');
   });
 
-  test('scrolling in the mode: no legend comes up between the week labels (r12fs/fs4, Robin N056 point 8; until then P12-B1 let it make way)', async ({ page }) => {
+  test('scrolling in the mode: no legend comes up between the week labels (r12fs/fs4, N056 point 8; until then P12-B1 let it make way)', async ({ page }) => {
     await gotoReady(page, '/');
     await spaltenBearbeitenUmschalten(page);
     await page.waitForTimeout(300);

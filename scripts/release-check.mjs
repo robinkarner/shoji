@@ -1,4 +1,4 @@
-// Release check (r13-k4, Auftrag runde13-kleinpaket Paket K4 requirement 5; K-E4; Robin N080, N098): is the version in app.json
+// Release check (r13-k4, Auftrag runde13-kleinpaket Paket K4 requirement 5; K-E4; N080, N098): is the version in app.json
 // ready to ship? The rules are pure functions (tests/unit/releaseCheck.test.ts); the command reads the files and git, then prints
 // the findings and the checklist of docs/anleitungen/RELEASE.md (section „Prüfliste“, the one source of the list).
 //
@@ -18,7 +18,7 @@
 //      drizzle/meta/_journal.json, SYNC_SCHEMA_VERSION in src/core/sync/schema.ts): a hint, with --release an error.
 //   4. With --release: working tree clean (untracked files count, as in serve-dist.mjs) and no „Entwurf“ in the head; with
 //      --weg the entry names that way (without --release a hint).
-//   5. The native bundle (r14-gf1, Robin N215-13: what only runs in the web must not be delivered to iOS by chance): when
+//   5. The native bundle (r14-gf1, N215-13: what only runs in the web must not be delivered to iOS by chance): when
 //      `npm run export:native` has left one under dist-native/_expo/static/js/<ios|android>/ (.hbc or .js), it must not contain
 //      a mark of a web-only library (WEB_ONLY_MARKS: CodeMirror, Dexie, IndexedDB) – an error; no bundle there: a hint. Not
 //      looked at with --weg web (that delivery has no app).

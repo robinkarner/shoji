@@ -1,6 +1,4 @@
-// Pinnwand: der Pfeil als Werkzeug (Paket r13-gk4; Robin N187 „Diese Kack-Pfeil-Logik, es sind immer noch 4 Punkte in jedem
-// Dokument. … Die Pfeile sind eher als optionales Tool irgendwo aufzufinden, aber nicht ständig bei jeder Pinwand die 4 Punkte da.
-// Das ergibt keinen Sinn.“; docs/runde13/n187/SPEZ.md §6.2–§6.4, §9 A8, A12, A13). Checked in the browser on the default pinboard:
+// Pinnwand: der Pfeil als Werkzeug (Paket r13-gk4; N187; docs/runde13/n187/SPEZ.md §6.2–§6.4, §9 A8, A12, A13). Checked in the browser on the default pinboard:
 // A12 – without the tool NO connection point is mounted (no dot, no gesture), in every case of SPEZ §6.2: rest, hovering, a chosen
 //   note, document or item card, the pointer on the chosen card at the places of the old points, several chosen – mouse and touch;
 //   with the tool (P, the button „Pfeil“) exactly four points at exactly one card: the card under the mouse, at the touch the card
@@ -252,7 +250,7 @@ test.describe('Pinnwand: Pfeil als Werkzeug (N187, SPEZ §6.2–§6.4, A12, Maus
     await expect(dot).toHaveCSS('border-top-width', '2px');
     const n1 = await boxOf(card(page, NOTE(1)));
     expect(Math.abs(centre(db).x - (n1.x + n1.width + 9)) + Math.abs(centre(db).y - (n1.y + n1.height / 2)), 'its middle 9 px outside').toBeLessThanOrEqual(1);
-    // the document as well (N187 „in jedem Dokument“: only in the tool, only under the pointer)
+    // the document as well (N187: only in the tool, only under the pointer)
     await page.mouse.move(...(Object.values(centre(await boxOf(card(page, DOC))))) as [number, number]);
     await expect(pointsOf(page, DOC)).toHaveCount(4);
     // free space: none
@@ -390,7 +388,7 @@ test.describe('Pinnwand: Pfeil als Werkzeug (N187, SPEZ §6.2–§6.4, A12, Maus
     await expect.poll(() => editingId(page)).toBe(NOTE(4));
   });
 
-  // r14-pw (E27, Robin N214; L-78): the two pills right and bottom again instead of the corner grip (überholt: „ONE corner grip“)
+  // r14-pw (E27, N214; L-78): the two pills right and bottom again instead of the corner grip (überholt: „ONE corner grip“)
   test('the chosen card (§6.3; R13-GK4-B2; r14-pw E27): its ring, „⋯“ above the top-right corner, the pills right and bottom, no corner grip; the right pill widens a note (one entry)', async ({ page }) => {
     await open(page);
     for (const id of [DOC, NOTE(2)]) {

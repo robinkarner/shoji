@@ -1,5 +1,4 @@
-// The duration in the details as a choice (r14-dz, Auftrag runde14-1.0.2-teil-d Paket DZ, E45; Robin N283 „C, aber etwas noch
-// krasser verbessert“): „45 min ˅“ in the row „Dauer“ – one menu of one level (E23) with today's durations („Ohne Dauer“ without a
+// The duration in the details as a choice (r14-dz, Auftrag runde14-1.0.2-teil-d Paket DZ, E45; N283): „45 min ˅“ in the row „Dauer“ – one menu of one level (E23) with today's durations („Ohne Dauer“ without a
 // clock time, 15 min to 2 h, an own duration as the chosen row) and „Eigene …“, which turns the choice into its field (mono, the
 // same width and height; Enter or leaving it takes the entry, Esc goes back to the choice). Each choice one undo entry
 // (itemCommands setItemDuration), the title edit of the item ends with it, a duration past 23:59 is shown but takes no press (Plan

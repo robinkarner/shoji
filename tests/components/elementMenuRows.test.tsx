@@ -2,7 +2,7 @@
 // menu under the head „Element“ – before r14-mf the submenu „Element …“ – in the same order: „Erledigt“ (tasks only), „Als Termin“
 // / „Als Aufgabe“, „Kategorie“, „Verschieben nach …“, „Wiederholen …“ / „Wiederholung bearbeiten …“, a routine's rows
 // (routineMenuRows), „Duplizieren“. The web spec kartenmenue-pinnwand checks the menu itself.
-// r14-kf (E32; Robin N257): „Kategorie ›“ also in a column without categories – „Ohne“ and its last row „Neue Kategorie …“, which
+// r14-kf (E32; N257): „Kategorie ›“ also in a column without categories – „Ohne“ and its last row „Neue Kategorie …“, which
 // opens the card's details with the field ready (überholt: „Kategorie“ only where the column has categories).
 
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';

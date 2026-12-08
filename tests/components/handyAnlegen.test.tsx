@@ -1,5 +1,4 @@
-// r14-al1 (Auftrag runde14-1.0.2-teil-d Paket AL1, E48, E49; Robin N215-8 „Du hast in einem leeren Zustand, hast du Aufgabe,
-// Termin und dann in der Ecke nochmal plus Aufgabe, Termin“, N283 „weiter über das Plus unten im Eck zu bleiben“): the phone's board
+// r14-al1 (Auftrag runde14-1.0.2-teil-d Paket AL1, E48, E49; N215-8, N283): the phone's board
 // as the iPhone app renders it (jest-expo, iOS, the seed data, 390 × 844) – one way to create: no create button in a section's head or
 // an empty list, one „+“ in the corner; its press opens the sheet „Neu“ with the columns and „Aufgabe“ and „Termin“, a button
 // creates in the chosen column and closes the sheet.

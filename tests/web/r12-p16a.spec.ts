@@ -351,7 +351,7 @@ test.describe('r12c/p16a: Bibliothek und Editor bei 1440 (Maus)', { tag: ['@desk
     await page.keyboard.press('Enter');
     await page.keyboard.type('zwei');
     await page.keyboard.press('Tab');
-    // r13-g16 (G16-E2, Robin N098 V420): a sub-item stands 4 spaces in (2 were not enough under „1. “ – CommonMark)
+    // r13-g16 (G16-E2, N098 V420): a sub-item stands 4 spaces in (2 were not enough under „1. “ – CommonMark)
     await expectFieldValue(field(page), '***wort***\nSiehe [Handbuch](https://example.org)\n\n- eins\n    - zwei');
     await expect(field(page)).toBeFocused(); // Tab in a list line keeps the focus
     await page.keyboard.press('Shift+Tab');

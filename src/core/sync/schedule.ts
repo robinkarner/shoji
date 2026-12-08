@@ -1,7 +1,7 @@
 // When the automatic sync runs (r13-s2 requirement 7): at start, on the way back into the foreground and a few seconds after
 // the last local change – never two runs at the same time (syncStore: one run in flight) and automatic runs at most every
 // AUTO_MIN_INTERVAL_MS. A change inside that window is not dropped: its run waits until the window is over.
-// r13-su2 (requirements 1 to 3, AZ-4, AZ-5; Robin N181 „live syncing … möglichst schnell“): the throttle holds only between the
+// r13-su2 (requirements 1 to 3, AZ-4, AZ-5; N181): the throttle holds only between the
 // runs of a series of local changes – the first run of a series (R13-SU2-B1: whatever ran just before it) starts
 // CHANGE_DEBOUNCE_MS after its last change; a run after a change
 // query that found something, after the return into the foreground and a retry never wait for it. The folder is asked every

@@ -1,5 +1,4 @@
-// Paket r13-u3 – Pinnwand: Bearbeiten direkt in der Karte (Auftrag runde13-oberflaeche, Paket U3; U-E4, U-E8; Robin N061 V349
-// „Bearbeiten direkt im Feld, ohne Seitenleiste“). Anlauf = Anforderungen 1 und 2 für Notiz und Dokument im Web, geprüft nach den
+// Paket r13-u3 – Pinnwand: Bearbeiten direkt in der Karte (Auftrag runde13-oberflaeche, Paket U3; U-E4, U-E8; N061 V349). Anlauf = Anforderungen 1 und 2 für Notiz und Dokument im Web, geprüft nach den
 // groben Kriterien der Frühprüfung:
 // (a) in Notiz und Dokument schreiben ohne Leiste, nichts geht verloren: ein Klick wählt ohne Leiste und ohne ?card=, ein zweiter
 //     Klick auf die gewählte Karte schreibt in ihr (der Cursor genau am getroffenen Buchstaben), ein Doppelklick ebenso; Esc und

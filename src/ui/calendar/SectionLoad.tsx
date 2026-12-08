@@ -1,5 +1,4 @@
-// How full a time range is on a day (r13-kd7, Auftrag runde13-los-m Paket KD7 requirement 6; KV-09, KD-E8 A; Robin N112 „Ja,
-// wahlweise, mit Füllstand (Empfehlung)“): a line of about 4 px in the section's bottom padding over its width, filled as far as
+// How full a time range is on a day (r13-kd7, Auftrag runde13-los-m Paket KD7 requirement 6; KV-09, KD-E8 A; N112): a line of about 4 px in the section's bottom padding over its width, filled as far as
 // the planned minutes reach (core/layout/rangeLoad), full above 100 %; the text „2 h 30 / 4 h“ in a line that is free already
 // (KD7-E1: no section grows, „+ n weitere“ never comes sooner), above 100 % „+30 min“ in a strong neutral tone – never the accent
 // (the accent is never a warning or a load colour). Neither is a target: every press goes through to the section. One view per

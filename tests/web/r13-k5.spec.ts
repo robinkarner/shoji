@@ -90,7 +90,7 @@ test.describe('r13-k5 · Wochenkante am Handy: aus der Kante gerade an die Kante
       await slide(page, cdp, { x: width - 4, y: from.y }, { x: width / 2, y: from.y }, 6);
       await page.waitForTimeout(400);
       const shown = await headWeek(page);
-      // r14-nf (Robin N305; L-78): the right edge leads to the next week by default
+      // r14-nf (N305; L-78): the right edge leads to the next week by default
       expect(shown, 'paged forward').toBe('KW 42');
       const beforeThere = await cardsIn(page, weekOf(shown));
       await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
@@ -171,7 +171,7 @@ test.describe('r13-k5 · Wochenkante am Handy: aus der Kante gerade an die Kante
       await slide(page, cdp, { x: width - 4, y: down.y }, { x: width / 2, y: down.y }, 6);
       await page.waitForTimeout(400);
       const shown = await headWeek(page);
-      // r14-nf (Robin N305; L-78): the right edge leads to the next week by default
+      // r14-nf (N305; L-78): the right edge leads to the next week by default
       expect(shown, 'paged forward').toBe('KW 42');
       const beforeThere = await cardsIn(page, weekOf(shown));
       await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });

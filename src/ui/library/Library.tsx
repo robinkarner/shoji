@@ -10,7 +10,7 @@
 // its own content changes. Virtualized (FlatList) with heights known in advance (rowHeight: no measuring per row).
 // r12c/p17c (requirement 4): a row shows the pinboard symbol with the number of its cards (docCardCounts, computed once per change
 // of the cards and shared by every row – a row renders only when its own number changes).
-// r13-gk2 (Robin N187; docs/runde13/n187/SPEZ.md §7): „+ Neu ▾“ heads the list, right of „Dateien · 5“ – a framed button 28 px high
+// r13-gk2 (N187; docs/runde13/n187/SPEZ.md §7): „+ Neu ▾“ heads the list, right of „Dateien · 5“ – a framed button 28 px high
 // (Inter 600 13, Plus 14, ▾ 14; ToolButton) with the menu Neues Dokument (N) · Neue Notiz, in every width; „Dokument“ and „Notiz“
 // left the top bar („Importieren“ stays there until GK3).
 

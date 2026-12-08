@@ -28,8 +28,7 @@
 // the caret line (write → read) or the top of the visible part (read → write) stays at the same screen height (lineAtOffset /
 // paragraphStartOffset, an approximation over lines: the renderer reports no paragraph positions).
 //
-// r12c/p16a requirement 4b (Konzept §15, Robin's document: „Einfügen aus der Zwischenablage (Text bleibt Markdown, HTML wird zu
-// Markdown konvertiert)“, „Am Desktop Tastaturkürzel (Strg/Cmd+B usw.)“) – in every variant: Strg/Cmd+B/I/K, Enter continues and
+// r12c/p16a requirement 4b (Konzept §15, Robin's document) – in every variant: Strg/Cmd+B/I/K, Enter continues and
 // ends lists, Tab/Umschalt+Tab indent list lines (elsewhere Tab stays the focus change), Strg/Cmd+E (fallback Strg/Cmd+Umschalt+E)
 // switches Lesen | Schreiben, pasted HTML becomes Markdown (rules in core/domain/markdownEdit.ts; web edits go in as one native
 // edit, textEdit.web.ts, so the browser's text undo keeps working). Native: Enter continues lists from the reported text; the
@@ -46,7 +45,7 @@
 // a press on the view switch is no click away – the view keeps its writing for the return (BM-11, R13-U2-B6); on the web the place
 // is kept before the first paint of the new mode, from the DOM (R13-U1-B2).
 //
-// r13-g10 (G10-E1 to E4, Robin V411 „Ein Feld, Umschalter weg“): `oneField` – the details write in one field without a switch. At
+// r13-g10 (G10-E1 to E4, V411): `oneField` – the details write in one field without a switch. At
 // rest it reads (a document without text: the empty area, which writes on a click), a click writes where it hit, Esc or a click away
 // reads again – an empty document too; reading and writing share the read card's frame (the field `frame="card"`, its border
 // `accent` while writing), the toolbar appears above it only while writing, and the anchor keeps the clicked line (on the way back
@@ -128,7 +127,7 @@ export interface DocumentEditorProps {
    */
   writeRequest?: number;
   /**
-   * r13-g10 (R13-K5-D12, Robin V411): the editor fills its host's rest (`flexGrow`), and a tap on the free area below the read
+   * r13-g10 (R13-K5-D12, V411): the editor fills its host's rest (`flexGrow`), and a tap on the free area below the read
    * text writes at its end, as in Apple Notes (the library's pane and the route doc/[id]); while writing the area does nothing.
    */
   fillTail?: boolean;
@@ -208,7 +207,7 @@ const imagesIn = (variant: DocumentVariant) => canProcessImages && (variant !== 
 const AUTOSAVE_MS = 500;
 /** Minimum height of the field per variant: the details as before, the page a screen's worth, the card a few lines. */
 const FIELD_MIN_HEIGHT: Record<DocumentVariant, number> = { panel: 200, page: 360, card: 120 };
-/** Height of the empty reading's click area (V330: „ganzes bearbeitungfeld klick radius zum schreiben“): two touch rows. */
+/** Height of the empty reading's click area (V330): two touch rows. */
 const EMPTY_AREA_HEIGHT = 88;
 /** This long after switching the scroll still follows further measurements (the renderer measures in steps). */
 const ANCHOR_SETTLE_MS = 400;

@@ -1,5 +1,4 @@
-// Dauer sichtbar (r13-kd7; Auftrag runde13-los-m, Paket KD7; Robin N098 „und auch mit zeitbreichen dauer besser integrieren auch
-// visuell“, N112 „Ja, wahlweise, mit Füllstand (Empfehlung)“; KV-09, KV-10 rows 3 to 5, KD-E8 A, KD7-E1 to E3):
+// Dauer sichtbar (r13-kd7; Auftrag runde13-los-m, Paket KD7; N098, N112; KV-09, KV-10 rows 3 to 5, KD-E8 A, KD7-E1 to E3):
 // - „~1 h“ at the item in a section, in „Ganztägig“, in the tray, on the board and on the phone (V141); the tilde tells the estimate
 //   from a fixed time;
 // - each section's load on its day: a line in its bottom padding (62.5 % for 2 h 30 of 4 h, full above 100 %), the text „2 h 30 /
@@ -9,7 +8,7 @@
 //   section and not the grid (KD7-E1, criterion (c));
 // - into the hour grid an item takes its duration (the ghost's label says it before the release), a timed item keeps its duration
 //   through „Ganztägig“ and back; 0 renders per drag frame (counter-check: hover).
-// - R13-N209-1 (Robin N209 „Das ist auch ein Bug dieser Abstand.“): on the board the estimate after the date follows the date's
+// - R13-N209-1 (N209): on the board the estimate after the date follows the date's
 //   own separator „ · “ instead of the row's 8-px gap, the baselines level.
 // The scene: the seed's columns and ranges (Vormittag 08–12, Nachmittagsschicht 13–17, Abendaktivität 18–22); KW 41, today Fr 9.
 
@@ -349,7 +348,7 @@ async function metaAroundEstimate(card: Locator) {
   });
 }
 
-test.describe('Trenner vor der Schätzung (R13-N209-1, Robin N209)', { tag: ['@kalender', '@desktop'] }, () => {
+test.describe('Trenner vor der Schätzung (R13-N209-1, N209)', { tag: ['@kalender', '@desktop'] }, () => {
   test('on the board the estimate after the date follows the date’s own „ · “ (Inter, ink2) instead of an 8-px gap, the baselines level; without text before it no separator', async ({ page }) => {
     await scene(page, '/');
     const lesen = page.locator(`${SCENE} [data-itemid="lesen"]`).filter({ visible: true }).first();
@@ -449,8 +448,8 @@ test.describe('Dauer setzen in Karte und Leiste (KD7 Anf. 4, KD-E8 A)', { tag: [
     await expect.poll(async () => (await stored(page, 'lesen')).item.durationMin ?? null).toBe(null);
     expect((await stored(page, 'lesen')).undo - s0.undo).toBe(2);
     await expect.poll(async () => (await sectionOf(page, 'lesen')).meter).toBe('progressbar Belegung Nachmittagsschicht: 1 h 30 von 4 h geplant, 1 ohne Dauer');
-    // the details: „Zeit“ with the duration for every stage – 30 min, one entry. r14-dz (E45, Robin N283; L-78, überholt: the
-    // duration's chips and the field „eigene“ in their row): the choice „Dauer, …“ with its menu and „Eigene …“
+    // the details: „Zeit“ with the duration for every stage – 30 min, one entry. r14-dz (E45, N283; L-78, überholt: the
+    // duration's chips and the field in their row): the choice „Dauer, …“ with its menu and „Eigene …“
     await card(page).getByRole('button', { name: 'Details' }).click();
     const details = page.locator(`${SCENE} [data-inspector="lesen"], [data-inspector="lesen"]`).first();
     const pick = page.getByRole('button', { name: /^Dauer, / }).filter({ visible: true }).first();
@@ -634,7 +633,7 @@ test.describe('Dauer am Handy: Kasterl und Abschnitt (KD7 Anf. 5, V141)', { tag:
  * fields of words, this one holds six characters by design.
  */
 async function expectDurationFieldWhole(page: Page, path: string): Promise<void> {
-  // r14-dz (E45, Robin N283; L-78): the field opens from the choice's „Eigene …“ (before: it stood in the duration's row)
+  // r14-dz (E45, N283; L-78): the field opens from the choice's „Eigene …“ (before: it stood in the duration's row)
   const pick = page.getByRole('button', { name: /^Dauer, / }).filter({ visible: true }).first();
   await pick.scrollIntoViewIfNeeded();
   await pick.tap();

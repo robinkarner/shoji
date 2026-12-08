@@ -1,4 +1,4 @@
-// r14-mf (Auftrag runde14-1.0.2-teil-c Paket MF requirement 1, E23; Robin N222 „So kleine Menüs dann verschachtelt“): the rows of an
+// r14-mf (Auftrag runde14-1.0.2-teil-c Paket MF requirement 1, E23; N222): the rows of an
 // element card in the pinboard's card menu. Before r14-mf they were the submenu „Element …“; now they stand in the card menu itself,
 // under the head „Element“, in the same order: „Erledigt“ / „Wieder offen“ (tasks only), „Als Termin“ / „Als Aufgabe“, „Kategorie ›“
 // (r14-kf: also where the item's column has none – „Ohne“ and „Neue Kategorie …“), „Verschieben nach …“ (r14-mw, E23, E25: no submenu – it opens the sheet „Verschieben

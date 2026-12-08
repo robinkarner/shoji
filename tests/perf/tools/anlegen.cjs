@@ -1,5 +1,5 @@
 // Creating an appointment in the calendar at the touch, then scrolling (r14-gf6, Auftrag runde14-1.0.1 Paket GF6 requirement 6;
-// Robin N214-7 „Beim Anlegen eines Termins im Kalender ist der Bildlauf kaputt oder ruckelt“). A production export, the iPad
+// N214-7). A production export, the iPad
 // across (1180 × 820, touch), the standard seed, the hour grid; rAF logger as in tests/perf/PROTOKOLL.md §6c (lib.cjs measure).
 // Per run, on a free spot of another day of the current page (one day per run, so every run meets the same state):
 // - ruhe: the reference – the body scrolls 360 px down (3 wheel notches over a free spot, drawUp) with nothing open;

@@ -8,7 +8,7 @@
 // `keys.registry`); `discardEarlier` – the cleanup at the first start of an installation – deletes what an earlier one
 // left, and from then on an item nobody registered reads as nothing (the keychain keeps items over deleting the app and cannot
 // list them).
-// r13-rb1 (Robin N191; R6-E4, R6-E6): the prefix is neutral and fixed (`keys.`, never from APP_FILE); until 1.0 it was
+// r13-rb1 (N191; R6-E4, R6-E6): the prefix is neutral and fixed (`keys.`, never from APP_FILE); until 1.0 it was
 // `boardy-keys.` (legacyNames.ts). The probe app under the same bundle id left items there – `discardEarlier` also reads that old
 // registry once and deletes what it names, the known old names and the old registry itself (no move: 1.0 is installed fresh).
 // R13-RB1-B2: 1.0 installed over the probe app without deleting it keeps the install marker, so `discardEarlier` never runs –

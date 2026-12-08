@@ -1,5 +1,4 @@
-// The window „Zeitbereiche“ at the place where one picks a range (r14-ko, Auftrag runde14-1.1-marke-1 Paket KO, KE4; Robin N257 „auch
-// alles andere, was da irgendwie versteckt ist, muss man schon voll bedienen können“; N314: no link with three dots in the details):
+// The window „Zeitbereiche“ at the place where one picks a range (r14-ko, Auftrag runde14-1.1-marke-1 Paket KO, KE4; N257; N314: no link with three dots in the details):
 // the editor of the settings (TimeRangeEditor – no second one) in the frame of the column's windows (PartWindowFrame). It opens with a
 // new range already made and picked, its name marked for typing. Places: the details of board, calendar, pinboard and the phone's page
 // and the calendar's detail card (RangeAdd, the „+“ beside „Zeitbereich“), the sheet „Verschieben nach“ (its row „Neuer Zeitbereich“).

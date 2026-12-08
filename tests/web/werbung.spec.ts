@@ -1,4 +1,4 @@
-// Die Werbe-Version (r13-ad1, Auftrag runde13-los-m Paket AD1; Robin V479; AD-E4 bis AD-E10). Die Testfassung liefert
+// Die Werbe-Version (r13-ad1, Auftrag runde13-los-m Paket AD1; V479; AD-E4 bis AD-E10). Die Testfassung liefert
 // public/werbung/ selbst aus; die Kennzeichnung, die sonst scripts/serve-werbung.mjs (8086) in index.html setzt, setzt hier
 // page.addInitScript (wie __APP_STAND_JSON__ in r13-k4). Die Uhr der Fixture steht auf Fr 9. Oktober 2026 (KW 41): der
 // Datensatz rückt in diese Woche.

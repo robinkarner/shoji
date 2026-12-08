@@ -1,10 +1,9 @@
-// Version matrix of the sync from 1.0.0 on (r13-st1 requirements 1 to 3, AZ-6, AZ-7; Robin N181 „robust syncing sollte ein gerät
-// mal lange kein internet gehabt haben“):
+// Version matrix of the sync from 1.0.0 on (r13-st1 requirements 1 to 3, AZ-6, AZ-7; N181):
 // 1. The frozen folder of 1.0.0 (tests/fixtures/sync/1.0.0/, made by tests/fixtures/sync/erzeugen.ts: three devices, encrypted,
 //    images, log sections, a compaction, a note with conflict copies, a copy document over 200 kB) – every later state must read it:
 //    a new device joins with the recovery key (it stands only here) and gets exactly the data of 1.0 (checksum), nothing in the
 //    quarantine, the images' bytes; then it writes on and a further device reads both. The folder itself is pinned (its checksum):
-//    the format of 1.0 is frozen – a new version gets a folder of its own. r13-rb1 (Robin N191, R6-E5): the same checks for the
+//    the format of 1.0 is frozen – a new version gets a folder of its own. r13-rb1 (N191, R6-E5): the same checks for the
 //    folder 1.0.0-neue-kennung (the same workspace, its manifest with today's format name); the 1.0.0 folder keeps the old name.
 // 2. Mixed devices: schema N and N+1 (the update as a double of the schema this app knows). The older one only reads and holds its
 //    changes back; after its update at least 50 held changes go up without loss.
@@ -55,7 +54,7 @@ const RECOVERY_1_0_0 = 'NHP3-KWKN-80N6-VTCN-82Y0-9EVT-AS5G-1WZV-V45A';
 /** The data a device of 1.0 reads from it (dataText, sha256). */
 const FROZEN_DATA_SHA = '09d8402df8bfe0253bc7a1ab20aff237f35d149cc7f634e86ee6e673da36b179';
 /**
- * The frozen folders (r13-rb1, Robin N191; R6-E5): 1.0.0 with the format name written until r13-rb1, never made again – the proof
+ * The frozen folders (r13-rb1, N191; R6-E5): 1.0.0 with the format name written until r13-rb1, never made again – the proof
  * that the old name stays readable – and the same workspace with today's name, made once from the same generator. `filesSha`: the
  * files of the folder (path and content, line ends as written) – changed, this test names it.
  */

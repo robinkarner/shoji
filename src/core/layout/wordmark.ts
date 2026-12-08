@@ -1,5 +1,4 @@
-// The wordmark „Shoji“ as a drawing (r13-gk3; Robin N193 „wobei der schriftzug von a1 auch was einzigartigeres hat … entscheide
-// du“, N199; the leading chose the version d „A1 v2 kräftig“): five paths, stroke 2.5, copied character for character from
+// The wordmark „Shoji“ as a drawing (r13-gk3; N193, N199; the leading chose the version d): five paths, stroke 2.5, copied character for character from
 // docs/runde13/n191/schriftzug/wortmarke-a1v2-kraeftig.svg. Units = px in the topbar at scale 1: cap height y 0, x-height y 4,
 // baseline y 14, descender y 18. The topbar draws it in the box 47 × 22 with the viewBox `0 -4 47 22` (URTEIL-SCHRIFTZUG §6.1):
 // as high as the mark, its middle the cap height's middle (y 7), on whole pixels; mark 22 + gap 9 + 47 = 78 = BRAND_TEXT_W.

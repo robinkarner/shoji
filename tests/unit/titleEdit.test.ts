@@ -31,7 +31,7 @@ describe('titleEditPlace – overlay on the left (the pinboard until G7, as befo
   });
 });
 
-// r13-g5 (G5-E4, Robin N083/V408): on the board the overlay stands on the right – the card's right edge decides
+// r13-g5 (G5-E4, N083/V408): on the board the overlay stands on the right – the card's right edge decides
 describe('titleEditPlace – overlay on the right (board)', () => {
   const right1024 = overlaySpan('right', 1024, INSPECTOR_WIDTH);
   const right820 = overlaySpan('right', 820, INSPECTOR_WIDTH);

@@ -1,4 +1,4 @@
-// The board's multiple choice (r13-u12, Robin N061 V332, N073 Frage 17; U-E14): the cards chosen together and the touch mode
+// The board's multiple choice (r13-u12, N061 V332, N073 Frage 17; U-E14): the cards chosen together and the touch mode
 // „Auswählen“ (pattern: the pinboard's selectMode, canvasUi.ts). Device-local memory only (nothing stored, nothing synced). A small
 // zustand store of its own: a card reads only whether IT is chosen (useChosen), so a change of the choice renders the cards that
 // change and the bar – never the board, a row or the other cards. The single selection (appStore.selectedItemId, the details) and

@@ -1,5 +1,4 @@
-// The device's choice „Seite der Details“ per view (r13-kl1, Auftrag runde13-los-m Paket KL1, KL1-E1 to E5; Robin N125 V481
-// „standard positionierung detailansicht wochenboard bitte schon noch links. bzw finde ich die einstellung garnicht.“). Its own
+// The device's choice „Seite der Details“ per view (r13-kl1, Auftrag runde13-los-m Paket KL1, KL1-E1 to E5; N125 V481). Its own
 // small store beside the app store, like cardNotesPref.ts: the value is no setting – one key per view in the repository's flag
 // store (core/layout/panelSide panelSideFlag, absent = the default: board left, calendar and pinboard right), never exported, never
 // synced, no field in Settings (that would lift the sync schema). PC and iPad choose apart (N083 „vorallem pc/ipad“).

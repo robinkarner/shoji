@@ -375,7 +375,7 @@ async function someBlock(page: Page): Promise<Locator> {
 }
 
 /**
- * r13-u2 (U-E7, Robin N069): in the calendar a click opens the block's detail card, the panel opens on the key I (or „Details“ in
+ * r13-u2 (U-E7, N069): in the calendar a click opens the block's detail card, the panel opens on the key I (or „Details“ in
  * the card). These cases follow the panel – the way to it changed, what they check did not.
  */
 async function openPanel(page: Page, block: Locator): Promise<void> {
@@ -434,9 +434,9 @@ test.describe('Details auf und zu (Desktop 1366 × 900)', { tag: ['@desktop', '@
   // `fixme` until r12s/p08 (2026-10-16): the first frame when opening jumped 25–37 px (≈ 25 allowed), because the calendar computed
   // the relayout synchronously in the commit of the width change. Now the width comes from the shared building block (useSidePanel:
   // content first, the width one painted frame later, L-28) – the day columns glide steadily; the details on the right since
-  // r13-g6 (Robin N083/V408; on the left until then) – what is checked here does not depend on the side.
+  // r13-g6 (N083/V408; on the left until then) – what is checked here does not depend on the side.
   // r13-gk5 (K3): one axis for both views from 768 px – beside the details the hour grid, like Zeitbereiche, gives up the bar (the
-  // tray in the head; every day ≥ 110 px). Überholt durch N195: „die Leiste bleibt offen“ (the 56-px hour axis left room for it)
+  // tray in the head; every day ≥ 110 px). Überholt durch N195 (the 56-px hour axis left room for it)
   for (const twin of TIMING_TWINS) test(twin.title('Stundenraster: Details auf und zu gleiten, die Ablage geht wie in Zeitbereiche in den Kopf'), twin.details(), async ({ page }) => {
     await gotoReady(page, '/calendar');
     await page.getByRole('button', { name: 'Stunden anzeigen' }).first().click();

@@ -1,4 +1,4 @@
-// The introduction „Möchtest du sehen, wie Fächer funktionieren?“ (r13-u10, worded so since r13-g3; U10 requirements 1–3; Robin N061 V355): when the question is due
+// The introduction „Möchtest du sehen, wie Fächer funktionieren?“ (r13-u10, worded so since r13-g3; U10 requirements 1–3; N061 V355): when the question is due
 // (once per device – the flag; a column without compartments; never where a column already has another kind than „Eigene“, old
 // all-days columns included) and the loops of the kind cards (U10 requirement 2: about 3 s, transform and opacity only; every
 // channel ends where it starts, the card stays in its scene, each scene ends where its kind says; the still images of reduced

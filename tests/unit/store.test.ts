@@ -335,7 +335,7 @@ describe('Dexie-Repository', () => {
     expect(await repo.readFlag('gibt-es-nicht')).toBeUndefined();
   });
 
-  it('r14-nf (Robin N305; L-78): the default edge is the right one again; a stored value stays – the settings are stored as a whole', async () => {
+  it('r14-nf (N305; L-78): the default edge is the right one again; a stored value stays – the settings are stored as a whole', async () => {
     expect(DEFAULT_SETTINGS.weekEdgeDirection).toBe('rightIsNext');
     // a device without stored settings, or with a record from before the field: the default
     expect(mergeSettings(undefined).weekEdgeDirection).toBe('rightIsNext');

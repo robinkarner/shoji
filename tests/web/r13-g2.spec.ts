@@ -1,5 +1,4 @@
-// Paket r13-g2 – Wechsel zwischen den Fächer-Arten (Auftrag runde13-gestaltung, Paket G2; Robin N091 V400: „wenn eigene gewählt dann
-// auf projekt wochentage das verhält sich noch komisch. ganzes menü reviewen überdenken überarbeiten.“). Geprüft im Browser:
+// Paket r13-g2 – Wechsel zwischen den Fächer-Arten (Auftrag runde13-gestaltung, Paket G2; N091 V400). Geprüft im Browser:
 // - Maus 1440 × 900, Board-Fenster: die 12 Wechsel von {keine Fächer, Eigene, Wochentage, Projekt} zu jeder anderen, je ohne und mit
 //   Elementen. Nach jedem Wechsel zeigt das Fenster genau die gespeicherte Art, auch nach Schließen und Wiederöffnen (G2-E1); das Board
 //   zeigt die gespeicherten Fächer; jede Frage liegt ganz im sichtbaren Teil des Fensters, die Frage eines Wechsels direkt unter den

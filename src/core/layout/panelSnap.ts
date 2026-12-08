@@ -1,6 +1,5 @@
 // Snap points of a side panel's dragged width and the two-column panel (r14-sz, Auftrag runde14-1.0.2-teil-b Paket SZ, E17, E18,
-// E20; Robin N222 „das Seitenboard etwas horizontal quasi verschieben lassen“, N235 aus C „wie du da ganz unten rastet an
-// Spaltenfugen breit, zweispaltig … ab einer gewissen Breite“). The edge of an element panel (and of the calendar's tray) is dragged
+// E20; N222, N235 aus C). The edge of an element panel (and of the calendar's tray) is dragged
 // with the mouse; on release the width snaps to the nearest of these points (E17):
 //
 //   - always narrow, wide (a number; compact „wide“ is the whole view – only through the switch, E17 c) and the most the panel may

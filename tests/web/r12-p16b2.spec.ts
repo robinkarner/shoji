@@ -1,5 +1,4 @@
-// r12c/p16b2 (Auftrag runde12-los-c, Paket 16b Anf. 3; Robin N001 „mehrere files sogar pro aufgabe attachted … zwischen den
-// aufgaben verteilt oder ausgewählt“, Konzept §15): a document chip dragged with the mouse from the details onto a card.
+// r12c/p16b2 (Auftrag runde12-los-c, Paket 16b Anf. 3; N001, Konzept §15): a document chip dragged with the mouse from the details onto a card.
 // Anlauf – the early review's criteria (Paket 16b „Grobe Kriterien 16b2“):
 // (a) hits only on cards, never on cells – also with the board scrolled sideways (eight columns, MAX_COLUMNS: the order's „9. von
 //     10 Spalten“ in its strongest possible case, as r12-p11): the accent ring stands on the card under the pointer, released on
@@ -128,7 +127,7 @@ async function newDocument(page: Page, text: string): Promise<string> {
 
 /**
  * Cards wholly on screen beside the details and right of the frozen KW pane, below the heads (the board's free view), by id.
- * r13-g5 (Robin N083/V408): the board's details stand on the right – the free view lies left of them.
+ * r13-g5 (N083/V408): the board's details stand on the right – the free view lies left of them.
  */
 async function cardsInView(page: Page, exclude: string[] = []): Promise<{ id: string; r: Rect }[]> {
   return page.evaluate(
@@ -481,7 +480,7 @@ test.describe('r12c/p16b2: Alt verschiebt, Umschalt übernimmt, am Rand scrollt 
     await page.mouse.down();
     let at = await glide(page, from, { x: from.x + 8, y: from.y + 6 }, 4);
     await expect(page.locator('[data-dragghost]')).toHaveCount(1);
-    // r12fs/fs2 (Robin N056 point 4): one „Löschen“, the source cell's (before: every field in view)
+    // r12fs/fs2 (N056 point 4): one „Löschen“, the source cell's (before: every field in view)
     await expect.poll(() => visibleZones(page), 'a card drag shows one delete zone').toBe(1);
     await page.keyboard.down('Shift');
     // with Shift the „Löschen“ fields turn back into „+ Element“: nothing is deleted in this mode

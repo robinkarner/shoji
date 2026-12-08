@@ -10,7 +10,7 @@
 // hideScene): kein Zeichnen, keine Treffer, kein Tab-Halt, für Bedienhilfen verborgen – Layout und Scroll-Lagen bleiben.
 // Bewusst nicht `display: none` (wie der Web-Stack es macht): dann melden alle onLayout-Hörer 0 × 0, Scroll-Lagen gehen
 // verloren, und bei der Rückkehr federt das Board neu ein (ipad-hoch-board-bewegt-sich-nach-rueckkehr).
-// r14-gf4 (E2, Robin N214 „dass das Wochenboard nicht mal beim Menü-Switch in derselben Position bleibt“): no view freezes on
+// r14-gf4 (E2, N214): no view freezes on
 // blur any more, natively neither (freezeOnBlur false). The freeze is React Suspense (react-freeze): a thaw rebuilt every layout
 // effect of the view in the commit that showed it – every gesture handler dropped and created anew (≈ 600 on the iPad board),
 // the start anchor scrolled again – and coming back the board stood elsewhere or briefly without gestures (diagnosis
@@ -23,8 +23,8 @@
 //
 // Zwei Arten „nicht sichtbar“ (ViewActiveContext): `active` = diese Ansicht ist der gewählte Reiter. Liegt nur eine Route
 // darüber (Einstellungen, Details am Handy), bleibt sie aktiv – Auswahl und Details-Leiste bleiben stehen, nach der Rückkehr
-// bewegt sich nichts. Ein anderer Reiter macht sie inaktiv; ihre eigene Auswahl und Leiste behält sie (r12fs/fs5, Robin N056
-// Punkt 2, viewMemory.ts) – überholt durch N056: „dann gehört die Auswahl der anderen Ansicht“. Web: `data-view` nennt die
+// bewegt sich nichts. Ein anderer Reiter macht sie inaktiv; ihre eigene Auswahl und Leiste behält sie (r12fs/fs5, N056
+// Punkt 2, viewMemory.ts) – überholt durch N056. Web: `data-view` nennt die
 // Ansicht der Szene (Tests).
 
 import { useIsFocused, useNavigation } from 'expo-router';

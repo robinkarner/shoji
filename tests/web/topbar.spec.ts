@@ -1,4 +1,4 @@
-// Kopfzeile (Design-Runde 7; r13-gk3 neu gefasst nach Robin N187 „Also die Menüleiste oben ist Katastrophe“ und N197 K1;
+// Kopfzeile (Design-Runde 7; r13-gk3 neu gefasst nach N187 und N197 K1;
 // docs/runde13/n187/SPEZ.md §2, §9 A1, A2, A11): links die Marke (Zeichen und gezeichneter Schriftzug, 78 px), in der Mitte die fünf
 // Ansichten auf ihrer Spur, rechts Rückgängig, Wiederholen, das Menü „Ansicht“, Hell/Dunkel (Maus) und das Konto. Bei keiner Breite
 // läuft die Leiste über das Fenster hinaus, keine Gruppe überdeckt die nächste – auch nicht mit einer ausgeblendeten Spalte (der
@@ -56,7 +56,7 @@ async function expectBarFits(page: Page, label: string, minGroups = 4): Promise<
  */
 async function accentPlaces(page: Page): Promise<string[]> {
   return kopfzeile(page).evaluate((bar) => {
-    // the accent as the account's circle shows it. r14-ze (ME8, Robin N291; L-78): before, the brand's mark was read here – it is
+    // the accent as the account's circle shows it. r14-ze (ME8, N291; L-78): before, the brand's mark was read here – it is
     // the folded sheet in its own tones now and carries no accent
     const account = bar.querySelector('[aria-label^="Konto und Einstellungen"]');
     const face = account ? [account, ...account.querySelectorAll('*')].map((e) => getComputedStyle(e).backgroundColor).find((c) => c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') : undefined;
@@ -98,7 +98,7 @@ test.describe('Kopfzeile am Desktop und Tablet', { tag: ['@desktop', '@kopfzeile
     });
   }
 
-  // r13-sn1 (Robin N177): the brand reads „Shoji“; r13-gk3 (N193, Nachtrag requirement 11): the wordmark is drawn, 47 × 22, and the
+  // r13-sn1 (N177): the brand reads „Shoji“; r13-gk3 (N193, Nachtrag requirement 11): the wordmark is drawn, 47 × 22, and the
   // brand is exactly BRAND_TEXT_W wide – the bar's room plan and the drawn brand cannot drift apart
   test('r13-sn1/gk3: die Marke „Shoji“ – Zeichen und gezeichneter Schriftzug – ist so breit, wie die Kopfzeile sie einplant (78 px)', async ({ page }) => {
     await gotoReady(page, '/');
@@ -129,11 +129,10 @@ test.describe('Kopfzeile am Desktop und Tablet', { tag: ['@desktop', '@kopfzeile
     expect(Math.abs((views.left + views.right) / 2 - 720), 'A4: die Ansichten mittig ± 1').toBeLessThanOrEqual(1);
   });
 
-  // SPEZ §2.2, A11: the brand and the account; „Fertig“ in the mode. Robin N208 (2026-11-15, R13-N208-1; überholt: N197 H1, the
-  // week board's symbol in accent in every state): the week board like the other tabs. r14-kz (E39 after Robin N289 „ich finde
-  // ehrlich C am besten“, L-78; überholt: the chosen view's symbol in accent, SPEZ §2.2): the chosen view is the card on the
+  // SPEZ §2.2, A11: the brand and the account; „Fertig“ in the mode. N208 (2026-11-15, R13-N208-1; überholt: N197 H1, the
+  // week board's symbol in accent in every state): the week board like the other tabs. r14-kz (E39 after N289, L-78; überholt: the chosen view's symbol in accent, SPEZ §2.2): the chosen view is the card on the
   // hollow, its symbol in ink – no accent in the view choice
-  // r14-ze (ME8, Robin N291 „natürlich auch das Logo ist noch alt“; L-78): the mark has its own tones (BRAND_MARK), so the accent
+  // r14-ze (ME8, N291; L-78): the mark has its own tones (BRAND_MARK), so the accent
   // rests at one place only – überholt: „an zwei Stellen (Marke, Konto)“
   // Nachbesserung r14-ph (R14-PH-B2; L-78 with N314): „Fertig“ is the word alone (its check in the full accent is gone, so at
   // 1440 px the six views keep their place in the mode) – it marks the mode in the accent's soft tones (surface accentSoft, edge

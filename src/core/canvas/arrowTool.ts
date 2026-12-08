@@ -1,5 +1,4 @@
-// The pinboard's tool „Pfeil“ (r13-gk4; Robin N187 „Die Pfeile sind eher als optionales Tool irgendwo aufzufinden, aber nicht
-// ständig bei jeder Pinwand die 4 Punkte da. Das ergibt keinen Sinn.“; docs/runde13/n187/SPEZ.md §6.2, §6.4): which tool is on
+// The pinboard's tool „Pfeil“ (r13-gk4; N187; docs/runde13/n187/SPEZ.md §6.2, §6.4): which tool is on
 // after a key or a button, which ONE card shows its four connection points, and from which side of a card a pull starts (the side
 // nearest to the press). Without the tool no card ever shows points – not when chosen, hovered or chosen with others.
 // Pure TypeScript, deterministic. nearestSide and sideDraftGeometry are worklets: the pull's gesture calls them (plain numbers in,

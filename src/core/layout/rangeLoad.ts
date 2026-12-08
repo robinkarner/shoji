@@ -1,5 +1,4 @@
-// How full a time range is on a day (r13-kd7, Auftrag runde13-los-m Paket KD7 requirement 6; KV-09, KD-E8 A; Robin N112 „Ja,
-// wahlweise, mit Füllstand (Empfehlung)“): the planned minutes of a section – a clock time counts the part of it that lies in
+// How full a time range is on a day (r13-kd7, Auftrag runde13-los-m Paket KD7 requirement 6; KV-09, KD-E8 A; N112): the planned minutes of a section – a clock time counts the part of it that lies in
 // the range (an appointment 11:00–13:00 gives the morning 8–12 one hour), an item of the range without a clock time its estimate
 // (duration.ts) – and how many of its items have no duration (items without an estimate, routine days: they carry none). One
 // source for the section's line and text (DayColumn SectionLoad), the detail card's „Wann“ („Nachmittag · 2 h 30 von 4 h geplant“)

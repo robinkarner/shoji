@@ -1,6 +1,4 @@
-// r14-al1 (Auftrag runde14-1.0.2-teil-d Paket AL1, E40, E47; Robin N283 „Immer wenn ich es ausgewählt habe, habe ich eben Aufgaben
-// und Termin angezeigt. Und ein weiterer Klick macht dann das, was es ist“, N224 zu Frage 6 „dass es dann zumindest ein bisschen
-// sichtbar sein muss, welches Feld gerade selected ist und dass man eben dann die Buttons angezeigt bekommt“): the free area a first
+// r14-al1 (Auftrag runde14-1.0.2-teil-d Paket AL1, E40, E47; N283, N224 zu Frage 6): the free area a first
 // tap or click on the board chooses – a cell or one of its compartments – and the place of the two buttons „Aufgabe“ and „Termin“
 // at its foot. Pure TypeScript, deterministic; the key helpers are worklets (the board's mappers compare the chosen area).
 //

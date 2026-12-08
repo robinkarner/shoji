@@ -1,4 +1,4 @@
-// „Heute“ im Tageslauf (r13-g23; Auftrag runde13-los-m, Paket G23 mit G23-E1 bis E3; Robin V099, V390, V414, V415):
+// „Heute“ im Tageslauf (r13-g23; Auftrag runde13-los-m, Paket G23 mit G23-E1 bis E3; V099, V390, V414, V415):
 // - the derivation over a run of 8 days (Tue 27 Oct … Tue 3 Nov 2026): per day which cards stand in „Heute“ (in their order),
 //   which say „seit …“, which cell has the compartment at all, and what „holen“ would bring – a new day changes no stored field;
 // - todayCarry / todayFetchPatches: only open tasks with a date of earlier weeks (0 appointments, 0 routine week items, nothing

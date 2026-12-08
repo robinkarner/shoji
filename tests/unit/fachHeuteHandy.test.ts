@@ -1,5 +1,5 @@
 // „Heute“ am Handy, in den Details und bei der Wahl der Art (Paket r13-g22; Auftrag runde13-los-m, Paket G22 mit G22-E1 bis E4;
-// Robin V390, V414 „Nur in der aktuellen Woche sichtbar“). Kern und Store, ohne Oberfläche:
+// V390, V414). Kern und Store, ohne Oberfläche:
 // - the phone's page reads each column as the cell of its week (pageSections, buildPageGeom with cellSlotSource): „Heute“ and
 //   „Allgemein“ only on the page of today's week, every other page shows the column without compartments; without `today` the
 //   column has no compartment anywhere (before G22 the page drew „Heute“ in every week with every card in it);

@@ -1,6 +1,4 @@
-// r12c/p18 · Details und Menü (Robin N025 „zudem im linken seitenmenö tag bitte immer die tage mit zahlen zu MO Di Mi darunter/
-// darüber.“, „die punkte in der ecke 2 reichen 3 untereinander ist unnötig“, Konzept §9 „Verschieben nach …“, §12 Nr. 14
-// „Duplizieren in nächste Woche“, V068 Hinweis beim Löschen eines Zeitbereichs) in the real browser.
+// r12c/p18 · Details und Menü (N025, Konzept §9, §12 Nr. 14, V068 Hinweis beim Löschen eines Zeitbereichs) in the real browser.
 // - Tag segment of the details, every width (1440, 1024, 820, 390): weekday over the day's number (centre y of the number below the
 //   weekday's, x ± 2 px), a segment face of at most 40 px, the touch cell 44 px; „1.11.“ where the week changes its month.
 // - „Verschieben nach …“ (right click on a card; at the touch since r12fs/fs8 the details' own ways – the stepper's week list, the
@@ -217,7 +215,7 @@ test.describe('Verschieben nach …, Maus 1440', { tag: ['@desktop', '@board', '
     await expect.poll(async () => (await stored(page, item.id))?.date).toBeUndefined();
   });
 
-  // r13-g28 (G28-E2, Robin V431): the two number fields „KW“ and „Jahr“ became the date picker in week mode – one field takes
+  // r13-g28 (G28-E2, V431): the two number fields „KW“ and „Jahr“ became the date picker in week mode – one field takes
   // „45“, „kw 45 2026“ or a date; the error of a number the year lacks is the same text, shown in the picker's preview
   test('Andere …: a typed week (and year) moves the item; a number the year does not have is named, never bent', async ({ page }) => {
     const item = await newCard(page);
@@ -525,8 +523,7 @@ test.describe('Zeitbereich löschen, Maus 1440', { tag: ['@desktop', '@einstellu
   });
 });
 
-// ── the grip: gone (r14-ks, E22; Robin N236 „überleg, ob es nicht generell weggehört“ overturns V040 „die punkte in der ecke 2
-// reichen“ – L-78: before the grip showed two rows of two dots in a 44-px handle) ──
+// ── the grip: gone (r14-ks, E22; N236 overturns V040 – L-78: before the grip showed two rows of two dots in a 44-px handle) ──
 
 for (const [label, tag] of [
   ['iPad hoch 820', '@ipad'],
@@ -537,15 +534,15 @@ for (const [label, tag] of [
       await gotoReady(page, '/');
       await expect(page.locator('[data-tabscene="active"] [data-cardtitle]').first()).toBeVisible();
       await expect(page.locator('[aria-label="Griff zum Verschieben"]')).toHaveCount(0);
-      // r14-gp (E35, Robin N265; L-78): the corner dots in the card's padding (`data-gripdots`) are no grip – left out here
+      // r14-gp (E35, N265; L-78): the corner dots in the card's padding (`data-gripdots`) are no grip – left out here
       const rows = await page.evaluate(() => [...document.querySelectorAll('[data-tabscene="active"] div')].filter((d) => !d.closest('[data-gripdots]') && d.children.length === 2 && [...d.children].every((c) => c.children.length === 0 && c.getBoundingClientRect().width === 2 && c.getBoundingClientRect().height === 2)).length);
       expect(rows, 'no rows of 2-px dots of a grip').toBe(0);
     });
   });
 }
 
-// ── touch: the details' own ways (r12fs/fs8, Robin N056 point 11: the „⋯“ of the details is gone – the week list of the stepper, the
-// column chips, the day and time segments and „Aktionen“ carry what its menu offered at the touch) ──
+// ── touch: the details' own ways (r12fs/fs8, N056 point 11: the of the details is gone – the week list of the stepper, the
+// column chips, the day and time segments and carry what its menu offered at the touch) ──
 
 test.describe('Verschieben und Duplizieren am Touch über die Details, iPad hoch 820', { tag: ['@ipad', '@details', '@board'] }, () => {
   test('week (the stepper’s picker, 44-px week cells), column, day and time range by finger in the details; a copy one week on („Aktionen“); each step one undo', async ({ page }) => {
@@ -605,8 +602,7 @@ test.describe('Verschieben und Duplizieren am Touch über die Details, iPad hoch
   });
 });
 
-// The card menu of a pinboard item card in its phone route (its head, Z12; r12fs/fs8: the details' „⋯“ is gone). r14-mf (E23, Robin
-// N222 „So kleine Menüs dann verschachtelt“): the level „Element …“ is gone. r14-mw (E23, E25): „Verschieben nach …“ opens the sheet
+// The card menu of a pinboard item card in its phone route (its head, Z12; r12fs/fs8: the details' „⋯“ is gone). r14-mf (E23, N222): the level „Element …“ is gone. r14-mw (E23, E25): „Verschieben nach …“ opens the sheet
 // from below (überholt: its submenus each in the place of the one before, P18-B4 – that rule stays for the menus' other submenus)
 test.describe('Verschieben nach … am Handy 390', { tag: ['@mobile', '@details'] }, () => {
   test('the card menu`s „Verschieben nach …“ opens the sheet from below; a day pick moves the item, the sheet stays open', async ({ page }) => {

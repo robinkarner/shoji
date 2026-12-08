@@ -1,5 +1,4 @@
-// The kind „Heute“ in the core (r13-g18, G18-E1 to E3; Robin N083 V390 „hat ein fach dass heute hat aber als echten tag“, N085
-// „ergibt nur in akuteller woche sinn“, N096 V414 „Nur in der aktuellen Woche sichtbar“, V415 „Bleibt in „Heute“ mit Hinweis“):
+// The kind „Heute“ in the core (r13-g18, G18-E1 to E3; N083 V390, N085, N096 V414, V415):
 // the seven fixed cases over one week with today a Wednesday and the Monday (requirement 3), the drop, the creation, the names and
 // the change of the kind with fixed cards (requirement 4 in numbers: slotRules.test.ts). Deterministic, no clock: `today` is data.
 

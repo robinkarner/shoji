@@ -1,4 +1,4 @@
-// Palette of a column's colour dot in the edit mode (r12s/p12, req. 3; Robin N024 „Spalten färben“): the eight category colours
+// Palette of a column's colour dot in the edit mode (r12s/p12, req. 3; N024): the eight category colours
 // from the tokens as a radio group under the dot. A pick recolours the column through the store (setColumnColor: toast
 // „Spaltenfarbe geändert · Rückgängig“) and closes. Keyboard: the current colour has the focus, arrows move, Enter or the space
 // bar picks, Esc closes (top Esc layer, D18). Touch: every swatch is a 44-px target (D7). Clicks inside belong to the edit mode

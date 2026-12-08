@@ -168,7 +168,7 @@ function shownChars(lines: readonly string[], hyphenated: boolean): number {
 export function hyphenationKeepsText(plain: string, hyphenated: string, width: number, lines: number, measure: MeasureText): boolean {
   const withHyphens = wrapLines(hyphenated, width, measure);
   if (withHyphens.length <= lines) return true;
-  // Sammelrunde Los 1.0.2-B (R14-KA1-B11, Robin N222 „brutale Schlitzer“): where the plain text breaks a word between two letters
+  // Sammelrunde Los 1.0.2-B (R14-KA1-B11, N222): where the plain text breaks a word between two letters
   // between its shown lines („Präsentati / on“) and the syllables do not, the syllables win even with fewer characters – the card
   // shows the whole title; a word torn without its hyphen does not read
   if (breaksInsideWord(plain, width, measure, lines) && !breaksInsideWord(hyphenated, width, measure, lines)) return true;
@@ -213,7 +213,7 @@ export function wordBoundaryLines(text: string, width: number, measure: MeasureT
  * r14-ka1 (requirement 6, Woche am Handy: about 49 px a day): lines of a text with soft hyphens (core/layout/hyphenation prepareText,
  * fit `wraps`) broken only at its words and syllables – as wordBoundaryLines, the soft hyphens are break points too, and a line that
  * ends at one draws the hyphen glyph (drawnLine). A syllable wider than the line starts a line of its own, the view cuts that line
- * with „…“ – never a break between two letters without a hyphen. Nachbesserung (R14-KA1-G2, Robin N222 „brutale Schlitzer“): that
+ * with „…“ – never a break between two letters without a hyphen. Nachbesserung (R14-KA1-G2, N222): that
  * line takes the rest of its word (up to a dash, plain: the view shows as much of it as fits) and the next line begins with the
  * next word – the rest of a cut word on the next line read as a second fragment („W… / nu…“ for „Wohnung putzen“).
  * Returns the lines as drawn.

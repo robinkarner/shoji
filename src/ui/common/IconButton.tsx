@@ -70,7 +70,7 @@ export interface IconButtonProps {
   /** Opacity while disabled: 0.45 by default; the topbar's buttons 0.38 (SPEZ N187 §2.2 „Gesperrt“). */
   disabledOpacity?: number;
   /**
-   * Corner radius of the button and its face (default RADIUS.control, 4). r14-kz (E39, Robin N287 „darf es nicht rund sein“): the
+   * Corner radius of the button and its face (default RADIUS.control, 4). r14-kz (E39, N287): the
    * topbar's buttons take RADIUS.part (2), the card of its view choice – the keyboard's ring follows it (radius + 2, square-ish).
    */
   radius?: number;

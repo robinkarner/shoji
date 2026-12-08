@@ -1,5 +1,4 @@
-// r12c/p16b1 (Auftrag runde12-los-c, Paket 16b Anf. 1, 2, 4 and 6; Robin N001 „mehrere files sogar pro aufgabe attachted …
-// zwischen den aufgaben verteilt oder ausgewählt“; Konzept §15 „Kasterl mit Dokumenten zeigen eine kleine Büroklammer mit Zahl“):
+// r12c/p16b1 (Auftrag runde12-los-c, Paket 16b Anf. 1, 2, 4 and 6; N001; Konzept §15):
 // - 1440 with the mouse: two documents on one task (chips, the paperclip „2“ on the card), „Aus Dateien“ hangs one of them on a
 //   second task too (n:m, no copy); the chip menu: order by arrows, rename in place, „Lösen“ and „Löschen“ (with the question and
 //   its number) each undone, „In Dateien öffnen“;

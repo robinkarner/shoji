@@ -1,9 +1,9 @@
 // Side panel of the page shell (r12c/p15a, Auftrag runde12-los-c Paket 15a Anf. 3, C-E3): the library's own width
 // (libraryWidthFor) and where a view's panel stands (sidePlacement) – 'selection' follows the details' rule without a boundary of
 // its own, the pinboard's `overlayOnly` never stands in flow, 'persistent' (library) is in flow from 1024 px, a page below.
-// r13-g5 (Robin N083 V389, N095 V408): which edge the panel stands at (sideEdge) – the board's element panel on the right, the
+// r13-g5 (N083 V389, N095 V408): which edge the panel stands at (sideEdge) – the board's element panel on the right, the
 // library on the left; r13-g6: the calendar's element panel on the right as well; r13-g7: the pinboard's too (G7-E1).
-// r13-kl1 (Robin N125 V481): without a choice of the device the board's element panel stands on the left again; the choice per view
+// r13-kl1 (N125 V481): without a choice of the device the board's element panel stands on the left again; the choice per view
 // and its flag values: tests/unit/panelSide.test.ts.
 
 import { describe, expect, it } from 'vitest';
@@ -60,7 +60,7 @@ describe('sidePlacement', () => {
     for (const h of [390, 499, 500, 900]) for (let w = 320; w <= 2000; w += 13) expect(sidePlacement('selection', w, h)).toBe(inspectorPlacement(w, h));
   });
 
-  it('r14-sl1 (E19, Robin N235 Frage 4): with the view the rule of that view’s element panel – the board beside it from 768 px, never over it', () => {
+  it('r14-sl1 (E19, N235 Frage 4): with the view the rule of that view’s element panel – the board beside it from 768 px, never over it', () => {
     for (const h of [500, 820, 1180]) {
       for (let w = BREAKPOINT_TABLET; w <= 2400; w += 13) {
         expect(sidePlacement('selection', w, h, false, 'board')).toBe('inflow');
@@ -98,7 +98,7 @@ describe('sidePlacement', () => {
   });
 });
 
-describe('sideEdge (r13-g5, Robin N083/V408: Element-Leiste rechts; r13-kl1, N125 V481: the board on the left by default)', () => {
+describe('sideEdge (r13-g5, N083/V408: Element-Leiste rechts; r13-kl1, N125 V481: the board on the left by default)', () => {
   it("the board's element panel stands on the left without a choice (r13-kl1), on the right as chosen (r13-g5)", () => {
     expect(sideEdge('selection', 'board')).toBe('left');
     expect(sideEdge('selection', 'board', { board: 'right' })).toBe('right');

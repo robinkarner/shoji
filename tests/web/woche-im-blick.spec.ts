@@ -1,5 +1,4 @@
-// Woche im Blick beim Ansichtswechsel (Paket r14-wo, Auftrag runde14-1.0.2-teil-a, Anf. 6 (b) und (e); Robin N224 zu Frage 10:
-// „Ich würde es synken“; E5, K12). Wochenboard, Kalender und Handy-Board teilen eine Woche: die oberste Wochenzeile, die unter dem
+// Woche im Blick beim Ansichtswechsel (Paket r14-wo, Auftrag runde14-1.0.2-teil-a, Anf. 6 (b) und (e); N224 zu Frage 10; E5, K12). Wochenboard, Kalender und Handy-Board teilen eine Woche: die oberste Wochenzeile, die unter dem
 // Kopf zu mehr als der Hälfte sichtbar ist (am Handy die gezeigte Woche, im Kalender die Woche des ersten gezeigten Tags). Eine
 // andere Woche nimmt das Ziel an (Board: die Woche oben wie nach „Aktuelle KW“; Kalender: Tag, 3 Tage oder Woche bleiben, Beginn
 // heute oder Montag; Handy: die Seite der Woche); bei gleicher Woche bleibt die Lage auf ±1 px (GF4). Pinnwand und Markdown
@@ -178,7 +177,7 @@ async function folgewoche(page: Page, times: number): Promise<void> {
   for (let i = 0; i < times; i++) await page.locator(SCENE).getByRole('button', { name: 'Folgewoche', exact: true }).tap();
 }
 
-test.describe('Woche im Blick beim Ansichtswechsel (r14-wo, Robin N224 Frage 10)', { tag: ['@desktop', '@ipad', '@navigation'] }, () => {
+test.describe('Woche im Blick beim Ansichtswechsel (r14-wo, N224 Frage 10)', { tag: ['@desktop', '@ipad', '@navigation'] }, () => {
   test('Board auf KW+3 → Kalender zeigt KW+3 (erster Besuch und montiert); gleiche Woche: das Board steht auf ±1 px wie vorher', async ({ page }) => {
     await gotoReady(page, '/');
     await boardAufWoche(page, KW.plus3);
@@ -297,7 +296,7 @@ test.describe('Woche im Blick: der Weg über Pinnwand und Markdown (r14-wo, Anf.
   });
 });
 
-test.describe('Woche im Blick am Handy (r14-wo, Robin N224 Frage 10)', { tag: ['@mobile', '@navigation'] }, () => {
+test.describe('Woche im Blick am Handy (r14-wo, N224 Frage 10)', { tag: ['@mobile', '@navigation'] }, () => {
   test('Handy-Board auf KW+3 → Kalender zeigt KW+3; Kalender auf KW−2 → Handy-Board zeigt KW−2; gleiche Woche: die Seite bleibt', async ({ page }) => {
     await gotoReady(page, '/');
     await folgewoche(page, 3);

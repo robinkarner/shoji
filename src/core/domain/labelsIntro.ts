@@ -1,5 +1,4 @@
-// „Wie funktionieren Kategorien?“ (r13-g20, Auftrag runde13-los-m Paket G20, G20-E4; Robin N091 V401: „außerdem für neben fächerarten
-// das fächer arten ansehen zu "Wie funktionieren Fächer?". und genaus für Etiketten jetzt Kategorien.“): beside the heading
+// „Wie funktionieren Kategorien?“ (r13-g20, Auftrag runde13-los-m Paket G20, G20-E4; N091 V401): beside the heading
 // „Kategorien“ a link shows a still picture – three cards of the column (one without a category and the column's first two
 // categories, else „Prüfung“ at shade 5 and „Abgabe“ at shade 9) – with one sentence on what a category does. Pure TypeScript.
 

@@ -60,8 +60,7 @@ async function datedItem(page: Page): Promise<string> {
 }
 
 /**
- * D7: „Uhrzeit“ in the details: the duration under „Von – Bis“. r14-dz (E45, Robin N283; L-78, überholt: „the four durations in one
- * row“): it is one choice in its row – one line, never wrapped – and its menu holds 30 min, 1 h, 1 h 30 and 2 h.
+ * D7: „Uhrzeit“ in the details: the duration under „Von – Bis“. r14-dz (E45, N283; L-78, überholt): it is one choice in its row – one line, never wrapped – and its menu holds 30 min, 1 h, 1 h 30 and 2 h.
  */
 async function expectDurationsOneRow(page: Page, d: Locator): Promise<void> {
   await press(page, d.getByRole('button', { name: 'Uhrzeit', exact: true }));

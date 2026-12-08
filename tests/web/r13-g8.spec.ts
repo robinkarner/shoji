@@ -1,5 +1,4 @@
-// r13-g8 (Robin N082 V387: „in wochenboard aufgabe und termin postiotonierung im seitenmenü total hässlich.“; N095 V409 Frage 2
-// „In die Kopfzeile (Empfehlung)“; Auftrag runde13-gestaltung, Paket G8, G8-E1 to E4): the details' head carries what the item is
+// r13-g8 (N082 V387; N095 V409 Frage 2; Auftrag runde13-gestaltung, Paket G8, G8-E1 to E4): the details' head carries what the item is
 // and what removes it – „Aufgabe · Termin“ in front where the eyebrow „Element“ stood, free space, Löschen, on the phone's route of
 // a pinboard card „Kartenmenü“, Schließen. The title row is Titel · Erledigt (a task) or the quiet calendar sign (an appointment) at
 // the content's edge; the sign keeps the title's width when the kind changes (G8-E2, U-E10). One place for the kind, also at a
@@ -225,7 +224,7 @@ test.describe('r13-g8: Kopf der Details, Maus 1440', { tag: ['@desktop', '@detai
     expect((await stored(page, DONE))?.doneAt).toBeUndefined();
   });
 
-  // r14-ru (E30; Robin N237 to VARIANTEN-2 question 3 – V293 overruled for a single element; L-78): the bin of a single item deletes
+  // r14-ru (E30; N237 to VARIANTEN-2 question 3 – V293 overruled for a single element; L-78): the bin of a single item deletes
   // at once, „Rückgängig“ takes it back; the question's form is checked at a week item of a series (the next case), where the bin
   // still asks. Überholt: „the bin in the head asks“ at every item.
   test('the bin in the head deletes a single item without a question, „Rückgängig“ brings it back; Entf on the card asks and a second Entf confirms as before', async ({ page }) => {

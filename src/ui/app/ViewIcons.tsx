@@ -1,14 +1,13 @@
 // Eigene Ansichts-Symbole im Strich der Lucide-Icons (24er-Raster, runde Enden), damit sie neben Columns3/CalendarDays/Files
 // gleich schwer wirken.
-// r14-ze (ME18; Robin N314 „das Pinnwand-Icon … muss aufs nächste Level“, N319 „Ja, da gefällt mir irgendwie das B ganz gut
-// auch.“): the pinboard is symbol B „zwei Zettel“ – in front a slightly tilted sheet with a pin, a second one behind it; 24 grid,
+// r14-ze (ME18; N314, N319): the pinboard is symbol B „zwei Zettel“ – in front a slightly tilted sheet with a pin, a second one behind it; 24 grid,
 // stroke 2, the pin's head filled in the stroke colour. Set from .werkstatt/n314/symbole/svg/pinnwand-b-zwei-zettel.svg as it is
 // (not drawn anew). Überholt durch N314/N319: zwei hohe Zettel in halber Breite mit je einem Punkt (Runde 6, N016).
 
 // VIEW_ICONS (r12c/p15a Anf. 1): the symbol of each view, kept apart from the data-only register views.ts.
 // r13-gk3 (SPEZ N187 §2.3): Tagesplan `Timeline` (no sun in the navigation – the sun is light/dark), Markdown `FilePenLine`
 // (before `Files`).
-// r14-ph (ME20; Robin N319 „das Foto ist mir wurscht“): „Fotos“ is symbol 1 „Bild“ – Lucide `Image`, the same sign the pinboard's
+// r14-ph (ME20; N319): „Fotos“ is symbol 1 „Bild“ – Lucide `Image`, the same sign the pinboard's
 // tool „Bild“ carries (.werkstatt/n314/symbole/blatt-4-foto-symbol.png).
 
 import { CalendarDays, Columns3, FilePenLine, Image as ImageIcon, Timeline } from 'lucide-react-native';

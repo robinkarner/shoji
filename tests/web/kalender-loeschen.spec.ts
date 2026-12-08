@@ -1,5 +1,5 @@
-// Löschen im Kalender wie im Board, Wege der Karte als Abschnitte (r14-kl; Auftrag runde14-1.0.2-teil-a, Paket KL; Robin N224 zu
-// Frage 7 „Ja, wenn das im Kalender fehlt, bei 7. bitte.“ und zu Frage 9 „Löst das, ja.“; E3, E4; V293).
+// Löschen im Kalender wie im Board, Wege der Karte als Abschnitte (r14-kl; Auftrag runde14-1.0.2-teil-a, Paket KL; N224 zu
+// Frage 7 und zu Frage 9; E3, E4; V293).
 // - (a) desktop, ipad, mobile: a block lifted (mouse, the hold at the touch – r14-ks: no grip) → the „Löschen“ bar at the bottom (the „+“ gives way)
 //   → let go over it: deleted without a question, the toast offers „Rückgängig“, which brings it back; the same for a tray chip;
 //   a series element (a routine day) asks its question instead and stays until it is answered.
@@ -420,7 +420,7 @@ test.describe('Kalender: die Leiste neben den Details links (G5)', { tag: ['@ipa
   });
 });
 
-// r14-ru (E30; Robin N237 to VARIANTEN-2 question 3, L-78): the card's bin deletes a single element without a question (V293
+// r14-ru (E30; N237 to VARIANTEN-2 question 3, L-78): the card's bin deletes a single element without a question (V293
 // overruled for it); Entf keeps its question (V331). Überholt: „der Mülleimer der Karte … fragt“ (r14-kl, V293)
 test.describe('Kalender: die Frage je Löschweg (E3, E30, Anf. 4)', { tag: ['@desktop', '@kalender'] }, () => {
   test('Menü „Löschen“ und der Mülleimer der Karte fragen nicht (N237), Entf fragt (U-E9, V331); „Rückgängig“ auf jedem Weg', async ({ page }) => {

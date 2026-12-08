@@ -1,5 +1,4 @@
-// r12c/p17b (Auftrag runde12-los-c, Paket 17b; Robin N009 „free page wo man dann markdown dokumente bzw einfache notizzettel auf
-// eine leinwand flexibel ziehen“, KONZEPT-LEINWAND §4, §6): the pinboard's surface.
+// r12c/p17b (Auftrag runde12-los-c, Paket 17b; N009, KONZEPT-LEINWAND §4, §6): the pinboard's surface.
 // Anlauf – the early review's criteria (Paket 17b „Grobe Kriterien“):
 // (a) no React render per frame while a card is dragged, the view is panned (middle button, wheel, one finger) or zoomed (Ctrl+
 //     wheel): the surface reports each gesture's render window itself (canvasProbe, ?hud=1); the culling is computed at most twice
@@ -675,8 +674,8 @@ async function noteText(page: Page, docId: string): Promise<string> {
 
 /**
  * (a) a chosen card in the middle keeps its place within 1 px when the details open; (d) a card at the panel's edge is freed 24 px
- * beside them. r13-u3 (U-E4, Robin N061 V349): a click chooses without the details – they open with I (or „⋯ › Details“).
- * r13-g7 (G7-E2, Robin N083 V389 „element seitenmenü … bitte rechts“, N095 V408): the panel stands on the right since G7 – (d)
+ * beside them. r13-u3 (U-E4, N061 V349): a click chooses without the details – they open with I (or „⋯ › Details“).
+ * r13-g7 (G7-E2, N083 V389, N095 V408): the panel stands on the right since G7 – (d)
  * mirrored: note 6 at the right edge, its right edge 24 px left of the panel (before: note 1 at the left edge, 24 px right of it).
  */
 async function detailsKeepPlace(page: Page): Promise<void> {

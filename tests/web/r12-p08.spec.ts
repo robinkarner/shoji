@@ -1,11 +1,11 @@
 // r12s/p08: the details side panel – ONE building block (useSidePanel/DetailsSide) in every view, at r12s/p08 LEFT of the board
-// and of the calendar (Robin N037 „bitte immer links“; overturned for both by r13-g5 and r13-g6, below), only open or closed (no collapsed strip, N038 Punkt 8), „Schließen“ (X) and Esc
+// and of the calendar (N037; overturned for both by r13-g5 and r13-g6, below), only open or closed (no collapsed strip, N038 Punkt 8), „Schließen“ (X) and Esc
 // clear the selection, state after a reload, first frame of the glide without a jump, content mounted before the hull takes its
-// width (L-28), no render per frame. Robin N046 („soll sich anfühlen wie bei google kalender“): the panel opens WITH the click –
+// width (L-28), no render per frame. N046 („soll sich anfühlen wie bei google kalender“): the panel opens WITH the click –
 // no 380-ms delay; heavy parts (document) mount once the panel stands open; a slow second click still edits the title of the
 // first-clicked card although the board glided away. Overlay (1024–1327 px): one side per view (then left, now right), slides in
 // with the one duration and curve; route (phone): one „Schließen“, no strip.
-// r13-g5 (Robin N083 V389 „element seitenmenü (vorallem pc/ipad) bitte rechts“, N095 V408 „Nur die Element-Leiste“): on the
+// r13-g5 (N083 V389, N095 V408): on the
 // BOARD the panel stands on the right since then – in flow and as the overlay; the board's cases here are the mirror of the
 // earlier ones (hull flush right, the last head's right edge in step with the hull, the overlay from the right edge). r13-g6
 // (G6-E1, the same words of Robin): the CALENDAR's panel stands on the right as well – tray | grid | details; its cases here are
@@ -49,7 +49,7 @@ async function pickBlock(page: Page): Promise<Locator> {
 }
 
 /**
- * r13-u2 (U-E7, Robin N069): in the calendar a click opens the block's detail card, the panel opens on the key I (or „Details“ in
+ * r13-u2 (U-E7, N069): in the calendar a click opens the block's detail card, the panel opens on the key I (or „Details“ in
  * the card). These tests follow the panel – the way to it changed, what they measure did not.
  */
 async function openPanel(page: Page, block: Locator): Promise<void> {
@@ -173,7 +173,7 @@ async function recordDetailTops(page: Page, action: () => Promise<void>, ms: num
  * workers, 5.6–6.4 % at the export (Nachweis p15-test, export-first-step.cjs). The dev spec then checks what no frame rate
  * changes: the content is mounted before the first step, hull and heads / day columns start in the very same frame, and the hull
  * glides (an intermediate width) instead of snapping.
- * `right` (r13-g5, the board's panel on the right, Robin N083/V408): the mirror – the board's left part stands still, so the
+ * `right` (r13-g5, the board's panel on the right, N083/V408): the mirror – the board's left part stands still, so the
  * moving edge is the last head's right one; it moves in the same frame as the hull, and in no frame does the hull cover it (its
  * right edge at most 1 px right of the hull's left edge – R13-G5-B1: the board's deferred relayout started a frame after the hull).
  */
@@ -206,7 +206,7 @@ function checkFirstFrame(name: string, frames: Frame[], from: number, to: number
   expect(frames.filter((f) => f.w >= 0 && (f.w < lo || f.w > hi)).slice(0, 3), `${name}: Breite außerhalb ${from}–${to}`).toEqual([]);
 }
 
-// r13-g5: on the right since Robin N083/V408 (before: left, N037)
+// r13-g5: on the right since N083/V408 (before: left, N037)
 test.describe('Details side panel on the board: right, open or closed only (desktop 1440 × 900)', { tag: ['@desktop', '@details', '@board'] }, () => {
   // r13-kl1 (KL1-E6): these cases use the board’s details on the right as their setting (left: leiste-seite.spec.ts)
   test.beforeEach(async ({ page }) => {
@@ -238,7 +238,7 @@ test.describe('Details side panel on the board: right, open or closed only (desk
       await card.click();
       await expect.poll(() => hullWidth(page)).toBe(PANEL_W_1440);
       await expect.poll(() => new URL(page.url()).search).toBe(`?item=${id}`);
-      // r12s/p10 (Robin N024): the click opened the title in the card – the first Esc ends that edit (the details stay)
+      // r12s/p10 (N024): the click opened the title in the card – the first Esc ends that edit (the details stay)
       if (via === 'Esc') {
         await page.keyboard.press('Escape');
         await expect(card.locator('textarea')).toHaveCount(0);
@@ -320,7 +320,7 @@ test.describe('Details side panel on the board: right, open or closed only (desk
     expect(close.BoardScreen, `Hüllen-Renders beim Schließen ${JSON.stringify(close)}`).toBeLessThanOrEqual(8);
   });
 
-  for (const twin of TIMING_TWINS) test(twin.title('opens with the click (Robin N046): details mounted and the hull moving within 250 ms – no 380-ms delay'), twin.details(), async ({ page }) => {
+  for (const twin of TIMING_TWINS) test(twin.title('opens with the click (N046): details mounted and the hull moving within 250 ms – no 380-ms delay'), twin.details(), async ({ page }) => {
     await gotoReady(page, '/');
     const card = await pickCard(page);
     await page.evaluate(() => {
@@ -367,7 +367,7 @@ test.describe('Details side panel on the board: right, open or closed only (desk
     await expect(details(page).getByRole('textbox', { name: 'Dokument' })).toHaveCount(0);
     await expect.poll(() => hullWidth(page)).toBe(PANEL_W_1440);
     await expect(pending).toHaveCount(0);
-    // r13-g10 (G10-E3, Robin V411 „Ein Feld, Umschalter weg“): the reading took the skeleton's place – the empty area or the read
+    // r13-g10 (G10-E3, V411): the reading took the skeleton's place – the empty area or the read
     // card; the toolbar and the field only come with a click
     await expect(details(page).locator('[data-emptyread], [data-readcard="shown"]').first()).toBeVisible();
     await expect(details(page).getByRole('button', { name: 'Fett einfügen' })).toHaveCount(0);
@@ -377,7 +377,7 @@ test.describe('Details side panel on the board: right, open or closed only (desk
     await expect(details(page).getByRole('checkbox', { name: /^Erledigt/ })).toBeVisible();
   });
 
-  // Nachbesserung P08-B11 (Robin N037 „ruckhaft unruhig … entpannter“): nothing in the details moves after the glide – the
+  // Nachbesserung P08-B11 (N037): nothing in the details moves after the glide – the
   // time-range chips mount at once, the document's frame (r13-g10: the read frame without toolbar) stands from the first frame
   // and only its content arrives later. Measured per frame: the top of „Aktionen“ (until r13-g9 „Kurznotiz“, the section above the documents) and
   // of the hint line below the document.
@@ -636,12 +636,12 @@ function checkGridStill(name: string, frames: TopFrame[]): void {
   expect(Math.abs(frames[frames.length - 1].top - frames[0].top), `${name}: Datumsleiste am Ende wie am Anfang`).toBeLessThanOrEqual(1);
 }
 
-// Nachbesserung P08-B9 (requirement 8, Robin N046 „zugeklappte seitenmenüs weg“): the tray sidebar is open or there is none –
+// Nachbesserung P08-B9 (requirement 8, N046): the tray sidebar is open or there is none –
 // beside the open details at 1440 (band axis 160 px) the open bar would leave 98 px per day (K06), so the bar glides shut; the
 // details stay open. No 52-px rail, no „Ablage ausklappen (Details schließen)“. P08-B15 (follow-up review): the tray then stands
 // in the calendar's head – the one tray button with its count, drop target „zurück in die Ablage“ – instead of a collapsed row
 // of 45 px that came and went with the selection and made the whole grid jump; the grid does not move vertically any more.
-// r13-g6 (G6-E1; Robin N083 V389, N095 V408 – before „bitte immer links“, N037): the details stand on the right – tray in the head
+// r13-g6 (G6-E1; N083 V389, N095 V408 – before, N037): the details stand on the right – tray in the head
 // (left) | grid | details; the checks below are the mirror of the earlier ones (hull at the left edge, head and grid right of it)
 test.describe('Details side panel in the calendar: right, after the tray and the grid (desktop 1440 × 900)', { tag: ['@desktop', '@details', '@kalender'] }, () => {
   test('opens right of the calendar: tray bar | grid | Details (r14-ka2, E15: every day keeps 110 px beside both); one „Schließen“, no strip', async ({ page }) => {
@@ -862,9 +862,9 @@ test.describe('Details side panel in the calendar: right, after the tray and the
   });
 });
 
-// r13-g5: the board's overlay stands on the right (Robin N083/V408; before always left, N037) and never switches sides; r13-g6:
+// r13-g5: the board's overlay stands on the right (N083/V408; before always left, N037) and never switches sides; r13-g6:
 // the calendar's as well
-// r14-sl1 (E19, Robin N235 Frage 4 „eher Nein“, L-78): from 768 px the board's details stand beside it – at 1024 the hull after
+// r14-sl1 (E19, N235 Frage 4, L-78): from 768 px the board's details stand beside it – at 1024 the hull after
 // the board, gliding like the one at 1440. Überholt: the board's overlay at 1024 (rounded, over the last column, sliding by transform).
 test.describe('Details at 1024 × 768: the board beside them, the calendar under its overlay – one side per view, the one duration and curve', { tag: ['@tablet', '@details'] }, () => {
   // r13-kl1 (KL1-E6): these cases use the board’s details on the right as their setting (left: leiste-seite.spec.ts)
@@ -946,7 +946,7 @@ test.describe('Details at 1024 × 768: the board beside them, the calendar under
     expect(wsOut[wsOut.length - 1], 'zu').toBe(0);
   });
 
-  // r13-g6 (G6-E1, Robin N083/V408): mirrored – the calendar's overlay at the right edge like the board's (before x = 0)
+  // r13-g6 (G6-E1, N083/V408): mirrored – the calendar's overlay at the right edge like the board's (before x = 0)
   test('calendar: the overlay stands on the right as well', async ({ page }) => {
     await gotoReady(page, '/calendar');
     const block = await onScreen(page.locator(CUR).locator('[data-itemid][data-calhover]'), { inset: { top: 200, bottom: 40, right: 340 } });
@@ -1128,7 +1128,7 @@ test.describe('Second-tap guard on the desktop (1440 × 900): a drag right after
 
   // P08-B16 (follow-up review): only the first card itself is left to its own gestures – at 1440 the board glides with the
   // click, and in the double-tap window a NEIGHBOUR lies where the first card was; its pan must not win
-  // r13-g5 (mirrored, Robin N083/V408): the panel takes its room from the right – the columns narrow and move left, so the right
+  // r13-g5 (mirrored, N083/V408): the panel takes its room from the right – the columns narrow and move left, so the right
   // part of a second-column card's old place lies in the third column now (a neighbour or its cell's free space)
   test('click, then after 150 ms press the OLD spot (a neighbour or free space lies there now) and drag 330 px: nothing moves; the title edit the click opened runs on', async ({ page }) => {
     await gotoReady(page, '/');
@@ -1157,7 +1157,7 @@ test.describe('Second-tap guard on the desktop (1440 × 900): a drag right after
     await mouse.detach();
     await page.waitForTimeout(500);
     await expect(toastOf(page)).toHaveCount(0);
-    // r12s/p10 (Robin N024): the click opened the first card's title in the card; the taken press changes nothing about it
+    // r12s/p10 (N024): the click opened the first card's title in the card; the taken press changes nothing about it
     await expect(page.locator(`${SCENE} [data-itemid="${id}"] textarea`)).toBeFocused();
     // the selection stayed with the first card
     await expect.poll(() => new URL(page.url()).search).toBe(`?item=${id}`);
@@ -1193,7 +1193,7 @@ test.describe('Second-tap guard on the desktop (1440 × 900): a drag right after
 
 // P08-B10 rest (follow-up review): a press the guard took does not expire while it is held – before, after 700 ms its pointerup and
 // click reached the page without their pointerdown, and the calendar cleared the selection
-// r13-u2 (U-E7, Robin N069): the click opens the block's card – nothing glides away under the pointer any more, so the second
+// r13-u2 (U-E7, N069): the click opens the block's card – nothing glides away under the pointer any more, so the second
 // press lands on the first block itself and its own gestures decide (P08-B10): a hold without travel is a tap on it again (the card
 // stays, nothing is written – no double tap after 900 ms), travel drags it (the card closes, no title edit). Before: the panel
 // opened with the click, the grid glided and the guard took the press.

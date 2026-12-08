@@ -1,6 +1,4 @@
-// Kopfzeile und Menü „Ansicht“ in allen Ansichten (sechs seit r14-ph, N314; r13-gk3; Robin N187 „Und auch dieser Übergang nach unten, weg mit dem“,
-// „Dann hast du einfach Ansicht bearbeiten, dieses Feld ganz nach links geschoben, ohne Grund“, „Macht da einfach ein
-// Standard-Einstellungsmenü, das sich pro Seite einfach ändert, ganz rechts“; docs/runde13/n187/SPEZ.md §2.1, §2.8, §3, §9 A3, A8,
+// Kopfzeile und Menü „Ansicht“ in allen Ansichten (sechs seit r14-ph, N314; r13-gk3; N187; docs/runde13/n187/SPEZ.md §2.1, §2.8, §3, §9 A3, A8,
 // R5-E3). Je Projekt und Ansicht:
 //   k1 rechts dieselben Werkzeuge in derselben Folge (↶ ↷ Menü ◐ Konto; Touch ohne ◐, unter 1024 ohne ↷; Handy ↶ Menü Konto);
 //      der Menüknopf in Ruhe ohne Fläche, Rand und Beschriftung, rechts von ihm nur Hell/Dunkel (Maus) und das Konto;
@@ -29,7 +27,7 @@ import { expectLesbar, expectTouchZiel } from './lesbarkeit';
 const SCENE = '[data-tabscene="active"]';
 const button = (page: Page, name: string | RegExp): Locator => kopfzeile(page).getByRole('button', { name, exact: typeof name === 'string' });
 type ViewKey = 'dayplan' | 'board' | 'calendar' | 'canvas' | 'library' | 'photos';
-// r14-ph (L-78 with Robin N314 „eine Comes Later“, ME20): „Fotos“ is the sixth view – a page that comes later like the day plan
+// r14-ph (L-78 with N314, ME20): „Fotos“ is the sixth view – a page that comes later like the day plan
 const VIEWS: readonly { key: ViewKey; label: AnsichtName }[] = [
   { key: 'dayplan', label: 'Tagesplan' },
   { key: 'calendar', label: 'Kalender' },
@@ -39,7 +37,7 @@ const VIEWS: readonly { key: ViewKey; label: AnsichtName }[] = [
   { key: 'photos', label: 'Fotos' },
 ];
 /** The views that are one page that comes later (no page start to measure, the menu „Ansicht“ disabled). */
-// r14-tp2 (L-78 with N291 „einfügen in das Gesamtkonzept“): the day plan is a page of its own since 1.1 – only „Fotos“ comes later
+// r14-tp2 (L-78 with N291): the day plan is a page of its own since 1.1 – only „Fotos“ comes later
 const LATER: readonly ViewKey[] = ['photos'];
 
 const touchProject = (): boolean => !!test.info().project.use.hasTouch;

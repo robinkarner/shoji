@@ -1,10 +1,9 @@
 // URL ↔ selection of a view (r12c/p15a, Auftrag runde12-los-c Paket 15a Anf. 4): what the board and the calendar route each
 // carried as about 60 equal lines, in one hook – with the sources of the pinboard (?card=, 17b) and „Editor & Dateien“ (?doc=).
-// - Each view has its own selection (r12fs/fs5, Robin N056 point 2, V284): an item is the board's or the calendar's own one
+// - Each view has its own selection (r12fs/fs5, N056 point 2, V284): an item is the board's or the calendar's own one
 //   (useOwnItemId – the store's selection while the view is shown, its parked one while another view is shown, viewMemory.ts),
 //   so a hidden view keeps its panel open and unseen and V061 holds (the calendar never shows the board's details). A card
-//   (pinboard) and a document (library) belong to one view each and are not gated by the tab at all. Overruled by N056: „the
-//   selection belongs to the chosen tab: while another tab is chosen the view sees none“. While only a route lies on top
+//   (pinboard) and a document (library) belong to one view each and are not gated by the tab at all. Overruled by N056. While only a route lies on top
 //   (settings) everything stays – after the return nothing moves.
 // - Address → selection: a new ?item= selects, except right after a view switch through browser back/forward (the history
 //   entry carries the selection of back then; views.ts, selectionFromUrlAllowed).
@@ -234,7 +233,7 @@ export function useRoutedSelection(param: RoutedParam, gate?: AddressGate): Rout
     }, [source, placement, urlId, param, addressOpen]),
   );
 
-  // r14-fo (E11, AS-47; Robin N222 „Funktionen überall gleich“): the window turns to the phone's operation (narrower, lower, a
+  // r14-fo (E11, AS-47; N222): the window turns to the phone's operation (narrower, lower, a
   // turned device, a split screen) while this view shows its item – the item's page opens, as a tap on the phone would; the page
   // hands the item back to the panel once the window leaves the phone's operation (item/[id]). Only on the turn itself and only in
   // the focused view: a view under a route (settings) or behind another tab opens nothing, and without a selection nothing happens.

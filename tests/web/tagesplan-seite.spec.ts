@@ -1,5 +1,4 @@
-// The day plan's page (Paket r14-tp2, Auftrag runde14-1.1-tagesplan TP2 requirement 7 (c); TP-E9 to TP-E12; Robin N291 „einfügen in das
-// Gesamtkonzept“, N231 „perfekt integriert in die bestehnede“). Desktop, iPad and phone:
+// The day plan's page (Paket r14-tp2, Auftrag runde14-1.1-tagesplan TP2 requirement 7 (c); TP-E9 to TP-E12; N291, N231). Desktop, iPad and phone:
 //  (a) the head of today, a day forward and back, „Heute“, a day of the week strip;
 //  (b) the date: „Springen zu“ opens on the shown day, a picked day is shown;
 //  (c) the address ?tag=: exactly that day, an invalid value counts as nothing, a step drops it;

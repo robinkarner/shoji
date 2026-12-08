@@ -12,7 +12,7 @@ import { boardPanelRight } from './leisteSeite';
 const inlineInput = (page: Page) => page.getByRole('textbox', { name: 'Titel bearbeiten' });
 // r12s/p08: the details head carries one button „Schließen“ (no collapsing any more); its presence still says „details open“
 const collapseBtn = (page: Page) => page.getByRole('button', { name: 'Schließen', exact: true });
-// r13-g11 (Robin V410, G11-E5): the board's field holds „+ Aufgabe“ and „+ Termin“, a new task reads „Neue Aufgabe“ – the cases press
+// r13-g11 (V410, G11-E5): the board's field holds „+ Aufgabe“ and „+ Termin“, a new task reads „Neue Aufgabe“ – the cases press
 // „+ Aufgabe“; the faces' fade sits on the row of both buttons (showField)
 const freshCards = (page: Page) => page.locator('[aria-label^="Neue Aufgabe"]');
 
@@ -194,7 +194,7 @@ test.describe('Tipp-Regel mit der Maus (D4)', { tag: ['@desktop', '@board'] }, (
   });
 });
 
-// r12s/p10 (Robin N044 „mehrmals + element klicken soll merhere elemente hinzufügen und nicht das letzte neue wieder löschen“):
+// r12s/p10 (N044):
 // every click adds one more, nothing discards an unchanged new item, a click on another card acts at once
 test.describe('Anlegen: Titel sofort, markiert, ein Element je Klick (D6/D17, r12s/p10)', { tag: ['@desktop', '@board'] }, () => {
   test('„+ Element“ öffnet den Titel im Kasterl vollständig markiert; Tippen ersetzt ihn, Enter speichert', async ({ page }) => {
@@ -223,7 +223,7 @@ test.describe('Anlegen: Titel sofort, markiert, ein Element je Klick (D6/D17, r1
     await expect(page.getByRole('alert')).not.toContainText('verworfen');
   });
 
-  test('Doppelklick auf „+ Element“ legt zwei Elemente an – je Klick eins (r12s/p10, Robin N044; vorher D17: eins), der zweite Titel ist in Bearbeitung', async ({ page }) => {
+  test('Doppelklick auf „+ Element“ legt zwei Elemente an – je Klick eins (r12s/p10, N044; vorher D17: eins), der zweite Titel ist in Bearbeitung', async ({ page }) => {
     await gotoReady(page, '/');
     const before = await freshCards(page).count();
     const add = await onScreen(page.getByRole('button', { name: ADD_TASK }), { inset: { top: 200, bottom: 120 } });
@@ -324,7 +324,7 @@ test.describe('Auswahl und Details am Desktop (D11, Befunde desk-*)', { tag: ['@
     expect(order.misordered, 'week rows whose last card comes after their first add field').toEqual([]);
   });
 
-  // r12s/p08 (Robin N038 Punkt 8): the collapsed 44-px strip with the vertical title is gone – „Schließen“ clears the selection,
+  // r12s/p08 (N038 Punkt 8): the collapsed 44-px strip with the vertical title is gone – „Schließen“ clears the selection,
   // the next selection shows the full details again
   test('Schließen (X) hebt die Auswahl auf; kein Streifen, die nächste Auswahl zeigt die vollen Details', async ({ page }) => {
     await gotoReady(page, '/');
@@ -361,7 +361,7 @@ test.describe('Auswahl und Details am Desktop (D11, Befunde desk-*)', { tag: ['@
     const von = page.getByRole('textbox', { name: 'Von' });
     const bis = page.getByRole('textbox', { name: 'Bis' });
     await expect(von).toHaveValue('09:00');
-    // r14-dz (E45, Robin N283; L-78, überholt: the chip „Dauer 90 Minuten“): the duration's choice and its menu
+    // r14-dz (E45, N283; L-78, überholt: the chip): the duration's choice and its menu
     await page.getByRole('button', { name: /^Dauer, / }).click();
     await page.getByRole('menu', { name: 'Dauer' }).getByRole('menuitemradio', { name: '1 Stunde 30 Minuten', exact: true }).click();
     await expect(bis).toHaveValue('10:30');
@@ -473,7 +473,7 @@ test.describe('Details-Leiste gleitet ohne Render je Frame (Runde 11e)', { tag: 
     await page.waitForTimeout(1100);
     await expect(collapseBtn(page)).toBeVisible();
     const open = await count('read');
-    // r12s/p10 (Robin N024): the click opened the title in the card – the first Esc ends that edit, the second closes
+    // r12s/p10 (N024): the click opened the title in the card – the first Esc ends that edit, the second closes
     await page.keyboard.press('Escape');
     await page.waitForTimeout(150);
     await count('start');
@@ -514,7 +514,7 @@ test.describe('Spalten (D10, D16)', { tag: ['@desktop', '@board', '@spalten'] },
 
 // ---------------------------------------------------------------------------------------------------------------- Tablet
 
-// r14-ks (E21, Robin N222 „Schlitzer“, overturns D8 „vier Spalten passen auch ins iPad 9,7″ hoch“; L-78): at the touch a column
+// r14-ks (E21, N222, overturns D8; L-78): at the touch a column
 // keeps 208 px – three whole ones at 768, the fourth begins at the right edge and the board scrolls sideways (whole columns, r12s/
 // p11); the page itself never scrolls sideways, and „+ am Ende“ lies at the end of the board's sideways scroll
 test.describe('iPad 9,7″ hoch 768 (Touch): ganze Spalten, die Seite läuft nie seitlich über (D8, r14-ks E21)', { tag: ['@desktop', '@board'] }, () => {
@@ -544,7 +544,7 @@ test.describe('iPad 9,7″ hoch 768 (Touch): ganze Spalten, die Seite läuft nie
 
 // r12s/p10 (Anforderung 1a, E-06 A „Auch am iPad hoch kommt dann eine Leiste statt der Vollbild-Seite“): the details open as the
 // overlay, no route any more; a tap opens the title – in the card, or in the details where the overlay covers the card. r13-g5
-// (Robin N083/V408): the board's overlay stands on the right (before on the left, N037)
+// (N083/V408): the board's overlay stands on the right (before on the left, N037)
 // r14-sl1 (E19, L-78): the details stand beside the board from 768 px – at 820 the hull right of the board (überholt: „als Overlay“)
 test.describe('iPad hoch 820 (Touch, Details neben dem Board rechts – r14-sl1; r12s/p10, vorher Route)', { tag: ['@desktop', '@board', '@details'] }, () => {
   // r13-kl1 (KL1-E6): these cases use the board’s details on the right as their setting (left: leiste-seite.spec.ts)
@@ -566,7 +566,7 @@ test.describe('iPad hoch 820 (Touch, Details neben dem Board rechts – r14-sl1;
     expect(await page.evaluate(() => document.activeElement?.tagName)).toMatch(/INPUT|TEXTAREA/);
   });
 
-  // r13-u0 (Robin N065, U-E5): am Touch ruht das Feld unsichtbar – der erste Tipp zeigt es, der nächste legt an
+  // r13-u0 (N065, U-E5): am Touch ruht das Feld unsichtbar – der erste Tipp zeigt es, der nächste legt an
   test('„+ Element“ öffnet den Titel im Kasterl vollständig markiert (keine Route); Esc lässt das neue Element stehen', async ({ page }) => {
     await gotoReady(page, '/');
     const before = await freshCards(page).count();
@@ -601,9 +601,8 @@ test.describe('iPad hoch 820 (Touch, Details neben dem Board rechts – r14-sl1;
     await expect(page).toHaveURL(/\/$/);
   });
 
-  // r14-gf3 (E1, Robin N215-3 „wenn man dann das wieder loslässt … dann ist er automatisch in der Detail-View der Aufgabe. Das ist
-  // auch komplett unerwünscht“): held past the hold the card lifts – let go without a target it is a cancel (until then the long
-  // tap of rule D4 opened the details as an overlay, r12s/p10). r14-mt (E26, Robin N235; L-78): … and the card's menu opens beside it
+  // r14-gf3 (E1, N215-3): held past the hold the card lifts – let go without a target it is a cancel (until then the long
+  // tap of rule D4 opened the details as an overlay, r12s/p10). r14-mt (E26, N235; L-78): … and the card's menu opens beside it
   test('Halten ohne Bewegung (600 ms) hebt; ohne Ziel losgelassen ist es ein Abbruch – keine Details (N215-3), das Menü des Kasterls (E26)', async ({ page }) => {
     await gotoReady(page, '/');
     const picked = await pickCard(page);
@@ -704,7 +703,7 @@ test.describe('iPad Pro quer 1366 (Touch, Details in-flow)', { tag: ['@desktop',
   });
 });
 
-// r14-sl1 (E19, Robin N235 Frage 4, L-78): at 1180 the board's details stand beside it in the flow – no overlay, no scrim either.
+// r14-sl1 (E19, N235 Frage 4, L-78): at 1180 the board's details stand beside it in the flow – no overlay, no scrim either.
 // Überholt: „iPad quer 1180 (Touch): Details-Overlay ohne Scrim (D11)“ – the overlay at x = 860–1180 over the last column.
 test.describe('iPad quer 1180 (Touch): Details neben dem Board (D11, r14-sl1)', { tag: ['@desktop', '@board', '@details'] }, () => {
   // r13-kl1 (KL1-E6): these cases use the board’s details on the right as their setting (left: leiste-seite.spec.ts)

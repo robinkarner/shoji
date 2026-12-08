@@ -1,5 +1,5 @@
-// r12c/p17c (Auftrag runde12-los-c, Paket 17c; Robin N001 „zwischen den aufgaben verteilt oder ausgewählt“, V160;
-// KONZEPT-LEINWAND §4 „Zwischen den Ansichten“, §7 Stufe L3; Konzept §1 „dieselben Objekte, nie Kopien“): the pinboard connected
+// r12c/p17c (Auftrag runde12-los-c, Paket 17c; N001, V160;
+// KONZEPT-LEINWAND §4, §7 Stufe L3; Konzept §1): the pinboard connected
 // with tasks and files.
 // - „Auf Pinnwand legen …“ from the library row, the document chip in an item's details and the item menu: the user stays in their
 //   view (rough criterion (c)); the toast „Auf „Allgemein“ gelegt“ offers „Anzeigen“ (to the pinboard, the card chosen and in
@@ -228,7 +228,7 @@ for (const [label, tag, touchInput] of [
       await expectInView(page, docCard('lib-4'));
       // undo chain: the placement happened in Dateien – undo switches there and takes the card off; redo puts it back
       const undoButton = page.locator(SCENE).getByRole('toolbar', { name: 'Kopfzeile' }).getByRole('button', { name: /^Rückgängig/ });
-      // r13-gk3: the view's name (Robin N187); since r14-ze „Markdown“ (N315)
+      // r13-gk3: the view's name (N187); since r14-ze „Markdown“ (N315)
       await expect(undoButton).toHaveAccessibleName(/\(Markdown\)$/);
       await press(undoButton, touchInput);
       await expect.poll(() => pathOf(page)).toBe('/dateien');
@@ -240,7 +240,7 @@ for (const [label, tag, touchInput] of [
       }
     });
 
-    // r12fs/fs8 (Robin N056 point 11, FS-E12): the details' „⋯“ is gone – „Auf Pinnwand …“ under „Aktionen“ lays the task on the one
+    // r12fs/fs8 (N056 point 11, FS-E12): the details' „⋯“ is gone – „Auf Pinnwand …“ under „Aktionen“ lays the task on the one
     // pinboard at once; the bin asks before it deletes
     test('a task from the board onto the pinboard (details „Auf Pinnwand legen …“): the user stays on the board; undo in the toast; deleting the task takes its card, undo brings both', async ({ page }) => {
       await gotoReady(page, '/');
@@ -261,7 +261,7 @@ for (const [label, tag, touchInput] of [
       // again onto the pinboard, then delete the task: its card goes with it, one undo brings both
       await press(pin, touchInput);
       await expect.poll(() => storedCard(page, itemCard(task.id))).toBeDefined();
-      // r14-ru (E30; Robin N237, L-78): the bin deletes at once (überholt: its question „Die Karte auf 1 Pinnwand geht mit.“)
+      // r14-ru (E30; N237, L-78): the bin deletes at once (überholt: its question „Die Karte auf 1 Pinnwand geht mit.“)
       await press(details.getByRole('button', { name: 'Element löschen' }), touchInput);
       await expect.poll(() => storedItem(page, task.id)).toBeUndefined();
       await expect(page.getByRole('alertdialog')).toHaveCount(0);

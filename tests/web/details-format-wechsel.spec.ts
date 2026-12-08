@@ -1,5 +1,5 @@
 // The details over the boundary of the phone's operation (r14-fo, Auftrag runde14-1.0.2-teil-b Paket FO requirement 4 and 7 (d);
-// E11, STAND AS-47 / R14-GF12-B6; Robin N222 „Funktionen überall gleich“): an element is chosen and its details are open, a title
+// E11, STAND AS-47 / R14-GF12-B6; N222): an element is chosen and its details are open, a title
 // is begun – the window turns to the phone's operation (narrower than 768 px; 1440 → 600 with a mouse, the iPad's split screen
 // 820 × 1180 → 590 × 820): the element's page opens as after a tap on the phone, with the begun title; back in the wide window the
 // panel stands open with the same element and the title. Without a chosen element nothing opens.
@@ -57,7 +57,7 @@ async function chooseAndBeginTitle(page: Page, size: { width: number; height: nu
   if (touchProject()) await card.tap();
   else await card.click();
   await expect.poll(() => openItem(page), { timeout: 10_000 }).toBe(id);
-  // r14-et (Robin N310, L-78): at the touch too the first tap writes (a second tap until then, r14-al1 E40 (2))
+  // r14-et (N310, L-78): at the touch too the first tap writes (a second tap until then, r14-al1 E40 (2))
   // the choice opened the title (in the card or in the details): the begun title is typed there
   await expect.poll(() => page.evaluate(() => document.activeElement?.tagName ?? ''), { timeout: 5_000 }).toMatch(/TEXTAREA|INPUT/);
   await page.keyboard.press('End');

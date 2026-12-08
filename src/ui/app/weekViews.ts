@@ -1,4 +1,4 @@
-// r14-wo (Auftrag runde14-1.0.2-teil-a, Paket WO; Robin N224 question 10: „Ich würde es synken“; E5): the register of the views
+// r14-wo (Auftrag runde14-1.0.2-teil-a, Paket WO; N224 question 10; E5): the register of the views
 // that show weeks – the week board, the phone's board and the calendar. enterView (viewMemory.ts) reads the week in view of the
 // view left and of the target and hands the target the shared week in the same synchronous step as the navigation (one commit,
 // V061); the rule is core/domain/viewMemory handOver, what each view counts as its week core/layout/weekInView. Reading costs no

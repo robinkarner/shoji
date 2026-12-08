@@ -122,7 +122,7 @@ describe('native board (iPad app): a routine with points (r13-w2)', () => {
       seriesDays: new Map(),
     });
     await renderBoard();
-    // r14-gf9 (Robin N220): the today row says „heute“ without the weekday (before: „heute Mo“)
+    // r14-gf9 (N220): the today row says „heute“ without the weekday (before: „heute Mo“)
     expect(screen.getByText(/^heute$/)).toBeOnTheScreen();
     // one circle with the routine's description (the plain cards have their own, with their titles)
     const circle = screen.getAllByRole('checkbox', { name: 'Erledigt' }).find((el) => el.props.accessibilityHint === 'Meditieren, heute');
@@ -189,7 +189,7 @@ describe('native board (iPad app): sideways scroll instead of hiding columns (P1
   });
 });
 
-// r14-ks (E21, E22; Robin N236, N222): the cards carry no grip natively either (r14-gp, E35: the corner dots at 35 % again), and the
+// r14-ks (E21, E22; N236, N222): the cards carry no grip natively either (r14-gp, E35: the corner dots at 35 % again), and the
 // horizontal view flashes its indicator when the board appears scrolling sideways and after a change of the number of columns
 // (the details open or close, the iPad turns) – never while nothing changes, never on a board that fits
 describe('native board (iPad app): no grip, the sideways hint (r14-ks)', () => {
@@ -199,7 +199,7 @@ describe('native board (iPad app): no grip, the sideways hint (r14-ks)', () => {
     flash.mockClear();
   });
 
-  // r14-gp (E35, Robin N265; L-78): no grip, but every card carries the corner dots again – quiet (0.35), no target, nothing for
+  // r14-gp (E35, N265; L-78): no grip, but every card carries the corner dots again – quiet (0.35), no target, nothing for
   // VoiceOver (before r14-gp: no dots at all)
   it('no card shows a grip; every card carries the corner dots at 0.35 without a target and says it is held to move', async () => {
     setBoard(8);
@@ -259,8 +259,7 @@ describe('native board (iPad app): no grip, the sideways hint (r14-ks)', () => {
   });
 });
 
-// r14-wt (Auftrag runde14-1.0.2-teil-d Paket WT, E37; Robin N267 „die Trennungslinien von den Kalenderwochen im Wochenboard, die
-// sind zu dezent noch“, N271 „A mit großer KW-Nummer“): natively the board draws the same line between two weeks – 2 pt in weekLine
+// r14-wt (Auftrag runde14-1.0.2-teil-d Paket WT, E37; N267, N271): natively the board draws the same line between two weeks – 2 pt in weekLine
 // at each row's foot, at the frozen KW pane's foot too while the board scrolls sideways – and the KW number of every week in the mono
 // semibold face, 16 pt in the wide KW column (iPad across), at the 13 pt of before in the narrow one (iPad upright); its line 18 pt
 type Flat = Record<string, unknown>;

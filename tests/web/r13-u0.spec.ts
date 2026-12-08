@@ -1,4 +1,4 @@
-// Paket r13-u0 – „+ Element“ dezent (Robin N065, U-E5; Auftrag runde13-oberflaeche, Paket U0, Anforderung 6). Geprüft im Browser:
+// Paket r13-u0 – „+ Element“ dezent (N065, U-E5; Auftrag runde13-oberflaeche, Paket U0, Anforderung 6). Geprüft im Browser:
 // desktop (Maus): in Ruhe hat jedes Feld die Deckkraft 0 (Playwright hält Deckkraft 0 für sichtbar – darum wird sie gelesen),
 // beim Zeigen auf die Zelle (auch über ihre Kasterl) 1 mit einem Schritt ≤ 300 ms, beim Verlassen wieder 0; Platz und Größe des
 // Felds bleiben; ein Klick legt genau ein Element an; der Tab-Fokus zeigt das Feld; beim Ziehen zeigt nur die Zielzelle ihre
@@ -8,9 +8,9 @@
 // Feld legt genau eines an; ein Tipp auf ein unsichtbares Feld zeigt es nur; ein Tipp anderswo und Scrollen blenden aus; das „+“
 // legt in der aktuellen Woche (Spaltenwahl) bzw. in der Zelle des gewählten Kasterls an; der Doppeltipp legt an; die letzte Zeile
 // lässt sich frei über das „+“ scrollen. mobile: das „+“ des Handys bleibt.
-// Seit r13-g11 (Robin V410) trägt das Feld zwei Knöpfe, „+ Aufgabe“ und „+ Termin“ (eigene Spec r13-g11); hier gilt das Feld als
+// Seit r13-g11 (V410) trägt das Feld zwei Knöpfe, „+ Aufgabe“ und „+ Termin“ (eigene Spec r13-g11); hier gilt das Feld als
 // Ganzes, der Name ist der des ersten Knopfs, und Tab wandert über beide.
-// Seit r13-g12 (Robin V410, G12-E6) ist das schwebende „+“ das „Aufgabe anlegen“ eines Paars mit „Termin anlegen“ (eigene Spec
+// Seit r13-g12 (V410, G12-E6) ist das schwebende „+“ das „Aufgabe anlegen“ eines Paars mit „Termin anlegen“ (eigene Spec
 // r13-g12); seine Chips heißen „Aufgabe in <Spalte> anlegen“.
 
 import type { Page } from '@playwright/test';
@@ -184,7 +184,7 @@ test.describe('r13-u0 Maus: „+ Element“ nur beim Zeigen', { tag: ['@desktop'
     const [a, b] = await cellKeys(page, W41);
     const restA = await face(page, a);
     expect(restA.opacity).toBe(0);
-    // r13-g11 (Robin V410): the field holds „+ Aufgabe“ and „+ Termin“ – the first button's name
+    // r13-g11 (V410): the field holds „+ Aufgabe“ and „+ Termin“ – the first button's name
     // r14-al1 (R14-AL1-B3, L-78 with N283): with its column and week – „Aufgabe in Sport, KW 41 anlegen“
     expect(restA.label).toMatch(/^Aufgabe in .+, KW 41 anlegen$/);
     const cards = await cardsIn(page, a);
@@ -419,7 +419,7 @@ test.describe('r13-u0 iPad (Touch 820): Tipp zeigt das Feld, das „+“ unten r
   });
 
   // r14-al1 (E48, E40 (4); L-78 mit N214-12, N283): the „+“ opens the sheet „Neu“ (until then the column choice), the chosen card's
-  // column offered; a double tap on free surface creates nothing any more. r14-et (Robin N310): the first tap on a card opens its
+  // column offered; a double tap on free surface creates nothing any more. r14-et (N310): the first tap on a card opens its
   // title, the „+“ beside it acts at once
   test('das „+“: ohne Auswahl über das Blatt „Neu“ in der aktuellen Woche, mit gewähltem Kasterl in dessen Zelle; Doppeltipp auf freie Fläche legt nichts an', async ({ page }) => {
     await gotoReady(page, '/');
@@ -468,7 +468,7 @@ test.describe('r13-u0 iPad (Touch 820): Tipp zeigt das Feld, das „+“ unten r
       }, { message: 'the „+“ stands', intervals: [150] })
       .toBe(true);
     const n0Before = (await cardsIn(page, n0)).length;
-    // r13-g5 (G5-E5, Robin N083/V408): the details stand on the right – the „+“ stands beside them, shifted left
+    // r13-g5 (G5-E5, N083/V408): the details stand on the right – the „+“ stands beside them, shifted left
     const fbOpen = (await fab.boundingBox())!;
     expect(fbOpen.x + fbOpen.width, 'the „+“ beside the panel').toBeLessThanOrEqual(vp.width - 384);
     // Nacharbeit Los 1.0.2-B: the toast of the first creation (5 s) stood on the „+“ beside the panel and took this tap – the „+“ is
@@ -591,7 +591,7 @@ test.describe('r13-u0 Handy 390: das „+“ bleibt', { tag: ['@mobile', '@handy
     const vp = page.viewportSize()!;
     expect(b.width).toBe(56);
     expect(b.height).toBe(56);
-    // r14-gf7 (Robin N215-6 „ganz unten in der Ecke“): 16 px from the right and the bottom edge (Material's margin), before 20
+    // r14-gf7 (N215-6): 16 px from the right and the bottom edge (Material's margin), before 20
     expect(Math.round(vp.width - (b.x + b.width))).toBe(16);
     expect(Math.round(vp.height - (b.y + b.height))).toBe(16);
     // r14-fm1 (N309, V363): the big „+“ has the cards' corner, 8 (before 14)

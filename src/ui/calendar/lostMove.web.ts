@@ -1,4 +1,4 @@
-// The one pointer move Gesture Handler drops in the web (r14-pr1, R14-PR1-B1; Robin N017 „scrollt hin und her“; V146).
+// The one pointer move Gesture Handler drops in the web (r14-pr1, R14-PR1-B1; N017; V146).
 // Gesture Handler 2.32 (web, PointerEventManager) turns the move that crosses the box of the lifted element into „enter“ or „leave“
 // and sends neither an update nor a touch for it. The next move mends that. But when it is the last one – a quick flick, a resting
 // mouse – the drag keeps the old place: in the calendar the body scrolled on although the pointer rested in its middle, or it did

@@ -1,4 +1,4 @@
-// The rows and signs of a routine's week item on the board and the phone (W2 requirements 2, 3, 5 and 7; Robin N061 V345;
+// The rows and signs of a routine's week item on the board and the phone (W2 requirements 2, 3, 5 and 7; N061 V345;
 // r13-w2). The card keeps its style (N025); below the title stand the seven points of its week (Monday to Sunday, in every week
 // at the same place, so the weeks read as a history one below the other), in the current week the today row „heute Fr ·
 // täglich“ with the usual circle on the right, or „nächster: Sa“ without it; with „Als Routine zählen“ the flame with the streak

@@ -1,5 +1,4 @@
-// Dragging an element whose title is open (Paket r14-tz, Auftrag runde14-1.0.2-teil-d Paket TZ; E56; Robin N214-3: „Wenn man es
-// selektiert hat … und dann in den Verschiebemodus geht, dann passiert nichts“). The title stands open in the element (board card,
+// Dragging an element whose title is open (Paket r14-tz, Auftrag runde14-1.0.2-teil-d Paket TZ; E56; N214-3). The title stands open in the element (board card,
 // calendar block, tray chip): a hold at the touch – or a pull of 4 px with the mouse – beside the drawn text lines drags the element
 // as without an open field; its text is taken over as an undo step of its own and the keyboard goes away. A hold or a pull on the
 // text belongs to the text. „Beside the text“ is tested INSIDE the field's box, right of a short line: a field that took the press
@@ -152,7 +151,7 @@ async function flick(page: Page, from: Point, to: Point, steps: number): Promise
   await page.mouse.up();
 }
 
-/** Opens the title in the board's card: one click or one tap (r14-et, Robin N310, L-78; a second tap from r14-al1 until then, E40 (2)). */
+/** Opens the title in the board's card: one click or one tap (r14-et, N310, L-78; a second tap from r14-al1 until then, E40 (2)). */
 async function openTitle(page: Page, id: string, touch: boolean): Promise<Locator> {
   const el = elementOf(page, id);
   const f = fieldOf(page, id);

@@ -1,6 +1,5 @@
-// Anlegen im Kalender (r13-kd4; Auftrag runde13-los-m, Paket KD4; KD-E5 A, KD-E6 A, KD-E7 A, KD4-E1 bis E4; Robin N098 „auch das
-// hinzufügen erstellen direkt im kalender ist kompletter müll noch. titel muss auch dort wachsen.“, N022 „ein klick muss reichen“,
-// N111 „Vorschau, dann anlegen“). Abnahme in Zahlen:
+// Anlegen im Kalender (r13-kd4; Auftrag runde13-los-m, Paket KD4; KD-E5 A, KD-E6 A, KD-E7 A, KD4-E1 bis E4; N098, N022,
+// N111). Abnahme in Zahlen:
 // - „Zahnarzt Di 14:30–15:15, Spalte Medizin“ in 4 Handgriffen (Zug, tippen, Enter, Spalten-Chip);
 // - the kind shows before the first character and is right in 6 places (grid, span, „+ Termin“ → appointment; section, all-day,
 //   „+ Aufgabe“ → task), the title by its kind and marked, the card open (the state after a click, KD3);
@@ -12,9 +11,7 @@
 // - „+ Aufgabe“ of a tray group with its fixed column; a „Wochentage“ column: the compartment is the date's weekday;
 // - touch (iPad 820, phone 390): the first tap shows the preview 44 px high, a tap on it → 1 item, a tap beside → 0 items;
 //   the pair „+“ / „Termin“; the phone opens the details page with the title marked.
-// r14-al2 (Auftrag runde14-1.0.2-teil-d Paket AL2, E51, E40 (4), E48; L-78 with Robin N283 „Immer wenn ich es ausgewählt habe, habe
-// ich eben Aufgaben und Termin angezeigt. Und ein weiterer Klick macht dann das, was es ist“ and N214-16 „Aber es ergibt keinen Sinn,
-// die Ablage damit zu verknüpfen“): a click or tap on the free area chooses the place (the ghost with „Aufgabe“, „Termin“ and the
+// r14-al2 (Auftrag runde14-1.0.2-teil-d Paket AL2, E51, E40 (4), E48; L-78 with N283 and N214-16): a click or tap on the free area chooses the place (the ghost with „Aufgabe“, „Termin“ and the
 // column's chip), the second press on a kind creates (kalenderFlaeche.ts anlegenAmOrt: the click and the kind that fits the place,
 // as the one click created before); the tray's filter no longer chooses the column; at the touch one „+“ with the sheet „Neu“
 // instead of the pair, no create button in the head. Überholt: „a click creates“, „the visible filter wins“, the preview's „+ Termin
@@ -319,7 +316,7 @@ test.describe('Kalender Maus: Anlegen endet im Zustand nach dem Klick', { tag: [
     await expect.poll(async () => (await created(page, before))[0]).toMatchObject({ title: 'Zahnarzt', date: '2026-10-06', start: '14:30', end: '15:15', columnId: 'col-2', kind: 'event' });
   });
 
-  // r14-al2 (E51; L-78 with N214-16 „Aber es ergibt keinen Sinn, die Ablage damit zu verknüpfen“): until then „1. the visible
+  // r14-al2 (E51; L-78 with N214-16): until then „1. the visible
   // filter wins“ (col-2) – the filter no longer chooses the column, the first visible one stands in the chip
   test('Spalte in 3 Fällen: sichtbarer Filter zählt nicht (N214-16); Ablage zu und keine Wahl → erste sichtbare; danach die zuletzt in einer Karte gewählte', async ({ page }) => {
     await scene(page);

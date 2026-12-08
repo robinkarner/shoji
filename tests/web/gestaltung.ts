@@ -321,7 +321,7 @@ export interface GuardFinding {
 }
 
 /**
- * r14-gf12 (Auftrag runde14-1.0.1 Paket GF12 requirement 3; Robin N218-2 „Wieso genau eigene so viel größer ist als … 30, 45“):
+ * r14-gf12 (Auftrag runde14-1.0.1 Paket GF12 requirement 3; N218-2):
  * every row of three or more controls of equal rank under `root` – the visible controls (the outermost of nested ones) that
  * share a parent, also when the row wraps – has one height (± 0.5 px around the most common one). An outlier is a finding with
  * its height and the row's.
@@ -378,7 +378,7 @@ export const OVERFLOW_AREAS = {
 } as const;
 
 /**
- * r14-gf12 (requirement 3; Robin N222 „diese Overflows … brutale Schlitzer“): nothing reaches over the content edge of the
+ * r14-gf12 (requirement 3; N222): nothing reaches over the content edge of the
  * details panel, the calendar's detail card, the calendar's tray (r14-gf3, R14-GF12-B2), a menu and a KW cell of the board. What
  * counts, so that a design choice is no finding:
  * - text by its glyphs (a Range), not by its element's box (a text button's box reaches into the padding for its touch area);

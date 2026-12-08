@@ -1,9 +1,7 @@
-// Paket r13-ts1 (Auftrag runde13-feinschliff, Paket TS1; Robin N148 V500: „außerdem bei wochenboard bitte wenn neue aufgabe angelegt
-// direkt seitenview öffnen, nicht erst nach klick, schon bei erster text/titel eingabe im feld (aber im feld der notit vom cursor
-// bleiben, im seitenmenü spiegeln eh wie schon umgestzt.)“; N152 V511 „Im Kasterl weiterschreiben“):
+// Paket r13-ts1 (Auftrag runde13-feinschliff, Paket TS1; N148 V500; N152 V511):
 // - TS1-E1: the details of a card just created open with the first character typed or pasted into its title – on every way of
 //   creating from 768 px („+ Aufgabe“, „+ Termin“, a double click on a free cell, N, Umschalt+N, the floating pair at the touch);
-//   creating without typing stays calm (Robin N044: closed details stay closed, nothing glides).
+//   creating without typing stays calm (N044: closed details stay closed, nothing glides).
 // - TS1-E2: the new card is chosen as a click chooses it; focus and caret stay in the card's field during and after the glide, the
 //   details' title mirrors every key, no key is lost (typed with 0 and 30 ms per key, ten creations each).
 // - TS1-E3: where the overlay covers the new card (768–1327 px, panel on the left – „+ Aufgabe“ and N create in column 1 there) the
@@ -390,7 +388,7 @@ async function tenTyped(page: Page, ways: readonly Way[], delay: number, lane?: 
 }
 
 /**
- * Calm while creating (Robin N044): on every way, three creations without typing – nothing of the details glides in any frame, they
+ * Calm while creating (N044): on every way, three creations without typing – nothing of the details glides in any frame, they
  * stay closed, the address names no item; then the first character opens them for the new card and the caret stays in it.
  */
 async function calmThenFirstKey(page: Page, ways: readonly Way[], lane?: number): Promise<void> {

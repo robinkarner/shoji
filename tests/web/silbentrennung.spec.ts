@@ -1,4 +1,4 @@
-// Silbentrennung mit Bibliothek (r13-si1; Robin N113, V468 „Eigenes Paket mit Bibliothek“; V347, N069 Frage 1; ADR 0022). In the
+// Silbentrennung mit Bibliothek (r13-si1; N113, V468; V347, N069 Frage 1; ADR 0022). In the
 // Chrome of the test environment (no German dictionary for CSS hyphens) the view breaks a word that does not fit its line alone
 // at its syllables with soft hyphens from the patterns of `hyphen` (de-1996); every other title stays as it was:
 // - unchanged (SI-E1): 200 board titles without an overlong word have the text and the height of the state before r13-si1
@@ -111,7 +111,7 @@ async function expectBlocksKept(page: Page, key: 'ipad-820' | 'desktop-1440'): P
   const plain = new Map((await plainBlocks(page)).map((b) => [b.id, b.visible]));
   expect(plain.size, `${key}: the 50 blocks read again without soft hyphens`).toBe(50);
   const tearsPlain = await blockTears(page, now.map((b) => b.id));
-  // Sammelrunde Los 1.0.2-B (R14-KA1-B11, Robin N222 „brutale Schlitzer“; L-78): fewer characters only where the plain block tore a
+  // Sammelrunde Los 1.0.2-B (R14-KA1-B11, N222; L-78): fewer characters only where the plain block tore a
   // word between two letters in its shown lines and the hyphenated one tears fewer (textWrap hyphenationKeepsText)
   // (the block's time line after its title is no tear: „Anruf|0“ – the scene's titles hold no digits)
   const tears = (m: Map<string, LineBreakCheck>, id: string) => m.get(id)?.hardBreaks.filter((h) => !/\|\d$/.test(h)).length ?? 0;
@@ -324,7 +324,7 @@ test.describe('Silbentrennung iPad hoch 820', { tag: ['@ipad', '@board', '@kalen
   });
 });
 
-// R14-L1 (r14-na, Auftrag runde14-1.0.2-teil-a Paket NA Anf. 1 and 4 (a); Robin N222 „Schlitzer“): in the profile „voll“ the
+// R14-L1 (r14-na, Auftrag runde14-1.0.2-teil-a Paket NA Anf. 1 and 4 (a); N222): in the profile „voll“ the
 // cards of the stage column (frames with their name standing on its side) broke words between two letters – „Steuer|erkläru|ng“ at
 // 1180 × 820, 50 px of title – while the next column hyphenated „Sommer-|urlaub“. Cause (probe of r14-na, Nachweis): the board
 // measured exactly the drawn width; below 60 px it set no soft hyphen at all (the floor of the views that cut, SI-E4) and the card,
@@ -491,7 +491,7 @@ test.describe('Silbentrennung im Profil voll (R14-L1) · Touch', { tag: ['@ipad'
     await expectNoHardBreaks(page, 'touch', '1180t');
   });
 
-  // r14-ks (E21, Robin N222 „Schlitzer“; Abnahme (d)): the two further formats of the order – the iPad Pro 12.9″ across and the
+  // r14-ks (E21, N222; Abnahme (d)): the two further formats of the order – the iPad Pro 12.9″ across and the
   // iPad mini upright
   test('r14-ks (E21): Wochenboard „voll“ ohne Wort zwischen zwei Buchstaben getrennt, mit und ohne Leiste (1366t)', async ({ page }) => {
     await page.setViewportSize({ width: 1366, height: 1024 });

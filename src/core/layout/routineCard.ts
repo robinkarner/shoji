@@ -12,7 +12,7 @@
 // boardLayout via `extra` and `hasMeta` of cardHeight), the card (rows, title width, meta line) and its ghost. Width and height
 // are fixed by the rule (points, counts, goal target), never by the numbers shown: a check that lifts the streak from 9 to 10
 // changes no title width, no height, no layout.
-// r13-kh1 (KH1-E1, Robin N162 V527): `Repeat` left the title line's corner – it stands on the axis of its sign (repeatPlace): left of
+// r13-kh1 (KH1-E1, N162 V527): `Repeat` left the title line's corner – it stands on the axis of its sign (repeatPlace): left of
 // the circle or the calendar sign on the card's middle, with points in the circle's column on the head's middle; a line it touches
 // keeps its reserve (repeatReserves), the title's width stays.
 // Pure TypeScript.
@@ -188,7 +188,7 @@ export function routineRowTextRight(): number {
 }
 
 /**
- * Where `Repeat` stands (r13-kh1, KH1-E1; Robin N162 V527: „muss dieses Symbol auch in die Mitte und schön zentriert werden“): on
+ * Where `Repeat` stands (r13-kh1, KH1-E1; N162 V527): on
  * the axis of the sign it belongs to. Without points (a, b) and in an appointment series (e) left of the circle or the calendar sign,
  * on their middle – the card's vertical middle, as the circle's (FS-E1); with points (c, d) in the circle's column, on the middle of
  * the head (title, note line and meta line, without the rows of the points) – in the current week right above the today row's

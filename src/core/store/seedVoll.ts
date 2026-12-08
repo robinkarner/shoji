@@ -1,5 +1,5 @@
-// The test profile „voll“ (r14-gf12, Auftrag runde14-1.0.1 Paket GF12 requirement 1; Robin N218 „von Haus aus robust arbeiten“,
-// N222 „brutale Schlitzer … nicht robust in jedem Format“): `?seed=voll` loads a stock that fills every field to its limit, so
+// The test profile „voll“ (r14-gf12, Auftrag runde14-1.0.1 Paket GF12 requirement 1; N218,
+// N222): `?seed=voll` loads a stock that fills every field to its limit, so
 // the picture sheet, the guards and the native view test see what a full day of a real user shows – not the demo data, which
 // are pretty, not full (Systemanalyse methodik M6). Test material only: it loads only through `?seed=voll` (seedSwitch.ts) or
 // loadSeed({ profile: 'voll' }); the demo data (public/werbung/daten.json) stay untouched.

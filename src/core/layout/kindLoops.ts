@@ -1,4 +1,4 @@
-// The small loops of the kinds of compartments (r13-u10, U10 requirement 2; Robin N061 V355 „mit kleiner schönen animation“): per kind a
+// The small loops of the kinds of compartments (r13-u10, U10 requirement 2; N061 V355): per kind a
 // scene of about 3 s – „Projekt“: a card walks by its arrow from „Plan“ through „Do“ to „Done“ and is checked there; „Wochentage“:
 // a lifted card falls into „Mi 28.“; „Eigene“: a card is lifted from the free area into a compartment of its own; „Heute“
 // (r13-g23, G23-E3): a card lands in „Heute · Mo“ and gets today's day, the day turns to „Di“ and the card stays with „seit Mo“.

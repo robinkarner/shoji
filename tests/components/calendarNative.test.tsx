@@ -1,4 +1,4 @@
-// r14-gf6 (Auftrag runde14-1.0.1 Paket GF6 „Kalender: Karte, Bildlauf, Vortag, Heute-Punkt, Vorschau“; Robin N214, N215 and his
+// r14-gf6 (Auftrag runde14-1.0.1 Paket GF6 „Kalender: Karte, Bildlauf, Vortag, Heute-Punkt, Vorschau“; N214, N215 and his
 // pictures 3, 5 and 6 in .werkstatt/r16/robin-bilder-n217/): what the calendar does natively (jest-expo, iOS) – Chrome never shows it:
 // - today's dot is a flex sibling of the weekday, never an absolute `left: '100%'` (picture 3: iOS resolved the percentage against
 //   the day column and the dot stood on the „D“ of the next day);
@@ -219,7 +219,7 @@ describe('the native detail card grows with its content (N214-7, picture 6) and 
     }
   });
 
-  // R14-GF6-B3 (N214-7 „wieso man … überhaupt scrollen muss“): the side is kept only where the whole card fits there – the keyboard
+  // R14-GF6-B3 (N214-7): the side is kept only where the whole card fits there – the keyboard
   // under a card below the item moves it beside the item at its full height instead of cutting it to a scrolling strip
   it('the keyboard comes: the whole card stays above the keys – beside the item where it no longer fits below, never cut', async () => {
     const view = await mount();
@@ -367,7 +367,7 @@ describe('no preview while an item is lifted (picture 5, requirement 5)', () => 
   });
 });
 
-// r14-ka1 (Auftrag runde14-1.0.2-teil-b Paket KA1, abnahme (h); E12, E13, E14; Robin N215, N224, N235 Ansatz A, Fragen 1 und 2):
+// r14-ka1 (Auftrag runde14-1.0.2-teil-b Paket KA1, abnahme (h); E12, E13, E14; N215, N224, N235 Ansatz A, Fragen 1 und 2):
 // natively (iOS) the ranges stand in a strip of 44 px with their turned short names, the calendar starts by the day width and the
 // week can be chosen on the phone too.
 describe('r14-ka1: the strip, the start by the day width and the week natively (E12, E14)', () => {
@@ -465,7 +465,7 @@ describe('r14-ka1: the strip, the start by the day width and the week natively (
   });
 });
 
-// r14-kr3 (Auftrag runde14-1.0.2-teil-d Paket KR3, Abnahme (b); E59, SA-K11, Robin N310 „ja“): natively a tap on a day's head in
+// r14-kr3 (Auftrag runde14-1.0.2-teil-d Paket KR3, Abnahme (b); E59, SA-K11, N310): natively a tap on a day's head in
 // „3 Tage“ and „Woche“ opens that day in „Tag“; a chosen place goes, a press that moved is none, „Tag“ has no such press
 describe('r14-kr3: the day’s head opens its day natively (E59)', () => {
   const column: Column = { id: 'col-1', name: 'Arbeit', colorKey: 'blue', order: 0, createdAt: 1, updatedAt: 1 };
@@ -623,10 +623,10 @@ describe('r14-ka2: the drawer natively (E15)', () => {
     expect(screen.getByRole('button', { name: /^Ablage ausklappen · 2 offen$/ })).toBeTruthy();
   });
 
-  // Nachbesserung r14-ks (R14-KS-B5, Abnahme (a); E22, Robin N236 „dieses Punkteformat … ob es nicht generell weggehört“): natively
+  // Nachbesserung r14-ks (R14-KS-B5, Abnahme (a); E22, N236): natively
   // neither a block in the grid nor a chip in the drawer shows the grip's dots or a grip to hold – the whole element lifts.
-  // r14-gp (E35, Robin N265 „Handy vielleicht ausgenommen“; L-78): this is the phone (390 × 844) – the corner dots stay away here;
-  // r14-gk (E41, Robin N293): from 768 px too (the iPad case below), the calendar carries none in any width
+  // r14-gp (E35, N265; L-78): this is the phone (390 × 844) – the corner dots stay away here;
+  // r14-gk (E41, N293): from 768 px too (the iPad case below), the calendar carries none in any width
   it('r14-ks: no grip and no dots at a block in the grid and at the chips in the drawer (E22; E35: the phone)', async () => {
     const today = todayLocal(new Date());
     // a block of today's all-day row (the hour grid lays its blocks out only with a measured height, none in Jest)
@@ -644,7 +644,7 @@ describe('r14-ka2: the drawer natively (E15)', () => {
     expect(screen.queryAllByLabelText(/^(Griff zum Verschieben|Ziehen)$/, HIDDEN)).toHaveLength(0);
   });
 
-  // r14-gk (E41, Robin N293 „Kalender würde ich sie eher ganz weglassen … Das sind halt einfach Einträge“; Abnahme (b); L-78:
+  // r14-gk (E41, N293; Abnahme (b); L-78:
   // r14-gp drew them here from 768 px – on the all-day appointment and the drawer's chips at 0.35): at the iPad (820 × 1180, touch)
   // no element of the calendar carries corner dots – an appointment, a task of two lines, the drawer's chips
   it('r14-gk: at the iPad no block of the all-day row and no chip of the drawer carries corner dots (touch from 768)', async () => {
@@ -758,8 +758,7 @@ describe('r14-ka2: the drawer natively (E15)', () => {
   });
 });
 
-// r14-al2 (Auftrag runde14-1.0.2-teil-d Paket AL2, Abnahme (b); E51, E40 (1); Robin N283 „Immer wenn ich es ausgewählt habe, habe ich
-// eben Aufgaben und Termin angezeigt. Und ein weiterer Klick macht dann das, was es ist“, N214-16, SA-K4): natively (iOS) the first
+// r14-al2 (Auftrag runde14-1.0.2-teil-d Paket AL2, Abnahme (b); E51, E40 (1); N283, N214-16, SA-K4): natively (iOS) the first
 // tap sets the ghost with „Aufgabe“, „Termin“ and the column's chip, the second creates in the chip's column; the head at the touch
 // has no create buttons – the one „+“ with its sheet „Neu“ creates.
 describe('r14-al2: the chosen place and one way to create natively (E51)', () => {
@@ -816,7 +815,7 @@ describe('r14-al2: the chosen place and one way to create natively (E51)', () =>
     await act(async () => handle.current!.onCreate({ kind: 'time', date: '2026-11-17', minute: 14 * 60 + 5 }));
     expect(screen.getByTestId('createspot')).toBeTruthy();
     expect(screen.getByText('14:00')).toBeTruthy();
-    // R14-AL2-L1 (Robin N313; L-78, before: at a clock time the appointment first): „Aufgabe“ left at every place; the appointment
+    // R14-AL2-L1 (N313; L-78, before: at a clock time the appointment first): „Aufgabe“ left at every place; the appointment
     // still is the kind that fits a clock time
     expect(useCreateSpot.getState().fit).toBe('event');
     expect(screen.getAllByLabelText(/in Arbeit anlegen$/).map((n) => n.props.accessibilityLabel)).toEqual(['Aufgabe in Arbeit anlegen', 'Termin in Arbeit anlegen']);

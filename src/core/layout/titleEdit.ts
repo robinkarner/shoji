@@ -1,5 +1,4 @@
-// Rules of the title edit that a tap on a card starts (r12s/p10, Robin N024: „Sobald er auf uns klickt mit einem Klick, dann öffnet
-// sich das Menü nicht ruckartig, entspannt, und gleichzeitig geht er in dem Feld auch in den Bearbeitungsmodus“). Pure functions:
+// Rules of the title edit that a tap on a card starts (r12s/p10, N024). Pure functions:
 // where the edit happens – in the card, or in the details title when the overlay will lie over the card – and what a double click
 // on the text selects (the „PC-Variante“: the word at the click, or the caret there).
 
@@ -23,11 +22,11 @@ export interface OverlaySpan {
 
 /**
  * Where the edit started by a tap on a card runs. In-flow the board makes room beside the panel, so the card stays in view and is
- * edited in place (Robin: „Bearbeitet wird im Kasterl“). The overlay (768–1327 px) lies over one side of the board: a card it
+ * edited in place. The overlay (768–1327 px) lies over one side of the board: a card it
  * would cover is edited in the panel's title instead – typing into a field nobody sees helps nobody, and the panel title is
- * Robin's other place to edit („erst wenn er seitlich oben in das Feld drückt, dann bearbeitet er dort“). As a route (the phone)
+ * Robin's other place to edit. As a route (the phone)
  * the tap only opens the details.
- * Covered means (r13-g5, G5-E4, mirrored for the panel on the right, Robin N083/V408): on the left the card's left edge lies left
+ * Covered means (r13-g5, G5-E4, mirrored for the panel on the right, N083/V408): on the left the card's left edge lies left
  * of the overlay's inner edge (the first column, at 820 px also the second – as before); on the right the card's right edge lies
  * right of it (the last column, a half-covered card included). Without the card's place the edit stays in the card.
  */

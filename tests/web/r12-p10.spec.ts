@@ -1,5 +1,5 @@
-// r12s/p10 (Robin N024, E-06 A, N044): one tap on a card selects it, opens the details (in-flow at 1440, as an overlay from 768 px
-// – on the board at the right edge since r13-g5, Robin N083/V408, before on the left –, the iPad in portrait too – and as the route
+// r12s/p10 (N024, E-06 A, N044): one tap on a card selects it, opens the details (in-flow at 1440, as an overlay from 768 px
+// – on the board at the right edge since r13-g5, N083/V408, before on the left –, the iPad in portrait too – and as the route
 // only on the phone) and puts the caret at the end of the title IN THE
 // CARD; what is typed stands live in the details. The mouse's double click on the text marks the word under the pointer (the „PC
 // variant“), also while the board glides away with the opening panel. Enter and a click elsewhere save, Esc discards and ends the
@@ -7,8 +7,7 @@
 // still drags (mouse from 4 px, touch after the hold). A card the overlay would cover is edited in the details' title instead;
 // Enter and Esc there hand the focus to the card all the same (P10-B1). A right click on the open title field of a card opens the
 // element menu like the rest of the card (P10-B2).
-// Every click on „+ Element“ adds one more „Neues Element“; nothing discards an unchanged new item any more. Since r13-g11 (Robin
-// V410, G11-E5) the field holds „+ Aufgabe“ and „+ Termin“ and a new task reads „Neue Aufgabe“ (on the phone too): the board's cases
+// Every click on „+ Element“ adds one more „Neues Element“; nothing discards an unchanged new item any more. Since r13-g11 (V410, G11-E5) the field holds „+ Aufgabe“ and „+ Termin“ and a new task reads „Neue Aufgabe“ (on the phone too): the board's cases
 // press „+ Aufgabe“, the faces' fade sits on the row of both buttons.
 import type { Locator, Page } from '@playwright/test';
 
@@ -219,7 +218,7 @@ test.describe('r12s/p10 one click selects and edits, mouse 1440', { tag: ['@desk
     expect(n.LiveTitleField ?? 0).toBeLessThanOrEqual(10);
   });
 
-  // r13-g5 (Robin N083/V408): the panel opens on the right – the board's left part stands, the columns narrow and move left; a
+  // r13-g5 (N083/V408): the panel opens on the right – the board's left part stands, the columns narrow and move left; a
   // card of the third column moves under the pointer by more than a word (before: the whole board glided right)
   test('a double click on the title text marks the word under the pointer – fast (PC variant)', async ({ page }) => {
     const c = (await cardsInView(page)).find((k) => k.x > 700 && k.x < 1000 && /^[A-Za-zÄÖÜäöüß]{3,} \S/.test(k.title));
@@ -580,7 +579,7 @@ test.describe('r12s/p10 calendar 1440: the focus after an edit or a menu goes ba
   });
 });
 
-// r14-sl1 (E19, Robin N235 Frage 4, L-78): at 1024 the details stand beside the board – no card lies under them; a card of the last
+// r14-sl1 (E19, N235 Frage 4, L-78): at 1024 the details stand beside the board – no card lies under them; a card of the last
 // column writes its own title as every other (überholt: P10-B1 „a card the overlay covers is edited in the overlay’s title“ for the
 // board; the rule stays for the calendar's overlay)
 test.describe('r12s/p10 one tap selects and edits, touch 1024 (details beside the board)', { tag: ['@tablet', '@details', '@board'] }, () => {
@@ -594,7 +593,7 @@ test.describe('r12s/p10 one tap selects and edits, touch 1024 (details beside th
     await gotoReady(page, '/');
   });
 
-  // r14-et (Robin N310 „Der erste Tipp schreibt, überall“, L-78): these five cases are back at r12s/p10's one tap; from r14-al1 until
+  // r14-et (N310, L-78): these five cases are back at r12s/p10's one tap; from r14-al1 until
   // then (E40 (2)) the first tap at the touch only selected and a second one edited
   test('a tap on a card beside the panel selects it, opens the panel beside the board and edits in the card with the caret at the end; typing stands live in the panel', async ({ page }) => {
     const c = (await cardsInView(page, { top: 150, bottom: 110 })).find(besideOverlay(page))!;
@@ -657,9 +656,8 @@ test.describe('r12s/p10 one tap selects and edits, touch 1024 (details beside th
     await expect(page.getByRole('alert')).toContainText('Element gelöscht');
   });
 
-  // r14-gf3 (E1, Robin N215-3 „wenn man dann das wieder loslässt … dann ist er automatisch in der Detail-View der Aufgabe. Das ist
-  // auch komplett unerwünscht“): released in place after the hold is a cancel at the touch – nothing selected, no edit, no details
-  // (until then the long tap of rule D4 selected and edited). r14-mt (E26, Robin N235; L-78): … and the card's menu opens beside it
+  // r14-gf3 (E1, N215-3): released in place after the hold is a cancel at the touch – nothing selected, no edit, no details
+  // (until then the long tap of rule D4 selected and edited). r14-mt (E26, N235; L-78): … and the card's menu opens beside it
   test('holding a card still lifts it and a drag moves it (no edit); held and released in place it is a cancel – no selection, no edit, no details (N215-3), its menu opens (E26)', async ({ page }) => {
     const c = (await cardsInView(page, { top: 150, bottom: 110 })).find(besideOverlay(page))!;
     const from = freeSurfaceOf(c);
@@ -679,7 +677,7 @@ test.describe('r12s/p10 one tap selects and edits, touch 1024 (details beside th
     expect(Math.abs((await boxOf(card(page, c.id))).y - now.y)).toBeLessThanOrEqual(1);
   });
 
-  // r13-u0 (Robin N065, U-E5): at the touch a field rests invisible – a tap on a hidden one only shows it; then each tap adds one
+  // r13-u0 (N065, U-E5): at the touch a field rests invisible – a tap on a hidden one only shows it; then each tap adds one
   test('„+ Aufgabe“ three times by touch adds three „Neue Aufgabe“', async ({ page }) => {
     for (let i = 0; i < 3; i++) {
       const add = await addFieldInView(page);
@@ -712,7 +710,7 @@ test.describe('r12s/p10 iPad portrait 820: the details as a panel, not the route
     await expect(hull(page)).toHaveAttribute('data-sidestate', 'open');
     await expect(page.locator('[data-overlay="details"]'), 'r14-sl1: no overlay over the board').toHaveCount(0);
     await page.waitForTimeout(400);
-    // r13-g5 (Robin N083/V408): at the right edge – r14-sl1 (E19): beside the board, the narrow stage
+    // r13-g5 (N083/V408): at the right edge – r14-sl1 (E19): beside the board, the narrow stage
     expect(Math.round((await boxOf(hull(page))).x)).toBe(820 - PANEL_W);
     const field = card(page, c.id).locator('textarea');
     await expect(field).toBeFocused();

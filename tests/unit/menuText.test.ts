@@ -75,7 +75,7 @@ describe('menu words (GF17)', () => {
   });
 
   it('one table of action names for details and menus (K16)', () => {
-    // r14-ma1 (E53, Robin N283): „Auswählen“ and „Abwählen“ of the element's menu (L-78)
+    // r14-ma1 (E53, N283): „Auswählen“ and „Abwählen“ of the element's menu (L-78)
     expect(ACTION_NAMES).toEqual({ duplicate: 'Duplizieren', duplicateNextWeek: 'Kopie nächste Woche', placeOnCanvas: 'Auf Pinnwand legen …', choose: 'Auswählen', unchoose: 'Abwählen', copyToCanvas: 'Auf Pinnwand kopieren …', moveToCanvas: 'Auf Pinnwand verschieben …', chooseAll: 'Alle auswählen' });
     // the details' chips and the item menu read the table – no own spelling of the same action left
     for (const file of ['src/ui/inspector/Inspector.tsx', 'src/ui/app/ItemMenu.tsx', 'src/ui/canvas/placeOnCanvas.ts']) {

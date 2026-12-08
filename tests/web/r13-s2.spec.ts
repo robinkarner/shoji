@@ -88,7 +88,7 @@ test.describe('r13-s2 Sync & Geräte über GitHub', { tag: ['@desktop', '@einste
     await renameColumn(A.page, 0, 'Probe A');
     await A.page.getByRole('button', { name: 'Sync & Geräte öffnen' }).click();
     await expect(A.page).toHaveURL(/\/sync$/);
-    // r13-s3a (A12, Robin's order „OneDrive und Dropbox vor Google“): iCloud stays „bald“; OneDrive, Dropbox and Google Drive are
+    // r13-s3a (A12, Robin's order): iCloud stays „bald“; OneDrive, Dropbox and Google Drive are
     // rows of their own – without a client id (no init hook here) „noch nicht freigeschaltet“
     await expect(A.page.getByRole('button', { name: 'iCloud – bald' })).toHaveAttribute('aria-disabled', 'true');
     for (const off of ['OneDrive', 'Dropbox', 'Google Drive']) await expect(A.page.getByRole('button', { name: `${off} – noch nicht freigeschaltet` })).toBeVisible();

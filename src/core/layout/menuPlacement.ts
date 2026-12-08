@@ -106,7 +106,7 @@ export function placeMenuAtAnchor(anchor: AnchorRect, menu: MenuSize, viewport: 
 export type ElementSide = 'below' | 'above' | 'left' | 'right' | 'clamped';
 
 /**
- * r14-mf Nachbesserung (R14-MF-G1, R14-MF-G2, R14-MF-B1; Robin N222 „nicht robust in jedem Format“): the room of a menu at an
+ * r14-mf Nachbesserung (R14-MF-G1, R14-MF-G2, R14-MF-B1; N222): the room of a menu at an
  * element, window px. `top`: the content's top – the head bar's bottom edge; the menu keeps `edge` below it, so the bar stays free
  * in every width. `free`: the top of the bars at the content's bottom (the pinboard's tools island) – a menu that fits above them
  * stays above them, one that does not reaches down to the window's bottom edge.
@@ -144,7 +144,7 @@ function wholeAtElement(element: AnchorRect, menu: MenuSize, width: number, lo: 
 }
 
 /**
- * r14-mf (E24, Auftrag runde14-1.0.2-teil-c Paket MF; Robin N222 „nicht robust in jedem Format“): a menu opened at an element – by a
+ * r14-mf (E24, Auftrag runde14-1.0.2-teil-c Paket MF; N222): a menu opened at an element – by a
  * button on it (the pinboard card's „⋯“) or by holding it at the touch (Paket MT) – stands first under the element (`gap` below
  * it), else over it, else beside it on the side with more room, never on it. Under and over: its right edge flush with the
  * element's (where the „⋯“ sits), kept in the window; beside: centred on the element (the mock-up, R14-MF-G2), kept in the room.
@@ -323,7 +323,7 @@ export function sheetSpan(viewportWidth: number, inset: number, safe: Pick<SafeS
 export const SUBMENU_OVERLAP = 4;
 
 /**
- * Sammelrunde Los 1.0.1 (R14-GF17-G1; Robin N222 „nicht robust in jedem Format“): the width of a submenu whose rows need `need` px
+ * Sammelrunde Los 1.0.1 (R14-GF17-G1; N222): the width of a submenu whose rows need `need` px
  * to stand whole – at least `min` (the menus' 288), at most `max` and never wider than the free room on the wider side of its menu
  * (the row `row`, the menu's left edge `menuLeft`): it grows into room that is there and covers no more of its menu than before;
  * only beyond that a name ends in „…“.

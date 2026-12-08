@@ -1,9 +1,9 @@
-// The bar of the multiple choice (r13-u12, Robin N061 V332, N073 Frage 17; U-E14, U12 requirement 4): „3 ausgewählt · Erledigt ·
+// The bar of the multiple choice (r13-u12, N061 V332, N073 Frage 17; U-E14, U12 requirement 4): „3 ausgewählt · Erledigt ·
 // Verschieben … · Löschen · Fertig“ at the place of the floating „+“ (bottom right; the „+“ gives way while it shows), from two
 // chosen cards and in the touch mode „Auswählen“ from its start (actions dimmed until one is chosen). Each action is ONE store
 // action with ONE undo entry: „Erledigt“ checks all (when all are done already: „Wieder offen“), „Verschieben …“ opens the groups
 // Woche, Spalte, Tag, Zeitbereich for all, „Löschen“ asks once (U-E9); „Fertig“ lets the choice go and ends the mode.
-// Design (the lead decides, Robin N043): one floating panel in `surface` with border and shadow2 like the „+“'s column choice, the
+// Design (the lead decides, N043): one floating panel in `surface` with border and shadow2 like the „+“'s column choice, the
 // count in ink at the left, the actions as quiet ghost chips with their symbol (the bin in `bad`, a calm warning without a red
 // fill), a hairline before „Fertig“; at the touch every target is 44 px (Chip, D7); below 600 px the three actions show only their
 // symbol (name and tooltip stay), so the bar fits a 360-px phone. The toast stands above it while it shows.

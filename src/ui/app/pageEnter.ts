@@ -1,5 +1,5 @@
 // One entrance for the phone's three pages – an element's details (item/[id]), a document (doc/[id]) and a picture (image/[id])
-// (r14-kr3, E60 Fassung 2; Robin N215-9 „vielleicht kann man es ein bisschen smoother gestalten“, N310 „das X bleibt“):
+// (r14-kr3, E60 Fassung 2; N215-9, N310):
 // - natively the stack slides the page in from the right (`slide_from_right`; on iOS the system's push, whose swipe from the edge
 //   goes back), with „Bewegung reduzieren“ it only fades;
 // - on the web the page's content takes a short step from the right with a fade, about 200 ms, transform and opacity only, from a

@@ -1,5 +1,4 @@
-// What a view tells its topbar (r12c/p15a; r13-gk3, Robin N187 „Macht da einfach ein Standard-Einstellungsmenü, das sich pro
-// Seite einfach ändert, ganz rechts“; docs/runde13/n187/SPEZ.md §2.1, §3): every view announces – through a small module store,
+// What a view tells its topbar (r12c/p15a; r13-gk3, N187; docs/runde13/n187/SPEZ.md §2.1, §3): every view announces – through a small module store,
 // while it is mounted (the views stay mounted as tabs, D2) – the opener of its menu „Ansicht“ (key `viewMenu`: the press, its
 // open face, the dot while something is hidden and the accessible name that says what) and, on the week board, the columns edit
 // mode while it runs (key `edit`: „Fertig“ stands then 12 px before Rückgängig, SPEZ §3.3). The bar draws no page actions any more.

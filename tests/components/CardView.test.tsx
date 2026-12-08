@@ -45,7 +45,7 @@ describe('CardView', () => {
     expect(screen.getByText('Do · Abend')).toBeOnTheScreen();
   });
 
-  // r14-gf9 (Auftrag runde14-1.0.1 GF9 requirements 1, 2 and 5; Robin N220): on the board's card today and tomorrow read „heute“ and
+  // r14-gf9 (Auftrag runde14-1.0.1 GF9 requirements 1, 2 and 5; N220): on the board's card today and tomorrow read „heute“ and
   // „morgen“, the day clock's change (the store's `today`) turns them without a reload. r14-zz (KE15, L-78; NATIV-3): the parts stand
   // one after the other, each as wide as its text – no box of a reckoned width any more (the wrapping boxes of GF9 cut „12:30“ to
   // „12:…“ on Android); what does not fit is left out before, by the body's width (onLayout)
@@ -242,7 +242,7 @@ describe('CardView', () => {
     expect(card).toHaveStyle({ backgroundColor: 'transparent', borderStyle: 'dashed', opacity: 0.4 });
   });
 
-  // r14-ks (E22, Robin N236; L-78): no grip in any input mode, the hint says how the whole card moves. r14-gp (E35, Robin N265;
+  // r14-ks (E22, N236; L-78): no grip in any input mode, the hint says how the whole card moves. r14-gp (E35, N265;
   // L-78): the corner dots only where the caller asks for them (`dotsOpacity`: the board's card from 768 px, its ghost) – the phone's
   // card and the pinboard's item card pass none
   it('kein Griff: ohne Eckpunkte keine Punkte am Kasterl und am Geist, der Bedienhinweis sagt Halten', async () => {
@@ -260,7 +260,7 @@ describe('CardView', () => {
     expect(dotViews({ type: 'View', props: { style: { width: 2, height: 2 } }, children: null })).toBe(1);
   });
 
-  // r14-gp (E35, Robin N265 „ganz oben dezent im Eck, ganz klein … kaum Breite nehmend“): at the touch the card carries the dots top
+  // r14-gp (E35, N265): at the touch the card carries the dots top
   // right at 0.35 – 6 px inside its 1-px border (outer 7–13 px), no target, nothing for VoiceOver, the title's room unchanged
   it('Eckpunkte am Touch: 2 × 2 Punkte oben rechts mit 0,35, ohne Druckziel und ohne Namen; der Titel behält seine Breite', async () => {
     const card = await renderCard({}, { dotsOpacity: 0.35 });
@@ -319,8 +319,7 @@ describe('CardView: Routine mit Punkten (r13-w2)', () => {
   it('Punkte, Heute-Zeile mit Kreis, Repeat; die Flamme erst ab einer Serie von 2', async () => {
     setSeries(RULE, [done('2026-10-08')]);
     await renderRoutine();
-    // the head always, the pattern after it (it gives way on a narrow card: a hidden second line, R13-W2-B4); r14-gf9 (Robin
-    // N220): „heute“ as in the card's meta line (before: „heute Fr“)
+    // the head always, the pattern after it (it gives way on a narrow card: a hidden second line, R13-W2-B4); r14-gf9 (N220): „heute“ as in the card's meta line (before: „heute Fr“)
     expect(screen.getByText('heute')).toBeOnTheScreen();
     expect(screen.getByText('· täglich')).toBeOnTheScreen();
     expect(screen.getByTestId('icon-Repeat', HIDDEN)).toBeOnTheScreen();
@@ -382,7 +381,7 @@ describe('CardView: Routine mit Punkten (r13-w2)', () => {
   it('heute nicht fällig: „nächster: morgen“ ohne Kreis; eine andere Woche ohne Heute-Zeile', async () => {
     setSeries({ ...RULE, unit: 'week', weekdays: [1, 3, 6] }, []);
     await renderRoutine();
-    // r14-gf9 (Robin N220): Saturday is tomorrow – „morgen“ (before: „nächster: Sa“)
+    // r14-gf9 (N220): Saturday is tomorrow – „morgen“ (before: „nächster: Sa“)
     expect(screen.getByText('nächster: morgen')).toBeOnTheScreen();
     expect(screen.queryByText(/^heute( |$)/)).not.toBeOnTheScreen();
     setSeries(RULE, []);
@@ -484,7 +483,7 @@ describe('CardView: Ruhehöhe und Repeat (r13-kh1)', () => {
     const shape = routineShapeOf([FRIDAY], '2026-W41', '2026-W41')!;
     const item = { id: 's1~2026-W41', week: '2026-W41', date: '2026-10-09', recurrenceId: 's1' };
     await render(view({ routine: { seriesId: 's1', week: '2026-W41', shape }, titleLines: 1 }, item));
-    // r14-gf9 (Robin N220): the store's today is the item's day – „heute“ (before: „Fr“)
+    // r14-gf9 (N220): the store's today is the item's day – „heute“ (before: „Fr“)
     expect(screen.getByText('heute')).toHaveStyle({ marginRight: shape.signsExtra });
     await screen.rerender(view({ routine: { seriesId: 's1', week: '2026-W41', shape }, titleLines: 2 }, item));
     expect(screen.getByText('heute')).toHaveStyle({ marginRight: 0 });

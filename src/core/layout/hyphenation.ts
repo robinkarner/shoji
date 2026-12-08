@@ -1,4 +1,4 @@
-// Silbentrennung eines Titels (r13-si1; Robin N113, V468 „Eigenes Paket mit Bibliothek“; ADR 0022): only a word that does not fit
+// Silbentrennung eines Titels (r13-si1; N113, V468; ADR 0022): only a word that does not fit
 // its line on its own is broken, at its syllables, with soft hyphens (U+00AD) the wrap of core/layout/textWrap and the browser
 // both break at (SI-E1); every other word stays whole, so every title without such a word keeps its height and its text. The
 // syllables come from a function the caller passes (the patterns of the library `hyphen`, de-1996, loaded in src/ui/common/syllables);

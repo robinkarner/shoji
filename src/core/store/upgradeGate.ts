@@ -1,5 +1,4 @@
-// Upgrade only after a backup (r12s/p13 requirement 0; runde12-los-c Paket 15-0 requirement 2; Robin N001 „mehr die
-// ausfallsicherheit“, V175). Every checked version goes straight onto Robin's real data (port 8085), and a database once
+// Upgrade only after a backup (r12s/p13 requirement 0; runde12-los-c Paket 15-0 requirement 2; N001, V175). Every checked version goes straight onto Robin's real data (port 8085), and a database once
 // upgraded has no way back to an older app version except a backup. So the database is first opened WITHOUT lifting it – the
 // database layer refuses every lifting step then and leaves the data as it is (src/core/store/db.ts, `allowUpgrade`). Only if
 // that refusal comes, the gate reads the old data, writes it as the backup `vor-hebung-v<old>-v<new>` (the newest

@@ -1,5 +1,4 @@
-// r14-kf (Auftrag runde14-1.0.2-teil-c Paket KF Abnahme (a), E32; Robin N257 „Kategorien … wenn man einen Termin erstellt hat, auch
-// erstellen können dort“): the store action „Kategorie anlegen und wählen“ (createItemLabel) against an injected Dexie repository
+// r14-kf (Auftrag runde14-1.0.2-teil-c Paket KF Abnahme (a), E32; N257): the store action „Kategorie anlegen und wählen“ (createItemLabel) against an injected Dexie repository
 // (fake-indexeddb) as in labelStore.test.ts – the name rules of labels.ts (empty: nothing; too long: cut to 24; the same name, case
 // aside: the existing one chosen; the 13th: nothing, a toast), ONE undo entry for the label and the choice (undo takes both back,
 // redo brings both), and on a routine's week item one entry for label, choice and series (undo takes all three back).

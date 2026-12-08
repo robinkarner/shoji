@@ -1,14 +1,14 @@
 // Inspector (Plan §6.5, Design-Runde 2 §5): Papier-Grund (surface2) mit Kante, Kopf mit Eyebrow, randloser Titel,
 // Abschnitte mit Hairline-Trenner und Eyebrow (Woche, Tag, Zeit, Dokumente – r12c/p16b1: Chips aller Dokumente des
-// Elements, das aktive darunter), ein Feld-Bauteil für alle Eingaben. r13-g9 (Robin N084 V392, N098 V433/V434; G9-E1 to E5): the
+// Elements, das aktive darunter), ein Feld-Bauteil für alle Eingaben. r13-g9 (N084 V392, N098 V433/V434; G9-E1 to E5): the
 // short note stands right under the title row, without a heading, as text at rest (NoteText: a click writes at the place it hit,
 // no lasting field); its draft stays here (commitNote, commitOnLeave, commitOpenInputs), and it stands in the panel's first frame.
 // RUND = Zustand (Erledigt-Punkt), ECKIG = Struktur (Felder, Stepper, Segmente).
-// Nur offen oder zu (r12s/p08, Robin N038 Punkt 8 – überholt: „Panel einklappbar“, Plan §6.5): EIN Knopf „Schließen“ (X)
-// im Kopf hebt die Auswahl auf, wie Esc; Schließen übernimmt offene Eingaben. Element-Leiste rechts (Robin N083, N095, V408;
+// Nur offen oder zu (r12s/p08, N038 Punkt 8 – überholt, Plan §6.5): EIN Knopf „Schließen“ (X)
+// im Kopf hebt die Auswahl auf, wie Esc; Schließen übernimmt offene Eingaben. Element-Leiste rechts (N083, N095, V408;
 // r13-g5, r13-g6, r13-g7): on the board, in the calendar and on the pinboard the panel and its overlay stand on the right, the
 // edge line towards the view on their left. The heavy part – the document (database load,
-// markdown render) – arrives once the panel stands open (useSettledAfterGlide, Robin N046: the opening must feel like Google Calendar); its
+// markdown render) – arrives once the panel stands open (useSettledAfterGlide, N046: the opening must feel like Google Calendar); its
 // frame stands from the first frame (r13-g10: the read frame without toolbar), so at most one change moves what is below (P08-B11).
 // Tastatur (§6.7): unter iOS hebt der ScrollView seine Insets über Tastatur und Toolbar (automaticallyAdjustKeyboardInsets).
 // Android läuft edge-to-edge (gradle.properties edgeToEdgeEnabled, ab targetSdk 35 bzw. Android 16 ohnehin erzwungen): Das
@@ -16,27 +16,25 @@
 // Inspector rechnet die Überdeckung darum selbst aus (useAndroidKeyboardOverlap) und kürzt seinen Scroll-Bereich um sie –
 // wie früher adjustResize: Android-ScrollView holt das fokussierte Feld bzw. die Cursor-Zeile dann selbst ins Bild.
 // Runde 11: kein Verlust von Eingaben – auch Zurück, Abbau und Auswahlwechsel übernehmen offene Entwürfe (Titel, Kurznotiz,
-// Von/Bis); ein eben angelegtes Element (D6) öffnet den Titel markiert – r12s/p10 (Robin N044): Esc only ends the edit and an
-// unchanged new item stays (before it was discarded). While the title is typed in the card, the title here shows it live (Robin
-// N024 „das wird live gesynkt seitlich in die Leiste“); a tap on a card the overlay covers edits it here. Am Touch sind die Knöpfe 44 px groß (D7); die Vollbild-Route nimmt in den
+// Von/Bis); ein eben angelegtes Element (D6) öffnet den Titel markiert – r12s/p10 (N044): Esc only ends the edit and an
+// unchanged new item stays (before it was discarded). While the title is typed in the card, the title here shows it live (N024); a tap on a card the overlay covers edits it here. Am Touch sind die Knöpfe 44 px groß (D7); die Vollbild-Route nimmt in den
 // ersten 350 ms nach dem Öffnen keine Tipps an (der zweite Tipp eines Doppeltipps auf das Kasterl landete sonst hier, D12).
-// r12fs/fs8 (Robin N056 point 11, V293: „löschen von element über seitenleiste bitte bestätigen lassen und das ... menü rechts
-// davon ist redudnant“; FS-E12, G12): the title row was Titel · Erledigt · Löschen (r13-g8: the bin is in the head now) – the bin
+// r12fs/fs8 (N056 point 11, V293; FS-E12, G12): the title row was Titel · Erledigt · Löschen (r13-g8: the bin is in the head now) – the bin
 // asks first (ConfirmDialog, G7), the „⋯“
 // of KAL-08 is gone. What only that menu offered stands in the panel itself, so no way is lost at the touch: „Aktionen“ after
 // „Wiederholen“ (Duplizieren, Kopie nächste Woche, Auf Pinnwand …) and the week list behind the middle of the week stepper. „Fach“
 // below the column chips (V289c, FS-E13) puts the item into a compartment by the rules of a drop. Sections in the order of G12,
 // the note moved up by r13-g9 (G9-E1): title row → Kurznotiz (no heading) → column → Fach (only with compartments) → Kategorie
 // (r14-kf: always; r14-kg1, ME13: one block with „Stufe“/„Fach“, „+“ last, no links – PlaceRows.tsx) → Woche → Tag → Zeit → Wiederholen → Aktionen →
-// Dokumente. r14-dz (E45, E46; Robin N268, N283): „Zeit“ and „Wiederholen“ are one form without headings (DetailsForm.tsx: rows
+// Dokumente. r14-dz (E45, E46; N268, N283): „Zeit“ and „Wiederholen“ are one form without headings (DetailsForm.tsx: rows
 // Zeitangabe, Bereich or Uhrzeit, Dauer as a choice, Wiederholen; the names in their column), „Aktionen“ a list of rows
 // (ActionChips `fromDetails`); a line in borderStrong above the form, „Aktionen“ and „Dokumente“.
 // r13-u6 (U-E10): an appointment's title row shows the quiet calendar sign instead of „Erledigt“ (an appointment is never done).
-// r13-g8 (Robin N082 V387, N095 V409 „In die Kopfzeile“; G8-E1 to E4): the head carries what the item is and what removes it –
+// r13-g8 (N082 V387, N095 V409; G8-E1 to E4): the head carries what the item is and what removes it –
 // „Aufgabe · Termin“ (ItemKindSwitch) where the eyebrow „Element“ stood, then Löschen, on the phone's route of a pinboard card
 // „Kartenmenü“, then Schließen – the pattern of the detail card's head. One place for the kind, also at a recurrence (the store's
 // setItemKind asks W-E6 itself); the title row is Titel · Erledigt or the sign, at the content's edge.
-// r13-g10 (Robin V388, V411 „Ein Feld, Umschalter weg“; G10-E1 to E6): the document is one field without a switch – it reads at
+// r13-g10 (V388, V411; G10-E1 to E6): the document is one field without a switch – it reads at
 // rest, a click writes there, Esc or a click away reads (DocumentEditor `oneField`); its frame before the content is the read
 // frame without toolbar. The scroll makes room below the content when the document's anchor needs it (a short panel cannot
 // scroll by the toolbar that appears above the field while writing): docScroll, END_SPACE.
@@ -179,8 +177,7 @@ export { timeDraftResult };
 
 /**
  * Offene Entwürfe eines Elements übernehmen, wenn die Details verschwinden (Zurück, Abbau, Auswahlwechsel; Befund handy-04):
- * nur Geändertes, eine ungültige Uhrzeit fällt weg (keine Meldung mehr möglich). Eine Store-Aktion ohne Toast. r12s/p10 (Robin
- * N044): a new, unchanged item stays as „Neues Element“ (before, D6, it was discarded here).
+ * nur Geändertes, eine ungültige Uhrzeit fällt weg (keine Meldung mehr möglich). Eine Store-Aktion ohne Toast. r12s/p10 (N044): a new, unchanged item stays as „Neues Element“ (before, D6, it was discarded here).
  * r12fs/fs5 (Anf. 8, Z8): only what the user changed against the draft's base (draftChanges), not against the item as it is now –
  * a hidden view keeps its details open, natively frozen; its draft does not follow a title changed in the shown view and would
  * otherwise write the old title back when it goes.
@@ -278,7 +275,7 @@ function useWebTitle(text: string): RefObject<View | null> {
 
 /**
  * Edge towards the content: the hairline lies on the side of the view (r13-g5: a panel on the right draws it on its left – the
- * details of every view since Robin N083/V408, r13-g5 to r13-g7; a panel on the left would draw it on its right); the full-screen
+ * details of every view since N083/V408, r13-g5 to r13-g7; a panel on the left would draw it on its right); the full-screen
  * route has none.
  */
 function edgeOf(theme: Theme, fullscreen?: boolean, edge: SideEdge = 'left', full = false): object {
@@ -348,7 +345,7 @@ function InspectorHead({ theme, touch, item, onClose, onCardMenu }: { theme: The
 }
 
 /**
- * The details' title with the live mirror (r12s/p10, Robin N024 „das wird live gesynkt seitlich in die Leiste“): while the title
+ * The details' title with the live mirror (r12s/p10, N024): while the title
  * is typed in the card, it shows that text. Its own small subscriber – a keystroke renders this field, not the whole details.
  */
 function LiveTitleField({ itemId, value, ...rest }: TitleFieldProps & { itemId: Id }) {
@@ -413,7 +410,7 @@ function EventPlace({ theme, size }: { theme: Theme; size: number }) {
 const OPENS_DIALOG = (Platform.OS === 'web' ? { 'aria-haspopup': 'dialog' } : {}) as object;
 
 /**
- * Löschen (r12fs/fs8 Anf. 2; since r13-g8 in the head beside „Schließen“, G8-E1). r14-ru (E30, Robin N237; V293 overruled for a
+ * Löschen (r12fs/fs8 Anf. 2; since r13-g8 in the head beside „Schließen“, G8-E1). r14-ru (E30, N237; V293 overruled for a
  * single element): a single item goes at once with „Rückgängig“ in the toast (askDeleteItem); a week item of a series asks („Nur
  * <Tag> · Ab hier beenden · Ganze Routine“ right-aligned below it, ItemDialogs). Symbol ink2 at rest (G3), danger on hover. The
  * question is this bin's (`owner`): it closes when the bin leaves – the phone route going back, the details closing
@@ -716,7 +713,7 @@ export function Inspector({ itemId, onClose, fullscreen, pageWidth, shield, onCa
     const spacer = endSpaceRef.current as unknown as HTMLElement | null;
     if (spacer?.style) spacer.style.height = `${END_SPACE}px`;
   }, [itemId]);
-  // Sammelrunde Los 1.0.1 (R14-GF3S-B3, Robin N222 „eindeutige Fehler selbst beheben“): another item starts at its title – the
+  // Sammelrunde Los 1.0.1 (R14-GF3S-B3, N222): another item starts at its title – the
   // panel kept the previous item's scroll offset (who was low in an appointment saw the middle or the end of the next task).
   // Before the paint, web and app alike; a request of the item menu („Wiederholen …“) reveals its section after the glide.
   const shownItem = useRef(itemId);
@@ -945,7 +942,7 @@ export function Inspector({ itemId, onClose, fullscreen, pageWidth, shield, onCa
   // while nothing scrolls, SCROLL_AREA_STABLE; 16 − 10 px padding before it) – the content keeps this width as where bars float,
   // and its right edge stands 16 px from the panel's like the head's X (before: 10 px narrower, the day choice two rows at 384)
   const contentWidth = (fullscreen ? (pageWidth ?? windowWidth) : panelWidth) - 2 * CONTENT_PAD;
-  // r14-sz (E18; Robin N235 aus C „ab einer gewissen Breite, also Spalte, Woche, Zeit, Kategorie“): from the threshold the side
+  // r14-sz (E18; N235 aus C): from the threshold the side
   // panel shows two columns – left Spalte, Fach, Kategorie, Aktionen, Dokumente, right Woche, Tag, Zeit, Wiederholen, each in
   // today's order; title and note over both. Only in a side panel (not the item's page, not the detail card, not the tray).
   // Nachbesserung (R14-SZ-B2, G1): the threshold less the classic scroll bar's lane, as the board's fuges (panelSnap)
@@ -977,7 +974,7 @@ export function Inspector({ itemId, onClose, fullscreen, pageWidth, shield, onCa
         columnChips
       )}
 
-      {/* r14-kg1 (ME13 form E; Robin N321, N319): the row „Stufe“/„Fach“ (not in „Wochentage“, r13-u7, nor in „Heute“, r13-g22) and
+      {/* r14-kg1 (ME13 form E; N321, N319): the row „Stufe“/„Fach“ (not in „Wochentage“, r13-u7, nor in „Heute“, r13-g22) and
           „KATEGORIE“ with its chips and „+“ last (r13-u11; r14-kf E32: whenever the item has a column) – PlaceRows.tsx */}
       {col ? <DetailsPlace theme={theme} item={item} column={col} touch={touch} width={sectionWidth - (two || fullscreen ? 0 : 1)} form={timeForm} active={sceneActive} /> : null}
     </>
@@ -986,7 +983,7 @@ export function Inspector({ itemId, onClose, fullscreen, pageWidth, shield, onCa
   const timeSections = (
     <>
       {/* r14-sz: at the top of the right column without its hairline – its heading level with „Spalte“ beside it */}
-      {/* r14-nf (E65; Robin N268 „Entweder sind die Trenner zu dezent“): one strength for every section line of the details */}
+      {/* r14-nf (E65; N268): one strength for every section line of the details */}
       <Section theme={theme} title="Woche" first={two} strong>
         <WeekStepper
           theme={theme}
@@ -1006,7 +1003,7 @@ export function Inspector({ itemId, onClose, fullscreen, pageWidth, shield, onCa
         <DayChoice theme={theme} item={item} width={sectionWidth} reach={dayReach} onPick={pick} />
       </Section>
 
-      {/* r14-dz (E45; Robin N268, N283 „C, aber etwas noch krasser verbessert“): „Zeit“ and „Wiederholen“ as one form without
+      {/* r14-dz (E45; N268, N283): „Zeit“ and „Wiederholen“ as one form without
           headings under a line in borderStrong – per thing a row, the name in its column (DetailsForm.tsx); r13-kd7: for every
           stage, without a day only „Dauer“ and „Wiederholen“ */}
       <View

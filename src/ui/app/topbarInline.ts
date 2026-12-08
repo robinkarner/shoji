@@ -1,4 +1,4 @@
-// A view's own part in the phone's bar (r14-ka1, requirement 7; Robin N224 „Das Problem heute sieht man quer vom Kalender nichts.“,
+// A view's own part in the phone's bar (r14-ka1, requirement 7; N224,
 // N235 Ansatz A, Attrappe 844 × 390): lower than 500 px the phone's bar and the calendar's head stand in ONE row – the view switcher,
 // the calendar's KW title, „Heute“ and Tag | 3 Tage | Woche, then the bar's tools. The calendar hands its part here (a small store
 // per view, no context: the bar is the view shell's sibling of the calendar), the bar draws it between switcher and tools

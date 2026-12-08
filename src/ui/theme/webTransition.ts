@@ -8,7 +8,7 @@ import { Platform } from 'react-native';
 import { GLIDE_CURVE } from '@/core/layout/boardScroll';
 
 /**
- * Dauer und Kurve: sanft auslaufend. 260 ms (r12s/p08, Robin N037 „entspannter“): die obere Kante von Konzept §2 (180–260 ms),
+ * Dauer und Kurve: sanft auslaufend. 260 ms (r12s/p08, N037): die obere Kante von Konzept §2 (180–260 ms),
  * eine Dauer für die Details-Hülle und alles, was mitgleitet (Lanes, Köpfe, Zellen, Tagesspalten, Bänder); vorher 240 ms.
  */
 const DURATION_MS = 260;

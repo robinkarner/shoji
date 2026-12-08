@@ -219,7 +219,7 @@ describe('guide values of AD-E9 (counted on the data set for a Wednesday of its 
     expect(kinds.every((k) => k === 'today' || k === 'weekdays' || k === 'stages')).toBe(true);
   });
 
-  // Robin N165 („in jede Kalenderwoche … exakt 2 Aufgaben“): 0 to 4 cards per cell in every other week, like a lived week plan –
+  // N165 („in jede Kalenderwoche … exakt 2 Aufgaben“): 0 to 4 cards per cell in every other week, like a lived week plan –
   // the earlier bounds (earlier 1 to 3, later 0 to 3) left room for the even grid of r13-ad2 and forbade a full or an empty cell.
   it('weeks −6 to +6: current week 1 to 5 cards per cell, every other week 0 to 4, earlier mostly done', () => {
     for (let k = -6; k <= 6; k++) {
@@ -235,7 +235,7 @@ describe('guide values of AD-E9 (counted on the data set for a Wednesday of its 
     expect(earlierTasks.filter((i) => i.doneAt !== undefined).length / earlierTasks.length).toBeGreaterThanOrEqual(0.75);
   });
 
-  it('weeks −6 to +8 without a grid (Robin N165): 0 to 4 all occur, no count fills half the cells, no two weeks alike', () => {
+  it('weeks −6 to +8 without a grid (N165): 0 to 4 all occur, no count fills half the cells, no two weeks alike', () => {
     const rows: string[] = [];
     const counts: number[] = [];
     for (let k = -6; k <= 8; k++) {
@@ -379,8 +379,7 @@ describe('guide values of AD-E9 (counted on the data set for a Wednesday of its 
     expect(words.filter((w) => Array.from(w).length > 15)).toEqual([]);
   });
 
-  // R13-N210-1 (Robin N210 „Büroarbeiter … eine Mittagspause … spezielle Termine, die … nicht zur Arbeit gehören … Also als
-  // Zeitbereich“): the office day's ranges with „Mittagspause“ 12–13 between Vormittag and Nachmittag; in it private appointments on
+  // R13-N210-1 (N210): the office day's ranges with „Mittagspause“ 12–13 between Vormittag and Nachmittag; in it private appointments on
   // two to four days of the week, never Arbeit, never the same number on every one of those days' columns; „Mittag mit Jonas“ there
   it('R13-N210-1: „Mittagspause“ 12–13 between Vormittag and Nachmittag, private appointments in it on 2 to 4 days of the week', () => {
     const ranges = [...b.timeRanges].sort((x, y) => x.order - y.order);

@@ -38,7 +38,7 @@ describe('calendarKeyboardCommand: Belegung', () => {
     }
   });
 
-  // r14-ka1 (E14, Robin N235 Frage 1 „Woche“; L-78): the week in every format – until then 7 did nothing on the phone
+  // r14-ka1 (E14, N235 Frage 1; L-78): the week in every format – until then 7 did nothing on the phone
   it('1 / 3 / 7 choose the view in every format, the phone included (E14)', () => {
     expect(calendarKeyboardCommand(key('1'), 'week')).toEqual({ kind: 'view', view: 'day' });
     expect(calendarKeyboardCommand(key('3'), 'week')).toEqual({ kind: 'view', view: '3day' });

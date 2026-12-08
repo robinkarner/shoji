@@ -1,4 +1,4 @@
-// r13-g28 (Auftrag runde13-gestaltung, Paket G28; V431 „datums auwahl generell zb bei wh unzufriedenstllend standard datumsfeld“):
+// r13-g28 (Auftrag runde13-gestaltung, Paket G28; V431):
 // „Verschieben nach … › Woche › Andere …“ opens the date picker in week mode as a dialog without a trigger instead of the two
 // number fields „KW“ and „Jahr“. Coarse criteria: (a) „Andere …“ without number fields, for one item and for the multiple choice;
 // (b) the result as before (weekday and clock time stay, routines as before); (c) errors from the typing, nothing guessed.

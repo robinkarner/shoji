@@ -1,6 +1,5 @@
 // Sorting in a time-range section and in „Ganztägig“ (r13-kd6b, Auftrag runde13-los-m Paket KD6b; Durchsicht KV-12, CAL-21, CAL-22;
-// Robin N098 „sortieren auch einfach so innerhalb zeitbereich möglich“, N112 „würde eher gemeknsam aber wenn irgendwie möglich gut
-// sortieren am board“). Index and offset (requirement 4): a block lifted in its section takes
+// N098, N112). Index and offset (requirement 4): a block lifted in its section takes
 // the slots of the section's sortable blocks in turn – its neighbours move by translateX/translateY (one column: by its height
 // plus the gap; two columns: cell by cell, row by row), it stands dimmed in its new place; the blocks with a clock time lead and
 // never move, another section never moves; while it is drawn the calendar, its columns and the blocks render 0 times
@@ -693,7 +692,7 @@ test.describe('kalender-sortieren – Ablegen, von außen, Ganztägig, Tastatur 
   });
 });
 
-// r14-ks (E22, Robin N236, ADR 0024; L-78): at the iPad a block is held at its body and lifts by the hold – no grip any more (before
+// r14-ks (E22, N236, ADR 0024; L-78): at the iPad a block is held at its body and lifts by the hold – no grip any more (before
 // the grip stood at the block's right end, shown by a tap at a narrow one)
 test.describe('kalender-sortieren – Sortieren am iPad (Halten, Touch)', { tag: ['@kalender'] }, () => {
   test('day view, two columns: held at its body a block lands at index 0 and at the end, the same after a reload', { tag: '@ipad' }, async ({ page }) => {

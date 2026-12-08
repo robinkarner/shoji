@@ -48,8 +48,7 @@ export function marqueeTouches(cards: readonly Rect[], x0: number, y0: number, x
 export const MARQUEE_NOTE_MIN_PX = 24;
 
 /**
- * The note an empty marquee becomes (r13-pw1, PW1-E2 and PW1-E3; Robin N148 V498 „feld aufziehen … wird zu neuem feld mit genau
- * dieser größe“): its top-left corner and its size from the marquee in world units, each rounded with Math.round (never onto the
+ * The note an empty marquee becomes (r13-pw1, PW1-E2 and PW1-E3; N148 V498): its top-left corner and its size from the marquee in world units, each rounded with Math.round (never onto the
  * grid), then at least a note's least size (160 × 48) and at most `maxWidth` wide (r14-pw, E28 (2): the write limit of a note,
  * cardWriteMaxWidth – 640 or 4000; before, always 640) and CARD_MAX_HEIGHT high, both from the top-left corner. undefined when
  * the marquee is narrower or lower than MARQUEE_NOTE_MIN_PX on the screen (screen = world × `zoom`).

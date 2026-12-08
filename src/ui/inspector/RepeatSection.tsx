@@ -9,7 +9,7 @@
 // editor mount on demand, and a request of the item menu („Wiederholen …“) waits until the panel stands open.
 // r13-kb2 (KB2-E2): below the rule a week item says when its week is skipped as a whole or lies after the end („diese Woche
 // ausgelassen“, „beendet“) – one line of text in the first frame, one primitive from the cached face.
-// r14-dz (Auftrag runde14-1.0.2-teil-d Paket DZ, E45; Robin N283): no heading „Wiederholen“ any more – the section is the last row
+// r14-dz (Auftrag runde14-1.0.2-teil-d Paket DZ, E45; N283): no heading „Wiederholen“ any more – the section is the last row
 // of the details' form (DetailsForm.tsx) under „Dauer“: the name in the form's column, „Nicht wiederholen ˅“ as a choice over the
 // controls' width with the field's edge, a routine's rule with „Ändern …“; the editor and a routine's rows stand under the row.
 // Nachbesserung (R14-DZ-B1, -G1, -B3, -G5): those rows in the form's grid (their labels in the name column, their controls at the
@@ -149,7 +149,7 @@ export function RepeatSection({ theme, item, touch, settled, reveal, width }: Re
     }
     if (!editor) return;
     const edit = ruleEditOfDraft(editor.draft, result.pattern);
-    // nothing of the rule changed: no question (Robin N071 „Nur wo nötig“)
+    // nothing of the rule changed: no question (N071)
     if (!edit) return close();
     askRuleEdit(item.id, edit, 'Wiederholung geändert', { title: 'Wiederholung ändern?', onDone: (done) => done && close() });
   };
@@ -318,7 +318,7 @@ function RuleTime({ theme, item, start, end, rangeLabel }: { theme: Theme; item:
   const commit = () => {
     // a question is open (this one, or another): the blur its window caused asks nothing
     if (useRecurrenceAsk.getState().request) return;
-    // untouched: nothing to ask (Robin N071 „Nur wo nötig“) – also with a time range, whose fields stand empty
+    // untouched: nothing to ask (N071) – also with a time range, whose fields stand empty
     if (from === start && to === end) return setError('');
     const a = from.trim() ? normalizeTimeInput(from) : '';
     const b = to.trim() ? normalizeTimeInput(to) : '';

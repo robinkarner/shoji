@@ -1,4 +1,4 @@
-// Paket r13-u7 – Fächer-Art „Wochentage“ (Auftrag runde13-oberflaeche, Paket U7; Robin N061 V334: Wochentage mit eindeutigem
+// Paket r13-u7 – Fächer-Art „Wochentage“ (Auftrag runde13-oberflaeche, Paket U7; N061 V334: Wochentage mit eindeutigem
 // Datum; FT §2.1, §2.2). Geprüft im Browser, Maus 1440 × 900, dazu das Handy (390 × 844, Touch):
 // - Art wählen: das Fächer-Fenster zeigt „Fächer-Arten“ als Karten (Projekt seit U8, Wochentage, Eigene), nichts gewählt; nach
 //   „Wochentage“ Mo bis So als Schalter in fester Reihenfolge, ohne Namensfelder; ein Tag legt sein Fach an, die Art wird mit ihm
@@ -181,7 +181,7 @@ test.describe('r13-u7 · Fächer-Art „Wochentage“, Maus 1440', { tag: ['@des
     // r13-g3 (G3-E2): the heading says „Fächer“ (the introduction above says „Fächer“ too – the heading itself, exactly)
     await expect(dialog.getByText('FÄCHER', { exact: true })).toBeVisible();
     const kinds = dialog.getByRole('radio');
-    // r13-g3 (G3-E3, Robin N091 V400 „eigene ganz oben“): „Eigene“ first, then „Projekt“ and „Wochentage“; r13-g22 (G22-E1): „Heute“
+    // r13-g3 (G3-E3, N091 V400): „Eigene“ first, then „Projekt“ and „Wochentage“; r13-g22 (G22-E1): „Heute“
     await expect(kinds).toHaveCount(4);
     expect(await kinds.evaluateAll((els) => els.map((e) => [e.getAttribute('aria-label'), e.getAttribute('aria-checked')]))).toEqual([
       ['Eigene', 'false'],

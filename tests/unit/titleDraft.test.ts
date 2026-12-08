@@ -1,4 +1,4 @@
-// r13-k1 (Robin N093, K-E1): what a title field takes from its input, and the line count the board lays out while a card's title
+// r13-k1 (N093, K-E1): what a title field takes from its input, and the line count the board lays out while a card's title
 // is typed – a new count only when the lines change, never per character (core/layout/titleDraft).
 import { describe, expect, it } from 'vitest';
 
@@ -219,7 +219,7 @@ describe('nextDraftCount', () => {
   });
 });
 
-describe('opensDetailsOnInput (r13-ts1, Robin N148 V500, TS1-E1)', () => {
+describe('opensDetailsOnInput (r13-ts1, N148 V500, TS1-E1)', () => {
   const typed = { id: 'n1', text: 'M', saved: 'Neue Aufgabe', fresh: true, openedFor: undefined };
   it('the first change of a new card’s title opens the details: a character, a paste, a deletion, an appointment’s title', () => {
     expect(opensDetailsOnInput(typed)).toBe(true);

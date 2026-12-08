@@ -1,25 +1,25 @@
-// The views' names (r13-gk3; Robin N187 „Denk dir da einen logischen Namen aus für diese View“; SPEZ N187 §5, R5-E1): one
+// The views' names (r13-gk3; N187; SPEZ N187 §5, R5-E1): one
 // source for the register (src/ui/app/views.ts), the topbar's width computation (core/layout/topbarFit) and the core's texts
 // (delete and toast texts). The keys stay (types.ts VIEW_KEYS); a new name changes only this file and the texts that quote it.
 // „Tagesplan“ is the leading's proposal (R5-E1, unconfirmed).
-// r14-ze (ME19; Robin N314 „Dann benennst du Markdown Editor nur zu Markdown um.“, N315 „markdown statz markdown-editor“): the
+// r14-ze (ME19; N314, N315): the
 // document view is „Markdown“; as a place it is „unter „Markdown““ („bleibt im Markdown“ would be wrong German). The short name
 // „Editor“ below 375 px is gone – the full name fits. The address /dateien and the key `library` stay.
-// Überholt durch N314/N315: „Markdown-Editor“ (Robin N187) und der Kurzname „Editor“ (R5-E5).
+// Überholt durch N314/N315: „Markdown-Editor“ (N187) und der Kurzname „Editor“ (R5-E5).
 
 import type { ViewKey } from './types';
 
 /** Name of the day plan (R5-E1: proposal „Tagesplan“, Robin's working word was „Tagesfokus“). */
 export const DAYPLAN_NAME = 'Tagesplan';
 
-/** Name of the document view (Robin N314, N315; before „Markdown-Editor“, N187, and „Editor & Dateien“). */
+/** Name of the document view (N314, N315; before, N187, and). */
 export const LIBRARY_NAME = 'Markdown';
 
 /** The document view as a place: „… bleibt unter „Markdown““. */
 export const IN_LIBRARY = `unter „${LIBRARY_NAME}“`;
 
 /**
- * Name of the photos view (r14-ph, ME20, ADR 0025; Robin N314 „Zwar mit dem Namen, ich bin mir noch unsicher“): a working name,
+ * Name of the photos view (r14-ph, ME20, ADR 0025; N314): a working name,
  * proposal of the lead, unconfirmed – a new name changes only this line (and its measured widths in topbarFit VIEW_NAME_WIDTHS).
  */
 export const PHOTOS_NAME = 'Fotos';

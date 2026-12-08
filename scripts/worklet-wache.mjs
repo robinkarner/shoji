@@ -1,5 +1,4 @@
-// Worklet guard (Paket r14-gf1, Auftrag runde14-1.0.1 Paket GF1 requirement 3; Robin N214 „Pinwand stürzt einfach die App
-// ab.“, N215 „dann musst du das in Zukunft zumindest erkennen“). Part of npm run check (blocking): npm run check:worklets.
+// Worklet guard (Paket r14-gf1, Auftrag runde14-1.0.1 Paket GF1 requirement 3; N214, N215). Part of npm run check (blocking): npm run check:worklets.
 //
 // Natively every worklet runs on the UI runtime. A function of its closure that is no worklet arrives there as Worklets' remote
 // function guard and throws when called („Tried to synchronously call a Remote Function“); a release build closes the app

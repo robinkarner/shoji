@@ -1,12 +1,12 @@
 // r12s/p04: geometry of the round checkbox on cards, calendar blocks and tray chips, and the title width that leaves room for
 // it (core/layout/cardCheckbox.ts). The board measures titles with cardTextWidth(cellSlotWidth(…)); the card renders them in
 // the same width – otherwise it would spring after loading (Runde 11 D9).
-// r12fs/fs7 (Robin N056 Punkt 1, FS-E1): the card's circle 20 px in the vertical middle of the card at every height; the tick
+// r12fs/fs7 (N056 Punkt 1, FS-E1): the card's circle 20 px in the vertical middle of the card at every height; the tick
 // with the circle's parity (checkTickSize); the block's circle on its first title line (7 / compact 6).
-// r14-ks (E22, Robin N236; L-78): no grip any more – no dots, no 44-px grip of the mobile web, no grip in calendar blocks and tray
+// r14-ks (E22, N236; L-78): no grip any more – no dots, no 44-px grip of the mobile web, no grip in calendar blocks and tray
 // chips. The checkbox stands where it stood natively and with the mouse (17 px in), in every input mode, and the title keeps the
 // 32-px reserve everywhere (before 61 beside the mobile web's grip).
-// r14-gk (E41, Robin N293: „Kalender würde ich sie eher ganz weglassen“; L-78): the corner dots of r14-gp stay on the board's cards
+// r14-gk (E41, N293; L-78): the corner dots of r14-gp stay on the board's cards
 // only – the calendar's forms (blocks, chips, its ghost) and their cases are gone; the title widths and checkbox geometry keep
 // their fixed values.
 
@@ -65,14 +65,14 @@ const DENSITIES: Density[] = ['compact', 'comfortable'];
 const mono7 = (t: string) => 7 * Array.from(t).length;
 
 describe('no grip (r14-ks, E22)', () => {
-  // r14-gp (E35, Robin N265; L-78): the corner dots are back (GRIP_DOTS_INSET, GRIP_DOTS_SIZE, gripDotsPlace below), the grip stays
+  // r14-gp (E35, N265; L-78): the corner dots are back (GRIP_DOTS_INSET, GRIP_DOTS_SIZE, gripDotsPlace below), the grip stays
   // gone – no grip width, no right offset beside it, no place of the dots in the middle of a grip (the old gripDotsRect)
   it('the core keeps nothing the grip needed: no grip width, no right offset beside it, no place of dots in a grip', () => {
     const names = Object.keys(cardCheckbox);
     for (const gone of ['GRIP_HANDLE_WIDTH', 'CARD_CHECKBOX_RIGHT_HANDLE', 'gripDotsRect']) expect(names, gone).not.toContain(gone);
   });
 
-  // r14-gk (E41, Robin N293 „Das sind halt einfach Einträge“; L-78: r14-gp placed dots in blocks, all-day items, sections, tray
+  // r14-gk (E41, N293; L-78: r14-gp placed dots in blocks, all-day items, sections, tray
   // chips and the calendar's ghost): the calendar keeps no dots – no form places any there; the board's card keeps cardGripDots
   it('the calendar has no corner dots: no place for a block, its signs’ rows, a chip or the calendar’s line – the board’s card keeps its', () => {
     const names = Object.keys(cardCheckbox);
@@ -130,7 +130,7 @@ describe('unchanged after r14-ks: title widths and checkbox geometry (r14-gp req
   });
 });
 
-// r14-gp (E35, Robin N265 „ganz oben dezent im Eck, ganz klein … kaum Breite nehmend“): the dots' place and their visibility –
+// r14-gp (E35, N265): the dots' place and their visibility –
 // since r14-gk (E41, N293) on the board's cards only
 describe('corner dots on the board (r14-gp, E35)', () => {
   type Box = { top: number; right: number; width: number; height: number };

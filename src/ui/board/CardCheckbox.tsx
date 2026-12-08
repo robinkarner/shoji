@@ -1,5 +1,5 @@
-// Interactive checkbox over a board card, a phone card or the pinboard's item card (r12s/p04, Robin N038 Punkt 1): always there,
-// at the right in the vertical middle of the card at every height (r12fs/fs7, Robin N056 Punkt 1) – centred by flex layout:
+// Interactive checkbox over a board card, a phone card or the pinboard's item card (r12s/p04, N038 Punkt 1): always there,
+// at the right in the vertical middle of the card at every height (r12fs/fs7, N056 Punkt 1) – centred by flex layout:
 // the clip box spans the card's height, the hit area is its centred child and the circle the hit area's centred child, so it
 // follows the card's height (SharedValues on the board, the pinboard's own) without a measurement and without a React render.
 // It is a sibling of the card's gesture area, not part of it – a press on it never reaches the card's pan or tap: no

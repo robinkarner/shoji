@@ -1,4 +1,4 @@
-// Editor & Dateien (r12c/p16a; Konzept §15 „Bibliothek“; Robin N001, N018 „datein zu Editor&Datein“, N037: the new pages
+// Editor & Dateien (r12c/p16a; Konzept §15 „Bibliothek“; N001, N018, N037: the new pages
 // structurally in the system): the library as the persistent panel on the left of the page shell (`mode: 'persistent'`,
 // libraryWidthFor; from 1024 px always in flow beside the editor – never an overlay, no X, C-E3) and the editor in the full rest
 // (DocumentPane). Below 1024 px the library is the page and a tap opens the route doc/[id]. The open document is the address

@@ -1,6 +1,6 @@
 // Kasterl im Board (Plan §6.1): absolut in der Zeile, Position aus SharedValues, Reflow über Federn, Pan-Geste je Kasterl.
 // Bedienarten (Runde 11 D4): Maus (ganzes Kasterl ab 4 px, Zeiger „grab“, beim Ziehen „grabbing“) · Touch nativ (Halten 250 ms) ·
-// Mobile-Web (Körper nach Halten wie nativ, ein Stift ab 4 px). r14-ks (E22, Robin N236): kein Griff mehr, in keiner Bedienart.
+// Mobile-Web (Körper nach Halten wie nativ, ein Stift ab 4 px). r14-ks (E22, N236): kein Griff mehr, in keiner Bedienart.
 // Ein Tipp ist Loslassen ohne Bewegung, egal wie lange gedrückt wurde.
 // Druck-Rückmeldung am Touch (D5): das Kasterl gibt beim Aufsetzen leicht nach (scale 0,98) – SharedValue, kein React-Render.
 // Gesten bleiben dieselben Instanzen, auch während der Titel bearbeitet wird (Sperre über eine SharedValue): ein Austausch
@@ -22,11 +22,11 @@
 // r13-w2 (W2 requirements 2, 3, 5): the week item of a routine with points draws its rows over the card as a sibling of the gesture
 // area, like the checkbox (RoutineRows: the points and the today row with the circle) – a click there never drags or selects;
 // the title wraps at routineTitleWidth, the width the board's layout used (useRoutineShape, one source).
-// r14-ws (E36, Robin N266): the chosen card's week step mounts it in its new row where it was drawn (initialX/Y from the board's
+// r14-ws (E36, N266): the chosen card's week step mounts it in its new row where it was drawn (initialX/Y from the board's
 // stepFrom); the board drives its glide (its reaction leaves the first look to it, WeekStepMark) and reads its values when it is the
 // chosen one (useChosenCardMotion). Neighbours move in the step's curve then (layoutStep, layoutMove). The chosen card lies above
 // the other cards of its row (zIndex 1, as the keyboard-lifted one): it glides over them (Nachbesserung, R14-WS-G1).
-// r14-gp (E35, Robin N265): the corner dots top right (CardView `dotsOpacity`) – with the mouse while the card is hovered, at the
+// r14-gp (E35, N265): the corner dots top right (CardView `dotsOpacity`) – with the mouse while the card is hovered, at the
 // touch (native and mobile web) always quiet; once on a routine's card, never per row. The board stands only outside the phone's
 // operation (index.tsx: MobileBoard there), so the card never asks it. They follow the hover the card renders for anyway, never a
 // drag frame.
@@ -567,7 +567,7 @@ export const Card = memo(CardImpl, sameCardProps);
 const styles = StyleSheet.create({
   wrap: { position: 'absolute', left: 0, top: 0 },
   fill: { flex: 1 },
-  // r14-ma1 (1a, Robin N283 „der Rahmen, erstens einmal ist der verpackt“): the element that takes the focus is as round as the card –
+  // r14-ma1 (1a, N283): the element that takes the focus is as round as the card –
   // without a radius the focus ring (after Enter or Esc in the title) was a box with sharp corners around the round ring
   focusFace: { flex: 1, borderRadius: RADIUS.card },
 });

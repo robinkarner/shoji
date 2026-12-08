@@ -1,5 +1,5 @@
 // „Heute“ am Handy, in den Details und an der Tastatur; Wahl freischalten (Paket r13-g22; Auftrag runde13-los-m, Paket G22 mit
-// G22-E1 bis E4; Robin V390 „sonder fächer typ: heute“, V414 „Nur in der aktuellen Woche sichtbar“). Feste Uhr: Mittwoch,
+// G22-E1 bis E4; V390, V414). Feste Uhr: Mittwoch,
 // 4. November 2026 (KW 45). Szene aus tests/web/heute.ts: „Uni“, „Alltag“ (Art „Heute“), „Sport“; in KW 45 in „Alltag“ der
 // Mittwoch, eine offene Aufgabe vom Montag mit Uhrzeit, Montag erledigt, ein Montags-Termin, Donnerstag und eine ohne Datum.
 // Handy (390, Finger):
@@ -206,7 +206,7 @@ test.describe('Fach „Heute“ am Handy (390, Finger)', { tag: ['@mobile', '@fa
     expect((await storedHeuteItem(page, 'h-do'))?.date).toBe(HEUTE_THURSDAY);
   });
 
-  // r14-nf (Robin N305 „rechts nächste Woche“; L-78): the next week lies at the right edge by default, as before r14-hw
+  // r14-nf (N305; L-78): the next week lies at the right edge by default, as before r14-hw
   test('Zug über die rechte Kante in die nächste Woche: landet in deren „Alltag“ ohne Abschnitte (Datum eine Woche weiter)', async ({ page }) => {
     await heuteScene(page);
     const from = await gripOf(page, 'Arzt anrufen');
@@ -508,7 +508,7 @@ test.describe('Fach „Heute“: Details, Detailkarte, Tastatur, Wahl der Art (M
     await expect(page.locator(BOARD_FRAME)).toBeVisible();
     expect(await inBoardFrame(page, boardCard(created!.id)), 'created today: in „Heute“').toBe(true);
     expect(await inBoardFrame(page, boardCard('h-mi')), 'moved to tomorrow: in „Allgemein“').toBe(false);
-    // r14-gf9 (Robin N220): Thursday is tomorrow – the board says „morgen“ (before: „Do“)
+    // r14-gf9 (N220): Thursday is tomorrow – the board says „morgen“ (before: „Do“)
     await expect(page.locator(boardCard('h-mi'))).toContainText('morgen');
     expect(await inBoardFrame(page, boardCard('h-mo-event')), 'appointments never stay in „Heute“').toBe(false);
   });

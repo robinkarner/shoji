@@ -1,6 +1,5 @@
-// The board's week window (core/layout/weekWindow). r12fs/fs2 (Robin N056 point 12: „bitte etwas mehr in die vergangenheit
-// zulassen zb jahrenanfang 2026“; V294, FS-E3): the first row is week 1 of the current ISO year, at least PAST_WEEKS_MIN weeks
-// back; r14-gf15 (Auftrag GF15 requirement 4, Systemanalyse N3, Robin N222-2): PAST_WEEKS_MIN is a whole year (52) – in January the
+// The board's week window (core/layout/weekWindow). r12fs/fs2 (N056 point 12; V294, FS-E3): the first row is week 1 of the current ISO year, at least PAST_WEEKS_MIN weeks
+// back; r14-gf15 (Auftrag GF15 requirement 4, Systemanalyse N3, N222-2): PAST_WEEKS_MIN is a whole year (52) – in January the
 // board no longer reaches only 8 weeks back. The rows run from there to the end of the loaded window without a cut; a jump to a
 // week outside widens it (windowWith).
 
@@ -68,7 +67,7 @@ describe('windowWith (r14-gf15: a jump to an older element widens the window)', 
   });
 });
 
-// r14-wo (R14-WO-B1, B2; Robin N224 question 10, E5): a week a view switch hands the board stands on top – its row exists, and
+// r14-wo (R14-WO-B1, B2; N224 question 10, E5): a week a view switch hands the board stands on top – its row exists, and
 // enough weeks follow it to fill the view even when they are empty (the end of the rows held the scroll below the week before).
 describe('windowForTop (r14-wo: a handed week can stand on top)', () => {
   // the store's window at the fixture clock (KW 41 2026): −52 … +52

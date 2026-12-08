@@ -1,5 +1,5 @@
 // The phone's board natively (jest-expo renders as iOS): which week stands at which edge, and the ˅ of the week title (Paket r14-nf,
-// Auftrag runde14-1.0.2-teil-d; Robin N305 „Ein vertikaler Rand ist natürlich links vorherige Woche, rechts nächste Woche“; E63).
+// Auftrag runde14-1.0.2-teil-d; N305; E63).
 // - With the default settings the right strip names the next week, the left one the previous; a device that stored „Links“ keeps it.
 // - The week title carries the ˅ at 390 and at 360 px; beside „Aktuelle KW“ it stays at 390 and gives way at 360.
 
@@ -76,7 +76,7 @@ afterAll(() => {
   Dimensions.set({ window: window0, screen: window0 });
 });
 
-describe('phone board: the week strips (Robin N305)', () => {
+describe('phone board: the week strips (N305)', () => {
   it('default: the right strip names the next week, the left one the previous', async () => {
     const week = await phoneBoard(390);
     expect(strip('right')).toHaveTextContent(weekLabel(addWeeks(week, 1)));

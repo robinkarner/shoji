@@ -1,5 +1,4 @@
-// r12s/p05 (Robin N038 point 2: „klar beschriebeness element nehmen und nach + Element verwandelt sich zu löschen, dann lösch
-// animation wenn du es reinziehst standard geiil hald.“): while a card is lifted every „+ Element“ field is a delete zone –
+// r12s/p05 (N038 point 2): while a card is lifted every „+ Element“ field is a delete zone –
 // bin and „Löschen“ in the bad tones, a short fade. The zone under the pointer wins over the cell under the ghost (core:
 // boardDropTarget); over it the zone fills, no gap opens and nothing moves (the rows keep their heights). Releasing there
 // deletes with the same action as Entf (toast „Element gelöscht“ with „Rückgängig“), the ghost shrinks into the field and fades;
@@ -10,7 +9,7 @@
 // another cell stays reachable; over a zone the ghost shrinks towards the pointer and fades (P05-B2); a deletion that fails
 // leaves the board at rest (P05-B3). Phone 390 (touch): the „+“ turns into the „Löschen“ bar at the bottom while a card is
 // lifted; dropping there deletes with the toast, undo brings the card back, next to it the card goes into a section as before.
-// r12fs/fs2 (Robin N056 point 4, FS-E2): one „Löschen“ at the hand – the source cell's field at the lift, then the cell under the
+// r12fs/fs2 (N056 point 4, FS-E2): one „Löschen“ at the hand – the source cell's field at the lift, then the cell under the
 // pointer; frozen while the board auto-scrolls under it (first case and P05-B5).
 // Rework after review 1 (P05-B4): in a row's tallest cell „Löschen“ sits right under the last card; there the end of the list
 // takes the card again – from above and diagonally, released 12 to 30 px under the last card, mouse 1440 and touch 1024 –, and
@@ -338,9 +337,9 @@ async function touchMove(page: Page, cdp: CDPSession, from: Point, to: Point, st
 }
 
 test.describe('r12s/p05 board: „+ Element“ turns into a delete zone while dragging', { tag: ['@desktop', '@board'] }, () => {
-  // r12fs/fs2 (Robin N056 point 4: „logischerweise nur akutelles feld wird zu löschen nicht jedes + element der ganze seite“;
+  // r12fs/fs2 (N056 point 4;
   // FS-E2): this case asked „every field in view“ (Paket 5); now one field – the source cell's at the lift, then the cell under the
-  // pointer. r13-u0 (Robin N065, U-E5): the „+ Element“ face rests invisible and shows only under the pointer; while a card is
+  // pointer. r13-u0 (N065, U-E5): the „+ Element“ face rests invisible and shows only under the pointer; while a card is
   // lifted no face shows – the check of the faces follows that (the zones are unchanged).
   test('lifting a card turns only its own cell’s field into „Löschen“ (bad tones, fade ≤ 160 ms); it moves with the pointer into another cell; the release turns it back', async ({ page }) => {
     await gotoReady(page, '/');
@@ -845,7 +844,7 @@ test.describe('r12s/p05 board: „+ Element“ turns into a delete zone while dr
       await page.waitForTimeout(600);
       await expect(cardEl(page, p.id), 'nothing deleted').toHaveCount(1);
       await expect(toast(page)).not.toContainText('gelöscht');
-      // back to the middle for the next pass – since r12fs/fs2 (Robin N056 point 12) the board has rows up to KW 1 above the current
+      // back to the middle for the next pass – since r12fs/fs2 (N056 point 12) the board has rows up to KW 1 above the current
       // week: the top band scrolls far enough to unmount KW 41, „Aktuelle KW“ brings it back first
       // (gathered round after fs8: under load the landing and the window of mounted rows lag behind the drop – wait until the board
       // stands still before asking for KW 41, and until its fields are mounted before moving to them)

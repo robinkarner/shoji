@@ -1,5 +1,5 @@
 // The board's way to any week (Paket r14-hw, Auftrag runde14-1.0.2-teil-d E43; Systemanalyse N2 „Den Wähler des Kalenders auch
-// im Board anbieten, an der Ecke „WOCHE“ bzw. am Wochentitel des Handys“; Robin N215-7 „Das ist ja logisch oben im Menü“): the
+// im Board anbieten, an der Ecke „WOCHE“ bzw. am Wochentitel des Handys“; N215-7): the
 // calendar's window „Springen zu“ (r14-kw: JumpPicker, one part for both – the weeks' quick choices, the shown week in words and as
 // its band, busy days dotted; from 768 px docked under its trigger, on the phone a sheet) for the phone's week title and
 // the board's corner „WOCHE“. A pick leads to its week (core/domain/calendarJump pickedWeek: a day to its week).
@@ -50,7 +50,7 @@ export interface WeekJumpAt {
 }
 
 /**
- * Nachbesserung r14-hw (R14-HW-B2; Robin N222 „Funktionen überall gleich“): the board's menu „Ansicht“ › „Woche wählen …“ opens the
+ * Nachbesserung r14-hw (R14-HW-B2; N222): the board's menu „Ansicht“ › „Woche wählen …“ opens the
  * corner's window from 768 px – also while „Aktuelle KW“ stands in the place of „WOCHE“ (after every jump). The corner's button
  * listens while it is mounted (one board from 768 px at a time); the window docks under the menu's button and gives the focus
  * back to it.

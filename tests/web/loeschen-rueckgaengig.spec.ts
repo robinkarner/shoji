@@ -1,7 +1,4 @@
-// Löschen mit Rückgängig statt Rückfrage (r14-ru; Auftrag runde14-1.0.2-teil-c, Paket RU, E30; Robin N237 „Alles so, wie du es
-// standardmäßig gemacht hättest mit Empfehlung.“ to VARIANTEN-2 question 3 – V293 „löschen von element über seitenleiste bitte
-// bestätigen lassen“ overruled for a single element; V331 „auch bei entfernen drücken nach ausgwählen element nach bestätigung
-// fragen“ stays):
+// Löschen mit Rückgängig statt Rückfrage (r14-ru; Auftrag runde14-1.0.2-teil-c, Paket RU, E30; N237 to VARIANTEN-2 question 3 – V293 overruled for a single element; V331 stays):
 // - the bin of a single element of no series deletes at once – in the details (board), in the detail card (calendar), on the
 //   element's page (phone) –: no question, the details or the card close, the toast „Element gelöscht“ with „Rückgängig“ brings it
 //   back (readable, 44 px at the touch);

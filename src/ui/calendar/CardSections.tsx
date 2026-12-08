@@ -1,8 +1,7 @@
-// The detail card's row „Wiederholen“ (r14-kl; Robin N224 question 9 „Löst das, ja.“, E4, Systemanalyse N6 variant a; V293 „das ...
-// menü rechts davon ist redudnant“): the card's „⋯“ is gone – what its menu offered and the card did not show stands in the card as
+// The detail card's row „Wiederholen“ (r14-kl; N224 question 9, E4, Systemanalyse N6 variant a; V293): the card's „⋯“ is gone – what its menu offered and the card did not show stands in the card as
 // the details' parts: „Wiederholen“ (this file) and „Aktionen“ (inspector/ActionChips.tsx, the one section of details and card).
 // The right click keeps the whole item menu.
-// r14-kg2 (ME14; Robin N319 „wieso so ein krasser Unterschied zwischen Handy und normal … Warum habe ich da keine Trenner?“): a row of
+// r14-kg2 (ME14; N319): a row of
 // the card's form with its name left (FormRow, as the details' row „Wiederholen“) instead of a section with a heading:
 // - an ordinary item: „Nicht wiederholen ▾“ with the templates – one makes the series at once – and „Benutzerdefiniert …“, which
 //   opens the details at the section with the editor;

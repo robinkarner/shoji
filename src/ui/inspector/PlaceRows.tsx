@@ -1,6 +1,4 @@
-// „Stufe“/„Fach“ and „Kategorie“ in the details (r14-kg1, Auftrag runde14-1.1-marke-2 Paket KG1, ME13 form E; Robin N321 „ja
-// gegenentwurf“, N319 „von der Stufe her gefällt mir die A-Variante am besten“ · „einfach ein Plus als immer letztes Symbol“ · „das
-// Farbige gefällt auf gar keinen Fall“, N314 „nur hinzufügen und auswählen“). One building block for the four places of the details
+// „Stufe“/„Fach“ and „Kategorie“ in the details (r14-kg1, Auftrag runde14-1.1-marke-2 Paket KG1, ME13 form E; N321, N319 · ·, N314). One building block for the four places of the details
 // (week board, the calendar's side panel, pinboard, the phone's page – all through Inspector):
 // - the row „Stufe“ (or „Fach“) as the rows from „Zeit“ on: its name left in the form's column, the choice right of it (TimeForm,
 //   FormRow), only where the column has a choice (never in „Wochentage“ or „Heute“). A switch only where all its cells are equally

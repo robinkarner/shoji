@@ -184,7 +184,7 @@ export function estimateRowsHeight(rows: readonly PreviewRow[], width: number, m
  * The height a card takes on the pinboard: collapsed = the title row; shown whole („Ganz zeigen“) = its content's height, never
  * below a fixed height (r13-g1, G1-E3); a fixed height when the user set one; else the content's height (`measured`, or the
  * estimate the caller passes) – a document's preview up to DOCUMENT_PREVIEW_MAX – never below the kind's least height.
- * While its text is written in it (r13-g1, G1-E1; Robin N098 V421): no card gets smaller than it was – a fixed height stays (its
+ * While its text is written in it (r13-g1, G1-E1; N098 V421): no card gets smaller than it was – a fixed height stays (its
  * writer fills it, writeFieldBounds; only a height too small for one line grows by the writer's own measure), a card by content
  * takes its writer's height but never less than `start`, its height in the frame before the writing began.
  */

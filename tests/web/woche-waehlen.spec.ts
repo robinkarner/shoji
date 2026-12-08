@@ -1,6 +1,6 @@
 // Choosing a week on the board from 768 px, and the window of rows reaching every week (Paket r14-hw, Auftrag runde14-1.0.2-teil-d
 // E43; Systemanalyse N2 „Im Wochenboard fehlt die Wochenwahl“, N3 „Das Board ab 768 px erreicht nur einen Ausschnitt der Wochen,
-// Handy und Kalender alle“; Robin N222-2 „Funktionen überall gleich“). The clock stands on Fri 9 Oct 2026 (KW 41); the board's rows
+// Handy und Kalender alle“; N222-2). The clock stands on Fri 9 Oct 2026 (KW 41); the board's rows
 // start at 2025-W41 and reach 2027-W41.
 // - The corner „WOCHE“ is the button „Woche wählen“ (44 px at the touch; since r14-nf, E63, with the calendar title's ˅): it opens the calendar's window
 //   „Springen zu“ under it; Esc closes it and the focus goes back. While „Aktuelle KW“ stands in its place it is no target.
@@ -225,7 +225,7 @@ test.describe('Woche wählen im Wochenboard über die Ecke „WOCHE“ (E43)', {
     // the current week is out of view: the pill stands in the corner, „WOCHE“ is no target there
     await expect(page.locator(`${SCENE} [role="button"][aria-label^="Aktuelle KW 41"]:not([aria-hidden="true"])`)).toBeVisible();
     await expect(corner(page)).toHaveCount(0);
-    // Nachbesserung (R14-HW-B2; Robin N222 „Funktionen überall gleich“): chosen again at once – the menu „Ansicht“ › „Woche wählen …“
+    // Nachbesserung (R14-HW-B2; N222): chosen again at once – the menu „Ansicht“ › „Woche wählen …“
     // opens the same window under the menu's button (the pill stays as it is)
     const menuButton = page.getByRole('button', { name: /^Ansicht/ }).first();
     await press(page, menuButton);

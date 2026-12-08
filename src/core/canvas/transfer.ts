@@ -1,5 +1,4 @@
-// Cards onto another pinboard (r14-pt, Auftrag runde14-1.0.2-teil-d Paket PT, E61; Robin N222 „im Großen und Ganzen von den
-// Funktionen bleibt das ident“): which of the chosen cards go („Auf Pinnwand kopieren …“, „Auf Pinnwand verschieben …“), where they
+// Cards onto another pinboard (r14-pt, Auftrag runde14-1.0.2-teil-d Paket PT, E61; N222): which of the chosen cards go („Auf Pinnwand kopieren …“, „Auf Pinnwand verschieben …“), where they
 // land and – for a move – the edits of cards and connections that make ONE undo entry. Pure TypeScript, deterministic.
 //
 // - Copying follows the paste (canvasSlice): a note becomes a new note, a document, an item and an image put a second card of the

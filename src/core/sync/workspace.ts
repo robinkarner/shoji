@@ -27,7 +27,7 @@ import { toHex, utf8Encode } from './sha256';
 import { deviceOfFileName, DEVICES_DIR, MANIFEST_FILE, RESERVED_NAMES, splitReadPath, type SyncTransport } from './transport';
 
 /**
- * Format of the manifest a new workspace writes (r13-rb1, Robin N191; R6-E4: neutral and fixed, never from APP_FILE). A workspace
+ * Format of the manifest a new workspace writes (r13-rb1, N191; R6-E4: neutral and fixed, never from APP_FILE). A workspace
  * made before 1.0 says LEGACY_SYNC_FORMAT: both are read for good, and an existing manifest is never written again (R6-E5) – so a
  * build before r13-rb1 meets the new name only in a workspace made after it and stands still there (`invalid`), writing nothing.
  */

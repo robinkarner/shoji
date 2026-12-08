@@ -297,7 +297,7 @@ async function endCase(): Promise<void> {
 }
 
 describe('details at the iPad held upright, iOS app (r14-gf13; the board beside its panel since r14-sl1)', () => {
-  // r14-sl1 (E19, Robin N235 Frage 4, L-78): the board's details stand beside it from 768 px – no overlay over the board, so no
+  // r14-sl1 (E19, N235 Frage 4, L-78): the board's details stand beside it from 768 px – no overlay over the board, so no
   // row that watches the touches beside it either; a tap on the board acts as on the desktop beside its in-flow panel (überholt for
   // the board: „a tap beside on anything else closes the details“, „a tap on the topbar closes them“ – they stand for the calendar's
   // and the pinboard's overlays below)

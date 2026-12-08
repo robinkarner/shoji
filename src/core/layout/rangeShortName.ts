@@ -1,5 +1,4 @@
-// Kürzel eines Zeitbereichs (r14-ka1, E13; Robin N215 „Oder man automatisch einen Kürzel hat für diese Sachen“, N235 Frage 2
-// „Kürzel, da vertraue ich auf dich“): the strip of the calendar (E12, 36 / 44 px) shows a range turned by −90° – its short name
+// Kürzel eines Zeitbereichs (r14-ka1, E13; N215, N235 Frage 2): the strip of the calendar (E12, 36 / 44 px) shows a range turned by −90° – its short name
 // first, its start time small after it. The short name comes from the name alone, nothing is stored (own short names in 1.1, they
 // need a data step). Pure and deterministic: the same names (and the same syllables) give the same short names.
 //

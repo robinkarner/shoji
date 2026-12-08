@@ -1,5 +1,4 @@
-// r13-g7 (Robin N083 V389: „auf aufnhemen präfereenz element seitenmenü (vorallem pc/ipad) bitte rechts.“; N095 V408: „Nur die
-// Element-Leiste (Empfehlung)“): the pinboard's details panel stands on the right like the board's and the calendar's (G7-E1) – an
+// r13-g7 (N083 V389; N095 V408): the pinboard's details panel stands on the right like the board's and the calendar's (G7-E1) – an
 // overlay at every width from 768 px, for item, note and document cards alike, its edge line towards the surface.
 // The camera is mirrored (G7-E2): a chosen card more than half under the panel is freed once the double-click window has passed –
 // its right edge 24 px left of the panel (± 1 px), the same zoom, nothing moves vertically; a card wider than the room left of the

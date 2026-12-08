@@ -1,6 +1,4 @@
-// The width a pinboard card may be WRITTEN with (r14-pw, Auftrag runde14-1.0.2-teil-c Paket PW, E28; Robin N214 „aber die Breite,
-// die maximale, wieso?“, N237 with the accepted catch „Ein Gerät mit einer älteren Version 1.0.x kann eine Sicherung mit breiteren
-// Karten nicht einlesen.“, N079 Datenerhalt). Every version from this one READS cards up to CANVAS_CARD_READ_MAX_WIDTH_PX (4000,
+// The width a pinboard card may be WRITTEN with (r14-pw, Auftrag runde14-1.0.2-teil-c Paket PW, E28; N214, N237 with the accepted catch, N079 Datenerhalt). Every version from this one READS cards up to CANVAS_CARD_READ_MAX_WIDTH_PX (4000,
 // validateCanvasCard). 1.0.0 and 1.0.1 read only up to their kind's CARD_SIZES maxWidth: their sync keeps such a card aside
 // („ungültig“, nothing lost), their import throws on it. So this version writes up to 4000 only where no older device can get the
 // card: without a sync target at once; with one once the last sync run showed every device active in the last 90 days

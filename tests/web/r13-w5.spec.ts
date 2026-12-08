@@ -582,7 +582,7 @@ test.describe('r13-w5: Karte, Tasten, Board, Ganztags-Zeile @desktop', { tag: ['
     await gotoReady(page, '/');
     const row = page.locator(`${SCENE} [data-routinetoday="rmw"]`);
     await row.scrollIntoViewIfNeeded();
-    // r14-gf9 (Robin N220): „heute“ without the weekday (before: „heute Fr · verschoben von Mo“)
+    // r14-gf9 (N220): „heute“ without the weekday (before: „heute Fr · verschoben von Mo“)
     await expect(row).toHaveAttribute('data-todaylabel', 'heute · verschoben von Mo');
     const check = page.locator(`${SCENE} [data-routinecheck="rmw"]`);
     await check.click();

@@ -1,5 +1,4 @@
-// The strong left edge of a board or phone card chosen together with others (r14-ma1, E52; Robin N283 „auf der linken Seite von einem
-// Element bisschen was, dass es ausgewählt ist“). A sibling over the card like its checkbox: it asks the choice itself, so a change
+// The strong left edge of a board or phone card chosen together with others (r14-ma1, E52; N283). A sibling over the card like its checkbox: it asks the choice itself, so a change
 // renders this layer only – never the card, the row or the board – and an unchosen card carries nothing but the question.
 
 import { memo } from 'react';

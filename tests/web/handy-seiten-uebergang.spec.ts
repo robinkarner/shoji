@@ -1,5 +1,4 @@
-// The phone's pages glide in from the right (r14-kr3, E60 Fassung 2; Auftrag runde14-1.0.2-teil-d Paket KR3, Abnahme (c); Robin
-// N215-9 „smoother“, N310 „das X bleibt“):
+// The phone's pages glide in from the right (r14-kr3, E60 Fassung 2; Auftrag runde14-1.0.2-teil-d Paket KR3, Abnahme (c); N215-9, N310):
 // - an element's details, a document and a picture come with the same short step: from 32 px right with a fade, 200 ms, transform and
 //   opacity only, nothing scrolls sideways; with „Bewegung reduzieren“ only the fade;
 // - an element's page opens by a tap and closes by the X (on the right, „Schließen“), Esc and the browser's back; document and

@@ -12,7 +12,7 @@ export const CARRY_LINE_H = 22;
 export const CARRY_LINE_H_TOUCH = 32;
 /**
  * Niedriges Feld „+ Element“ ganz unten in jeder Zelle, immer sichtbar (Eigentümer 2026-10-10; vorher „+“ nur bei Hover). Overruled
- * by Robin N065 (r13-u0): its place stays, its face shows only when pointed at or tapped (core/layout/addReveal.ts).
+ * by N065 (r13-u0): its place stays, its face shows only when pointed at or tapped (core/layout/addReveal.ts).
  */
 export const ADD_FIELD_H = 26;
 /** Fußzone unter dem letzten Kasterl mit dem Feld: Abstand + Feld (der untere Innenabstand kommt dazu); das Board nutzt sie. */
@@ -60,8 +60,7 @@ export function cellSlotWidth(cellWidth: number, subColumns: number): number {
 // in order, then the cards without one („Allgemein“, r12fs/fs2: no room at rest when empty, the drag's band while a drag targets
 // the cell – SLOT_FREE_DROP_H); the „+ Element“ foot stays at the bottom for those. The cards in frames share one card area,
 // indented by the label strip on the left (the frame's label sits there) and SLOT_INSET on the right. „Allgemein“ takes the
-// whole width of the cell, as in a column without compartments (r12fs/fs2, Robin N056 point 5: „noch keinem fach zugeorndete
-// lemente (darunter) auf ganze breite der spalte (wie die ohne fächer)“; FS-E4) – so a card moving between a frame and
+// whole width of the cell, as in a column without compartments (r12fs/fs2, N056 point 5; FS-E4) – so a card moving between a frame and
 // „Allgemein“ changes its width by 24 px: during a drag its gap keeps the height measured at the lift, the board measures it
 // anew with the drop (Z3, as between cells of different sub-column counts). Each section stacks its cards like a cell (masonry,
 // sub-columns by its own count, the plain cell's rule).
@@ -87,7 +86,7 @@ export const SLOT_FREE_GAP = 8;
  */
 export const SLOT_MIN_H = ADD_FIELD_H;
 /**
- * r13-u9 (Robin N073 question 16, U-E13; VORGABE r13-u9a §1): an empty compartment at rest is one narrow row with its name across.
+ * r13-u9 (N073 question 16, U-E13; VORGABE r13-u9a §1): an empty compartment at rest is one narrow row with its name across.
  * Only the drag's target cell opens its empty frames to the full drop height (slotOpenHeight) – since r13-k2 (K-E2) only the lift's
  * source cell, from the card's own compartment on (CellModel.openFrom, relayoutWorklet slotOpenFrom); in any other cell only the
  * frame under the pointer takes the gap and every other empty frame stays a narrow row until the pointer reaches it.
@@ -105,7 +104,7 @@ export function slotOpenHeight(touch: boolean): number {
   return touch ? SLOT_OPEN_H_TOUCH : SLOT_MIN_H;
 }
 /**
- * The band „Allgemein“ (r12fs/fs2, Robin N056 point 5: „wenn fächer erstellt abstand zu + element nicht so groß“; FS-E4): at rest
+ * The band „Allgemein“ (r12fs/fs2, N056 point 5; FS-E4): at rest
  * an empty „Allgemein“ takes no room – „+ Element“ stands right below the last frame, as below the last card of a plain cell.
  * While a card is dragged, the drag's target cell (any of its sections) opens a band below its frames when „Allgemein“ is empty
  * there – the drop target „Allgemein“ must stay reachable on the way down from a compartment (P13-B1). Its height: the frame gap

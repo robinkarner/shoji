@@ -1,4 +1,4 @@
-// r13-gk5 (Robin N195, N198; docs/runde13/n195/SPEZ-N195.md §5.1, §8; Auftrag runde13-release-1.0 Paket GK5 Anf. 1 and 3): the
+// r13-gk5 (N195, N198; docs/runde13/n195/SPEZ-N195.md §5.1, §8; Auftrag runde13-release-1.0 Paket GK5 Anf. 1 and 3): the
 // quiet switch's geometry and the calendar head's rule in Robin's order – handle, title, week control ⟷ both switches, create
 // buttons. What yields in which order (mouse and touch), the 8 px reserve, the 16 px hysteresis, the title's fixed place for the
 // widest month and KW 53, one level for every month, beside an overlay (the place group keeps its level, the switches move to the
@@ -155,8 +155,7 @@ describe('what yields, in order (Anf. 3)', () => {
     expect(parts.map((p) => p.modes)).toEqual([true, true, true, true, true, true, true, false]);
   });
 
-  // r14-al2 (E51, SA-K4; Robin N214 „Ich will beim Kalender eine neue Aufgabe hinzufügen über Klick auf den Kalender, nicht übers
-  // Plus“): one way to create per operation – at the touch the head never shows „+ Aufgabe“ and „Termin“, however wide it is
+  // r14-al2 (E51, SA-K4; N214): one way to create per operation – at the touch the head never shows „+ Aufgabe“ and „Termin“, however wide it is
   it('touch: the head starts at level 1 – no create buttons in any width (E51); the mouse keeps them at level 0', () => {
     for (const w of [768, 820, 1024, 1180, 1366, 1600, 2400, 4000]) {
       const level = calendarHeadLevel(at(w, { touch: true }));
@@ -324,7 +323,7 @@ describe('beside an overlay: the open-arrow before the view switch, nothing cut 
   });
 });
 
-// r14-ka2 Nachbesserung (R14-KA2-B2; Robin N222 „nicht robust in jedem Format“): beside the open bar (E15) the head is the window
+// r14-ka2 Nachbesserung (R14-KA2-B2; N222): beside the open bar (E15) the head is the window
 // less the bar – at 820 and 780 in „Tag“ and „3 Tage“ 572 and 532 px; before, the last level (5) needed 636 and the head ran over
 describe('beside the open bar: the head from 520 px (r14-ka2 Nachbesserung)', () => {
   it('820 × 1180 beside the bar (572 px): level 6 – the week control without its arrows; nothing over the edge', () => {

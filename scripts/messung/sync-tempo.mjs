@@ -1,5 +1,4 @@
-// Sync tempo (Paket r13-su2, Auftrag runde13-release-1.0 „Paket SU2 · Live und schnell“, Anf. 6; Robin N181 „live syncing …
-// möglichst schnell“): measures AZ-3 (first sync, join, 50 images), AZ-4 (one change: write and read) and AZ-5 (bytes per small
+// Sync tempo (Paket r13-su2, Auftrag runde13-release-1.0 „Paket SU2 · Live und schnell“, Anf. 6; N181): measures AZ-3 (first sync, join, 50 images), AZ-4 (one change: write and read) and AZ-5 (bytes per small
 // run while another device is 7 days offline) against the folder double, the iCloud double and the GitHub double (250 ms per
 // request), encrypted as in the app.
 //

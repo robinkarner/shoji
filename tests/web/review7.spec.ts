@@ -55,7 +55,7 @@ test.describe('Review Runde 7', { tag: ['@desktop', '@board', '@details', '@kale
     const card = await onScreen(page.locator('[data-itemid^="it-4-col-1-"]'), { inset: { top: 200, bottom: 140 } });
     const id = (await card.getAttribute('data-itemid'))!;
     const title = (await card.getAttribute('aria-label'))!.split(',')[0];
-    // r12s/p10 (Robin N024): one click opens the title with the caret at the end (a double click marks the word under the pointer)
+    // r12s/p10 (N024): one click opens the title with the caret at the end (a double click marks the word under the pointer)
     await card.click();
     await expect(page.getByRole('textbox', { name: 'Titel bearbeiten' })).toBeFocused();
     await page.keyboard.type(' XYZ');

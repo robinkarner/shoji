@@ -1,5 +1,5 @@
 // The switch „Leiste breiter / schmaler“ in the head of a side panel (r14-sl1, Auftrag runde14-1.0.2-teil-b Paket SL1 requirement 3,
-// E17; Robin N222 „das Seitenboard etwas horizontal quasi verschieben lassen, um das ein bisschen customizable auch zu machen“, N235
+// E17; N222, N235
 // Wahl B). An IconButton like the bin and the X beside it, left of the bin: UnfoldHorizontal („Leiste breiter“) at the narrow stage,
 // FoldHorizontal („Leiste schmaler“) at the wide one; on every device from 768 px (the phone's details are a page – no switch).
 // DetailsSide hands the panel's stage and switch down (PanelSwitchContext) – a panel content outside a side panel (the item's page,

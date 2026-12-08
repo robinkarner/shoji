@@ -1,4 +1,4 @@
-// The rows of the day plan's timeline (r14-tp1, Paket TP1 requirement 1, TP-E6; Robin N284 „Zeitstrahl plus“, N290, N291): the
+// The rows of the day plan's timeline (r14-tp1, Paket TP1 requirement 1, TP-E6; N284, N290, N291): the
 // day's time ranges are its sections (Shoji's precision Woche · Tag · Bereich · Uhrzeit). A section shows its items without a
 // clock time first, then its clock times in order with the free spans between them; clock times outside every range stand
 // between the sections in time order. Between ranges and on a day without ranges there is no free time, only the items.

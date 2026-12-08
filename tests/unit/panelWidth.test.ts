@@ -1,5 +1,5 @@
 // The element panel's width in stages per class (r14-sl1, Auftrag runde14-1.0.2-teil-b Paket SL1 requirement 1 and 7 (a); E17,
-// E20; Robin N214, N218, N222, N235 Wahl B): classes and their boundaries, the stages, stored values and the precedence when room
+// E20; N214, N218, N222, N235 Wahl B): classes and their boundaries, the stages, stored values and the precedence when room
 // runs short (E17 a to e). The board's room beside the panel: tests/unit/inspectorWidth.test.ts; the tray's stages and place:
 // tests/unit/calendarSidebar.test.ts.
 

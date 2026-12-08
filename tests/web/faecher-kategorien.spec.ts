@@ -1,6 +1,4 @@
-// Fächer und Kategorien getrennt, Vorschlag „Prioritäten“ (Paket r13-fk1, Auftrag runde13-feinschliff Paket FK1; Robin N159 V519:
-// „fächer und kategorien in bearbeitung stärker trennen. schon weiterhin dort aber nicht unter fächer, gespaltene ansicht pro
-// spalte.“, V520: „außerdem als automatisierte kategorie vorschlag, prioritäten standardmäßig 3 level.“, N161 V525; FK1-E1 to FK1-E5).
+// Fächer und Kategorien getrennt, Vorschlag „Prioritäten“ (Paket r13-fk1, Auftrag runde13-feinschliff Paket FK1; N159 V519, V520, N161 V525; FK1-E1 to FK1-E5).
 // - The row under the heads (FK1-E1): two halves per column, „Fächer“ and „Kategorien“, each ≥ 28 px (mouse) / 44 px (touch), texts
 //   readable or only the symbol with its name; the row lies over the board (cards stay where they were, ± 1 px); switching the mode
 //   renders the board, its rows and cards no more than before (render counter with counter-check).

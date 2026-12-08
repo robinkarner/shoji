@@ -1,4 +1,4 @@
-// „Wiederholen“ in the toast after an undo (r14-ko, Auftrag runde14-1.1-marke-1 Paket KO requirement 1, KE3; Robin N257): the toast
+// „Wiederholen“ in the toast after an undo (r14-ko, Auftrag runde14-1.1-marke-1 Paket KO requirement 1, KE3; N257): the toast
 // „Rückgängig: …“ – after ↶, Strg+Z and „Rückgängig“ in a toast, all the store's undo – has exactly one button, „Wiederholen“, and it
 // does what ↷ does (the store's redo). It stands only while that very step is the next one to redo: a new action (a quiet one too), a
 // further undo or a redo takes it away. „Wiederholt: …“ has no button, and where no toast came, none comes.

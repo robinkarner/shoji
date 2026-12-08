@@ -1,7 +1,7 @@
-// r13-u9 (Auftrag runde13-oberflaeche Paket U9 Anf. 2, 3 and 6; Robin N073 question 16, U-E13): empty compartments are narrow
+// r13-u9 (Auftrag runde13-oberflaeche Paket U9 Anf. 2, 3 and 6; N073 question 16, U-E13): empty compartments are narrow
 // rows at rest; while a card is dragged only the target cell opens its empty compartments to the drop height, from the compartment
 // under the pointer on (at the lift the source cell, from the card's own compartment on – R13-U9-B2 looked at); no row gets
-// shorter during the drag and the target never flees. Since r13-k2 (K-E2, AS-32 (b) Robin N094) only the lift opens frames (the
+// shorter during the drag and the target never flees. Since r13-k2 (K-E2, AS-32 (b) N094) only the lift opens frames (the
 // source cell, from the card's own on); entering any other cell only the frame under the pointer takes the gap, every other empty
 // frame stays a narrow row, and a target change within a cell holds what lies above it (holdFramesAboveTarget, tests/unit/boardHolds.test.ts).
 // - layoutCell: an empty frame is SLOT_EMPTY_H at rest whatever its label, a frame with cards as before; with an opening only the

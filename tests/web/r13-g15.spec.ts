@@ -1,6 +1,5 @@
 // Paket r13-g15 – Bilder auf die Pinnwand: Einfügen und Hineinziehen mit sofortiger Vorschau (Auftrag runde13-gestaltung, Paket
-// G15; Robin N083 V391 „pinnwand bilder läassen sicht da nicht flawless wie bei joplin etc einfügen“, N097 V417 „Einfügen und
-// Hineinziehen (Empfehlung)“). Geprüft im Browser bei 1440 mit der Maus, Dateien synthetisch wie in r13-s6.spec.ts; je Frame liest
+// G15; N083 V391, N097 V417). Geprüft im Browser bei 1440 mit der Maus, Dateien synthetisch wie in r13-s6.spec.ts; je Frame liest
 // ein rAF-Schreiber die Rechtecke der Platzhalter und der Bildkarten:
 // (a) ein 4000 × 3000-JPEG an einem Punkt abgelegt: zuerst ein Platzhalter mit dem Bild (blob:), seine Mitte am Punkt, sein
 //     Rechteck vom ersten Frame bis zur Karte unverändert; dann genau eine Bildkarte mit demselben Rechteck, im selben Frame ohne

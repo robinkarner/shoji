@@ -1,6 +1,4 @@
-// The compartments row of the board's edit mode (r12fs/fs4; Robin N056 point 6: „im bearbeitungsmodus darf fächer bearbeiten
-// nicht in jeder woche. sondern wenn oben unter spalten name etc standard keine fächer erstellt sonst jetzt erstellen … ganzes
-// einzelbearbeitung/nach bearbieutngs menü muss auch rauf fixiert.“; FS-E6). While „Bearbeiten“ is on, the fixed head strip gets
+// The compartments row of the board's edit mode (r12fs/fs4; N056 point 6; FS-E6). While „Bearbeiten“ is on, the fixed head strip gets
 // a second line under the column names: per column one button on lane paper that says what the column has – „Keine Fächer ·
 // Anlegen“, the compartments' names („Mo · Di · Mi …“) or, on a narrow head, their number („Fächer · 5“) – and opens the
 // compartments window under itself (ColumnSlotsDialog). The window hangs at the fixed head, so it opens at the top wherever the
@@ -15,8 +13,7 @@
 //   it fades in or out (opacity only, CURRENT_WEEK_FADE_MS). While a card is lifted (touch: the mode survives a long press) the
 //   row fades out, so the drop targets at the top stay in view; it comes back after the drop. Two single SharedValues drive the
 //   opacity (the mode's fade and the lift's), the lift's reaction reads only `phase` – no render, no work per drag frame.
-// - r13-fk1 (FK1-E1; Robin N159 V519 „fächer und kategorien in bearbeitung stärker trennen. schon weiterhin dort aber nicht unter
-//   fächer, gespaltene ansicht pro spalte.“): each cell holds two halves of equal width, „Fächer“ and „Kategorien“, a line in the
+// - r13-fk1 (FK1-E1; N159 V519): each cell holds two halves of equal width, „Fächer“ and „Kategorien“, a line in the
 //   column edges' tone between them; each opens its own window (FK1-E2). What a half says comes from the core (slotsPartFace,
 //   labelsPartFace: words only where they fit whole – without entries the part named, „+ Fächer“, „+ Kategorien“, R13-FK1-B3 –, else
 //   the number or the plus beside the symbol, only in halves under 50 px the symbol alone with its name); the KW column names the row „Fächer ·

@@ -1,6 +1,6 @@
 // Equality probe („Gleichheitsprobe“, Auftrag runde14-1.0.2-teil-b, „Für alle Pakete“): compares two picture sheets of the
 // same views (scripts/bildblatt.mjs, stand „vorher“ and „nachher“) in the parts a package must NOT change, and prints a table.
-// Robin N235 („Hast du kein Verständnis?“): what did not stand for choice looks exactly as before in the app.
+// N235 („Hast du kein Verständnis?“): what did not stand for choice looks exactly as before in the app.
 //
 // Usage (repo root):
 //   node <this file> <vorher-ordner> <nachher-ordner> [--breiten 1920,1440,1024,1180t,820t] [--ansichten wochenboard,kalender]

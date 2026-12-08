@@ -1,4 +1,4 @@
-// A picked sync folder that does not answer (r14-ko, Auftrag runde14-1.1-marke-1 Paket KO requirement 3, KE5; Robin N214): the rule of
+// A picked sync folder that does not answer (r14-ko, Auftrag runde14-1.1-marke-1 Paket KO requirement 3, KE5; N214): the rule of
 // the 20 seconds with a clock of its own (core/sync/folderSilence), and the store's pick with a folder that stays silent – the page's
 // state `folderSilent`. The time starts when the dialog closes; whatever the folder answers, the sync does exactly what it did before
 // (the calls go through as they are).

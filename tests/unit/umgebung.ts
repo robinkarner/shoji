@@ -1,4 +1,4 @@
-// Environment variables of the Vitest runs under neutral names (r13-rb4, Robin N191; R6-E4):
+// Environment variables of the Vitest runs under neutral names (r13-rb4, N191; R6-E4):
 // APP_WRITE_SEQUENCES (sequences.test.ts writes the files anew), APP_LANGLAUF_SEEDS and APP_LANGLAUF_SEED (syncLanglauf.test.ts).
 // Those of the scripts and Playwright: scripts/umgebung.mjs. The former names are gone (r14-kr1, V629).
 

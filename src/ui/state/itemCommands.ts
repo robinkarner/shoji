@@ -84,7 +84,7 @@ export function openDurationField(id: Id): void {
 }
 
 /**
- * r14-kf (E32; Robin N257): the menus' „Neue Kategorie …“ – the details open on the item with the field of „+ Kategorie“ ready (its
+ * r14-kf (E32; N257): the menus' „Neue Kategorie …“ – the details open on the item with the field of „+ Kategorie“ ready (its
  * focus). `openDetails`: the way the menu's place opens the details (the item menu's „Öffnen“, the pinboard card's details); without
  * it the item is chosen (the panel of board and calendar).
  */
@@ -96,8 +96,8 @@ export function openLabelField(id: Id, openDetails?: () => void): void {
 }
 
 /**
- * The bin of the details and of the calendar's detail card – the one place for both (r14-ru, E30; Robin N237 to VARIANTEN-2
- * question 3: V293 „löschen von element über seitenleiste bitte bestätigen lassen“ overruled for a single element): a single item
+ * The bin of the details and of the calendar's detail card – the one place for both (r14-ru, E30; N237 to VARIANTEN-2
+ * question 3: V293 overruled for a single element): a single item
  * of no series goes at once through deleteItem – the toast „Element gelöscht“ with „Rückgängig“, as a drop on „Löschen“ and the
  * menu's „Löschen“ –, the details and the card close with it (the selection goes), the focus goes to the neighbour's card in the
  * web (as after the question before). A week item of a series still asks „Nur <Tag> · Ab hier beenden · Ganze Routine“ under the bin

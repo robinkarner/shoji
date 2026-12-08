@@ -145,7 +145,7 @@ function samePattern(a: RecurrencePattern, b: RecurrencePattern): boolean {
 
 /**
  * What „Fertig“ changes on an existing series: the rule edit that needs the question „Ab hier · Ganze Routine“ (pattern, start,
- * end – W-E6), undefined when none of them changed (then no question, Robin N071 „Nur wo nötig“).
+ * end – W-E6), undefined when none of them changed (then no question, N071).
  */
 export function ruleEditOfDraft(before: RepeatDraft, after: RecurrencePattern): RuleEdit | undefined {
   const old = draftPattern(before);

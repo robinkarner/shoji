@@ -180,7 +180,7 @@ describe('web pictures from assets/marke (ME9, requirement 3)', () => {
   });
 });
 
-describe('app pictures from assets/marke (r14-ic, ME9; Robin N216, N277, N319)', () => {
+describe('app pictures from assets/marke (r14-ic, ME9; N216, N277, N319)', () => {
   type AppIcon = { from: string; file: string; size: number; transparent: boolean };
   const app = APP_ICONS as AppIcon[];
   const png = (file: string) => readPng(bytes(`assets/images/${file}`));

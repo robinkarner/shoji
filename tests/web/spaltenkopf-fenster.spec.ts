@@ -1,6 +1,4 @@
-// Fächer und Kategorien am Spaltenkopf verwalten (r14-kg1, Auftrag runde14-1.1-marke-2 Paket KG1, ME15; Robin N319 „Spaltenkopf.
-// Keine Ahnung. Entscheide dich da einfach selbst“, „krasser Unterschied zwischen Handy und normal“; N314: die Links „Fächer …“ und
-// „Kategorien …“ fallen aus den Details):
+// Fächer und Kategorien am Spaltenkopf verwalten (r14-kg1, Auftrag runde14-1.1-marke-2 Paket KG1, ME15; N319; N314: die Links und fallen aus den Details):
 // - das Menü am Spaltenkopf: Umbenennen, Spalte ausblenden · Fächer bearbeiten, Kategorien bearbeiten · Spalten bearbeiten (ab 768 px),
 //   Spalten verwalten – mit zwei Linien;
 // - die Zeile öffnet das vorhandene Fenster dieser Spalte: ab 768 px unter dem Spaltenkopf (deckt ihn nicht, ragt nie aus dem Bild,

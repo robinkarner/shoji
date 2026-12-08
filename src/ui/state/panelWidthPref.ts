@@ -1,5 +1,5 @@
 // The device's width of the element panels and of the calendar's tray per view and class (r14-sl1, Auftrag runde14-1.0.2-teil-b
-// Paket SL1, E20; Robin N235 Frage 6 „Gemerkte Breite, je Gerät, eindeutig.“). Like panelSidePref.ts: its own small store beside
+// Paket SL1, E20; N235 Frage 6). Like panelSidePref.ts: its own small store beside
 // the app store – the value is no setting, one key per view and class in the repository's flag store
 // (core/layout/panelWidth panelWidthFlag: `view.panelWidth.<board|calendar|canvas|tray>.<compact|medium|large>`, value `narrow`,
 // `wide` or whole px; absent = narrow), never exported, never synced, no field in Settings. PC and iPad keep their own.

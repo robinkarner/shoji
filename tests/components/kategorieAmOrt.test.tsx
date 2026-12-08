@@ -1,10 +1,10 @@
 // Kategorie und Fach dort anlegen, wo man sie braucht – in the iOS app (r14-kf, Auftrag runde14-1.0.2-teil-c Paket KF Abnahme (b),
-// E32, E33; Robin N257: „man muss da Kategorien natürlich, wenn man einen Termin erstellt hat, auch erstellen können dort“; jest-expo,
+// E32, E33; N257; jest-expo,
 // iOS, the seed without labels on the real store over fake-indexeddb). The element's page of the app (the route item/[id], the same
 // Inspector as the details of board, calendar and pinboard) at the iPhone:
 // - an item of a column without categories shows the section „Kategorie“ with „Ohne“ and „+“ (überholt: no section);
 // - the field of „+“ makes the category and chooses it with Enter and when it is left; Esc makes nothing;
-// - überholt durch r14-kg1 (Auftrag runde14-1.1-marke-2 Paket KG1, ME13, ME15; Robin N314 „nur hinzufügen und auswählen“, N321): the
+// - überholt durch r14-kg1 (Auftrag runde14-1.1-marke-2 Paket KG1, ME13, ME15; N314, N321): the
 //   head's links „Kategorien …“ and „Fächer …“ are gone (their windows open from the column head's menu: spaltenkopfMenue.test.tsx);
 //   „+ Kategorie“ is a bare „+“ named „Neue Kategorie“ (form E); the field lies beside „+“ or in a row of its own – its place natively
 //   from onLayout of „+“, never over a chip.
@@ -238,7 +238,7 @@ describe('Kategorie am Ort in the iOS app (r14-kf, E32, E33; r14-kg1, ME13)', ()
     const chosen = ownLabels(state().labels.values(), columnId).find((l) => l.id === state().items[item.id].labelId)!;
     expect(screen.getByLabelText(`Kategorie: ${chosen.name}`).props.accessibilityState).toMatchObject({ selected: true });
     expect(screen.getByLabelText('Kategorie: Ohne').props.accessibilityState).toMatchObject({ selected: false });
-    // r14-fa (ME4, Robin N292 „Bengara ruhig“): the chosen category is an outline in accent on the button's own face – no wash
+    // r14-fa (ME4, N292): the chosen category is an outline in accent on the button's own face – no wash
     const face = (name: string) => {
       const button = screen.getByLabelText(`Kategorie: ${name}`) as unknown as { children: { props: { style?: unknown } }[] };
       return StyleSheet.flatten(button.children[0].props.style as ViewStyle);

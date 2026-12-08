@@ -1,6 +1,6 @@
-// Side panel of a view (r12s/p08, Robin N038 Punkt 8 and N037): ONE mechanism for every view. Placement follows the window width
+// Side panel of a view (r12s/p08, N038 Punkt 8 and N037): ONE mechanism for every view. Placement follows the window width
 // (in-flow from 1328 px, overlay 768–1327 px – r12s/p10, before from 1024 –, full-screen route below). The content mounts in the same commit as the selection
-// (Robin N046: the panel opens with the tap – no delay); the hull's width (in-flow) and the overlay's slide-in reach the DOM one
+// (N046: the panel opens with the tap – no delay); the hull's width (in-flow) and the overlay's slide-in reach the DOM one
 // painted frame later (useValueAfterPaint, L-28: the mount commit is painted first, the glide then starts in a small commit of
 // its own – otherwise the mount swallowed the first frame of the glide). While the hull or overlay glides shut, the last item
 // stays mounted, so nothing goes blank mid-glide. Only two states exist: closed (no selection) and open – no collapsed strip.
@@ -9,15 +9,15 @@
 // no second boundary – and `overlayOnly` keeps the pinboard's panel an overlay at every width. `mode: 'persistent'` is the
 // library of „Editor & Dateien“ (16a): always open in flow with its own width (libraryWidthFor), below 1024 px a page. The
 // glide-out keeps the last shown id for items, cards and documents alike: `exists` says whether it is still there.
-// r13-g5 (Robin N083, N095, V408): `edge` says which side the panel stands at (sideEdge from the view and the mode) – the board's
+// r13-g5 (N083, N095, V408): `edge` says which side the panel stands at (sideEdge from the view and the mode) – the board's
 // element panel on the right (the calendar's too since r13-g6, the pinboard's since r13-g7), the library on the left.
 // r13-g5 (R13-G5-B1): `deferWidth` – a view that lays out for a new width in a deferred render (the board) gets the hull's width
 // as a transition one painted frame after the commit: one interruptible render carries the hull's width and the view's relayout,
 // one commit starts both glides in the same frame (on the right a hull ahead of the view covered its last column).
 // The content of a hull gliding shut lingers from the commit that starts the glide (the width 0), not from the close itself.
-// r13-kl1 (Robin N125 V481, KL1-E1): the element panel's side is the device's choice per view (panelSidePref.ts; default board
+// r13-kl1 (N125 V481, KL1-E1): the element panel's side is the device's choice per view (panelSidePref.ts; default board
 // left, calendar and pinboard right) – `edge` subscribes to it, a switch renders this view's shell only.
-// r14-sl1 (Auftrag runde14-1.0.2-teil-b Paket SL1, E17, E19, E20; Robin N214, N218, N222, N235 Wahl B): the element panel's width
+// r14-sl1 (Auftrag runde14-1.0.2-teil-b Paket SL1, E17, E19, E20; N214, N218, N222, N235 Wahl B): the element panel's width
 // in stages per class (core/layout/panelWidth panelWidthFor, überholt: inspectorWidthFor), clamped to the most the view allows beside
 // it (board, pinboard) or over it (calendar 768–1327 px), stored per device, view and class (panelWidthPref.ts, subscribed – one
 // value); the switch in the panel's head (`toggle`) changes narrow ↔ wide. The board's panel stands beside it from 768 px on

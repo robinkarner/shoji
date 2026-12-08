@@ -208,7 +208,7 @@ describe('anchorWithSheet (r13-kd3, requirement 6: the card follows the open tit
 
 // R14-GF6-B7: sheetSpread (r13-kd3, the sheet over the neighbouring days) is gone with its dead way 'spread' – titleWritePlace below
 
-describe('sheetInDay (r14-gf6, Robin N214-5 „im Vortag“, pictures 1 and 7: the open title stays in its own day)', () => {
+describe('sheetInDay (r14-gf6, N214-5, pictures 1 and 7: the open title stays in its own day)', () => {
   // R14-GF6-B1: the floor is the readability rule of the touch (120 px), never below it (88 px broke „Hausverwaltung“ at 1180)
   const rule = { minText: 120, floor: 120 };
 

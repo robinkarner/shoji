@@ -1,5 +1,5 @@
 // The details' building blocks of where and when an item stands (r14-mw, Auftrag runde14-1.0.2-teil-c Paket MW requirement 2, E25;
-// Robin N222, N237): the day choice („–“ and Mo to So of the item's week), the time switch „Nur Tag · Zeitbereich · Uhrzeit“ with the
+// N222, N237): the day choice („–“ and Mo to So of the item's week), the time switch „Nur Tag · Zeitbereich · Uhrzeit“ with the
 // range chips under it or the clock fields Von – Bis, and the column chips. Taken out of Inspector.tsx once, so the details and the
 // sheet „Verschieben nach“ (MoveSheet.tsx) draw the very same parts – form, size and colour – and pick by the same rules (itemPicks:
 // dayPick, timeModePick, rangePick, columnPatch). Each part reports a pick; its host applies it as one undo entry (the details quietly
@@ -62,8 +62,7 @@ export function timeDraftResult(item: Item, start: string, end: string, defaultD
 }
 
 /**
- * „Tag“: „–“ and the seven days of the item's week, each in two lines – the weekday over the day's number (r12c/p18, Robin N025;
- * „1.11.“ where the week changes its month). r14-sl1 (requirement 1 „Tag-Wahl … in jeder Stufe einzeilig“): at the touch the track
+ * „Tag“: „–“ and the seven days of the item's week, each in two lines – the weekday over the day's number (r12c/p18, N025; where the week changes its month). r14-sl1 (requirement 1 „Tag-Wahl … in jeder Stufe einzeilig“): at the touch the track
  * reaches `reach` px into the padding on both sides (dayTrackReach) so that its eight targets stand in one row.
  */
 export function DayChoice({ theme, item, width, reach = 0, onPick }: { theme: Theme; item: Item; width: number; reach?: number; onPick: (p: ItemPick) => void }) {

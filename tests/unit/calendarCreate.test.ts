@@ -48,7 +48,7 @@ describe('createKindAt – kind by place (KD-E5 A, KV-15)', () => {
     expect(createKindAt({ kind: 'allDay', date: DATE })).toBe('task');
     expect(createKindAt({ kind: 'tray', week: '2026-W42' })).toBe('task');
   });
-  // R14-AL2-L1 (Robin N313, V1059; L-78: before, the kind that fits the place came first)
+  // R14-AL2-L1 (N313, V1059; L-78: before, the kind that fits the place came first)
   it('r14-al2 (E51): a chosen place offers both kinds, „Aufgabe“ left at every place', () => {
     expect(CREATE_KINDS).toEqual(['task', 'event']);
     // the kind without a choice is still the place's
@@ -99,7 +99,7 @@ describe('createDefaults – the six places of the acceptance', () => {
   });
 });
 
-// r14-al2 (E51; L-78 with Robin N214-16 „Aber es ergibt keinen Sinn, die Ablage damit zu verknüpfen“): until then „the visible filter
+// r14-al2 (E51; L-78 with N214-16): until then „the visible filter
 // wins“ and „a filter nobody sees does not count“ – the tray's filter is no input any more
 describe('createColumnId – the column (KD4-E2 without the tray’s filter, E51)', () => {
   it('the column chosen last where one sees it', () => {

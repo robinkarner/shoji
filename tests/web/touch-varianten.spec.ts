@@ -1,7 +1,5 @@
 // Touch variants on the three surfaces a finger meets most (r14-gf12, Auftrag runde14-1.0.1 Paket GF12 requirement 4; Methodik
-// M5; Robin N214-2 „manchmal, wenn ich einfach in ein leeres Feld drücke … kommt es einfach nicht“, N215-2 „man bekommt es
-// nicht hin, das in die nächste oder in die letzte Kalenderwoche zu schieben“, N215-3 „wenn man dann das wieder loslässt …
-// dann ist er automatisch in der Detail-View der Aufgabe. Das ist auch komplett unerwünscht“). Helpers: tests/web/touchVarianten.ts.
+// M5; N214-2, N215-2, N215-3). Helpers: tests/web/touchVarianten.ts.
 //
 // iPad upright (820, touch), every variant of TAP_VARIANTS (short 60 ms and long 0.8 s, middle and 8 px above the lower edge,
 // still and with 6 px wobble) on:
@@ -150,7 +148,7 @@ test.describe('Touch-Varianten · iPad hoch (820)', { tag: ['@ipad', '@board', '
       if (v.holdMs >= TAP_LONG_MS) {
         await page.waitForTimeout(600);
         await expect(details(page), 'no details after a lift let go').toHaveCount(0);
-        // r14-mt (E26, Robin N235; L-78): held still and let go, the card's menu opens beside it (a wobble may pass HOLD_SLOP)
+        // r14-mt (E26, N235; L-78): held still and let go, the card's menu opens beside it (a wobble may pass HOLD_SLOP)
         if (v.wobblePx === 0) await expect(page.getByRole('menu', { name: /^Element:/ }), 'the card’s menu after the hold').toBeVisible();
       } else {
         await expect(details(page)).toHaveCount(1);
@@ -228,7 +226,7 @@ for (const [device, tag] of [
         const before = await boxOf(card);
         await touchTap(page, box, v);
         if (long) {
-          // R14-GF3-B1 (E1, Robin N215-3): before, the hold's release in place was a tap – chosen on the iPad, the card's page on the phone
+          // R14-GF3-B1 (E1, N215-3): before, the hold's release in place was a tap – chosen on the iPad, the card's page on the phone
           await page.waitForTimeout(600);
           expect(new URL(page.url()).pathname, 'no page after a lift let go').toBe('/pinnwand');
           await expect(page.getByRole('menu', { name: /^Karte/ }), 'the card’s menu (E61)').toBeVisible();
@@ -243,7 +241,7 @@ for (const [device, tag] of [
 }
 
 test.describe('Touch-Varianten · Handy (390): Kante', { tag: ['@mobile', '@handy'] }, () => {
-  // r14-nf (Robin N305; L-78): the right edge is the next week by default, as before r14-hw
+  // r14-nf (N305; L-78): the right edge is the next week by default, as before r14-hw
   test('ein gehaltenes Kasterl 1,5 s an der rechten Kante blättert genau eine Woche weiter (je Besuch der Kante eine)', async ({ page }) => {
     await gotoReady(page, '/');
     // r14-ks (E22, L-78): held at the body's left part (no grip any more) – the finger starts outside the edge zones, no way out first

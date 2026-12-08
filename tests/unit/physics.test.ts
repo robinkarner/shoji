@@ -247,8 +247,7 @@ describe('edgePaging', () => {
     return out;
   };
 
-  // r14-gf3 (GF3 requirement 2, Robin N215-2 „man bekommt es nicht hin, das in die nächste oder in die letzte Kalenderwoche zu
-  // schieben“): one flip per visit of the edge. Before, the countdown restarted after each flip and a finger that waited at the edge
+  // r14-gf3 (GF3 requirement 2, N215-2): one flip per visit of the edge. Before, the countdown restarted after each flip and a finger that waited at the edge
   // to see the new week landed two or three weeks on (these cases expected a flip every 350 ms).
   it('Kante betreten → progress 0 → 1 in 350 ms → Blättern; danach bleibt die Kante verbraucht, solange der Finger bleibt (eine Woche je Besuch)', () => {
     const { flips, progress, state } = run(hold(1, 1000, 2500), EDGE.flipLockMs);

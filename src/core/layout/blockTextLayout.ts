@@ -1,11 +1,9 @@
-// Text of a calendar block in the hour grid (r13-u2, Auftrag runde13-oberflaeche U-E6; Robin N069 question 1: „nahe am google
-// kalender. solange noch irgendwie platz klein siehe "Anrufen..." wenn immer noch zu lang ...“). The block is always as tall as its
+// Text of a calendar block in the hour grid (r13-u2, Auftrag runde13-oberflaeche U-E6; N069 question 1). The block is always as tall as its
 // duration – the text adapts, the block never grows:
 // - stack: the height carries title and time (from 44 px with the tokens): the title wraps over every line that has room, the last
 //   visible one ends with „…“, the time stands below it. Narrow blocks packed beside others (under 84 px) use the height the same
 //   way, without the time.
-// - line: below that one row only – the title one type step smaller, no time, cut at the edge with „…“ (Robin's picture:
-//   „Anrufen & Essendafsdf…“).
+// - line: below that one row only – the title one type step smaller, no time, cut at the edge with „…“ (Robin's picture).
 // - words only (R13-U2-B4): below `minWrapWidth` of text width (the 60 px of the compact blocks) a title of several lines breaks
 //   only between words – breaking inside them there left one or two letters per line („P/a/r/al/le/l“). A word wider than the
 //   line keeps its line and is cut with „…“ (textWrap wordBoundaryLines, blockTitleRows).

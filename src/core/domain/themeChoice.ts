@@ -1,5 +1,4 @@
-// The colour scheme (r14-fs, Auftrag 1.0.2 Teil A Paket FS, E1; Robin N214-17 „ob der Standard nicht immer Dark Mode sein sollte
-// und ob man die Systemeigenschaften überhaupt haben will“): the device-local choice `theme` – „Wie das Gerät“ (`auto`, the
+// The colour scheme (r14-fs, Auftrag 1.0.2 Teil A Paket FS, E1; N214-17): the device-local choice `theme` – „Wie das Gerät“ (`auto`, the
 // default), „Hell“ (`lite`), „Dunkel“ (`deep`) – and what follows from it: the palette the app draws, the wish the app hands the
 // system (natively keyboard, sheets, alerts follow it; `auto` gives the choice back to the device) and the device's own scheme
 // while that wish stands. A wish to the system also changes what the system reports (iOS: the windows' interface style; Android:

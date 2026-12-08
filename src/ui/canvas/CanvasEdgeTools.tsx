@@ -1,6 +1,5 @@
-// Drawing a connection by pulling it from a card (r13-z0 requirement 4; Auftrag runde13-zeichnen Z-E3 „Anlegen“; Robin N069),
-// since r13-gk4 only with the tool „Pfeil“ (Robin N187 „Die Pfeile sind eher als optionales Tool irgendwo aufzufinden, aber nicht
-// ständig bei jeder Pinwand die 4 Punkte da. Das ergibt keinen Sinn.“; docs/runde13/n187/SPEZ.md §6.2, §6.4):
+// Drawing a connection by pulling it from a card (r13-z0 requirement 4; Auftrag runde13-zeichnen Z-E3 „Anlegen“; N069),
+// since r13-gk4 only with the tool „Pfeil“ (N187; docs/runde13/n187/SPEZ.md §6.2, §6.4):
 //
 // - EdgePoints: four points at the middles of a card's sides, just outside it (their middle 9 screen px beyond the edge; 16 px
 //   outside – a face of 12 in `surface` and a 2-px ring in `accent` around it, as the attrappe, R13-GK4-G3; 20 px to hit with a

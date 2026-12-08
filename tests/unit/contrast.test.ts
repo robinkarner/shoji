@@ -3,12 +3,12 @@
 // und des aktiven Segments, Feldgrenze, Jetzt-Linie und Kategorie-Streifen ≥ 3:1 (Nicht-Text).
 // Token-Werte werden hier nie angepasst: Verstöße stehen ausdrücklich in KNOWN_VIOLATIONS (Messwert + Grund).
 // Dazu: ICS-Farbnamen (RFC 7986) decken alle Kategorien ab und liegen nah am Kategorie-Farbton.
-// r12fs/fs1-hell (Robin N056 point 13, V295): the Lite layer ladder „Stein und Papier“ (table < sheet < raised) and the new
+// r12fs/fs1-hell (N056 point 13, V295): the Lite layer ladder „Stein und Papier“ (table < sheet < raised) and the new
 // tokens of the Feinschliff lot (accentInk, slotFill/slotFillPast, tabHover) with their pairs. r12fs/halt-fs1: the side panels
 // (surface2) on the sheet with a visible edge against the table (FS1-HELL-B3), the main navigation's hover against its track (B4).
-// r13-kf1 (Robin N123, V477): the Deep card tint `deepSoft`, one fixed value per category, checked in OKLCH (helper oklch() beside hue()).
-// r13-kk2 (Robin N098 V419, KK2-E1): today in the calendar in the current week's band tones (src/ui/calendar/todayTones.ts).
-// r13-g19 (Robin N091 V399, N096 V413): the 160 shades of the categories (categoryShade) against every limit of G19-E2.
+// r13-kf1 (N123, V477): the Deep card tint `deepSoft`, one fixed value per category, checked in OKLCH (helper oklch() beside hue()).
+// r13-kk2 (N098 V419, KK2-E1): today in the calendar in the current week's band tones (src/ui/calendar/todayTones.ts).
+// r13-g19 (N091 V399, N096 V413): the 160 shades of the categories (categoryShade) against every limit of G19-E2.
 // r13-kb2 (KB2-E1, FS10-PINNWAND-N1): the syntax colours of code blocks (codeSyntaxColors), ten kinds per theme on bgDeep.
 
 import { describe, expect, it, vi } from 'vitest';
@@ -90,7 +90,7 @@ function pairsFor(theme: ThemeName): Pair[] {
   add(tok('ink'), tok('accentSoft'), TEXT);
   add(tok('toastInk'), tok('toastBg'), TEXT);
   add(tok('toastAction'), tok('toastBg'), TEXT);
-  // r14-fa (Robin N292 „Bengara ruhig, also B“; wanted change 1 of 2): white text stands on the filled face `accentFill`, no longer on
+  // r14-fa (N292; wanted change 1 of 2): white text stands on the filled face `accentFill`, no longer on
   // `accent` – the Deep accent is a light rosé (white on it 2.0:1) and only draws lines, rings and text
   add(tok('accentContrast'), tok('accentFill'), TEXT);
   // Segmented quiet: inaktive Labels in ink2 auf der Spur hover1 und im Hover hover2 (nicht mehr muted)
@@ -204,7 +204,7 @@ function pairsFor(theme: ThemeName): Pair[] {
   for (const k of CATEGORY_KEYS) add(cat(k), tok('laneCurrent'), NON_TEXT);
   add(tok('bad'), tok('laneCurrent'), TEXT, 'Löschfläche');
   add(tok('bad'), tok('laneCurrent'), NON_TEXT, 'Löschfläche gefüllt');
-  // r14-gf5 (Robin N214-2): the tapped cell at the touch – „+ Aufgabe“ / „+ Termin“ and the hollows' names in ink2 there (R14-GF5-G1:
+  // r14-gf5 (N214-2): the tapped cell at the touch – „+ Aufgabe“ / „+ Termin“ and the hollows' names in ink2 there (R14-GF5-G1:
   // muted stays below 4.5:1 on the raised tone in Deep), today's name in ink, the category stripes and the accent (selection)
   for (const fg of ['ink', 'ink2'] as const) add(tok(fg), tok('laneRaised'), TEXT, 'getippte Zelle');
   add(tok('accent'), tok('laneRaised'), NON_TEXT, 'getippte Zelle');
@@ -281,7 +281,7 @@ describe('Zustandsleiter der Bedienelemente (Plan §7.1)', () => {
     expect(r, `${theme}: tabHover/navTrack = ${r.toFixed(3)}:1`).toBeGreaterThanOrEqual(1.05);
   });
 
-  // r13-gk2 (Robin N187 „Zeitbereiche, Stunden komplett hässlich … vom Design abweichen“; SPEZ §4.1, A7): every switch – quiet
+  // r13-gk2 (N187; SPEZ §4.1, A7): every switch – quiet
   // too – raises its chosen face: navActive on the track navTrack, lighter than the track in both themes (Deep 1.40:1, never pressed
   // in)
   it.each(THEMES)('%s: die gewählte Fläche eines Umschalters ist heller als ihre Spur (navActive gegen navTrack, Deep ≥ 1,40:1)', (theme) => {
@@ -309,7 +309,7 @@ describe('Zustandsleiter der Bedienelemente (Plan §7.1)', () => {
     }
   });
 
-  // r13-gk5 (Robin N195 „Tag, 3 Tage, Woche … genauso hässlich wie Zeitbereiche und Stunden“; R7-E2, fashion b, NOTIZ §2): every
+  // r13-gk5 (N195; R7-E2, fashion b, NOTIZ §2): every
   // switch's track carries a 1-px frame in controlBorder (the frame of the week control and the create buttons). The Auftrag's
   // figures from the tokens (± 0.02, dark · light): frame against ground 2.32 · 1.25; chosen against the track 1.40 · 1.41; text
   // chosen 10.4 · 16.4, at rest 8.6 · 6.7. No accent, no new colour value. R13-GK5-B6 (c): the Auftrag rounds the texts to one
@@ -328,7 +328,7 @@ describe('Zustandsleiter der Bedienelemente (Plan §7.1)', () => {
 });
 
 /**
- * r12s/p07 (Robin N038 point 7: „minimal veränderte hintergrundfarbe … vl minimal heller“, N042): the past weeks keep the lane
+ * r12s/p07 (N038 point 7, N042): the past weeks keep the lane
  * structure and differ only by a quiet, lighter tone. Band from the order (docs/auftraege/runde12-sichtbar.md, Paket 7): each
  * surface that changes lies 1.10–1.20:1 from its present counterpart – visible (the old 1.07–1.08:1 was „kaum sichtbar“), but quiet.
  */
@@ -393,7 +393,7 @@ describe('past weeks: same structure, one quiet lighter step (r12s/p07)', () => 
 });
 
 /**
- * r14-gf5 (Robin N214-2 „Das getippte Feld soll sich dezent abheben“, N214 „leicht minimal abhebt“): the tapped cell at the touch
+ * r14-gf5 (N214-2, N214): the tapped cell at the touch
  * is one quiet step raised – ONE tone for every week (R14-GF5-G1), lighter than each band under it: the lane, the current week's
  * band and the past band, at least 1.10:1 above each (visible in every week, also in Deep's past band, where the first tone stood at
  * 1.04–1.06:1 and a tapped cell looked like one of a past week) and at most 1.45:1 (quiet: a step, never a highlight); a value of
@@ -451,8 +451,7 @@ describe('kleine Bildfunde (r14-bf)', () => {
 });
 
 /**
- * r13-u9 (Robin N061 V337, N073; U-E13, VORGABE r13-u9a §3 and §5) and r13-g4 (Robin N098 V419: „nicht orangeton sonder etwas
- * dunkler als zukünftige wochen“; G4-E1 to E3): the current week is a quiet band without an edge (N042) – each surface of its row
+ * r13-u9 (N061 V337, N073; U-E13, VORGABE r13-u9a §3 and §5) and r13-g4 (N098 V419; G4-E1 to E3): the current week is a quiet band without an edge (N042) – each surface of its row
  * (lane, table, hollow) one step DARKER than its future counterpart and neutral: only the lightness drops, no accent mixed in (red −
  * blue and red − green at most 1 above the counterpart, 8 bit). Lite 1.06–1.12:1, Deep 1.04–1.10:1 (in the dark the same perceived
  * step is a smaller WCAG ratio). The hollow stays sunken below the band's lane, the lane apart from the band's table; the band apart
@@ -564,15 +563,13 @@ describe('aktuelle Woche: ein leises Band, dunkler statt Akzent (r13-u9, r13-g4)
 });
 
 /**
- * r14-wt (Auftrag runde14-1.0.2-teil-d Paket WT, E37; Robin N267 „die Trennungslinien von den Kalenderwochen im Wochenboard, die
- * sind zu dezent noch … dicker, größer, dunkler, whatever. Vielleicht beim Dark Layout sogar auch“, N271 „A mit großer KW-Nummer“):
+ * r14-wt (Auftrag runde14-1.0.2-teil-d Paket WT, E37; N267, N271):
  * the line between two weeks (`weekLine`, 2 px across the row) at least 1.7:1 against every surface beside it – lane and table of
  * the future weeks, the current week's band (lane, table), the past band (lane, table) and the tapped cell at the touch – in both
  * themes, and the heaviest hairline of the board.
  */
 /**
- * Ansichtswahl „Karton“ (r14-kz, E39; Robin N287 „darf es nicht rund sein“, N289 „ich finde ehrlich C am besten. Vielleicht mit
- * ein bisschen deutlicher noch die Schrift … die Icons logischerweise“): the views on a hollow let into the bar, the chosen one a
+ * Ansichtswahl „Karton“ (r14-kz, E39; N287, N289): the views on a hollow let into the bar, the chosen one a
  * card on it, no accent. Names and symbols in `ink` in every state: ≥ 9:1 at rest (on the hollow), on hover and pressed, ≥ 10:1
  * chosen (on the card), the symbol (same ink) ≥ 4.5:1 anyway. The card lies lighter than the hollow (≥ 1.25:1), the hollow apart
  * from the bar (≥ 1.15:1, the hairline step); a hovered tab never reads as a second chosen one (the card ≥ 1.15:1 above it).
@@ -668,7 +665,7 @@ describe('Wochenfuge: weekLine (r14-wt, E37)', () => {
 });
 
 /**
- * Heute im Kalender (r13-kk2; Robin N098 V419 „bitte nicht orangeton sonder etwas dunkler als zukünftige wochen“, Durchsicht §0
+ * Heute im Kalender (r13-kk2; N098 V419, Durchsicht §0
  * Abweichung 6, KK2-E1): today as the current week in the board – its column (head, all-day cell, body, the range view's bands) in the
  * band's lane, the range view's gaps in the band's table with the bands' edges in the band's joint, the number in ink on a quiet disc of
  * the band's table, the weekday in ink; the mark's one accent is the 6-px dot. Computed from the tokens through the roles the calendar
@@ -737,7 +734,7 @@ describe('Heute im Kalender: Band-Töne der aktuellen Woche statt Akzent (r13-kk
 });
 
 /**
- * Lite-Ebenenleiter (V295; r12fs/fs1-hell, Robin N056 point 13 „das helle design noch etwas dunkler und kontrastreicher“):
+ * Lite-Ebenenleiter (V295; r12fs/fs1-hell, N056 point 13):
  * Lite is built like Deep from three layers – table (`ground`), sheet (`lane`, `bar`, `bg`), raised (`surface`: menus, dialogs,
  * fields, pinboard cards) – so the large surfaces are no longer pure white, while hairlines do not get heavier. Thresholds from
  * the order (docs/auftraege/runde12-feinschliff.md, Paket fs1 Anf. 5; analysis design-hell.md §5).
@@ -808,8 +805,7 @@ describe('Lite-Ebenenleiter (V295)', () => {
 });
 
 /**
- * Deep-Kasterl-Tönung (V477; r13-kf1, Robin N123: „dunkle farben zb hier braun müssen anderes dargestellt werden … konsistentes
- * mappen wird am robustesten sein“; KF-E1 to E4): every surface in a category's colour in Deep takes one fixed value
+ * Deep-Kasterl-Tönung (V477; r13-kf1, N123; KF-E1 to E4): every surface in a category's colour in Deep takes one fixed value
  * `CATEGORY[k].deepSoft` – all eight equally light in OKLCH, a quiet tone of their own category, never brown or khaki, apart from
  * each other and from the lanes. Thresholds from the order (docs/auftraege/runde13-los-m.md, Paket KF1, „Abnahme in Zahlen“).
  */
@@ -878,8 +874,7 @@ describe('Deep-Kasterl-Tönung (V477)', () => {
 });
 
 /**
- * Abstufung je Kategorie (r13-g19; Robin N091 V399 „standardmäßig eine abstufung wählbar … standard farbton ohne etikette bleibt so
- * … vorsicht was hier für farbtöne zugelassen werden, alle sollten noch zum gesamtdesign fürs wochenboard passen“; G19-E2): 10 shades
+ * Abstufung je Kategorie (r13-g19; N091 V399; G19-E2): 10 shades
  * per column colour and theme (8 × 2 × 10 = 160 tones) on a straight OKLab line from the tone without a category, which stays the
  * quietest. Every tone at its rounded hex value: ink, ink2 ≥ 4.5:1; muted (checkbox ring, appointment sign, `Repeat` – r13-kh1) and good (done) ≥ 3:1; at
  * least the base tone's distance to lane, lanePast and laneCurrent. Neighbouring steps and step 1 to the base ΔE ≥ dE − 2·r; dE per
@@ -1080,7 +1075,7 @@ function deltaE(x: string, y: string): number {
   return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
 }
 
-// r14-ma1 (E52; Robin N283): the strong left edge of an element chosen together with others, `accent`, with a line in `surface`
+// r14-ma1 (E52; N283): the strong left edge of an element chosen together with others, `accent`, with a line in `surface`
 // between it and the element's tone. The column's stripe (its full colour) is never beside the edge: the edge covers it.
 // Sammelrunde Los 1.0.2-D (R14-MA1-G1, L-78: until then the line stood only beside a tone below 3:1): the line is always there, so
 // the edge always ends at it – and an element chosen together never looks like one chosen alone, in none of the eight column colours.
@@ -1156,8 +1151,7 @@ function ciede2000(lab1: readonly number[], lab2: readonly number[]): number {
 }
 
 /**
- * r14-fa (Auftrag runde14-1.1-marke-2, Paket FA, ME1 to ME6; Robin N292 „dass definitiv Bengara ruhig, also B, wenn es um die Farbe
- * geht“): the accent family „Bengara ruhig“. `accentFill` – a filled face with white text or a symbol (dialog's main button, „+“,
+ * r14-fa (Auftrag runde14-1.1-marke-2, Paket FA, ME1 to ME6; N292): the accent family „Bengara ruhig“. `accentFill` – a filled face with white text or a symbol (dialog's main button, „+“,
  * avatar …) – stands out from the sheet and from dialogs (≥ 3:1). `accentWash` – the wash that says something alone (the target of a
  * drag, bands, search hits) – stays apart from every week's tone, and every text on it stays readable. Red stays clear: the accent
  * and the fill keep a CIEDE2000 distance of ≥ 9 to the now line and ≥ 10 to the error red, in both themes.

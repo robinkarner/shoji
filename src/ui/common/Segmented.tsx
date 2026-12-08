@@ -4,7 +4,7 @@
 //             Kein Kasten im Kasten, kein Unterstrich. Inaktiv: Label ink2, gedrückt controlPressed,
 //             Hover tabHover (r12fs/halt-fs1, FS1-HELL-B4: in Lite ist controlHover der Ton der Spur; in Deep derselbe Ton).
 //   quiet   – every other switch (Tag | 3 Tage | Woche, Zeitbereiche | Stunden, Lesen | Schreiben, Aufgabe | Termin, the settings).
-//             r13-gk2 (Robin N187 „Zeitbereiche, Stunden komplett hässlich … vom Design abweichen“; SPEZ §4.1, Q1): ONE recipe –
+//             r13-gk2 (N187; SPEZ §4.1, Q1): ONE recipe –
 //             the track in navTrack (2 px padding, 2 px between the faces), the chosen face RAISED in navActive with
 //             shadow1 (no frame), its label ink semibold; at rest ink2 medium, hover segmentHover with label and symbol
 //             in ink (R13-GK2-G4: half a step between track and chosen face, never a second chosen one), pressed controlPressed.
@@ -16,27 +16,25 @@
 //             Überholt durch N187: Spur hover1, gewählt surface mit border (im Dunkeln dunkler als die Spur, „eingedrückt“) und
 //             die Größe 'l' des Kopfzeilen-Reiters (fs6) – die Wahl „Zeitbereiche | Stunden“ steht im Kalenderkopf.
 //             r13-gk5 (R7-E2, fashion b): the track of both variants has a 1-px frame in controlBorder (TRACK_FRAME); überholt
-//             durch N195: „the track … no frame“.
+//             durch N195.
 // Touch-Ziel (Entscheidung D7, Plan §7.2): jedes Segment ist eine Zelle der Spur – die Taste reicht bis an den Spurrand, die
 // sichtbare Fläche sitzt darin mit dem Innenabstand der Spur. Am Touch ist die Zelle mindestens 44 × 44 px; mit feinem Zeiger
 // bleibt die Spur so flach wie Größe und Dichte sagen. Kein hitSlop: react-native-web 0.21 wertet es an Pressable nicht aus.
 // Stretched at the touch (P08-B8, Sammel-Nachbesserung Los B): when the cells do not fit beside each other at 44 px – the day row's
 // eight in the 320-px details overlay needed 352 px, „Sa“ was cut and „So“ outside – the track wraps into balanced rows (four and
 // four), each cell still 44 px tall and at least 44 px wide. Measured before the paint on the web (no second look of the row).
-// r14-gf8 (Robin N218-1, Bild 9: „Sa 21 und So 22“ over the heading „ZEIT“ in the iPad app): the rows are Views of their own, the
+// r14-gf8 (N218-1, Bild 9 over the heading in the iPad app): the rows are Views of their own, the
 // cells share a row by flex 1 – no flex wrapping with percentage bases, which Yoga resolved natively only in its second pass (six
 // cells in the first line, two outside the track). The width comes from `useRowWidth` (web before the paint, native onLayout) and
 // until then from `widthHint`, so the first native frame already stands in rows. With a mouse a stretched cell needs its widest
 // text (cellMinWidth), at the touch also 44 px; a short last row keeps the columns by empty cells.
-// Two lines (r12c/p18, Robin N025 „die tage mit zahlen zu MO Di Mi darunter/darüber“): an option with `sub` shows its label over
+// Two lines (r12c/p18, N025): an option with `sub` shows its label over
 // the sub line (weekday over day number) in every width; the cell around it is 44 px at the touch like every cell.
 // fs6 (FS6-KOPFZEILE-B4, G3 „in Leisten nie muted“): primary's symbols rest in ink2 like its labels, ink on hover; the active one
 // stays accent (the main navigation's accent, G4).
 // r13-kz1 (KZ1-E2 h2): every primary label reserves its semibold width (`boldReserve` as its least width, core/layout/textWidth) –
-// choosing a segment never moves its neighbours (before: up to 1.2 px at 1440). r13-gk3 (N187 „dieser Übergang nach unten, weg
-// mit dem“, SPEZ §2.8): the prop `activeBackdrop` (the chosen view as a tab of the page) is gone with the topbar's tabs.
-// r14-fm2 (form language B, ME12; Robin N309 „maßvoll aber denken wo überalle zu ändern vorsicht.“, N287 „darf es nicht rund
-// sein“): both variants take the corners of the view choice – the track RADIUS.control (4), the chosen face RADIUS.part (2);
+// choosing a segment never moves its neighbours (before: up to 1.2 px at 1440). r13-gk3 (N187, SPEZ §2.8): the prop `activeBackdrop` (the chosen view as a tab of the page) is gone with the topbar's tabs.
+// r14-fm2 (form language B, ME12; N309, N287): both variants take the corners of the view choice – the track RADIUS.control (4), the chosen face RADIUS.part (2);
 // sizes, place, type, tones and shadows stay (not E64 b). Überholt: quiet 8 and 6, primary 11 and 8.
 
 import { type ReactNode, useRef } from 'react';
@@ -110,7 +108,7 @@ export interface SegmentedProps<T extends string> {
 /** primary: Rahmen der Spur oben und unten je 3 px – der Innenabstand der Zelle; quiet: QUIET_PAD (2). */
 const INSET_PRIMARY = 3;
 /**
- * r13-gk5 (Robin N195 „Tag, 3 Tage, Woche, da passt das Layout nicht, das ist genauso hässlich wie Zeitbereiche und Stunden“; R7-E2,
+ * r13-gk5 (N195; R7-E2,
  * docs/runde13/n195/umschalter/NOTIZ.md fashion b): every track – quiet and primary – carries a 1-px frame in controlBorder inside
  * its edge, the frame of the week control and the create buttons: five boxes of one family, the track 2.32 : 1 against the ground
  * in the dark instead of 1.08 : 1. The frame takes 1 px of the padding (1 + 1 instead of 2), so the outer size, the faces' place and

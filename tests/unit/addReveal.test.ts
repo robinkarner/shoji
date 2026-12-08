@@ -1,4 +1,4 @@
-// r13-u0 (Robin N065, U-E5): the rules behind the „+ Element“ face and the touch board's floating „+“ (core/layout/addReveal.ts).
+// r13-u0 (N065, U-E5): the rules behind the „+ Element“ face and the touch board's floating „+“ (core/layout/addReveal.ts).
 
 import { describe, expect, it } from 'vitest';
 
@@ -7,8 +7,7 @@ import { DELETE_ZONE_FADE_MS } from '@/core/layout/cellColumns';
 
 // r13-g11 (G11-E2, requirement 2): the stages of the two buttons with fixed text widths – „Aufgabe“ 46 px, „Termin“ 40 px.
 // r14-al1 (E47 „zwei gleich große Knöpfe“, L-78 with N283): always equal halves – stage B (a bare „+ Termin“ of its own width) is
-// gone; A where the wider text fits its half, else C. Nachbesserung r14-al1 (R14-AL1-G3, L-78 with N283 „habe ich eben Aufgaben und
-// Termin angezeigt“): between them W – the words without their symbols (until then C: a circle alone in a frame at 1024 px)
+// gone; A where the wider text fits its half, else C. Nachbesserung r14-al1 (R14-AL1-G3, L-78 with N283): between them W – the words without their symbols (until then C: a circle alone in a frame at 1024 px)
 describe('addFieldFaces', () => {
   const texts = { task: 46, event: 40 };
   // A: 2 × (46 + 13 + 2 × 8) + 4 = 154; W: 2 × (46 + 2 × 8) + 4 = 128

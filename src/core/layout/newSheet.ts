@@ -1,6 +1,4 @@
-// The sheet „Neu“ of the one floating „+“ (r14-al1, Auftrag runde14-1.0.2-teil-d Paket AL1, E48, E49; Robin N214 „Ich würde auf
-// jeden Fall das Plus unten in irgendeiner Form lassen, weil das ist dann die Notlösung“, N283 „Vom Gefühl her macht es da vielleicht
-// schon Sinn, weiter über das Plus unten im Eck zu bleiben“): which column it offers first. Its place is the sheet „Verschieben
+// The sheet „Neu“ of the one floating „+“ (r14-al1, Auftrag runde14-1.0.2-teil-d Paket AL1, E48, E49; N214, N283): which column it offers first. Its place is the sheet „Verschieben
 // nach“'s rule (core/layout/moveSheet placeMoveSheet: over the button, else beside it; at the phone from below) – no rule of its own.
 // Pure TypeScript, deterministic.
 

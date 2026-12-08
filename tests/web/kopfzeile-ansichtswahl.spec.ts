@@ -1,6 +1,4 @@
-// The topbar's view choice „Karton“ (r14-kz, Auftrag runde14-1.0.2-teil-d Paket KZ, E39; Robin N287: „das Menü oben … darf es
-// nicht rund sein und das Format nochmal aufs nächste Level bringen … professionell, elegant“; N289: „ich finde ehrlich C am besten.
-// Vielleicht mit ein bisschen deutlicher noch die Schrift, also das Wochenwort, Tagesplan und so weiter, die Icons logischerweise“):
+// The topbar's view choice „Karton“ (r14-kz, Auftrag runde14-1.0.2-teil-d Paket KZ, E39; N287; N289):
 // - the views (six since r14-ph) lie in a hollow let into the bar (`viewWell`, radius 4, a 1-px shadow inside), the chosen one is a card on it
 //   (`viewCard`, radius 2, `viewCardShadow`), the others have no face; no accent in the view choice; names and symbols in `ink` in
 //   every state, the chosen name semibold 600, the others 500 – for each of the views chosen, light and dark;
@@ -10,7 +8,7 @@
 // - at the touch (820 and 1180) the same hollow and card, every tab and button ≥ 44 px, the chosen name whole (lesbarkeit.ts);
 // - the phone (390): the switcher lies as a card on the bar (radius 2, a shadow), symbol and name in ink, its menu's rows whole and
 //   44 px, the chosen row's symbol in ink.
-// r14-fm2 (form language B, ME12; Robin N309 „maßvoll aber denken wo überalle zu ändern vorsicht.“; DURCHSICHT §7 „Kommt dazu“ 2):
+// r14-fm2 (form language B, ME12; N309; DURCHSICHT §7 2):
 // - the phone's switcher sinks pressed and open into `viewPressed` without its shadow, with a mouse it hovers in `viewHover`; its
 //   menu has the corners of every menu (6, rows 2);
 // - the calendar on the phone (390 and 844 across): in the bar no corner over 4 – the tray's handle 2 with its drop ring 4, the

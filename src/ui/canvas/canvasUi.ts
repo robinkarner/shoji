@@ -8,7 +8,7 @@
 // carries it only while the panel is wanted (`panelOpen`) – a tap chooses without the panel.
 // r13-z0 (Z-E3, Z-E4): a chosen connection (`edge`, never together with chosen cards), the one whose label is written, the target
 // mode of „Verbinden mit …“ (`connecting`) and the connection menu's request.
-// r13-gk4 (Robin N187, SPEZ §6.4): the tool („Auswählen“ or „Pfeil“), the card touched last in the tool and the source of a pull –
+// r13-gk4 (N187, SPEZ §6.4): the tool („Auswählen“ or „Pfeil“), the card touched last in the tool and the source of a pull –
 // together with the hover they name the ONE card with points (core/canvas/arrowTool pointsCard).
 
 import { create } from 'zustand';

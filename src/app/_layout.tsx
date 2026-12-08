@@ -79,7 +79,7 @@ function useFocusRingStyle(accent: string, onToast: string, selection: string, s
       // R14-KO-G2 (IconButton `ringOnFace`): a small sign's ring 2 px around its face, as with the mouse – at the touch the 44-px
       // target's ring lay on the text beside it and reached past the form's edge
       ':is([tabindex]:not([tabindex="-1"]), button)[data-focusinside]:focus-visible > [data-focusface="out"] { outline-offset: 2px; }',
-      // r14-ma1 (1a, Robin N283 „der Rahmen, erstens einmal ist der verpackt“): a chosen element (card, block, chip; selectionSign
+      // r14-ma1 (1a, N283): a chosen element (card, block, chip; selectionSign
       // ringedMark) with the focus shows ONE ring from the place of its selection's ring outwards, never two around each other (at
       // the board's card the outer one a box with sharp corners). Sammelrunde Los 1.0.2-D (R14-MA1-G2): as strong as without the
       // focus – Enter or Esc in an open title gives the focus back to its element, and one state had two strengths; 1 px stronger

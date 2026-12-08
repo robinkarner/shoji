@@ -1,5 +1,4 @@
-// Dragging a document chip onto a card (r12c/p16b2, Auftrag runde12-los-c Paket 16b Anf. 3; Robin N001 „mehrere files sogar pro
-// aufgabe attachted … zwischen den aufgaben verteilt oder ausgewählt“, Konzept §15 „Verteilen und Auswählen“): a chip of the
+// Dragging a document chip onto a card (r12c/p16b2, Auftrag runde12-los-c Paket 16b Anf. 3; N001, Konzept §15): a chip of the
 // details' section „Dokumente“ is lifted with the mouse (4 px), a ghost of it follows the pointer (r12fs/fs3: as a badge right
 // below the pointer, `badge`, so the target stays legible), the card under the pointer gets
 // the accent ring and the pill „An „<Titel>“ anhängen“; releasing there hangs the document on that card's task too (n:m, one

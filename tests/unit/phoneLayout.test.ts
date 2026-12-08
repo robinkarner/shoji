@@ -1,5 +1,4 @@
-// The phone's operation by width and height (r14-fo, Auftrag runde14-1.0.2-teil-b Paket FO requirement 1 and 7 (a); E11, Robin
-// N224 „Das Problem heute sieht man quer vom Kalender nichts.“, N235 Ansatz A R1): narrower than 768 px OR lower than 500 px – at
+// The phone's operation by width and height (r14-fo, Auftrag runde14-1.0.2-teil-b Paket FO requirement 1 and 7 (a); E11, N224, N235 Ansatz A R1): narrower than 768 px OR lower than 500 px – at
 // the boundaries and in the real formats, and the details' placement and the side panel follow the same rule.
 
 import { describe, expect, it } from 'vitest';

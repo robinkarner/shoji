@@ -1,7 +1,6 @@
 // Picker „Aus Dateien“ (Konzept §15 named it „Aus Bibliothek“; it carries the area's name since the gathered round after fs8:
-// Robin N018 „datein zu Editor&Datein“, G8 never „Bibliothek“ on screen, FS8-DETAILS-LEISTE-B2).
-// r12c/p16b1, Auftrag runde12-los-c Paket 16b Anf. 1; Konzept §15 „Verteilen und Auswählen“, Robin
-// N001 „mehrere files sogar pro aufgabe … zwischen den aufgaben verteilt oder ausgewählt“): the documents of the library for one
+// N018, G8 never on screen, FS8-DETAILS-LEISTE-B2).
+// r12c/p16b1, Auftrag runde12-los-c Paket 16b Anf. 1; Konzept §15 „Verteilen und Auswählen“, N001): the documents of the library for one
 // task – search over title and text (the core search of 15b, ab 2 Zeichen; without a query newest first), several at once: each row
 // hangs its document on the task or unhangs it at once (one undo entry each, n:m – no copies), the picker stays open until
 // „Fertig“, Esc or a click beside it. From 1024 px a preview on the right shows the document under the pointer or the focus

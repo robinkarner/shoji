@@ -1,4 +1,4 @@
-// Memory per view, UI side (r12fs/fs5, Robin N056 point 2, V284; core: src/core/domain/viewMemory.ts). One small store holds
+// Memory per view, UI side (r12fs/fs5, N056 point 2, V284; core: src/core/domain/viewMemory.ts). One small store holds
 // which view is shown and the parked state of the others; enterView hands over in ONE synchronous step – the memory, the item
 // selection (appStore), the columns edit mode and „nur Griffe“ – so React renders the switch in one commit together with the
 // navigation: no frame in which a view shows the selection of another (V061). A hidden view keeps showing its OWN selection
@@ -6,7 +6,7 @@
 // Overruled by N056: the old rule „leaving a view drops its selection“ (owner 2026-10-10, leaveView in viewScene.ts).
 // Transient layers (menus, popups, questions) do not survive a switch: enterView closes them (W10); modules whose store would
 // import this one in a cycle register their closer (registerTransientLayer).
-// r14-wo (Robin N224 question 10, E5): the same step carries the week in view – board, phone's board and calendar register in
+// r14-wo (N224 question 10, E5): the same step carries the week in view – board, phone's board and calendar register in
 // weekViews.ts; a target showing another week goes there before the commit, the same week moves nothing.
 
 import { Dimensions } from 'react-native';
@@ -70,7 +70,7 @@ export function enterView(to: ViewKey, select?: Id): ViewState {
   const mem = useViewMemory.getState();
   // before the first switch the memory does not know the shown view yet: the scene that showed last
   const from = mem.shown ?? currentView();
-  // r14-wo (Robin N224 question 10, E5): the week in view of the view left and of the target, read without a render
+  // r14-wo (N224 question 10, E5): the week in view of the view left and of the target, read without a render
   const weeks = from === to ? {} : { shown: readWeekOf(from), target: readWeekOf(to) };
   const { mem: next, restore, week } = handOver(dropMissing({ ...mem, shown: from }, (id) => !!items[id]), to, liveViewState(), select, weeks);
   useViewMemory.setState(next, true);

@@ -1,5 +1,4 @@
-// r13-kl1 (Auftrag runde13-los-m Paket KL1 requirements 1 and 2; Robin N125 V481 „standard positionierung detailansicht
-// wochenboard bitte schon noch links. bzw finde ich die einstellung garnicht.“): the side of the element panel per view – the rule
+// r13-kl1 (Auftrag runde13-los-m Paket KL1 requirements 1 and 2; N125 V481): the side of the element panel per view – the rule
 // with the device's choice (sideEdge, defaults board left, calendar and pinboard right, the library always left), the flag store's
 // values (absent and invalid = the default), the start value from flag and test switch (a stored choice wins over the switch),
 // the switch's object, and the store (src/ui/state/panelSidePref.ts) against a repository double.

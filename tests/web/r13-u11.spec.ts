@@ -1,5 +1,4 @@
-// Paket r13-u11 – Etiketten je Spalte (Auftrag runde13-oberflaeche, Paket U11; U-E11; Robin N061 V340, N072 Frage 12 „Etiketten je
-// Spalte (Empfehlung)“: Zeichen und Name, kein Hervorheben, Stil der Kasterl unverändert). Geprüft im Browser, Maus 1440 × 900,
+// Paket r13-u11 – Etiketten je Spalte (Auftrag runde13-oberflaeche, Paket U11; U-E11; N061 V340, N072 Frage 12: Zeichen und Name, kein Hervorheben, Stil der Kasterl unverändert). Geprüft im Browser, Maus 1440 × 900,
 // dazu das Handy (390 × 844, Touch):
 // - Anlegen im Fenster der Spalte (Abschnitt „Etiketten“ unter den Fächern): „+ Etikett“ legt eines mit markiertem Namen an, das
 //   Zeichen kommt aus 16 festen Symbolen, umsortieren; höchstens 12 je Spalte; Löschen fragt mit der Zahl der Kasterl, Rückgängig
@@ -314,8 +313,7 @@ test.describe('r13-u11 Maus: wählen und sehen im Board', { tag: ['@desktop', '@
     await expect.poll(async () => (await storedItem(page, TASK))?.labelId).toBe(ABGABE);
     await expect(toast(page)).toContainText('Kategorie: Abgabe');
     await expect(labelIn(cardOf(page, TASK), ABGABE)).toBeVisible();
-    // a column without labels: r14-kf (E32; Robin N257 „man muss da Kategorien … auch erstellen können dort“, überholt: „no row in
-    // the details“) – the section stands with „Ohne“ (chosen) and „+ Kategorie“, no category of another column; r14-kg1 (N319, N321,
+    // a column without labels: r14-kf (E32; N257, überholt) – the section stands with „Ohne“ (chosen) and „+ Kategorie“, no category of another column; r14-kg1 (N319, N321,
     // L-78): „+“ is a bare plus named „Neue Kategorie“
     const columns = (await readStore<{ id: string; order: number }>(page, 'columns')).sort((a, b) => a.order - b.order);
     const third = columns[2].id;
@@ -355,7 +353,7 @@ test.describe('r13-u11 Maus: Kalender und Pinnwand', { tag: ['@desktop', '@kalen
     await page.setViewportSize({ width: 1440, height: 900 });
   });
 
-  // r13-kd3 (requirement 9, KV-14; Robin N091 V399 „nach wie vor den etiketten namen anzeigen im feld“): block and chip show the
+  // r13-kd3 (requirement 9, KV-14; N091 V399): block and chip show the
   // label's name (before: the symbol alone) – the one-hour block has no room beside its time, the name takes one of its two title
   // lines (labelFace, DayColumn ownRow)
   test('Kalender: der Block zeigt Symbol und Namen (eigene Zeile), der Ablage-Chip ebenso; die Detailkarte zeigt Symbol und Name und wählt', async ({ page }) => {

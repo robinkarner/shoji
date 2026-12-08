@@ -1,4 +1,4 @@
-// Native variant of ColumnNameGlide.web.tsx (r13-kb1, KB1-E2, P12-B4 rest, Robin V024 „oft ruckig“): the content of a column's
+// Native variant of ColumnNameGlide.web.tsx (r13-kb1, KB1-E2, P12-B4 rest, V024): the content of a column's
 // head – colour square or dot, name or name field, X – glides into place when the name's start changes (the edit mode begins or
 // ends at the touch) instead of jumping 16 px; what follows it (the count) fades in with the same curve while the content glides
 // back. Reanimated on the UI thread, transform and opacity only, no render per frame; the system's „reduce motion“ ends it at

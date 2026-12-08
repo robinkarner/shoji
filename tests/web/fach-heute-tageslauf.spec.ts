@@ -1,5 +1,5 @@
 // „Heute“ im Tageslauf: Tages- und Wochenwechsel, „holen“ (Paket r13-g23; Auftrag runde13-los-m, Paket G23 mit G23-E1 bis E3;
-// Robin V099 „ein Klick holt sie“, V390 „ergibt nur in akuteller woche sinn“, V414, V415 „Bleibt in „Heute“ mit Hinweis“).
+// V099, V390, V414, V415).
 // Die Uhr steht über fixClock kurz vor Mitternacht (23:59:48) und läuft weiter – die Tagesuhr der App dreht den Tag selbst, der
 // Spec wartet mit expect.poll auf den Wechsel; nie page.clock, kein waitForTimeout (L-42). Szenen aus tests/web/heute.ts.
 // Board (Maus 1440):

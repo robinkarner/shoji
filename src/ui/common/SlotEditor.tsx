@@ -1,7 +1,6 @@
 // The compartments of a column (r12s/p13 requirement 6: „im Spaltenkopf (bei aktivem „Bearbeiten“) ein Bereich „Fächer“: Liste mit
 // Umbenennen, „+ Fach“, Entfernen (mit Rückfrage, wenn Elemente drin sind: „Elemente bleiben in der Zelle“), Umsortieren per
-// Pfeile, Vorlagen „Mo–Fr“ und „Mo–So“ … Dasselbe im Spalten-Manager der Einstellungen“; Robin N038 point 6: „bearbeiten/
-// erstellen lassen sich die wieder unter bearbeiten“). One building block for both places – the board's edit mode
+// Pfeile, Vorlagen „Mo–Fr“ und „Mo–So“ … Dasselbe im Spalten-Manager der Einstellungen“; N038 point 6). One building block for both places – the board's edit mode
 // (ColumnSlotsDialog, opened by the column's button in the row under its head – r12fs/fs4; before by a cell's „Fächer“ field)
 // and the column manager of the settings (ColumnManager).
 //
@@ -14,37 +13,34 @@
 // draft – P13-B7: before, the layer reverted and RN-Web's modal closed the dialog on the same key's keyup, and the field lost the
 // focus); with no draft left the next Esc closes the dialog. An open question closes with Esc; `useEscape` is the escape-layer
 // hook of the place (the app's global stack or the settings' own).
-// r12fs/fs4 (Robin N056 point 7: „alle fächer auch leicht wieder löschen lassen (mit bestätigung), dann darf aber nicht verloren
-// gehen was in den einezlenn fächern drin war hald nur ins allgemeine logischerweise“; FS-E7, G7): „Alle entfernen“ (only with
+// r12fs/fs4 (N056 point 7; FS-E7, G7): „Alle entfernen“ (only with
 // compartments) always asks – „Alle 5 Fächer entfernen? 7 Elemente kommen nach „Allgemein“, Datum und Zeit bleiben.“ –, then one
 // undoable action with a toast; the cards come to the top of „Allgemein“ in their order (core slotChangePatches). The single
 // and the template question say „kommen nach „Allgemein““ too (before: „bleiben in der Zelle“). A question shows „Abbrechen“
 // first (left, the first focus) and the dangerous verb after it (right); Esc or „Abbrechen“ give the focus back to the button
 // that asked. One red „Alle entfernen“ at a time (FS4-FAECHER-KOPF-B2): the chip rests while a question is open, and in the
 // board's window it stands at the footer's left, away from „Fertig“ on the right (`frame`).
-// r13-u7 (Robin N061 V334; U7 requirements 1, 2, 4; FT §2.1, §2.2): on top the „Fächer-Arten“ as cards in the order Projekt
+// r13-u7 (N061 V334; U7 requirements 1, 2, 4; FT §2.1, §2.2): on top the „Fächer-Arten“ as cards in the order Projekt
 // (comes with U8 – its place is kept, STAGES_READY), Wochentage, Eigene; nothing is chosen for a column without compartments
 // (the choice is stored with the first compartment, a column without any carries no kind). „Wochentage“: Mo to So as switches
 // in fixed order, the names come by themselves, „Mo–Fr“ and „Mo–So“ switch several at once; a day switched off with cards asks
 // as the X did. „Eigene“: the list as before, but a new or renamed compartment binds no day whatever its name („Mo“ too), so a
 // rename never moves a date and never asks. Changing the kind of a column with compartments asks first and names what happens
 // with the cards (planSlotKind: dates and times stay), one undo entry.
-// r13-u8 (U8 requirement 1; Robin N061 V354, N072 question 13; U-E12): „Projekt“ is the first card. Choosing it for a column without
+// r13-u8 (U8 requirement 1; N061 V354, N072 question 13; U-E12): „Projekt“ is the first card. Choosing it for a column without
 // compartments lays out the stages „Plan · Do · Done“ at once (one undo entry); for a column with compartments it asks first and
 // names what happens (open cards start in the first stage, done tasks stand in the last, dates stay). The stages are renamed in
 // place, moved up and down and removed like compartments, 2 to 6; the last one stays at the end and means done („erledigt“ beside
 // it): it cannot be moved or removed, a new stage („+ Stufe“) comes before it, and removing a stage with cards asks („n Elemente
 // kommen nach „Plan““ – an open card without its stage stands in the first).
-// r13-u10 (U10; Robin N061 V355: „standard mit kleiner schönen animation beim ersten mal wie es eingestellt ist. Angefangen mit
-// "Möchtest du Buckettypen ansehnen"“): the first time the compartments of a column without any are opened on a device, the top
+// r13-u10 (U10; N061 V355): the first time the compartments of a column without any are opened on a device, the top
 // asks „Möchtest du Fächer-Arten ansehen?“ with „Später“ and „Ansehen“ (slotKindsIntroDue: never where a column already has
 // another kind than „Eigene“; the flag is written when it shows, so it comes once, „Später“ too). „Ansehen“ – and the small link
 // „Fächer-Arten ansehen“ beside the heading, at any time – shows the same cards stacked with a small loop each (KindLoop: one
 // clock, transform and opacity only; still images with reduced motion), nothing chosen; choosing a card is the choice as before
 // and folds the pictures away. The question takes no focus: the first focus stays on the first card, so the choice works as
 // before (Tab back reaches the question).
-// r13-g2 (Robin N091 V400: „wenn eigene gewählt dann auf projekt wochentage das verhält sich noch komisch. ganzes menü reviewen
-// überdenken überarbeiten“; G2-E1 to G2-E4): what the editor shows is stored. The kind comes from the column alone (no choice that
+// r13-g2 (N091 V400; G2-E1 to G2-E4): what the editor shows is stored. The kind comes from the column alone (no choice that
 // lives only in the window – before, „Eigene“ or „Wochentage“ without a first compartment were never stored and gone after closing).
 // Choosing a kind for a column without compartments lays out its start at once, one undo entry: „Eigene“ one compartment „Neues
 // Fach“ (its name focused and selected), „Wochentage“ Mo–Fr (the focus on „Mo“), „Projekt“ Plan · Do · Done (the focus on the first
@@ -54,11 +50,10 @@
 // (planSlotKind), so a change never ends without compartments. Removing the last compartment (its X, its day's switch, „Alle
 // entfernen“) leaves the column without compartments and without kind; with cards it asks as „Alle entfernen“ does; then no card is
 // chosen and the hint says what to do.
-// r13-g3 (Robin N091 V400: „außerdem facherarten zu Fächer. eigene ganz oben.“, V401: „außerdem für neben fächerarten das fächer
-// arten ansehen zu "Wie funktionieren Fächer?"“; G3-E2, G3-E3): the heading of the choice says „Fächer“, the kinds stand in the
+// r13-g3 (N091 V400, V401; G3-E2, G3-E3): the heading of the choice says „Fächer“, the kinds stand in the
 // order Eigene · Projekt · Wochentage (a fresh column's first focus and the arrow keys follow), the link says „Wie funktionieren
 // Fächer?“, the question „Möchtest du sehen, wie Fächer funktionieren?“ and the toast of a kind „Fächer: Projekt“.
-// r13-g22 (G22-E1; Robin V390 „sonder fächer typ: heute“, V414): the card „Heute“ is shown at the end (Eigene · Projekt · Wochentage ·
+// r13-g22 (G22-E1; V390, V414): the card „Heute“ is shown at the end (Eigene · Projekt · Wochentage ·
 // Heute), its sign CalendarCheck (Sun is the light theme's). Chosen for a column without compartments it lays out the one compartment
 // „Heute“ at once; for a column with compartments it asks and names what happens („Zu „Heute“ wechseln? Die Fächer „Uni“ und
 // „Arbeit“ gehen, neu ist das Fach „Heute“ in der aktuellen Woche. …“), and so does a change away from it („Das Fach „Heute“ geht,
@@ -135,7 +130,7 @@ export const STAGES_READY = true;
  * G21 to G23 – the card was hidden until G22 set this (r13-g22, G22-E1: board, phone, details and keyboard know the kind).
  */
 export const TODAY_READY = true;
-/** The word of the choice (r13-g3, Robin N091 V400 „facherarten zu Fächer“; „Fächer-Arten“ until then). */
+/** The word of the choice (r13-g3, N091 V400; until then). */
 export const SLOT_KINDS_TITLE = 'Fächer';
 /** The heading's id (the radio group is labelled by it; one editor at a time is open). */
 const KINDS_TITLE_ID = 'slot-kinds-title';
@@ -154,7 +149,7 @@ export interface SlotKindCard {
 }
 
 /**
- * The cards in their order (r13-g3, G3-E3; Robin N091 V400 „eigene ganz oben“): Eigene, then Projekt and Wochentage in the order of
+ * The cards in their order (r13-g3, G3-E3; N091 V400): Eigene, then Projekt and Wochentage in the order of
  * U7 requirement 1 (before: Projekt, Wochentage, Eigene). The arrow keys, the tab stop and a fresh column's first focus follow it.
  */
 export const SLOT_KIND_CARDS: readonly SlotKindCard[] = [
@@ -166,15 +161,14 @@ export const SLOT_KIND_CARDS: readonly SlotKindCard[] = [
 ];
 
 /**
- * The introduction (r13-u10, U10 requirement 1; Robin N061 V355 „Möchtest du Buckettypen ansehnen“ – „Fächer“ in the app; r13-g3
- * G3-E2: worded as the link, „Möchtest du Fächer-Arten ansehen?“ until then).
+ * The introduction (r13-u10, U10 requirement 1; N061 V355 – in the app; r13-g3
+ * G3-E2: worded as the link, until then).
  */
 export const SLOT_KINDS_INTRO_QUESTION = 'Möchtest du sehen, wie Fächer funktionieren?';
 export const SLOT_KINDS_INTRO_LATER = 'Später';
 export const SLOT_KINDS_INTRO_LOOK = 'Ansehen';
 /**
- * The small link beside the heading (requirement 3: „zeigt die Karten jederzeit wieder“) and its way back (r13-g3, Robin N091 V401:
- * „das fächer arten ansehen zu "Wie funktionieren Fächer?"“).
+ * The small link beside the heading (requirement 3: „zeigt die Karten jederzeit wieder“) and its way back (r13-g3, N091 V401).
  */
 export const SLOT_KINDS_SHOW = 'Wie funktionieren Fächer?';
 export const SLOT_KINDS_HIDE = 'Bilder ausblenden';
@@ -354,7 +348,7 @@ export function SlotEditor({ columnId, theme, useEscape, frame }: SlotEditorProp
       return;
     }
     // r13-g2 (G2-E1): a column without compartments gets the start of the kind at once, one undo entry – what the editor shows is
-    // stored. „Projekt“ Plan · Do · Done (U8 requirement 1), „Wochentage“ Mo–Fr (Robin N038 „seine 5 arbeitstage“), „Eigene“ one
+    // stored. „Projekt“ Plan · Do · Done (U8 requirement 1), „Wochentage“ Mo–Fr (N038), „Eigene“ one
     // compartment „Neues Fach“; the focus goes to the first thing to change (the first stage's name, „Mo“, the new name)
     // r13-g10 (R13-G2-B2): the same without a question while the column has no cards and its compartments are still the untouched
     // start of its kind – trying the kinds out asks nothing about a „Neues Fach“ nobody made; one undo entry with its toast

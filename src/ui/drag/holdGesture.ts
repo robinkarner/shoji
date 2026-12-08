@@ -1,6 +1,6 @@
 // The shared hold gesture (Paket r14-gf2, Auftrag runde14-1.0.1 Paket GF2 requirements 1 and 2, decision E4: without a patch of
 // Gesture Handler). Natively an element lifts after a hold; until r14-gf2 that was Pan.activateAfterLongPress, whose iOS timer
-// fires even after the pan failed in UIKit's arbitration and lifts without an end (N214-3: „dann freest es“; diagnosis
+// fires even after the pan failed in UIKit's arbitration and lifts without an end (N214-3; diagnosis
 // ziehen-touch). All nine places that lift after a hold build their gesture with liftAfterHold: the board card, the phone card,
 // the calendar's block and its create drag, the range axis's edge and band, the column head and the pinboard's card and ring.
 //

@@ -5,10 +5,10 @@
 // die Route des Ziels (doc/[id], item/[id]). Auswahl ↔ Adresse über useRoutedSelection('card') (?card=). Die Doppel-Aktion der
 // Pinnwand (der zweite Tipp, den der Schutz aus B P8+9 der zuerst getippten Karte gibt): Notiz und Dokument schreiben in der
 // Karte, Elementkarte bekommt den Cursor im Titel (canvasActions.doubleAction).
-// r13-u3 (U-E4, Robin N061 V349): ab 768 px wählt ein Tipp ohne Leiste; die Leiste kommt nur über „⋯ › Details“ oder die Taste I
+// r13-u3 (U-E4, N061 V349): ab 768 px wählt ein Tipp ohne Leiste; die Leiste kommt nur über „⋯ › Details“ oder die Taste I
 // (canvasUi.panelOpen) und folgt dann der Auswahl; nur dann trägt die Adresse ?card= (Tor wie im Kalender, r13-u2). Am Handy
 // bleibt die Route.
-// r13-g7 (G7-E1, Robin N083 V389 „element seitenmenü … bitte rechts“, N095 V408): die Leiste steht rechts wie in Board und
+// r13-g7 (G7-E1, N083 V389, N095 V408): die Leiste steht rechts wie in Board und
 // Kalender, für jede Kartenart (Element, Notiz, Dokument, Bild); die Kante zur Fläche zeichnet der Inhalt (edge).
 
 import { useCallback, useEffect, useMemo } from 'react';

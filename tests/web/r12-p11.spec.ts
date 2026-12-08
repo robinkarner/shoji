@@ -1,4 +1,4 @@
-// r12s/p11 (Robin N025: „zu enen ganz rechts kommmt man garnicht (krass das ist sogar im normalen modus so (major problem)“):
+// r12s/p11 (N025):
 // the board shows every column and scrolls sideways when they do not fit at their least width. Anlauf – the riskiest piece:
 // one scroll area for both axes, the heads its sticky top strip, the KW column and the corner a sticky frozen pane (no column
 // hidden for lack of space; heads and lanes together in every painted frame; no render while scrolling sideways), and a drag that
@@ -302,7 +302,7 @@ test.describe('r12s/p11 sideways scroll, mouse 1440', { tag: ['@desktop', '@boar
     await scrollSideways(page, narrow.maxLeft);
     await settleScroll(page);
     now = await columnsOnScreen(page);
-    // the details stand beside the board (r13-g5, Robin N083/V408: on its right; before on its left, r12s/p08): the board's frozen
+    // the details stand beside the board (r13-g5, N083/V408: on its right; before on its left, r12s/p08): the board's frozen
     // KW column begins at its own left edge, the eighth head ends inside it
     expect(now.heads[7].x, 'eighth head clear of the KW column').toBeGreaterThanOrEqual(narrow.x + FROZEN);
     expect(now.heads[7].x + now.heads[7].w, 'eighth head inside the board beside the details').toBeLessThanOrEqual(narrow.right + 0.5);
@@ -806,7 +806,7 @@ test.describe('r12s/p11 sideways scroll, touch 1024', { tag: ['@tablet', '@board
     expect((await scrollArea(page)).maxLeft, 'fits in landscape').toBe(0);
     const pick = await cardOf(page, 'col-1');
     await touchTap(page, pick.at);
-    // r14-et (Robin N310, L-78): the first tap writes (a second tap from r14-al1 until then, E40 (2))
+    // r14-et (N310, L-78): the first tap writes (a second tap from r14-al1 until then, E40 (2))
     const field = page.locator(`${SCENE} [data-itemid="${pick.id}"] textarea`);
     await expect(field).toBeFocused({ timeout: 5000 });
     await page.keyboard.press('End');

@@ -1,5 +1,4 @@
-// The tray's week (r13-gk5, Auftrag runde13-release-1.0 Paket GK5 Anf. 5; URTEIL-N195 K6; Robin's Konzept „ein Wochen-Schalter
-// (Default = angezeigte Woche, umschaltbar auf Vorwoche/Folgewoche, um Liegengebliebenes zu holen)“): at rest nothing – no second
+// The tray's week (r13-gk5, Auftrag runde13-release-1.0 Paket GK5 Anf. 5; URTEIL-N195 K6; Robin's Konzept): at rest nothing – no second
 // week control beside the calendar's („Diese Woche“ next to „Aktuelle KW“ meant two things). „⋯“ at the right end of the tray's
 // head (28 px, 44 at the touch) opens the one menu hull „ABLAGE ZEIGT“ with three choices (menuitemradio): Vorwoche, Gezeigte
 // Woche, Folgewoche – each with its KW and the count of its open items, read when the menu opens. Their names „Ablage:

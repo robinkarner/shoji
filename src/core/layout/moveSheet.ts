@@ -1,5 +1,4 @@
-// The sheet „Verschieben nach“ (r14-mw, Auftrag runde14-1.0.2-teil-c Paket MW, E24, E25; Robin N222 „So kleine Menüs dann
-// verschachtelt“, N237): its forms and widths, the five weeks of its week bar and where it stands. Pure TypeScript, deterministic.
+// The sheet „Verschieben nach“ (r14-mw, Auftrag runde14-1.0.2-teil-c Paket MW, E24, E25; N222, N237): its forms and widths, the five weeks of its week bar and where it stands. Pure TypeScript, deterministic.
 //
 // Forms (E25): with a mouse two columns (Woche, Tag, Zeit left, Spalte right), at the touch from 768 px one column, in the phone's
 // operation a sheet from below over the whole width; where two columns do not fit by E24 it stands in one. Widths from the details'

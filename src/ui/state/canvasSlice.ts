@@ -95,7 +95,7 @@ const writeMax = (kind: CanvasCardKind): number => cardWriteMaxWidth(kind, cards
 /**
  * The toast of a removal from the pinboard (r12c/p17b requirement 6): what was taken off and that the target stays – „Karte
  * entfernt · Notiz bleibt unter „Markdown““, „… Dokument bleibt unter „Markdown““, „… Element bleibt“; several: „3 Karten
- * entfernt · Inhalte bleiben“ (the view as a place, IN_LIBRARY; r14-ze, Robin N314/N315: „Markdown“).
+ * entfernt · Inhalte bleiben“ (the view as a place, IN_LIBRARY; r14-ze, N314/N315).
  */
 export function removedLabel(n: number, kinds: ReadonlySet<CanvasCardKind>): string {
   if (n !== 1) return `${plural(n, 'Karte', 'Karten')} entfernt · Inhalte bleiben`;

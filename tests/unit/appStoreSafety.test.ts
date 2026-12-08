@@ -227,7 +227,7 @@ describe('appStore: gerätelokale Einstellungen (export-geraetelokale-settings)'
     await state().updateSettings({ theme: 'deep', hiddenColumnIds: [c1.id], hourHeightPx: 96, hud: true, snapMinutes: 30, defaultDurationMin: 90 });
     const settings = JSON.parse(await state().exportJson()).settings as Record<string, unknown>;
     for (const key of DEVICE_LOCAL_SETTINGS) expect(settings).not.toHaveProperty(key);
-    // r14-nf (Robin N305; L-78): the default edge is the right one again – an untouched setting exports it
+    // r14-nf (N305; L-78): the default edge is the right one again – an untouched setting exports it
     expect(settings).toMatchObject({ snapMinutes: 30, defaultDurationMin: 90, timeRangesEnabled: true, weekEdgeDirection: 'rightIsNext' });
   });
 

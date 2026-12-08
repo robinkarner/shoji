@@ -1,5 +1,4 @@
-// The menu „Ansicht“ of every page (r13-gk3; Robin N187 „Macht da einfach ein Standard-Einstellungsmenü, das sich pro Seite
-// einfach ändert, ganz rechts“, „Dann hast du einfach Ansicht bearbeiten, dieses Feld ganz nach links geschoben, ohne Grund“;
+// The menu „Ansicht“ of every page (r13-gk3; N187;
 // docs/runde13/n187/SPEZ.md §3, R5-E3). Pure TypeScript, deterministic: which rows each page's menu shows, its head, its name and
 // whether its dot shows. One menu per page behind one bare symbol button at the right of the bar (Topbar MenuButton); the head
 // „ANSICHT · <Seite>“ is its only reference to the page.
@@ -182,7 +181,7 @@ export interface BoardMenuInput extends ColumnsMenuInput {
   /** At the touch: „Mehrere auswählen“ – `on` while the mode runs (the row then ends it). Absent with a mouse. */
   selectMany?: { on: boolean };
   /**
-   * Nachbesserung r14-hw (R14-HW-B2; Robin N222 „Funktionen überall gleich“, N215-7 „Das ist ja logisch oben im Menü“): „Woche
+   * Nachbesserung r14-hw (R14-HW-B2; N222, N215-7): „Woche
    * wählen …“ from 768 px – the corner's week picker, reachable also while „Aktuelle KW“ stands in the place of „WOCHE“ (after
    * every jump). The phone's head has its title for it (absent there).
    */

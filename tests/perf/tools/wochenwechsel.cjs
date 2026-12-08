@@ -1,5 +1,5 @@
-// Week step of the chosen card on the board at a production export (r14-ws, Robin N266, E36; Auftrag runde14-1.0.2-teil-c Paket WS
-// Anf. 4 „Gate A an der Messfassung für fünf schnelle Schritte mit Bildlauf (höchstens 5 % ausgelassene Frames)“). 1440×900, the
+// Week step of the chosen card on the board at a production export (r14-ws, N266, E36; Auftrag runde14-1.0.2-teil-c Paket WS
+// Anf. 4). 1440×900, the
 // standard seed (its weeks are taller than the view: every step scrolls the board so that the card stands at the foot), rAF logger as
 // in tests/perf/PROTOKOLL.md §6c (lib.cjs measure): one run = five presses on „Woche vor“ in the details, 60 ms apart (CDP mouse
 // events stamped with their moment, as tests/web/fixtures.ts timedMouse), then 800 ms landing; missed frames in the window, the

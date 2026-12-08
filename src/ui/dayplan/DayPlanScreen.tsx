@@ -1,5 +1,4 @@
-// The day plan of 1.1 (r14-tp2, Auftrag runde14-1.1-tagesplan Paket TP2; Robin N291 „einfügen in das Gesamtkonzept“, N231 „perfekt
-// integriert in die bestehnede“): the view in the app's page shell (ViewShell) with the head of the day (DayHeader) and below it the
+// The day plan of 1.1 (r14-tp2, Auftrag runde14-1.1-tagesplan Paket TP2; N291, N231): the view in the app's page shell (ViewShell) with the head of the day (DayHeader) and below it the
 // day's body – still empty in TP2, the timeline comes with TP3. Wired like the week board (src/app/(tabs)/index.tsx):
 //  - the selection after useRoutedSelection (?item=, the way back, Esc, a press beside, „gelöscht“), the view's own one – it stays over
 //    a switch of the view (viewMemory) and never shows in another view (V061);

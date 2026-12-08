@@ -1,6 +1,4 @@
-// The chosen place in the calendar and the bar at it (r14-ak, Auftrag runde14-1.0.2-teil-d Paket AK, E62; Robin N283 „Immer wenn ich
-// es ausgewählt habe, habe ich eben Aufgaben und Termin angezeigt. Und ein weiterer Klick macht dann das, was es ist“, N214 „dieses
-// Feld, das muss viel deutlicher sein“): one form everywhere instead of eighteen. The ring (2 px in the accent) marks the place in
+// The chosen place in the calendar and the bar at it (r14-ak, Auftrag runde14-1.0.2-teil-d Paket AK, E62; N283, N214): one form everywhere instead of eighteen. The ring (2 px in the accent) marks the place in
 // its day: it stands in the free stretch at the press and fills only what is free – over an element lies nothing but its edge. The
 // bar of one fixed form (the words „Aufgabe“ and „Termin“, under them the column) hangs 4 px at the ring in a layer of its own: under
 // it, over it, right or left of it, the first side that covers no element. Three pure rules: spotRing, spotBarSize, spotBarPlace,

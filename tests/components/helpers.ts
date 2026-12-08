@@ -44,7 +44,7 @@ export const HIDDEN = { includeHiddenElements: true } as const;
 type JsonNode = { type: string; props: Record<string, unknown>; children: (JsonNode | string)[] | null };
 
 /**
- * r14-ks (E22, Robin N236): views of 2 × 2 px in a rendered tree (`screen.toJSON()`) – the grip's dots were such views (two rows of
+ * r14-ks (E22, N236): views of 2 × 2 px in a rendered tree (`screen.toJSON()`) – the grip's dots were such views (two rows of
  * two); without the grip there are none. A label „Griff zum Verschieben“ is gone with them (queried apart).
  */
 export function dotViews(node: unknown): number {

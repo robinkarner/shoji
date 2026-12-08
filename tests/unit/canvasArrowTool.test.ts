@@ -1,4 +1,4 @@
-// The pinboard's tool „Pfeil“ (r13-gk4; Robin N187; docs/runde13/n187/SPEZ.md §6.2, §6.4, A12): the tool after keys and buttons,
+// The pinboard's tool „Pfeil“ (r13-gk4; N187; docs/runde13/n187/SPEZ.md §6.2, §6.4, A12): the tool after keys and buttons,
 // the ONE card with points, the side a pull starts from and the side of its snap point.
 
 import { describe, expect, it } from 'vitest';

@@ -1,9 +1,9 @@
-// A label on an item (r13-u11, Auftrag runde13-oberflaeche Paket U11 requirement 3; Robin N072 question 12 „Zeichen und Name“): a
+// A label on an item (r13-u11, Auftrag runde13-oberflaeche Paket U11 requirement 3; N072 question 12): a
 // small Lucide symbol in ink2 with the name – in the meta line of the board card, the phone card and the pinboard's item card,
 // in the detail card; the calendar block and the tray chip show the symbol alone. No colour of its own, nothing highlighted, the
 // card's stripe and style unchanged (N025). Which label an item shows says the core alone (shownLabelOf): `useShownLabel`
 // selects it – the label object stays the same while it is unchanged, so a card renders only when its own label changes.
-// r13-g19 (G19-E1, requirement 4; Robin N091 V399, N096 V413): the fill of an item – board and phone card (also the drag ghost),
+// r13-g19 (G19-E1, requirement 4; N091 V399, N096 V413): the fill of an item – board and phone card (also the drag ghost),
 // calendar block, tray chip, the calendar's drag chip – is its column colour in the shade of the category it shows (`useShownShade`,
 // a number per element; 0 = the tone without a category, unchanged); the symbol and name stay as they are.
 

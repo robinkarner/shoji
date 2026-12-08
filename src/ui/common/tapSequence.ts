@@ -2,7 +2,7 @@
 // Tipp binnen 350 ms (UIKit-Standard; 250 ms war am iPad zu knapp) und nahe am ersten (24 px) gilt als Doppeltipp und meint das
 // ERSTE Element – auch wenn der zweite Tipp wegen einer wegfedernden Ansicht ein Nachbarelement träfe. Reines TypeScript ohne
 // React; der Zustand ist modulweit, weil immer nur ein Finger bzw. eine Maus tippt.
-// r12s/p08 (Robin N046): the details open with the first tap, so the board glides while a double tap is still possible; the
+// r12s/p08 (N046): the details open with the first tap, so the board glides while a double tap is still possible; the
 // second tap may then land on free space instead of a card – takeSecondTap lets that free-space tap complete the double tap.
 
 export const DOUBLE_TAP_MS = 350;

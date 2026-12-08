@@ -5,7 +5,7 @@
 // Laden ohne Nachfedern (Runde 11 D9): Titelzeilen per Canvas-Messung vor dem ersten Zeichnen (measureText.web.ts, gleiche
 // Textbreite wie das Kasterl: cardTextWidth), Start-Scroll in useLayoutEffect vor dem Zeichnen; Veröffentlichungen der
 // Startphase und Nachmessungen gelten ohne Feder (layoutSnap). Beim Abbau merkt sich das Board seine Lage (boardMemory).
-// r12s/p07 (Robin N038 point 5: „erledigte ausbleden hat bug, verschieben was in der wochenansicht“): the reading anchor corrected
+// r12s/p07 (N038 point 5): the reading anchor corrected
 // the scroll at once while every row sprang from its old place in the CONTENT – so the anchored week jumped by the whole
 // correction and glided back (measured: 838 px when hiding the done items of two past weeks). Now the anchor is worked out
 // in the same step as the geometry it answers, and the rows get the correction with it (RowGeom.scrollCorr): they spring from
@@ -15,7 +15,7 @@
 // again, a card back by „Rückgängig“) stand invisible at their places while everything else glides out of the way, then fade in
 // once nothing can lie on them (core/layout/reveal); the filter toggle glides in the start position too. Such a publish waits for
 // the mount work of its commit and starts in a frame callback, all springs with one start time (startTogether).
-// r12s/p12 (Robin N024/V049, column reorder by dragging a head in the edit mode): the board owns the column motion (columnMotion.ts)
+// r12s/p12 (N024/V049, column reorder by dragging a head in the edit mode): the board owns the column motion (columnMotion.ts)
 // – per column id a shift and a lift value that the head, the lane strip, the cells, the „+ Element“ fields and the cards of that
 // column read. When the dragged column has settled in its target slot, the board commits the new order and, in the layout effect
 // of that very commit, publishes the geometry without springs and sets every shift back to 0; the CSS glides of left/width are off
@@ -23,15 +23,14 @@
 // reorder of the shown columns (undo, redo, the column manager, a sync) glides the same way: each column starts at the offset to
 // where it stood and springs to 0 (a DOM-reordered element would start no CSS transition). The edit mode no longer keeps a
 // reserve at the right edge (r12s/p12 req. 7: entering and leaving moves no column): „+ am Ende“ lies over the margin.
-// r12s/p13 (Robin N038 point 6, compartments of a column): a column with compartments lays out each cell in sections – its
+// r12s/p13 (N038 point 6, compartments of a column): a column with compartments lays out each cell in sections – its
 // frames, then the cards without one (cellSections; boardLayout `sections` and `slotMinHeights`: an empty frame as tall as „+
 // Element“, at the touch 38 px so that two frames and their gap give a 44-px target each, longer when its name, standing on its
 // side, needs more). A card's title is measured with the width of its section (boardTitleWidth: sectionSlotWidth – the function of
-// the layout – and the card's own insets, r14-na; „Allgemein“ below the frames over the whole width since r12fs/fs2, Robin N056 point 5).
-// The drop commits cell and compartment in one action (appStore.boardPlacement). r12fs/fs2 (Robin N056 point 7: „+ in jedem fach
-// auch nicht. bleib bei + element standard mäßig in keinem fach“; FS-E5): a frame has no „+“ any more – „+ Element“ and the
+// the layout – and the card's own insets, r14-na; „Allgemein“ below the frames over the whole width since r12fs/fs2, N056 point 5).
+// The drop commits cell and compartment in one action (appStore.boardPlacement). r12fs/fs2 (N056 point 7; FS-E5): a frame has no „+“ any more – „+ Element“ and the
 // double tap on the cell (also on a frame) create in „Allgemein“; `N` and „Duplizieren“ stay in the selected card's compartment.
-// r12s/p11 (Robin N025 „zu enen ganz rechts kommmt man garnicht … (major problem)“): the board shows every column; when they do
+// r12s/p11 (N025): the board shows every column; when they do
 // not fit at their least width it scrolls sideways (core/layout/boardScroll) instead of hiding some (Runde 11 D8 overturned on
 // every platform, the Leitung's decision 4 (a); the hint „Zu wenig Platz“ is gone). Web: one scroll area for both axes – the heads
 // are its sticky top strip, the KW column (each row's KW cell and the corner) a sticky frozen pane at its left edge; the browser
@@ -47,24 +46,23 @@
 // lie beyond it.
 // r12c/p16b2: while its scene is shown the board is the drop surface of a dragged document chip (DocDropSurfaceHost, docSnapshot:
 // read from refs at the lift; the chip drag never touches the drag context).
-// r13-u0 (Robin N065, U-E5): the „+ Element“ fields rest invisible (WeekRow AddField, addFieldReveal.ts). With the mouse the board
+// r13-u0 (N065, U-E5): the „+ Element“ fields rest invisible (WeekRow AddField, addFieldReveal.ts). With the mouse the board
 // reveals the field of the cell under the pointer (delegated pointerover on its scroll area); at the touch a tap on a cell does,
 // and a finger down elsewhere, a scroll and a lift clear it. The touch board carries the phone's floating „+“ (CreateFab) bottom
 // right – in the chosen card's cell, else in the current week through the column choice – and keeps scroll room below the last
 // row so that the last cell can be scrolled clear above it. r13-g12: the „+“ is a pair with „Termin“ (CreateFab), each its kind.
 // r13-u12 (U-E14): the multiple choice (boardSelection.ts) – its bar stands at the place of the „+“ (BoardBottom, its own child:
 // a change of the choice never renders the board); in the mode „Auswählen“ creating and a tap beside the cards rest.
-// r13-ts1 (Robin N148 V500 „wenn neue aufgabe angelegt direkt seitenview öffnen … schon bei erster text/titel eingabe im feld (aber
-// im feld der notit vom cursor bleiben …)“, N152 V511): the first character typed or pasted into the title of a card just created
+// r13-ts1 (N148 V500, N152 V511): the first character typed or pasted into the title of a card just created
 // opens the details – the board's subscription to the draft chooses the card as a click does (selectItem; opensDetailsOnInput,
 // once per item); focus, caret and marking stay in the card's field, also where the overlay covers it (TS1-E3). With an overlay at
 // the right edge of a board that scrolls sideways the reveal ends at the overlay's inner edge and the content keeps the room after
 // its last column that this needs (revealRoom, web) until the details close (TS1-E3a; the board then eases back, P11-B6).
-// r13-k1 (Robin N093 „bitte eifnach die box nach unten wachsen lassen“, K-E1): while a card's title is typed, the layout counts that
+// r13-k1 (N093, K-E1): while a card's title is typed, the layout counts that
 // card with the lines of the draft (core/layout/titleDraft, cleaned as the save cleans it) – the card grows downward with its text
 // instead of scrolling inside. The board subscribes to the draft itself and renders only when the line count changes (one layout,
 // published without springs, as text in an editor moves), never per character; the rows above stay where they are.
-// r14-ws (Robin N266, E36): the chosen card's week step (‹ › in the details, the sheet, a key, the menu, „Rückgängig“ while the board
+// r14-ws (N266, E36): the chosen card's week step (‹ › in the details, the sheet, a key, the menu, „Rückgängig“ while the board
 // shows it) – before, the reading anchor kept the card on its screen spot and the board slid by a whole week. Now the card glides from
 // where it is drawn into its new cell, cards, rows and the scroll in one curve and time (publishWeekStep, startWeekStep, layoutMotion);
 // the board scrolls only where the new place would leave the view, just to the edge (core/layout/weekStep). No render per frame.
@@ -390,7 +388,7 @@ const boardMemory: { week?: IsoWeek; frac: number; currentWeek?: IsoWeek } = { f
 const editFacesOf = new WeakMap<BoardLayout, { widths: ReadonlyMap<Id, number>; lines: ReadonlyMap<Id, number> }>();
 
 /**
- * Scroll-Ziel beim Montieren: gemerkte Lage oder Oberkante der aktuellen Woche; undefined ohne passende Zeile. r14-wo (Robin N224
+ * Scroll-Ziel beim Montieren: gemerkte Lage oder Oberkante der aktuellen Woche; undefined ohne passende Zeile. r14-wo (N224
  * question 10): `startWeek` – the week a switch handed the board before it was mounted (weekViews arrivalWeek) – stands on top
  * instead; the remembered place only when it lies in that same week.
  */
@@ -440,7 +438,7 @@ function ChosenAreaEscape() {
  * „Woche vor“, Rückgängig), holt das Board es ins Bild; verschwindet es aus dem Board (Erledigte ausblenden, Spalte
  * ausgeblendet), endet die Auswahl. Nur, solange das Wochenboard der gewählte Reiter ist – die Auswahl einer anderen Ansicht
  * bleibt unberührt. Eigenes Kind: ein Reiterwechsel rendert nur es, nicht das Board.
- * r12fs/fs5 (Robin N056 point 2, Anf. 6): the board's OWN selection (useOwnItemId – parked while another view is shown, so a
+ * r12fs/fs5 (N056 point 2, Anf. 6): the board's OWN selection (useOwnItemId – parked while another view is shown, so a
  * selection made there does not render this keeper), and coming back with the same key (`lastKey`: the selection and its place
  * as last handled while shown) brings nothing into view – a user who scrolled away finds the board where they left it.
  */
@@ -639,7 +637,7 @@ export function Board({ inspectorWidth, onSelect }: BoardProps) {
   const scrollAreaH = useSharedValue(Math.max(0, viewport.height - COLUMN_HEADER_H));
   // null = noch kein Fenster aus dem Scroll gemeldet: dann gilt der Start-Anker (aktuelle Woche), nie die ersten Zeilen
   const [window, setWindow] = useState<[number, number] | null>(null);
-  // r14-wo (Robin N224 question 10, E5): the week a switch handed the board before it was mounted (its first visit) – the start
+  // r14-wo (N224 question 10, E5): the week a switch handed the board before it was mounted (its first visit) – the start
   // anchor puts it on top instead of the current week; undefined at the start of the app (the current week as before)
   const [startWeek] = useState(() => arrivalWeek('board'));
   // Fensterwechsel als Transition (React 19, unterbrechbares Rendern): eine neu ins Fenster kommende Wochenzeile kann ~70
@@ -1046,7 +1044,7 @@ export function Board({ inspectorWidth, onSelect }: BoardProps) {
   const publishedLayout = useRef<BoardLayout | null>(null);
   /** The card lifted by the keyboard until the passive effect after the lift's end (the keyboard-lift scroll below keeps it). */
   const lastLiftId = useRef<Id | undefined>(undefined);
-  // r14-ws (Robin N266, E36): the chosen card's week step – its week changed while the board shows it and nothing drags it (‹ › in
+  // r14-ws (N266, E36): the chosen card's week step – its week changed while the board shows it and nothing drags it (‹ › in
   // the details, the sheet „Verschieben nach“, Strg+Umschalt+Pfeil, the menu, „Rückgängig“ in the board). The card glides from where
   // it is drawn into its new cell, its neighbours and the rows make room in the same curve and time, and the board scrolls only
   // where the new place would leave the view, just so far that the card stands at the edge (core/layout/weekStep). Before, the
@@ -1673,8 +1671,7 @@ export function Board({ inspectorWidth, onSelect }: BoardProps) {
     if (useAppStore.getState().selectedItemId) selectItem(undefined);
   }, [selectItem]);
 
-  // „+ Element“ und Doppeltipp auf freie Zelle (D6/D17): je Klick genau ein weiteres Element (r12s/p10, Robin N044 „mehrmals
-  // + element klicken soll merhere elemente hinzufügen“), Titel sofort im Kasterl bearbeitbar und vollständig markiert; ein
+  // „+ Element“ und Doppeltipp auf freie Zelle (D6/D17): je Klick genau ein weiteres Element (r12s/p10, N044), Titel sofort im Kasterl bearbeitbar und vollständig markiert; ein
   // unverändertes bleibt als „Neues Element“ stehen. The details keep their state, so nothing glides under a pointer that clicks
   // again: closed they stay closed (an open overlay has closed with the press – a tap beside it), open in-flow they switch to the
   // new item (the title typed in the card shows there live). The route (the phone, never this board) as before. r13-g11 (G11-E5):
@@ -1752,7 +1749,7 @@ export function Board({ inspectorWidth, onSelect }: BoardProps) {
     [onAdd, touch, columnIds.join(',')],
   );
 
-  // r14-al1 (E48; Robin N214-12, N283): the one „+“ opens the sheet „Neu“ – in the week of the chosen card, else the week in view
+  // r14-al1 (E48; N214-12, N283): the one „+“ opens the sheet „Neu“ – in the week of the chosen card, else the week in view
   // (createTarget's weeks), the chosen card's column offered first, else the one chosen last in the sheet, else the first shown
   // (core/layout/newSheet). In the column edit mode a press ends only the mode (as on a field); a press that ended an edit only that.
   const closeFab = useCallback(() => fabRef.current?.setChoice(null), []);
@@ -1939,7 +1936,7 @@ export function Board({ inspectorWidth, onSelect }: BoardProps) {
       for (const t of events) node.removeEventListener(t, stop);
     };
   }, [hasLayout, controller.scrollRef, userScrolled, stopStepGlide]);
-  // r13-g14 (Robin V395, V418): after a run of the mouse wheel the board glides gently to a near week boundary (web; natively none).
+  // r13-g14 (V395, V418): after a run of the mouse wheel the board glides gently to a near week boundary (web; natively none).
   // The rows' resting tops of the shown layout; never while a card or a column is dragged; the offset it sets is the board's own.
   const wheelSnap = useWheelSnap(hasLayout, {
     node: () => (controller.scrollRef.current as unknown as { getScrollableNode?: () => HTMLElement | null } | null)?.getScrollableNode?.() ?? null,
@@ -1958,7 +1955,7 @@ export function Board({ inspectorWidth, onSelect }: BoardProps) {
   useAreaDismiss(hasLayout);
   useSelectionClearsArea(hasLayout);
 
-  // r14-wo (Robin N224 question 10, E5; requirement 2): the week a switch of the view hands the board stands on top as after
+  // r14-wo (N224 question 10, E5; requirement 2): the week a switch of the view hands the board stands on top as after
   // „Aktuelle KW“ – at once, without a glide, in the switch's own commit: scroll, its value and the window of rows are set in the
   // switch's step, so the rows of that week stand from the first frame. Hidden, the web keeps the offset of the scroll area
   // (content-visibility, probe in the Nachweis r14-wo); natively the hidden scroll view takes it. R14-WO-B1, B2: the rows reach the
@@ -2284,7 +2281,7 @@ export function Board({ inspectorWidth, onSelect }: BoardProps) {
     revealItem(id, false, true);
   }, [layout, revealItem]);
 
-  // r13-ts1 (Robin N148 V500, TS1-E1/E2): the first character typed or pasted into the title of a card just created opens the details
+  // r13-ts1 (N148 V500, TS1-E1/E2): the first character typed or pasted into the title of a card just created opens the details
   // – once per item (opensDetailsOnInput), the card chosen as a click chooses it (selectItem: the store and the address). Nothing
   // here touches the title edit (useTitleEdit): the details' title opens for editing only on markFresh or startInPanel, so focus,
   // caret and marking stay in the card's field; the details' title mirrors the draft as before. Only a title this scene holds counts

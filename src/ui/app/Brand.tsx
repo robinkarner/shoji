@@ -1,8 +1,8 @@
 // Marke (Design-Runde 7; r13-sn1): ganz links in der Kopfzeile, daneben der Schriftzug „Shoji“ (APP_NAME). Nicht bedienbar.
-// r14-ze (ME8; Robin N291 „natürlich auch das Logo ist noch alt“): the mark is the icon's folded sheet, flat, in its own tones
+// r14-ze (ME8; N291): the mark is the icon's folded sheet, flat, in its own tones
 // (tokens BRAND_MARK, not the accent: a mark, not a state); geometry in src/core/layout/brandMark.ts. Überholt durch N291: das
 // Shoji-Gitter „Lichtband“ auf dem Akzent-Quadrat (r13-sn1).
-// r13-gk3 (Robin N193 „das logo auf jedne fall von heute“, „der schriftzug von a1 auch was einzigartigeres hat … entscheide du“;
+// r13-gk3 (N193;
 // N199; Nachtrag GK3 Anf. 11): the wordmark is a drawing – „A1 v2 kräftig“ (core/layout/wordmark), 47 × 22 in `ink`, the
 // symbol stays; the brand is 22 + 9 + 47 = 78 px wide and its accessible name stays „Shoji“. Fallback: BRAND_WORDMARK false
 // (or another title) sets today's text in Space Grotesk again. Überholt durch N193: der Schriftzug als Text in Space Grotesk 700.

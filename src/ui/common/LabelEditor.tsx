@@ -8,14 +8,14 @@
 // symbol the column does not use yet, its name focused and marked (typing replaces „Neues Etikett“). Removing a label that cards
 // carry asks first with their number („3 Kasterl verlieren es“, the same question row as the compartments); every change is one
 // undoable store action with a toast.
-// r13-g3 (G3-E1; Robin N091 V398, N096 question 1): the section and its words say „Kategorien“ – „+ Kategorie“, „Neue Kategorie“,
+// r13-g3 (G3-E1; N091 V398, N096 question 1): the section and its words say „Kategorien“ – „+ Kategorie“, „Neue Kategorie“,
 // „3 Kasterl verlieren sie“; the code keeps `label`.
-// r13-g20 (Auftrag runde13-los-m Paket G20; Robin N096 V413 „Regler Stufe 1–10“, N091 V399, V401): between symbol and name a tone
+// r13-g20 (Auftrag runde13-los-m Paket G20; N096 V413, N091 V399, V401): between symbol and name a tone
 // button (a 22-px field in the category's tone, edge `border`; 28 px with the mouse, 44 at the touch) opens the field „Abstufung“
 // under the row (ShadeField: preview and slider) – one field at a time with the symbols, Esc closes it (its own layer) and gives the
 // focus back to the button. Beside the heading „Wie funktionieren Kategorien?“ shows a still picture (LabelsPicture, G20-E4) and
 // turns into „Bild ausblenden“. At the touch the row has no gaps: its 44-px targets carry the space (their faces are smaller).
-// r13-fk1 (FK1-E2, FK1-E3, FK1-E5; Robin N159 V519, V520, N161 V525): the categories have their own window („Kategorien · Sport“,
+// r13-fk1 (FK1-E2, FK1-E3, FK1-E5; N159 V519, V520, N161 V525): the categories have their own window („Kategorien · Sport“,
 // ColumnPartWindow) and their own section in the settings. „+ Kategorie“ stands on top – in a window in its fixed head, so it stays in
 // view however long the list or the picture grows (R13-G22-B2) –, at 12 shut with the reason in its assistive name and under it; the
 // suggestion „Prioritäten“ right under it (PrioritySuggestion).
@@ -46,7 +46,7 @@ import { TOUCH_TARGET_MIN, useDensity } from '@/ui/state/density';
 import { FONT, LINE, RADIUS, TYPE } from '@/ui/theme/tokens';
 import type { Theme } from '@/ui/theme/useTheme';
 
-/** The section's word (Robin N096 question 1 V412: „„Kategorien“, Spalten bleiben „Spalten““; „Etiketten“ until r13-g3). */
+/** The section's word (N096 question 1 V412; until r13-g3). */
 export const LABELS_TITLE = 'Kategorien';
 /** The heading's id (the list is labelled by it; one editor at a time is open). */
 const LABELS_TITLE_ID = 'column-labels-title';

@@ -7,12 +7,12 @@
 //   touch – nativ: Pan nach der Haltezeit (250 ms, Regler im HUD) am ganzen Kasterl, blockiert den Scroll (Gesture.Native);
 //           since r14-gf2 the shared hold gesture lifts (holdGesture.ts: a LongPress, then the pan takes over), no longer
 //           activateAfterLongPress; a lift without an end is caught by the net (liftNet.ts)
-//   grip  – Mobile-Web (der Name blieb aus der Zeit des 44-px-Griffs; r14-ks, E22, Robin N236: kein Griff mehr): am Körper (pan-y,
+//   grip  – Mobile-Web (der Name blieb aus der Zeit des 44-px-Griffs; r14-ks, E22, N236: kein Griff mehr): am Körper (pan-y,
 //           seitwärts pan-x pan-y) hebt Halten wie nativ: ein Wischen vor Ablauf der Haltezeit scrollt (der Pan scheitert ab
 //           15 px), danach verhindert der Hörer am Körper das Seiten-Scrollen (holdPageScroll.ts, touchmove preventDefault,
 //           solange ein Drag läuft). Ein Stift (Pencil) hebt ohne Halten ab 4 px.
 // Tipp-Regel (D4): Loslassen ohne Bewegung (< TAP_SLOP_PX) wählt aus, egal wie lange gedrückt wurde. Nach dem Heben gilt das
-// seit r14-gf3 nur noch für die Maus (E1, Robin N215-3): am Touch ist Loslassen ohne Ziel ein Abbruch (core/physics/liftRelease).
+// seit r14-gf3 nur noch für die Maus (E1, N215-3): am Touch ist Loslassen ohne Ziel ein Abbruch (core/physics/liftRelease).
 //
 // Zustände (DragContext): idle → pressing (onBegin) → lifted (onStart) → dragging (erste Bewegung; erst dann Auto-Scroll)
 // → dropping (onEnd mit Ziel) | cancelling (Esc, App-Pause, zweiter Finger, onEnd ohne Erfolg, kein Ziel) → idle.
@@ -43,9 +43,7 @@
 // 0 von 10 Drops). pointerup trägt die echte Position in den Touch-Daten: onTouchesUp trifft dort ein letztes Mal, und
 // onTouchesMove führt pointerX/Y auch aus den Touch-Daten nach (Auto-Scroll-Zone).
 //
-// Delete zones (r12s/p05, Robin N038 point 2: „nach + Element verwandelt sich zu löschen, dann lösch animation wenn du es
-// reinziehst“): while a card is lifted, the „+ Element“ field of ONE cell is a delete zone (r12fs/fs2, Robin N056 point 4:
-// „logischerweise nur akutelles feld wird zu löschen nicht jedes + element der ganze seite“; FS-E2): deleteCell, read by
+// Delete zones (r12s/p05, N038 point 2): while a card is lifted, the „+ Element“ field of ONE cell is a delete zone (r12fs/fs2, N056 point 4; FS-E2): deleteCell, read by
 // WeekRow's field – the source cell at the lift, then the cell under the pointer (core armedDeleteCell, the current one first,
 // with hysteresis; outside every cell it stays). It is frozen while the board auto-scrolls under the pointer (else „Löschen“
 // would wander with every row passing by), -1 while Shift takes documents, at the release and the cancel.
@@ -73,7 +71,7 @@
 // Back at the start (r14-na, R14-L2): the place of the lift (startSlot, taken after openSourceBand) goes to boardDropSpot – with
 // the ghost's centre over it the card takes its own index again, before the dead zone (past the next card and back, that card
 // stood in its place: „Umsortiert“ without a move).
-// The band „Allgemein“ (r12fs/fs2, Robin N056 point 5, FS-E4): at rest an empty „Allgemein“ takes no room; every target the drag
+// The band „Allgemein“ (r12fs/fs2, N056 point 5, FS-E4): at rest an empty „Allgemein“ takes no room; every target the drag
 // relays out carries freeReserve, so the target cell (whichever section) opens a band below its frames – no render, only at a
 // target change. The source cell's band belongs to the lift geometry (W1): openSourceBand relays the source out as its own
 // target right after the lift (and after a publish mid-drag), BEFORE the lift heights and the zones' lift places are taken from
@@ -1722,7 +1720,7 @@ export function useBoardDrag(
             // cell closes, held rows settle (r12fs/fs2)
             applyMove(null);
           }
-          // r14-mt (E26, Robin N235): held at the touch and let go at its place without a move since the lift – the card's menu at
+          // r14-mt (E26, N235): held at the touch and let go at its place without a move since the lift – the card's menu at
           // the place the ghost springs back to (settleGhost's, after the board went back to rest); a stylus of the mobile web lifts
           // by moving, like the mouse, and opens none
           const held = mode === 'touch' || (stylusLift && e.pointerType !== PointerType.STYLUS);

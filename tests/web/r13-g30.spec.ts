@@ -1,5 +1,4 @@
-// r13-g30 (Auftrag runde13-gestaltung, Paket G30; a proposal of the Leitung beyond V431 „datums auwahl generell zb bei wh
-// unzufriedenstllend standard datumsfeld“, V074 „kein freier Datumswähler“): the middle of the details' week stepper opens the
+// r13-g30 (Auftrag runde13-gestaltung, Paket G30; a proposal of the Leitung beyond V431, V074): the middle of the details' week stepper opens the
 // date picker in „week or day“ instead of the week list −4 … +4. Coarse criteria: (a) every week and every day reachable with one
 // window, the result the same as through ‹ › (a week: weekday and clock time stay) or „Tag“ (a day: week and day set); (b) no
 // one-click way of the old list (−1, +1, +2, +4) gets longer – ‹ › stay, „Vorige Woche“ and „In 4 Wochen“ are quick choices;

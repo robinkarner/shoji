@@ -1,5 +1,4 @@
-// The details' form from „Zeit“ on (r14-dz, Auftrag runde14-1.0.2-teil-d Paket DZ, E45; Robin N268 „als hätte man einfach die
-// Buttons da reingeworfen … Entweder sind die Trenner zu dezent“, N283 „C, aber etwas noch krasser verbessert“): one block under a
+// The details' form from „Zeit“ on (r14-dz, Auftrag runde14-1.0.2-teil-d Paket DZ, E45; N268, N283): one block under a
 // line in `borderStrong`, without the headings „Zeit“ and „Wiederholen“ – per thing a row, its name in a column of its own (`ink2`,
 // as wide as the longest name) and its control beside it; where the time switch would have to cut a label there, every name stands
 // above its control (core/layout/detailsForm formLayout, decided from the width before the paint). Every control of the block has

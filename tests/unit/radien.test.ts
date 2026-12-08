@@ -1,5 +1,5 @@
-// Watch over the corners (r14-fm1; form language B „Maßvoll“, Robin N309 „maßvoll aber denken wo überalle zu ändern vorsicht.“;
-// .werkstatt/varianten-formsprache/DURCHSICHT.md §6 and §7 „Kommt dazu“ 1):
+// Watch over the corners (r14-fm1; form language B „Maßvoll“, N309;
+// .werkstatt/varianten-formsprache/DURCHSICHT.md §6 and §7 1):
 // - RADIUS has the roles and the numbers of form language B (card 8, block 6, slot 12, surface 6, control 4, part 2, fab 8);
 // - CARD_CORNER (the pinboard's hit areas, src/core/canvas/cardTap.ts) is RADIUS.card – before, a comment claimed
 //   canvasGripPills.test checked it, but that test only compared it with its own 8;

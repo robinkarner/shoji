@@ -223,7 +223,7 @@ describe('time range removal', () => {
     expect(itemsInTimeRange(items, 'r3')).toBe(0);
   });
 
-  it('rangeRemovalHint names the number (Robin V068) and is silent without items', () => {
+  it('rangeRemovalHint names the number (V068) and is silent without items', () => {
     expect(rangeRemovalHint(3)).toBe('3 Elemente verlieren den Zeitbereich und bleiben am Tag');
     expect(rangeRemovalHint(1)).toBe('1 Element verliert den Zeitbereich und bleibt am Tag');
     expect(rangeRemovalHint(0)).toBeUndefined();

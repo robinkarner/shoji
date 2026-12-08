@@ -1,4 +1,4 @@
-// r14-ws (Robin N266, E36): the chosen card's week step – where it lies in two layouts, and the scroll at the end of the step,
+// r14-ws (N266, E36): the chosen card's week step – where it lies in two layouts, and the scroll at the end of the step,
 // reckoned with the layout after the change (core/layout/weekStep); the step's curve (core/physics/springs weekStepEase).
 
 import { describe, expect, it } from 'vitest';

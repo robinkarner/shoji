@@ -1,7 +1,6 @@
 // Kalender-Route (Plan §6.4): r14-ka1 (E14) Start mit der Woche, wo jeder Tag 88 px behält, sonst mit 3 Tagen; Tag | 3 Tage |
-// Woche in jedem Format (überholt: Woche ab 768 px, 3-Tage/Tag darunter). Element-Leiste rechts wie am Board (Robin N083 V389
-// „element seitenmenü (vorallem pc/ipad) bitte rechts“, N095 V408 „Nur die Element-Leiste“; r13-g6 G6-E1 – r12s/p08 to r13-g5 it
-// stood on the left after N037 „bitte immer links“), nur offen oder zu, aus dem einen gemeinsamen Baustein (useSidePanel/
+// Woche in jedem Format (überholt: Woche ab 768 px, 3-Tage/Tag darunter). Element-Leiste rechts wie am Board (N083 V389, N095 V408; r13-g6 G6-E1 – r12s/p08 to r13-g5 it
+// stood on the left after N037), nur offen oder zu, aus dem einen gemeinsamen Baustein (useSidePanel/
 // DetailsSide): in-flow ab 1328 px (von links: Ablage-Seitenleiste | Raster | Details – the hull stands after the calendar, the
 // grid gives its room from the right, its left edge and the tray stay; the tray is open or none, never a rail – without room
 // beside the details it stands as the button in the calendar's head, Calendar.tsx), darunter als Overlay vom rechten Rand über
@@ -12,7 +11,7 @@
 // board's details (V061).
 // r12c/p15a: URL ↔ Auswahl kommt aus useRoutedSelection (Anf. 4), Kopfzeile, Körper und Leiste aus der Seitenhülle ViewShell
 // (Anf. 3) – gleich wie am Board; die Reiter-Aktionen meldet CalendarTabActions an (Anf. 2).
-// r13-u2 (U-E7, requirement 4; Robin N069): from 768 px a click selects and shows the detail card (Calendar.tsx, DetailCard);
+// r13-u2 (U-E7, requirement 4; N069): from 768 px a click selects and shows the detail card (Calendar.tsx, DetailCard);
 // the panel and the address ?item= belong only to the OPEN panel – „Details“ in the card or the key I open it, then it follows
 // the selection as before (detailCardState.ts). Below 768 px the tap opens the details route as before.
 
@@ -81,7 +80,7 @@ export default function CalendarScreen() {
   const areaWidth = Math.max(1, width - insets.left - insets.right - panel.width);
   // the width after the glide: the tray sidebar decides on it in the same commit as the selection (Calendar.tsx)
   const areaTargetWidth = Math.max(1, width - insets.left - insets.right - panel.targetWidth);
-  // r14-ka1 (E14, Robin N235 Frage 1): the start view by the day width – the week where each day keeps 88 px (the window without
+  // r14-ka1 (E14, N235 Frage 1): the start view by the day width – the week where each day keeps 88 px (the window without
   // its safe sides and without an open panel), else three days; a choice in the session wins (Calendar, calendarMemory)
   const startView = calendarStartView({ width, insetLeft: insets.left, insetRight: insets.right, touch: isTouchPointer() });
   const calendar = useMemo(

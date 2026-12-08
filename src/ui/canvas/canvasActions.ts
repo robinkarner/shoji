@@ -610,7 +610,7 @@ export function chooseNone(): void {
 }
 
 /**
- * r13-gk4 (Robin N187 „Die Pfeile sind eher als optionales Tool irgendwo aufzufinden“; SPEZ §6.4): a key (P, V, Esc) or a button
+ * r13-gk4 (N187; SPEZ §6.4): a key (P, V, Esc) or a button
  * of the toolbar changes the tool. The arrow on lets go of the chosen cards and connection, an edit, the target mode of „Verbinden
  * mit …“ and „Mehrere auswählen“ – in the tool only the card under the pointer shows something. Returns the tool now.
  */

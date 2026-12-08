@@ -1,5 +1,4 @@
-// The pages that come later in the iOS app (r14-ph, ME20, ADR 0025; Robin N314 „eine Comes Later, wie wir es ursprünglich auch
-// dann in Tagesplan hatten“; jest-expo, iOS):
+// The pages that come later in the iOS app (r14-ph, ME20, ADR 0025; N314; jest-expo, iOS):
 // - the photos page: the badge „Kommt in einer späteren Version“, the heading „Fotos“ (not on the phone), the sentence word for
 //   word, no button, the sketch hidden from screen readers;
 // - the day plan's page draws with the same frame (PlaceholderPage): the same badge, heading and sentence styles, its own texts.

@@ -1,8 +1,7 @@
-// The calendar's detail card (r13-u2, Auftrag runde13-oberflaeche U-E7, requirements 3 to 6; Robin N069 question 1 with two
-// pictures from Google Calendar: „eigenes detailmenü vl nach unten aufklappend (nicht seitlich rechts, wenn unmöglich dann einfach
-// wie google) wo dann alles vollständig ist“). Its own layer over the calendar (not the details panel): the whole title, day and
+// The calendar's detail card (r13-u2, Auftrag runde13-oberflaeche U-E7, requirements 3 to 6; N069 question 1 with two
+// pictures from Google Calendar). Its own layer over the calendar (not the details panel): the whole title, day and
 // time, column and compartment, the short note, the documents and „Erledigt“; in its head „Details“ (opens the panel), „Löschen“
-// (asks like the bin) and close. r14-kl (Robin N224 question 9, E4; V293): no „⋯“ any more – its ways stand below as the details'
+// (asks like the bin) and close. r14-kl (N224 question 9, E4; V293): no „⋯“ any more – its ways stand below as the details'
 // sections „Wiederholen“ and „Aktionen“ (CardSections.tsx, inspector/ActionChips.tsx). r13-u6 (U-E10): „Als Termin“ / „Als Aufgabe“ beside „Details“; an
 // appointment shows the quiet calendar sign and „Termin“ instead of „Erledigt“. The rows below keep room for the label (U11) and
 // the routine (Los W).
@@ -785,7 +784,7 @@ function CardNote({ item, theme, onKeyEnd }: { item: Item; theme: Theme; onKeyEn
       void useAppStore.getState().setItemNote(item.id, l.draft, { series: l.on, others: l.replace ? 'replace' : 'keep' });
     });
   }, [writing, item.id]);
-  // Sammelrunde Los 1.0.2-D (R14-KR1-B4, Robin N079): the wheel and a press on ‹ › close the card before its field loses the focus –
+  // Sammelrunde Los 1.0.2-D (R14-KR1-B4, N079): the wheel and a press on ‹ › close the card before its field loses the focus –
   // a removed field gets no blur on the web, what was typed was lost. The card going takes the open draft over like a click beside
   // (with „Rückgängig“); an end before it (Enter, Esc, a click beside: `save`) leaves nothing to take over
   useEffect(
@@ -865,7 +864,7 @@ export function HeadTextButton({ theme, label, hint, onPress, touch, title, icon
 }
 
 /**
- * „Löschen“: the details' bin (askDeleteItem) – r14-ru (E30, Robin N237): a single item goes at once with „Rückgängig“ in the toast
+ * „Löschen“: the details' bin (askDeleteItem) – r14-ru (E30, N237): a single item goes at once with „Rückgängig“ in the toast
  * and the card closes with it; a week item of a series asks (ItemDeleteQuestion below the button). The question is not tied to the
  * card's lifetime (R13-U2-B1): while it is open the card stays (presses and scrolls belong to the question), and should the card
  * go all the same, the question stays answerable.

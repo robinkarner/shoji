@@ -1,5 +1,5 @@
 // Wochen-Kanten am Handy (Plan §5.6, §6.3): Verweilen 350 ms → Seite blättert. r14-gf3 (Auftrag runde14-1.0.1 Paket GF3
-// requirement 2; Robin N215-2 „man bekommt es nicht hin, das in die nächste oder in die letzte Kalenderwoche zu schieben“): one
+// requirement 2; N215-2): one
 // flip per visit of the edge – the next only after the pointer left it (before: the countdown restarted after each flip, and a
 // finger that waited to see the new week landed two or three weeks on). The calendar's day and week edges share the rule.
 

@@ -1,5 +1,4 @@
-// r13-k2 (Auftrag runde13-kleinpaket, Paket K2 Anf. 2 und 3; K-E2, AS-32 (b) Robin N094: „Was der Zeiger anpeilt, bleibt, wo es
-// war, bis der Zeiger es erreicht“; R13-U9-B3 and B4 at the board): the board controller's decision loop on the scene of the
+// r13-k2 (Auftrag runde13-kleinpaket, Paket K2 Anf. 2 und 3; K-E2, AS-32 (b) N094; R13-U9-B3 and B4 at the board): the board controller's decision loop on the scene of the
 // browser ways – „Sport“ with the weekdays Mo–So, in KW 41 „Di“ and „Fr“ filled, the card dragged from „Mo“ of KW 40 – with the
 // hand of r12-p13 gripDrag: towards the target as it stands after the lift (one look), on to where it stands then (one re-grab),
 // release. Mouse (compact density, 1440 px) and touch (comfortable, 820 px, the card on two lines as on the iPad).

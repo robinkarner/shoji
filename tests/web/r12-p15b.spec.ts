@@ -6,7 +6,7 @@
 //   Undo-Log“); since r13-u1 (U-E1) the blur is a click away that also reads, a click into the read text writes again;
 // - a document created by typing, taken back by Strg+Z: the field empties, typing again creates a new one (P15B-B3); an undo
 //   right after the redo, while the read card is still prepared, ends in the empty field too (P15B-B9);
-//   r13-g10 (G10-E3, Robin V411 „Ein Feld, Umschalter weg“): the details read at rest – an item without a document shows the
+//   r13-g10 (G10-E3, V411): the details read at rest – an item without a document shows the
 //   empty area (a click writes), and so does a document taken back; the read card prepared off-stage is now the one of the
 //   writing just left (Esc: the field stays until the card has its content) – an undo in that window ends in the empty area;
 // - the route /doc/<id> at 390 px: the page variant with the details' title pattern (rename by click), a seed note, back.
@@ -97,8 +97,8 @@ test.describe('r12c/p15b: Dokument-Kern in den Details @desktop', { tag: ['@doku
     await page.keyboard.type('# Notiz aus dem Test');
     await expect.poll(() => storedDocument(page, id)).toBe('# Notiz aus dem Test');
     await details(page).getByRole('button', { name: 'Element löschen' }).click();
-    // r14-ru (E30; Robin N237, L-78): the bin deletes at once (überholt: fs8 „asks first, its question … names Editor & Dateien“);
-    // the toast names where the document stays (r14-ze: „unter „Markdown““, Robin N315; before „Markdown-Editor“, N187)
+    // r14-ru (E30; N237, L-78): the bin deletes at once (überholt: fs8 „asks first, its question … names Editor & Dateien“);
+    // the toast names where the document stays (r14-ze: „unter „Markdown““, N315; before, N187)
     await expect(page.getByRole('alert')).toContainText('Element gelöscht · 1 Dokument bleibt unter „Markdown“');
     await expect(page.getByRole('alertdialog')).toHaveCount(0);
     await expect(details(page)).toHaveCount(0);

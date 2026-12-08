@@ -1,8 +1,8 @@
-// "Aktuelle KW" button (Robin N038 point 3, package r12s/p06): while the current week is in view nothing changes – the board's
+// "Aktuelle KW" button (N038 point 3, package r12s/p06): while the current week is in view nothing changes – the board's
 // corner cell reads "WOCHE". Scrolled away (into the future: the current week lies above; into the past: below), the cell turns
 // into a button that leads back. The board decides on the UI thread from the scroll position (worklet, no React render per
 // scroll frame); React only hears about a change of the state. The phone pager decides per shown week (`pagerCueSide`).
-// r13-g13 (Robin V395, N088): in view but not aligned, a small button beside "WOCHE" aligns the current week again (cornerCue,
+// r13-g13 (V395, N088): in view but not aligned, a small button beside "WOCHE" aligns the current week again (cornerCue,
 // currentWeekAlign, alignButtonPlace).
 
 // r14-nf (E63): the place of the ˅ at „WOCHE“ (weekChevronPlace) and at the phone's week title (weekTitleChevron).
@@ -18,7 +18,7 @@ export const CUE_ABOVE = 1;
 /** Current week lies below the viewport (user scrolled into the past): "Aktuelle KW ↓". */
 export const CUE_BELOW = 2;
 /**
- * r13-g13 (Robin V395): current week in view, but not aligned – "WOCHE" plus the small button „Aktuelle Woche ausrichten“
+ * r13-g13 (V395): current week in view, but not aligned – "WOCHE" plus the small button „Aktuelle Woche ausrichten“
  * (on a narrow corner the button instead of "WOCHE"). Counts as in view for the pill's hysteresis.
  */
 export const CUE_OFFSET = 3;
@@ -56,7 +56,7 @@ export function currentWeekCue(rowTop: number, rowHeight: number, scrollY: numbe
 }
 
 /**
- * r13-g13 (G13-E4, the Leitung's reading of Robin's „perfekt postionierter“ / „in einer linie“): aligned = the current week's top
+ * r13-g13 (G13-E4, the Leitung's reading of / „in einer linie“): aligned = the current week's top
  * flush under the column heads, the place the board opens at (Board's start anchor, target of `scrollToWeek`) – within
  * ALIGN_EXACT_PX. Hysteresis against flicker at the edge: the button comes from ALIGN_SHOW_PX on and goes at ≤ ALIGN_EXACT_PX.
  */

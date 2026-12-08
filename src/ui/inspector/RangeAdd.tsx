@@ -1,4 +1,4 @@
-// The „+“ beside the choice of a time range (r14-ko, KE4; Robin N257, N314 „Da soll man es ja nur hinzufügen und auswählen können“): the
+// The „+“ beside the choice of a time range (r14-ko, KE4; N257, N314): the
 // bare „+“ of the calendar's „Zeitbereich hinzufügen“ (its sign, stroke and tone), only while „Zeitbereich“ is chosen – in the details at
 // the end of the name „Bereich“, in the calendar's detail card beside the time chip. It makes a range, gives it to the item and opens
 // the window „Zeitbereiche“ beside the panel with its name marked (TimeRangeWindow; the phone: the sheet from below).

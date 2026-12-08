@@ -1,4 +1,4 @@
-// r13-g16 (Robin N098 V420; Auftrag runde13-gestaltung, Paket G16): the list structure as the reader reads it (CommonMark like
+// r13-g16 (N098 V420; Auftrag runde13-gestaltung, Paket G16): the list structure as the reader reads it (CommonMark like
 // md4c) – markers and their content column, depth and parent per line, lazy and continuation lines, fences, a paragraph ending
 // the list, an ordered list after a paragraph only from 1.
 

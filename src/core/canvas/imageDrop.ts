@@ -1,4 +1,4 @@
-// Pictures onto the pinboard (r13-g15; Robin N083 V391, N097 V417 „Einfügen und Hineinziehen (Empfehlung)“): where the row of new
+// Pictures onto the pinboard (r13-g15; N083 V391, N097 V417): where the row of new
 // image cards lies (G15-E1: the middle of the row at the pointer, 24 apart, tops aligned, on the 8-px grid) – one rule for the
 // placeholders and for the cards that take their places (G15-E2) –, the middle of the free area beside an open details panel (a
 // paste without a pointer over the surface), which drags the window guard takes (G15-E4), which file drags come from a web page
@@ -61,7 +61,7 @@ export function fromWebPage(types: readonly string[]): boolean {
 }
 
 /**
- * G15-E5 (deviation from the register text V417 „nicht direkt aus dem Browser“, suggestion of the Leitung, not confirmed): a real
+ * G15-E5 (deviation from the register text V417, suggestion of the Leitung, not confirmed): a real
  * picture file a drag out of a web page brings along is taken like any file – the app never loads an address. `false` switches that
  * off (such a drag then does nothing).
  */

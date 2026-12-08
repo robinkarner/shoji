@@ -1,7 +1,7 @@
 // r13-kd2 (KV-13, CAL-21): a fixed order of the calendar's all-day row without new data; the routine days stand after the day's own
 // items (r13-w5), in the same order among themselves. r13-kd6b (Auftrag runde13-los-m Paket KD6b requirement 2, KD6b-E1): ONE order
 // for a time-range section and the all-day row – clock times first by their start, then the board key (binary, as the board and
-// the tray), then the id (compareInSection). The row lost KD2's column groups: sorting across columns (KD-E11 B, Robin N112) would
+// the tray), then the id (compareInSection). The row lost KD2's column groups: sorting across columns (KD-E11 B, N112) would
 // not be possible there otherwise; its order changed once visibly. Pure TypeScript, deterministic.
 
 import type { Id, Item, TimeRange } from '../domain/types';

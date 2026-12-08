@@ -44,7 +44,7 @@ test.describe('Spalten umbenennen', { tag: ['@desktop', '@spalten', '@board'] },
 
 // iPad Air/Pro: 820 × 1180 hoch (Matrix, Details als Overlay – r12s/p10, vorher als Route), 1180 × 820 quer (Details als
 // Overlay), 1366 × 1024 quer (Details in-flow) – mit Touch, wie am Gerät; die Details standen im Board von r13-g5 bis r13-kl1
-// rechts (Robin N083/V408), seit r13-kl1 ohne eigene Wahl wieder links (N125 V481)
+// rechts (N083/V408), seit r13-kl1 ohne eigene Wahl wieder links (N125 V481)
 for (const vp of [
   { name: 'iPad hoch', width: 820, height: 1180 },
   { name: 'iPad quer', width: 1180, height: 820 },
@@ -94,7 +94,7 @@ test.describe('„+ Element“-Feld in jeder Zelle', { tag: ['@desktop', '@board
     // the stage switch in the narrow bar (248 px) „Ablage · n“ – the word „offen“ only where it stands whole
     await expect(page.locator('[data-calsidehead]').getByText(/^Ablage · \d+( offen)?$/)).toBeVisible();
     await expect(page.getByRole('button', { name: /^(Zuklappen|Schließen)$/ })).toHaveCount(0);
-    // r12fs/fs5 (Robin N056 point 2): back on the board its panel stands open with the same card – each view keeps its own state
+    // r12fs/fs5 (N056 point 2): back on the board its panel stands open with the same card – each view keeps its own state
     const id = await card.getAttribute('data-itemid');
     await ansicht(page, 'Wochenboard');
     await expect(page.getByRole('button', { name: /^(Zuklappen|Schließen)$/ })).toBeVisible();

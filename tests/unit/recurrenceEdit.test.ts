@@ -157,7 +157,7 @@ describe('the custom editor (W3 requirement 2)', () => {
     expect(dateInputOf('2026-01-03')).toBe('03.01.2026');
   });
 
-  it('an existing series: its values, and only a changed pattern, start or end asks (W-E6, N071 „Nur wo nötig“)', () => {
+  it('an existing series: its values, and only a changed pattern, start or end asks (W-E6, N071)', () => {
     const sections = [sec({ until: '2026-10-08' }), sec({ id: 's1~2026-10-09', from: TODAY, unit: 'week', weekdays: [1, 3, 5], count: 20 })];
     const d = draftOfSeries(sections, TODAY)!;
     // „nach n Mal“ counts the whole series (R13-W3-B4): the 4 days of the first section and the 20 the second one carries

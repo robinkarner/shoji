@@ -8,7 +8,7 @@
 // (more than 3 GB, not node, chrome or claude), on Windows outside the CI only (measureForeignReserve; DAZ Studio,
 // 2026-11-06); while such a process runs, Playwright starts at most FOREIGN_MAX_RUNS. „Free“ of the formulas (waitForFloor,
 // Jest, Vitest) is the smaller of free physical and free commit memory (freeMemoryBytes, Paket r13-t3 Anf. 8): since
-// 2026-11-07 a 16 GB page file lifts the commit limit to 47.8 GB (Robin N137/N139), so free commit alone would count
+// 2026-11-07 a 16 GB page file lifts the commit limit to 47.8 GB (N137/N139), so free commit alone would count
 // memory that only paging provides. freeCommitBytes stays the crash wall: below 2 GB free commit Metro and tsc die with
 // code 134 (L-25; scripts/karte/speicher.mjs).
 
@@ -129,8 +129,7 @@ export const FOREIGN_SHARE = 0.5;
 /** Process names that are part of a run or of the session (Playwright, test server, Metro, test browsers, Claude): never foreign. */
 export const OWN_PROCESSES = ['node', 'chrome', 'claude'];
 /**
- * Most parallel Playwright runs while a big foreign process runs (Leitung, 2026-11-06; 3 → 4 after Robin N234: „performance
- * sinnvoll ausnützen“). On 2026-11-06 6 runs ran beside DAZ Studio (8.6 → 13 GB), the commit ran full twice and DAZ crashed;
+ * Most parallel Playwright runs while a big foreign process runs (Leitung, 2026-11-06; 3 → 4 after N234). On 2026-11-06 6 runs ran beside DAZ Studio (8.6 → 13 GB), the commit ran full twice and DAZ crashed;
  * the extra reserve alone would still start 6 there ((17.6 − 4 − 4.3) / 1.3 = 7, capped at MEASURED_MAX). 4 instead of 3 adds
  * one run (1.3 GB) and still stays two below the 6 of that crash; the reserve, the extra reserve and the memory formula keep
  * applying, so with less free memory fewer runs start (9.5 GB free beside DAZ: 1).
@@ -201,8 +200,8 @@ export function measureForeignReserve({ platform = process.platform, ci = proces
 }
 
 // ------------------------------------------------------------------------------------------------ CPU load (M2, r14-pr2)
-// Robin N225 (2026-11-18): „Generell erwarte ich ja schon, dass du einfach die Ressourcen, die gerade zur Verfügung stehen,
-// nutzt“; N227: „abhängig ist es von system und deinem plan“. Plan M2 (.werkstatt/r16/ressourcen/VORSCHLAG.md; Auftrag
+// N225 (2026-11-18): „Generell erwarte ich ja schon, dass du einfach die Ressourcen, die gerade zur Verfügung stehen,
+// nutzt“; N227. Plan M2 (.werkstatt/r16/ressourcen/VORSCHLAG.md; Auftrag
 // runde14-1.1-marke-1 Paket PR2 Anf. 1): one more bound ⌊cores × (1 − load) / 1.4⌋ with the cores measured – it can only lower
 // the count (at load 0 it is ⌊cores / 1.4⌋ ≥ ⌊cores / 2⌋); a big run waits from 85 % load, at most 5 min, then goes on with fewer
 // runs; a targeted run never waits; the CI and a fixed PW_WORKERS are untouched.

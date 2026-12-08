@@ -1,10 +1,7 @@
-// A column's group in the calendar's tray (r13-kd4; r14-kr2, Auftrag runde14-1.0.2-teil-d Paket KR2, E57; Robin N310 to N211 „ich möchte
-// da auf der Seitenansicht … schon auch verschiedene Kategorien erstellen, wie bei Wochenboard … du musst bedenken, dass sehr, sehr
-// viele To-Dos in dieser Leiste schon drin sein können“): the head line (swatch, name, count) and right under it a second line with two
+// A column's group in the calendar's tray (r13-kd4; r14-kr2, Auftrag runde14-1.0.2-teil-d Paket KR2, E57; N310 to N211): the head line (swatch, name, count) and right under it a second line with two
 // quiet text buttons that always stand there. Both stand in the group's head, so they are in the same place however many elements
 // follow; a column without elements has the same head without a count and without chips.
-// r14-kg2 (Auftrag runde14-1.1-marke-2 Paket KG2, ME16; Robin N319 „Anlegen. Das ist eh dasselbe.“, N321 „keine ahnung entscheide
-// selbst“; Begründung `.werkstatt/n319/ergebnis.json` ent.ablage): „+ Aufgabe  + Kategorie“, the same at the PC, the iPad and the phone –
+// r14-kg2 (Auftrag runde14-1.1-marke-2 Paket KG2, ME16; N319, N321; Begründung `.werkstatt/n319/ergebnis.json` ent.ablage): „+ Aufgabe  + Kategorie“, the same at the PC, the iPad and the phone –
 // both make something at once, no window, no three dots:
 // - „+ Aufgabe“ always left, still one tap: a task of this column in the tray's week (createFlow createTask);
 // - „+ Kategorie“ puts a field with the focus and ✓ in place of the second line, over its whole width and as high as the line (24 with

@@ -1,6 +1,4 @@
-// The details panel with full content (r14-gf8, Auftrag runde14-1.0.1 Paket GF8; Robin N218 with Bild 9: „Tag ist kaputt, Samstag,
-// Sonntag wird irgendwo hin formatiert. Wieso genau eigene so viel größer ist als … 30, 45 … Bitte da von Haus aus robust
-// arbeiten“). With the test profile „voll“ (`?seed=voll`: long names, every field) in the formats of the order – 1920, 1440, 1024
+// The details panel with full content (r14-gf8, Auftrag runde14-1.0.1 Paket GF8; N218 with Bild 9). With the test profile „voll“ (`?seed=voll`: long names, every field) in the formats of the order – 1920, 1440, 1024
 // with a mouse, 1180 and 820 at the iPad's touch, 390 and 360 at the phone (the item's own page):
 // - the day choice stands in one row where eight cells fit, else in two rows of four inside its frame – nothing over the heading
 //   „ZEIT“ (requirement 1);
@@ -17,7 +15,7 @@
 // at its fixed height, a week across the year in a shorter form (G4, überholt: „zweizeilig“); the time ranges as a list of equal
 // chips with the bounds in one column (G4); the documents' chips wrap, none is cut at the panel's edge (G3); the calendar card's
 // time chip with a long range name inside the card, its bounds whole (G5).
-// r14-dz (Auftrag runde14-1.0.2-teil-d Paket DZ Abnahme (c), E45; Robin N283; L-78): the heading „ZEIT“ and the duration's chips
+// r14-dz (Auftrag runde14-1.0.2-teil-d Paket DZ Abnahme (c), E45; N283; L-78): the heading „ZEIT“ and the duration's chips
 // are gone – the form „Zeit“ ([data-timeform]) under the day choice, the duration one choice „1 h ˅“ whose „Eigene …“ opens a field
 // of the same face; the rows never wrap.
 
@@ -242,7 +240,7 @@ for (const { project, tag, keys } of FORMATS) {
           for (const b of await Promise.all((await days().all()).map(boxOf))) expect(b.x + b.width, 'Tag im Rahmen').toBeLessThanOrEqual(track.x + track.width + 0.5);
         });
 
-      // r14-dz (E45, N283 „C, aber etwas noch krasser verbessert“; L-78, überholt: the duration's chips in one row per stage,
+      // r14-dz (E45, N283; L-78, überholt: the duration's chips in one row per stage,
       // R14-SL1-G2, R14-SZ-G3): the duration is one choice in its row in every stage – nothing wraps; its name in the form's column
       // on its middle line where the time switch keeps its labels whole beside the column, else above it; its menu has „Ohne Dauer“
       // only without a clock time (the task)

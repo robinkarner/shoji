@@ -1,5 +1,5 @@
 // The entrance of the phone's pages in the iOS app (r14-kr3, Auftrag runde14-1.0.2-teil-d Paket KR3, Abnahme (b); E60 Fassung 2;
-// Robin N215-9 „smoother“, N310 „das X bleibt“; jest-expo, iOS):
+// N215-9, N310; jest-expo, iOS):
 // - the app's real root layout (src/app/_layout.tsx) gives the pages of an element, a document and a picture the stack's entrance
 //   (`slide_from_right`, on iOS the system's push), with „Bewegung reduzieren“ the fade alone; the tabs, the settings and „Sync &
 //   Geräte“ have none (the stack's `animation: 'none'`); no page turns the swipe from the edge off;
@@ -218,7 +218,7 @@ describe('a new element’s title on the page (NATIV-1, r14-et)', () => {
   });
 });
 
-describe('the element’s page in the iOS app (N310 „das X bleibt“)', () => {
+describe('the element’s page in the iOS app (N310)', () => {
   it('the head has the X „Schließen“ at its right end and no „Zurück“; the page’s content has no own entrance', async () => {
     setRepositoryForTests(createRepository(createDb('handy-seiten-uebergang')));
     await act(async () => {

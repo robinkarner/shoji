@@ -3,7 +3,7 @@
 // wenn ein zweites Feld die Bearbeitung übernommen hat – verwerfen und beenden darf nur das Feld, das sie hat.
 // Vorher kehrte der Abbau eines Nicht-Eigentümers vor dem Speichern zurück (getippter Text weg), und Enter im zweiten Feld
 // verwarf danach das frische Element.
-// r12s/p10 (Robin N044, N024): an unchanged new item is never discarded any more; every keystroke is mirrored into the details
+// r12s/p10 (N044, N024): an unchanged new item is never discarded any more; every keystroke is mirrored into the details
 // (useTitleDraft); an ending field never ends the edit a tap has started in another card; a selection asked for from outside
 // (the double click's word) is applied when the field mounts.
 
@@ -148,7 +148,7 @@ describe('InlineTitle: Abbau ohne Blur', () => {
     expect(useTitleEdit.getState().editingId).toBeUndefined();
   });
 
-  it('a new, unchanged item stays as it is when its field goes (r12s/p10, Robin N044 – before, D6, it was discarded)', async () => {
+  it('a new, unchanged item stays as it is when its field goes (r12s/p10, N044 – before, D6, it was discarded)', async () => {
     const item = addItem(FRESH);
     useTitleEdit.getState().start(item.id, true);
     await render(<Fields item={item} fields={[{ key: 'a', scene: 'board' }]} />);
@@ -334,8 +334,7 @@ describe('InlineTitle: one tap edits (r12s/p10)', () => {
     expect(screen.getByLabelText(LABEL).props.selectTextOnFocus).toBe(false);
   });
 
-  // r14-gf5 (requirement 4, Robin N215-4 „dann sollte man dann schon automatisch vielleicht in der Titelspalte sein und ready
-  // sein“): natively a new item's title is focused (the keyboard comes) and marks itself whole on the focus – UIKit's selectAll
+  // r14-gf5 (requirement 4, N215-4): natively a new item's title is focused (the keyboard comes) and marks itself whole on the focus – UIKit's selectAll
   // (selectTextOnFocus, the pattern of CanvasEdgeChoice); a selection set before the focus was lost and the first letter appended
   it('natively a new item’s title takes the focus and marks itself whole on it; the first letter uses that up; an old title does not mark', async () => {
     const item = addItem('Neue Aufgabe');

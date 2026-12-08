@@ -1,4 +1,4 @@
-// r13-g29 (Auftrag runde13-gestaltung, Paket G29; V431 „datums auwahl generell zb bei wh unzufriedenstllend standard datumsfeld“):
+// r13-g29 (Auftrag runde13-gestaltung, Paket G29; V431):
 // the date picker at the goal „bis“, the exceptions („+ Datum“) and „Pausieren … bis“ instead of the text fields „TT.MM.JJJJ“.
 // Coarse criteria: (a) no text field „TT.MM.JJJJ“ at the three places, typing goes on in the window; (b) exceptions: only what can
 // be skipped is pickable, one tap one undo entry; (c) goal and pause store exactly the pick, „Ohne Datum“ and „Offen“ empty.

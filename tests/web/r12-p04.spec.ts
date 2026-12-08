@@ -1,9 +1,9 @@
-// r12s/p04 (Robin N038 Punkt 1, N042, E-01 = A): a round checkbox on every card – board, phone board, calendar block, tray chip.
+// r12s/p04 (N038 Punkt 1, N042, E-01 = A): a round checkbox on every card – board, phone board, calendar block, tray chip.
 // Always visible on the right, open = ring, done = good fill with a tick. A click
 // or tap toggles done with an undo toast and never selects, counts a double tap or lifts the card; the card itself still
 // selects and drags. role="checkbox", aria-checked, label „Erledigt“; one tab stop per card stays (the checkbox is none).
 // Touch hit area ≥ 44 px; the title never runs under the checkbox and the board does not spring after loading.
-// r12fs/fs7 (Robin N056 Punkt 1, FS-E1; overrides „bottom right like the old tick“, Z14): on the card the circle is 20 px and
+// r12fs/fs7 (N056 Punkt 1, FS-E1; overrides, Z14): on the card the circle is 20 px and
 // stands in the vertical middle (±1 px) at every height, 17 px in from the right in every input mode (r14-ks, E22, L-78: the mobile
 // web's 44-px grip and its dots are gone – before the circle stood level with them, 46 px in); the tick sits in the middle of
 // the circle (±0.5 px) on card, block and details; in the tall block the circle is on the first title line; the ghost's circle
@@ -84,7 +84,7 @@ async function settledTick(box: Locator, tick: number): Promise<{ dx: number; dy
 
 /**
  * r14-ks (E22): the card's frame (the checkbox's clip box sits in it beside the card's view) has no grip and no grip dots any more.
- * r14-gp (E35, Robin N265; L-78): the corner dots in the card's padding (`data-gripdots`) are no grip – left out here.
+ * r14-gp (E35, N265; L-78): the corner dots in the card's padding (`data-gripdots`) are no grip – left out here.
  */
 async function gripsInFrame(box: Locator): Promise<number> {
   return box.evaluate((el) => {
@@ -332,10 +332,10 @@ test.describe('r12s/p04 board: checkbox on every card', { tag: ['@desktop', '@bo
     // the body: a click selects, a drag moves (and undo puts it back)
     await page.mouse.click(start.x + 30, start.y + start.height / 2);
     await expect(card).toHaveAttribute('aria-label', /ausgewählt/);
-    // r12s/p10 (Robin N024): the click also opened the title in the card – the first Esc ends that edit, the second clears the selection
+    // r12s/p10 (N024): the click also opened the title in the card – the first Esc ends that edit, the second clears the selection
     await page.keyboard.press('Escape');
     await page.keyboard.press('Escape');
-    // r12s/p08 (Robin N046): the details open WITH the click and the board makes room at once (r13-g5 to r13-kl1 on its right,
+    // r12s/p08 (N046): the details open WITH the click and the board makes room at once (r13-g5 to r13-kl1 on its right,
     // the columns narrowed; on the left – the default again since r13-kl1 – it glides 346 px to the right); Esc lets it glide back – the card is at its old place again only when
     // the hull is shut (before r12s/p08, the panel waited 380 ms and nothing moved)
     await expect(page.locator(`${SCENE} [data-side="details"]`)).toHaveAttribute('data-sidestate', 'closed');

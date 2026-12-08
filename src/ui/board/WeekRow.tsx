@@ -2,7 +2,7 @@
 // Darstellung (Design-Runde 3): Zeile transparent über den Lane-Bahnen des Boards, Wochentrenner 1 px border je Lane
 // (nicht über die Tisch-Lücken); aktuelle Woche: KW-Label semibold mit Heute-Punkt und 3-px-Marke links (kein Kasten);
 // vergangene Zellen auf lanePast.
-// r12s/p07 (Robin N038 point 7, N042 „sieht komisch aus box für akutelle und zukünfte, cleanere übergänge“): every week has the
+// r12s/p07 (N038 point 7, N042): every week has the
 // same structure – lane with its edges. A past row paints its band itself, one quiet step lighter: the table around the lanes
 // (groundPast, the row's base), the lane fill (lanePast) and the lane edges (laneEdgePast) in its cells – before, a past cell
 // covered the lane and its edges with a flat tone, so the lanes looked like boxes that only began at the current week. The last
@@ -13,7 +13,7 @@
 // Bedienung (Runde 11): ein Tipp auf freie Fläche (Zelle, KW-Spalte, Tisch-Lücke) hebt die Auswahl auf (D11); r14-al1 (E40, E47):
 // a tap or click on a cell's free area also chooses it (tone and ring, the buttons at its foot) – the double tap that created a task
 // is gone („ein Klick auf freie Fläche ohne sichtbaren Knopf legt nie an“). „+ Element“ steht als eigenes Feld NACH den Kasterln (Tab-Reihenfolge = Lesereihenfolge) und
-// außerhalb der Zellen-Geste – jeder Klick darauf legt ein weiteres Element an (r12s/p10, Robin N044; until then D17: a double
+// außerhalb der Zellen-Geste – jeder Klick darauf legt ein weiteres Element an (r12s/p10, N044; until then D17: a double
 // click laid on exactly one). Am Touch ist das Feld 44 px hoch
 // treffbar (D7), sichtbar bleibt der schmale gestrichelte Streifen.
 // Render-Budget: beim Heben rendert nur die Zeile des gehobenen Kasterls (placeholderId nur dort) und darin nur dieses
@@ -26,23 +26,20 @@
 // r12s/p12: while a column head is dragged in the edit mode, each cell, „+ Element“ field and card follows its column's offset
 // (columnMotion: two SharedValues per column, each view captures only those of its own column); the lifted column is opaque and
 // raised above its neighbours, its edges in `accent`.
-// r12s/p13 (Robin N038 point 6: „je in einer woche 5 kästcehn gerne änliches diesn von + element aber hald passed und seitlich
-// links dezente kleine beschriftungen an box“): in a column with compartments every cell shows a frame per compartment, its
-// name small on its side in the strip on the left (SlotFrame). Since r12fs/fs2 (Robin N056 point 7: „strichlierter rahmen wie bei
-// + element eher unpassend. + in jedem fach auch nicht“) a frame is a quiet hollow (slotFill, no visible edge) without „+“ –
+// r12s/p13 (N038 point 6): in a column with compartments every cell shows a frame per compartment, its
+// name small on its side in the strip on the left (SlotFrame). Since r12fs/fs2 (N056 point 7) a frame is a quiet hollow (slotFill, no visible edge) without „+“ –
 // before, dashed like „+ Element“ with a „+“ in each empty one. The cards without one („Allgemein“) stand below the frames over
-// the whole width of the cell (Robin N056 point 5), with no room at rest when there are none; while a drag targets the cell
+// the whole width of the cell (N056 point 5), with no room at rest when there are none; while a drag targets the cell
 // its band opens there with a quiet „Allgemein“ (FreeBand). The frames follow the geometry of a drag (top and height from
 // BoardGeometry, springing like the rows – no render per frame); the frame a drag targets shows the cell's hover (accent wash,
 // accent edge), the cell itself only for the cards without one. The compartments are edited in the row under the column heads
-// while „Bearbeiten“ is on (r12fs/fs4, HeadSlotsRow; Robin N056 point 6) – until then every „+ Element“ field read „Fächer“ in
+// while „Bearbeiten“ is on (r12fs/fs4, HeadSlotsRow; N056 point 6) – until then every „+ Element“ field read „Fächer“ in
 // the mode and opened the window in the weeks.
-// r13-u0 (Robin N065 „bei hovern mit der maus geht ganz dezent aber schnell im feld ein + element los zum drücken, sonst mechanik
-// bleibt“; U-E5): the „+ Element“ field rests invisible – place, size and hit area unchanged – and shows where it is wanted: with
+// r13-u0 (N065; U-E5): the „+ Element“ field rests invisible – place, size and hit area unchanged – and shows where it is wanted: with
 // the mouse in the cell under the pointer (its cards included), at the touch in the cell last tapped (a tap on the cell reveals,
 // a tap on the shown field creates; the board's floating „+“ is the way that is always visible), with the keyboard focus, and
 // always with a screen reader. One value says which cell (addFieldReveal.ts); each field's mapper compares it with its own key.
-// r13-g11 (Robin V393, V410 „Zwei Knöpfe“): the field holds two buttons, „+ Aufgabe“ and „+ Termin“ (AddField); place, reveal and
+// r13-g11 (V393, V410): the field holds two buttons, „+ Aufgabe“ and „+ Termin“ (AddField); place, reveal and
 // delete zone unchanged.
 // r13-u7 (U7 requirement 2): in a column of the kind „Wochentage“ a frame's name carries the row's date („Mi 28.“, slotFrameLabel),
 // today's a step stronger (ink, semibold); the frame's least height counts on the widest such name (Board, „Mi 00.“).
@@ -50,12 +47,12 @@
 // its stages, „2 offen aus KW 43 · holen“ (StageCarryLine; the layout keeps its room, CellModel.lead); a tap on „holen“ brings them
 // (store fetchStageCarry, one undo entry). In a past week the last stage is folded: the frame shows „✓ Done · 5“ in place of its
 // name on its side, its done tasks are not laid out (Board foldDone), and a tap opens it for the session (openStageFold).
-// r13-u9 (Robin N073 questions 15 and 16, N061 V335–V338; U-E13, VORGABE r13-u9a): an empty compartment is a narrow row with its
+// r13-u9 (N073 questions 15 and 16, N061 V335–V338; U-E13, VORGABE r13-u9a): an empty compartment is a narrow row with its
 // name across (SlotFrame; only the drag's target cell opens empty frames), the hollow is the card column widened by 4 px, corners
 // 12 (6 for a narrow row). Weeks: one joint across the whole row (KW column, lanes, gaps) instead of a bottom edge per lane and
 // the hairline under the past band; the current week a quiet band without an edge (laneCurrent, groundCurrent, slotFillCurrent,
 // its joints in borderCurrent) instead of the 3-px mark; the KW column a hair clearer; „+ Element“ shows without a dashed edge.
-// r12s/p11 (Robin N025, sideways scroll): while the board scrolls sideways (`frozen`) the KW cell is a frozen pane – in the web
+// r12s/p11 (N025, sideways scroll): while the board scrolls sideways (`frozen`) the KW cell is a frozen pane – in the web
 // `position: sticky` at the scroll area's left edge, opaque in the row's table tone and above the row's cells and cards, so the
 // lanes slide under it. The browser keeps it in place in the same frame as the content (no scroll listener, no render). It is its
 // own table box beside the table, not inside it: every RN-Web view carries z-index 0, so the table is a stacking layer of its own
@@ -63,8 +60,7 @@
 // swipe in both axes while the board scrolls sideways (PAN_BOTH, P11-B1) – and so do the cards (Card, P11-B11): their hold-to-lift
 // keeps the precedence through DragContext, which blocks the browser's scroll once a card is lifted. Natively the pane slides by
 // +scrollX on the UI thread instead (NativeKwPane, P11-B9).
-// r14-wt (Robin N267 „die Trennungslinien von den Kalenderwochen im Wochenboard, die sind zu dezent noch“, N271 „A mit großer
-// KW-Nummer“; E37): the joint is a 2-px line in weekLine for every week (WEEK_JOINT_PX; also the frozen pane's foot, a lifted
+// r14-wt (N267, N271; E37): the joint is a 2-px line in weekLine for every week (WEEK_JOINT_PX; also the frozen pane's foot, a lifted
 // column's foot and the bar's lane), no height of its own; every week's KW number semibold, 16 px where it fits (kwLabelSize).
 
 import { Calendar, Circle, Trash2 } from 'lucide-react-native';
@@ -119,7 +115,7 @@ const CELL_SLIDE = webTransition('left, width');
 export const COLUMN_HEAD_H = 44;
 
 /**
- * r14-wt (E37; Robin N267 „dicker, größer, dunkler, whatever“, N271 „A mit großer KW-Nummer“): the line between two weeks, 2 px at
+ * r14-wt (E37; N267, N271): the line between two weeks, 2 px at
  * the row's foot where the 1-px joint lay – inside the row's bottom padding, so it costs no height. One value for the row's joint,
  * the frozen KW pane's foot, a lifted column's foot and the lane of the scroll bar (Board BarLane).
  */
@@ -375,7 +371,7 @@ function CellBackgroundImpl({ index, x, width, theme, isPast, isCurrent, joint, 
   const hoverEdge = theme.c.accent;
   // lifted column (r12s/p12): opaque paper over the neighbours it passes, edges in accent, the week's joint at its foot
   const liftBackground = isPast ? theme.c.lanePast : isCurrent ? theme.c.laneCurrent : theme.c.lane;
-  // r14-gf5 (requirement 5, Robin N214-2 „Das getippte Feld soll sich dezent abheben“): the tapped cell is one quiet step raised
+  // r14-gf5 (requirement 5, N214-2): the tapped cell is one quiet step raised
   // (laneRaised, one tone for every week; its hollows give up their fill, SlotFrame). r14-al1 (E47 „Sie bekommt den Ton der Auswahl
   // und eine Akzentkante innen (keine Layoutänderung)“; the mock-up's mark): the chosen area, with the mouse too – the tone and a
   // 2-px ring in the accent 1 px inside the cell (its own view, a mapper of the one value; nothing in the layout moves)
@@ -468,26 +464,25 @@ export function addButtonLabel(kind: KindChoice, columnName: string, week: IsoWe
 
 /**
  * „+ Element“ unten in der Zelle (Eigentümer 2026-10-10): niedrig, gestrichelt, leise – Hover hebt es an. Jeder Klick legt genau
- * ein weiteres Element an (r12s/p10, Robin N044 – überholt D17 „der zweite Klick eines Doppelklicks wird ignoriert“ und, für
- * eine Titelbearbeitung, D6 „ein Klick, der eine Bearbeitung beendet, legt nichts an“; leaving the column edit mode still only
+ * ein weiteres Element an (r12s/p10, N044 – überholt D17 und, für
+ * eine Titelbearbeitung, D6; leaving the column edit mode still only
  * ends that). Am Touch ist die Trefferfläche 44 px hoch (D7), der sichtbare Streifen bleibt 26 px.
- * r12s/p05 (Robin N038 point 2: „nach + Element verwandelt sich zu löschen“): while a card is lifted the field turns into its
+ * r12s/p05 (N038 point 2): while a card is lifted the field turns into its
  * delete zone – same place and size, dashed edge, bin and „Löschen“ in `bad`; under the pointer it fills with `bad` itself, framed
  * by a solid edge, bin and „Löschen“ in `badContrast` (P05-B6: the badSoft fill was 1.02–1.20:1 on the lane – in past weeks the
- * hover was all but invisible). Only the field of the armed cell does (r12fs/fs2, Robin N056 point 4: „nur akutelles feld wird
- * zu löschen nicht jedes + element der ganze seite“) – the source cell at the lift, then the cell under the pointer; the others
+ * hover was all but invisible). Only the field of the armed cell does (r12fs/fs2, N056 point 4) – the source cell at the lift, then the cell under the pointer; the others
  * stay „+ Element“, the change cross-fades (DELETE_ZONE_FADE_MS). Driven by two SharedValues of the drag context (deleteCell,
  * deleteHover): no render, the mappers run on lift, release and when the armed cell or the hovered zone changes.
- * r12fs/fs4 (Robin N056 point 6 „im bearbeitungsmodus darf fächer bearbeiten nicht in jeder woche“): the field is „+ Element“ in
+ * r12fs/fs4 (N056 point 6): the field is „+ Element“ in
  * the edit mode as well – the compartments are edited in the row under the heads (HeadSlotsRow). A click on it there ends only
  * the mode (as every press outside the heads: in the web the mode's „click outside“ ends it at the press and marks it, natively
  * the field ends it itself) and creates nothing. Until then the field read „Fächer“ in the mode and opened the window here.
- * r13-u0 (Robin N065, U-E5): the face („+ Element“) rests invisible and shows when its cell is revealed (addFieldReveal.ts: the
+ * r13-u0 (N065, U-E5): the face („+ Element“) rests invisible and shows when its cell is revealed (addFieldReveal.ts: the
  * mouse over the cell, a tap on it at the touch), under the keyboard focus and always with a screen reader – in about 90 ms, out
  * in about 160 ms (core addFaceTarget); while a card is lifted no face shows, only the armed cell's delete zone. Place, size and
  * hit area never change. At the touch a press on a field that was not showing when the finger went down only reveals it (and
  * clears the selection like a tap on the cell); a press on a shown one creates.
- * r13-g11 (Robin V393 „+ element aufteilen in plus termin und plus aufgabe“, V410 „Zwei Knöpfe“; G11-E1 to E7): the strip holds two
+ * r13-g11 (V393, V410; G11-E1 to E7): the strip holds two
  * buttons side by side – „+ Aufgabe“ left, „+ Termin“ right, their faces 4 px apart; their hit areas meet in the middle of that
  * gap (each takes half of it as padding), so no point of the strip hits neither. Place, height, hit area, the reveal, the one
  * delete zone over the whole strip and the edit mode stay as they were: the mappers are the same four (the faces' fade is one
@@ -495,12 +490,12 @@ export function addButtonLabel(kind: KindChoice, columnName: string, week: IsoWe
  * press (Pressable state, no render of this field). What the faces show is the board's one answer for the column width
  * (`faces`, core addFieldFaces): A both with text, B „+ Termin“ only its symbol (28 px, at the touch 44 px), C both symbols only.
  * „+ Termin“ creates an appointment (`kind` 'event', „Neuer Termin“) the same way as „+ Aufgabe“ a task.
- * r14-gf5 (Robin N214 „manchmal, wenn ich einfach in ein leeres Feld drücke … kommt es einfach nicht. Ist das Feld zu flach?“;
+ * r14-gf5 (N214;
  * diagnosis anlegen-touch): the fade sits on each button's face, never on the buttons or the row that holds them – iOS takes a
  * view whose alpha is below 0.01 out of the hit test with its whole subtree, so with the row at opacity 0 the lower 43 of 72 px
  * of an empty cell were dead on the iPad (the browser hits such elements, the tests stayed green). Both faces share the one
  * mapper; the buttons stay at full opacity and hit at rest (tests/components/anlegenTouch.test.tsx, expectHitTestable).
- * r14-al1 (E40, E47; Robin N283, N214): stage B is gone – two equal halves „Aufgabe“ (the task's circle) and „Termin“ (the
+ * r14-al1 (E40, E47; N283, N214): stage B is gone – two equal halves „Aufgabe“ (the task's circle) and „Termin“ (the
  * appointment's calendar), with text or both bare. In the chosen area (a cell, or one of its compartments – the new item goes
  * there) they are two framed buttons; pointed at with the mouse the quiet face as before. The box is the buttons' target – with
  * the mouse 28 px, at the touch 44 as before –, the face stands on the strip's foot (core addFieldBox); the delete zone stays on
@@ -583,7 +578,7 @@ function AddFieldImpl({ index, x, width, theme, touch, week, columnId, column, f
         if (freeTap(e.nativeEvent.pageX, e.nativeEvent.pageY, onDeselect) && mayChooseArea()) chooseArea(cellKey);
         return;
       }
-      // every click adds one more (r12s/p10, Robin N044; before, the second click of a double click added nothing, D17): a title
+      // every click adds one more (r12s/p10, N044; before, the second click of a double click added nothing, D17): a title
       // edit running in a card – the previous new item's, say – ends with it and is saved, the new item opens next. r14-al1: into
       // the compartment chosen in this cell; the area goes with it (E47 „danach wie heute (Titel bereit zum Schreiben)“) – at the
       // touch the next tap on the hidden buttons chooses again, so a quick double tap makes one item (Abnahme (e)); the mouse's
@@ -694,8 +689,7 @@ interface SlotFrameProps {
 }
 
 /**
- * A compartment in a cell – a hollow („Mulde“, r12fs/fs2, Robin N056 point 7: „strichlierter rahmen wie bei + element eher
- * unpassend. + in jedem fach auch nicht … naütlrich dürfen sich fächer jetzt nicht massiv hervorheben“; V289a, FS-E5, G5): a
+ * A compartment in a cell – a hollow („Mulde“, r12fs/fs2, N056 point 7; V289a, FS-E5, G5): a
  * quiet sunken fill in the lane (slotFill, in a past week slotFillPast; ≈ 1.05–1.07:1 against the lane), no visible edge at
  * rest (1 px, transparent, so the hover moves nothing), corners like the cards in it (RADIUS.card); its name small (TYPE.eyebrow,
  * muted) on its side in the strip on the left. While a drag targets it: accent edge on the accent wash, like the cell. No „+“
@@ -704,7 +698,7 @@ interface SlotFrameProps {
  * compartment (W25). Top and height follow the cell's frames in BoardGeometry with the rows' spring (a card entering a
  * compartment makes it and the ones below move; layoutSnap = at once) – the mapper's inputs are the geometry, the drag target
  * and the column's offset, never per frame. The frame takes no pointer (the cell below keeps its taps).
- * r13-u9 (Robin N073 question 16, U-E13; VORGABE r13-u9a §1): while the compartment holds no card – at rest, and in a drag's
+ * r13-u9 (N073 question 16, U-E13; VORGABE r13-u9a §1): while the compartment holds no card – at rest, and in a drag's
  * geometry (its last card dragged out, or none dragged in) – it is one narrow row with its name across (SLOT_EMPTY_H, corner
  * RADIUS.block; the drag's target cell opens it to the drop height, the name stays at its top); with cards the name stands on its
  * side as before. One text node switches between both faces in the UI thread at a target change (across), never per frame. The
@@ -945,7 +939,7 @@ interface FreeBandProps {
 const freeBandMark = (week: IsoWeek, columnId: Id): object => (Platform.OS === 'web' ? { dataSet: { freeband: `${week}/${columnId}` } } : {});
 
 /**
- * The quiet name of the band „Allgemein“ (r12fs/fs2, Robin N056 point 5, FS-E4: „noch keinem fach zugeorndete lemente“): while a
+ * The quiet name of the band „Allgemein“ (r12fs/fs2, N056 point 5, FS-E4): while a
  * drag opens the band below the frames of this cell (its „Allgemein“ empty, the band's height in the geometry), „Allgemein“ shows
  * small and muted in the middle of it, so the target has a name; hidden at rest and as soon as a card stands there. Place and
  * opacity follow BoardGeometry (top with the rows' spring, like SlotFrame) – the mappers run at a target change, never per frame;
@@ -1062,7 +1056,7 @@ function WeekRowImpl(props: WeekRowProps) {
   // Grundlinie des KW-Labels auf der des ersten Kasterl-Titels: Zelle 8 + Rahmen 1 + Innenabstand − 1 (beide Texte 14/18; r14-wt:
   // the number 16 px on the same 18-px line – its baseline about 0.7 px lower, the row's height unchanged)
   const kwPaddingTop = CELL_PADDING + DENSITY[density].cardPaddingVertical;
-  // r13-u9 (Robin N061 V336, U-E13; VORGABE r13-u9a §3): the KW column a hair clearer – „KW 42“ of future weeks in ink (was ink2),
+  // r13-u9 (N061 V336, U-E13; VORGABE r13-u9a §3): the KW column a hair clearer – „KW 42“ of future weeks in ink (was ink2),
   // the date range in ink2 (was muted); past weeks unchanged (muted, BM-10)
   const kwLabelColor = isPast ? theme.c.muted : theme.c.ink;
   const kwRangeColor = isPast ? theme.c.muted : theme.c.ink2;
@@ -1071,7 +1065,7 @@ function WeekRowImpl(props: WeekRowProps) {
   const kwTextLeft = narrow ? KW_TEXT_LEFT_NARROW : KW_TEXT_LEFT;
   // r13-u9: the row's table tone – the past band (groundPast), the current week's band (groundCurrent), else the board's ground
   const tableTone = isPast ? theme.c.groundPast : isCurrent ? theme.c.groundCurrent : undefined;
-  // r14-wt (E37, Robin N267, N271): the week's joint at the row's foot – one 2-px line across the whole row in one tone for every
+  // r14-wt (E37, N267, N271): the week's joint at the row's foot – one 2-px line across the whole row in one tone for every
   // week (weekLine); until then a hairline in border, above and below the current week's band in borderCurrent (r13-u9)
   const joint = theme.c.weekLine;
 
@@ -1080,7 +1074,7 @@ function WeekRowImpl(props: WeekRowProps) {
       {/* the focus target is the label line, not the whole KW cell (as tall as the row): the ring frames "KW 41 •"; r13-u9: the 3-px
           mark on the left is gone – the band shows the week, without an edge (N042) */}
       <View style={[styles.kwLine, narrow ? styles.kwLineNarrow : null]} {...(isCurrent ? CURRENT_KW_FOCUS : null)}>
-        {/* r14-wt (E37, N271 „A mit großer KW-Nummer“): every week's number semibold, 16 px where „KW 53 •“ fits the column, in the
+        {/* r14-wt (E37, N271): every week's number semibold, 16 px where „KW 53 •“ fits the column, in the
             narrow one 13 px as before (kwLabelSize); before only the current week was semibold, 14 px (narrow 13) */}
         <Text numberOfLines={1} style={[styles.kwLabel, { fontSize: kwLabelSize(kwWidth), fontFamily: FONT.monoSemibold, color: kwLabelColor }]}>
           {weekLabel(row.week)}

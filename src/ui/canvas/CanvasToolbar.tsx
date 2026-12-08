@@ -1,4 +1,4 @@
-// The pinboard's islands (r13-gk2, Robin N187 „Also die Menüleiste oben ist Katastrophe … Dieses ganze Design ist hässlich“;
+// The pinboard's islands (r13-gk2, N187;
 // docs/runde13/n187/SPEZ.md §6.1): what only the pinboard can do lives on its surface, as on FigJam and Miro – three small raised
 // islands over the cards instead of a full tab in the top bar:
 //   - the pinboard's name with its list at the top left (choose, new, rename, delete) – from 768 px on; on the phone the bar
@@ -24,7 +24,7 @@
 // afterwards; otherwise an island may cover a card at the edge, as on FigJam.
 // At the touch „Auswählen“ is the plain tool; „Mehrere auswählen“ (every tap adds or takes out a card, 17b requirement 6) is a row
 // of the menu „Ansicht“ – while it is on, a small bar above the tools says so and ends it („Fertig“).
-// r13-gk4 (Robin N187 „Die Pfeile sind eher als optionales Tool irgendwo aufzufinden“; SPEZ §6.1, §6.4): the fifth tool „Pfeil“
+// r13-gk4 (N187; SPEZ §6.1, §6.4): the fifth tool „Pfeil“
 // behind a second divider – [Auswählen] │ [Notiz] [Dokument] [Bild] │ [Pfeil P] – with its key P after the word (with the mouse),
 // chosen like „Auswählen“; on, it stays on for several arrows (P, Esc, V or „Auswählen“ end it; a new card too). While it is on a
 // hint 10 px above the tools says what it does: „↗ Pfeil · von Karte zu Karte ziehen · [Esc] beendet“ (at the touch without the

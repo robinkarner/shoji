@@ -1,5 +1,4 @@
-// r14-gf4 (Auftrag runde14-1.0.1 Paket GF4; Robin N214: „dass das Wochenboard nicht mal beim Menü-Switch in derselben Position
-// bleibt“). Natively react-native-screens froze the tab left (freezeOnBlur: React Suspense through react-freeze); coming back,
+// r14-gf4 (Auftrag runde14-1.0.1 Paket GF4; N214). Natively react-native-screens froze the tab left (freezeOnBlur: React Suspense through react-freeze); coming back,
 // React tore down and rebuilt every layout effect of the board in the commit that showed it: every gesture handler dropped and
 // created anew, the start anchor scrolled again, and a width of 0 rebuilt the scroll views at offset 0 (diagnosis
 // .werkstatt/r16/diagnose/ansichtswechsel, probes A, B and C). Here the real tab layout (src/app/(tabs)/_layout.tsx) runs under
@@ -408,7 +407,7 @@ describe('view switch natively (iOS, the real tab layout)', () => {
   }, 120_000);
 });
 
-// r14-wo (Auftrag runde14-1.0.2-teil-a, Paket WO, requirement 6 (c); Robin N224 question 10 „Ich würde es synken“, E5): the week in
+// r14-wo (Auftrag runde14-1.0.2-teil-a, Paket WO, requirement 6 (c); N224 question 10, E5): the week in
 // view goes along – a switch with another week jumps (the board's hidden scroll view gets the new offset, the calendar and the
 // phone's board their week), with the same week nothing moves (no scrollTo, GF4).
 describe('view switch natively: the week goes along (r14-wo)', () => {

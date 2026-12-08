@@ -1,4 +1,4 @@
-// r13-g31 (Auftrag runde13-gestaltung, Paket G31, G31-E1 to E4; Robin N098 V433 „kurznotiz zu unauffällig“ – the sign is the
+// r13-g31 (Auftrag runde13-gestaltung, Paket G31, G31-E1 to E4; N098 V433 – the sign is the
 // Leitung's proposal beyond his words): a card with a short note carries a quiet sign (Lucide TextAlignStart, 12 px, ink2) in its
 // meta line before the paperclip; the line is there for it even without a date (one rule, core/layout/metaLine), so the board's
 // layout, the landing place and the phone count it. The tooltip shows the start of the note (200 characters, „…“), the card's

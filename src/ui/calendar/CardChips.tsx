@@ -1,6 +1,5 @@
 // The rows of the calendar's detail card that change the item (r13-kd3, Auftrag runde13-los-m Paket KD3 requirement 8; KV-04,
-// KD3-E1; Robin N069 „eigenes detailmenü vl nach unten aufklappend … wo dann alles vollständig ist“, N037 „solche sachen bitte
-// erkennen und vereinheitlichen“) – chips instead of text, built from the details' parts and rules:
+// KD3-E1; N069, N037) – chips instead of text, built from the details' parts and rules:
 // - Wann: the day (or the week, „KW 41 · ohne Tag“) opens the date picker in „week or day“ – the details' stepper's rule
 //   (itemPicks weekOrDayPatch); with a day the stage opens a menu „Ganztägig · <Bereiche> · Uhrzeit …“, „Uhrzeit …“ is the item
 //   menu's (the panel opens at „Zeit“, Von–Bis stay there; KD3-E1).
@@ -10,7 +9,7 @@
 //   G22-E3, the chip then names the column only – none in „Heute“: the day says it, slotChoiceShown).
 // - r13-kd7 (KD-E8 A): „Dauer“ beside them without a clock time; the stage of a range with something planned says its load
 //   („Nachmittag · 2 h 30 von 4 h geplant“, the section's numbers: core/layout/rangeLoad).
-// - r14-kg2 (ME14; Robin N319 „Warum habe ich da keine Trenner?“): the chips stand in the card's form (CardForm.tsx), each in a row
+// - r14-kg2 (ME14; N319): the chips stand in the card's form (CardForm.tsx), each in a row
 //   with its name left – „Spalte“, „Tag“, „Zeitangabe“ (with the „+“ of KO, StageRow), „Dauer“ („ohne“ without a value). They stay
 //   the light chips with their signs, as wide as their words. Überholt: the wrapping row „Wann“ (WhenChips, core whenRowPlan).
 // Each choice is one undo entry. The open menu or picker is this chip's own state – opening it renders neither the card nor the

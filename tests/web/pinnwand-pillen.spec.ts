@@ -1,5 +1,4 @@
-// Pinnwand: Pillen rechts und unten, größere Höchstbreite (Auftrag runde14-1.0.2-teil-c Paket PW, E27, E28; Robin N214 „Diese
-// schönen Verzugssymbole, jeweils rechts und unten, waren eigentlich ganz schön … aber die Breite, die maximale, wieso?“, N237).
+// Pinnwand: Pillen rechts und unten, größere Höchstbreite (Auftrag runde14-1.0.2-teil-c Paket PW, E27, E28; N214, N237).
 // Geprüft (Abnahme (c) bis (e)):
 // - desktop: die gewählte Notiz ohne Verbindung trägt ihre Pillen mittig rechts und unten auf dem Ring, keinen Eckgriff; endet an
 //   ihrer rechten Kante ein Pfeil, steht die rechte Pille neben der freien Mitte (± 16, 4 dahinter) und die Pfeilspitze bleibt
@@ -338,7 +337,7 @@ test.describe('Pinnwand-Pillen am Touch (E27) @ipad', { tag: ['@ipad', '@pinnwan
     await expect.poll(async () => (await stored(page, low))!.width).toBeGreaterThan(w0);
   });
 
-  // R14-PW-B1, -G1 (Robin N214 „am iPad auch nicht so optimal“): an element card's circle (W20) stands right beside its right pill.
+  // R14-PW-B1, -G1 (N214): an element card's circle (W20) stands right beside its right pill.
   // A finger on the pill pulls (the band lies above the circle's hit up to the drawn circle, and Chrome's touch adjustment keeps
   // the press in the band, CanvasSurface ensureCanvasCss); a tap on the circle still ticks.
   for (const vp of [

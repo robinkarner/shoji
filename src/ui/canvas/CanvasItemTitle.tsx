@@ -1,4 +1,4 @@
-// An item card's title edited in the card on the pinboard (r12c/p17b requirement 6 „Elementkarte = Kasterl“, Robin V029, B P10
+// An item card's title edited in the card on the pinboard (r12c/p17b requirement 6 „Elementkarte = Kasterl“, V029, B P10
 // Anf. 1): a click or tap chooses the card, opens the details and puts the caret at the end of the title IN THE CARD (a double
 // click at the clicked place); every keystroke is mirrored live into the details' title (useTitleDraft, as on the board). Enter
 // and a click elsewhere save (one store action „Titel geändert“ with undo), Esc discards what was typed and keeps the choice
@@ -10,7 +10,7 @@
 // text, or the double action (Doppelklick, Enter, „Bearbeiten“) opened it; then a press exactly on its drawn lines belongs to the
 // text: the field publishes them (`zone`, card-local world units, the same wrap as the board's) for the card's pan, which gives up
 // in onTouchesDown, and the mouse shows the text cursor there, the hand beside it. A press beside the text sets no caret.
-// r13-k1 (Robin N093, K-E1): the field wraps and grows with its lines, the card with it (web: fit() and the card's Measured);
+// r13-k1 (N093, K-E1): the field wraps and grows with its lines, the card with it (web: fit() and the card's Measured);
 // natively without numberOfLines, which capped the multiline field at one line. A pasted line break becomes a space (before: removed,
 // the words stuck together), at most TITLE_MAX_CHARS characters (core/layout/titleDraft); the caret stays where the paste put it.
 

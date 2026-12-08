@@ -95,7 +95,7 @@ describe('continueList (Enter)', () => {
   it('r13-g16 G16-E4: Enter in an empty sub-item lifts it one level (like Umschalt+Tab); only at the top it ends the list', () => {
     expect(show(continueList(at('- eins\n    - zwei\n    - |')))).toBe('- eins\n    - zwei\n- |');
     expect(show(continueList(at('- a\n    - b\n        - |')))).toBe('- a\n    - b\n    - |');
-    // older texts with 2 spaces a level (Robin N098: they keep their levels)
+    // older texts with 2 spaces a level (N098: they keep their levels)
     expect(show(continueList(at('- eins\n  - zwei\n  - |')))).toBe('- eins\n  - zwei\n- |');
     // numbers: lifted it counts on the level it joins (G16-E3); tasks keep the box
     expect(show(continueList(at('1. a\n    1. |')))).toBe('1. a\n2. |');

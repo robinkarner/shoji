@@ -39,8 +39,7 @@ export const SPRINGS = {
 } as const satisfies Record<string, SpringParams>;
 
 /**
- * r14-ws (E36, Robin N266 „es soll geil aussehen … Aber es muss halt super schnell sein, weil der User kann auch schnell
- * durchdrücken“): the chosen card's week step on the board – the card, the other cards and rows that make room and the board's
+ * r14-ws (E36, N266): the chosen card's week step on the board – the card, the other cards and rows that make room and the board's
  * scroll move in ONE curve and time, so a card fixed at the edge stays where it is while the board scrolls under it. Not a spring:
  * a step interrupted every 60 ms goes on from where everything stands, and a curve that starts fast (ease-out, no overshoot) never
  * stops at the new press, where a spring from rest would (its start velocity is 0, and the card's velocity cannot travel to the
@@ -78,7 +77,7 @@ export const GESTURE = {
   pagerFlipVelocity: 300, // px/s
   pagerFlipFraction: 0.35,
   /**
-   * r13-gk5 (Robin N195 „mit Maus ziehen in die nächste Woche“, SPEZ-N195 §9.1 to §9.3): paging by dragging with the mouse. The
+   * r13-gk5 (N195, SPEZ-N195 §9.1 to §9.3): paging by dragging with the mouse. The
    * date bar and the all-day row take the drag from 8 px sideways (failed after 16 px up or down first), the day body's free area
    * from 12 px sideways while under 8 px up or down; a release pages from this way (or the page's pagerFlipFraction, the smaller)
    * or pagerFlipVelocity. The touch swipe keeps its own numbers (10 / 10, the fraction alone).
@@ -99,7 +98,7 @@ export const GESTURE = {
 } as const;
 
 /**
- * A tap without a time limit (D4; r14-gf5, Robin N214-2): Gesture Handler needs a maxDuration and fails a tap held longer than it
+ * A tap without a time limit (D4; r14-gf5, N214-2): Gesture Handler needs a maxDuration and fails a tap held longer than it
  * (its default 500 ms – a slow tap did nothing) – one day, under setTimeout's limit of 2^31 ms. Every Tap that no hold competes with
  * takes it (the calendar since r13-kd3, the board's cell and table and the rest of the static guard's list since r14-gf5); where a
  * hold competes (the column head's menu, a lift), the hold's time is the limit, with its reason at the gesture.

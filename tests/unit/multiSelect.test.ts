@@ -21,7 +21,7 @@ describe('toggleChosen', () => {
   });
 });
 
-// r14-ma1 (E52, E53; Robin N283, N217-1)
+// r14-ma1 (E52, E53; N283, N217-1)
 describe('the strong left edge and „Auswählen“ in the element’s menu', () => {
   it('in the mode from the first chosen card, with the mouse from the second – one chosen alone keeps the ring only', () => {
     expect(choiceMarked(1, false)).toBe(false);

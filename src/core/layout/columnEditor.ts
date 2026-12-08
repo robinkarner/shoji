@@ -6,10 +6,9 @@
 //    unabhängig von der Dauer … gehoben und ohne Bewegung losgelassen“): at the touch a calm press of more than 250 ms lifts the
 //    column; letting go on the source slot then acts on the control under the finger – the colour dot opens the palette, the X
 //    the confirmation, the name field takes the cursor – instead of only springing back.
-// 2. The compartments row of the edit mode (r12fs/fs4; Robin N056 point 6 „wenn oben unter spalten name etc standard keine fächer
-//    erstellt sonst jetzt erstellen“, FS-E6): what each column's button under its head says – „Keine Fächer · Anlegen“, the
+// 2. The compartments row of the edit mode (r12fs/fs4; N056 point 6, FS-E6): what each column's button under its head says – „Keine Fächer · Anlegen“, the
 //    compartments' names, or on a narrow head their number. Until r12fs/fs4 a legend stood in the KW column here („Ziehen
-//    sortiert · X entfernt · Punkt färbt“, P12-B1) – removed by Robin N056 point 8 („ziene soritert x entfert weg damit warum?“).
+//    sortiert · X entfernt · Punkt färbt“, P12-B1) – removed by N056 point 8 („ziene soritert x entfert weg damit warum?“).
 // 3. The „+“ fields of the edit mode and the heads' inner padding beside them (r12s/p12 req. 7; moved here from ColumnHeader with
 //    r12s/p11): while the board scrolls sideways the KW column is a frozen pane over the content – the first touch field begins
 //    at its edge, so none of its 44 px lies under the pane (P11-B4), and the first head keeps the wider part it covers free.
@@ -97,7 +96,7 @@ const HEAD_CONTROL_TOUCH = 44;
  * The controls of a head in the edit mode (Sammel-Nachbesserung Los B, P12-B3/B4): the colour dot sits INSIDE the name field's
  * frame at its left, the text after it; the X follows the field. Their hit areas lie over the field's ends instead of taking width
  * from it – at the touch 44 px each (Plan §7.2, D7) –, so the name keeps room („Medizin“ whole at iPad portrait), and with the mouse
- * the text begins where it begins outside the mode (no jump of the name when the mode starts or ends, Robin N022 „oft ruckig“).
+ * the text begins where it begins outside the mode (no jump of the name when the mode starts or ends, N022).
  * At the touch the first 16 px of the head belong to the „+“ field, so the dot's 44-px area starts after them and the text
  * 16 px further right than outside the mode (before: 41 px; since r13-kb1 it glides there, nameGlideFrom). `padLeft` = the head's inner padding in the mode
  * (editHeadPadding). The text begins at padLeft + FIELD_BORDER + textInset (px from the head's inner left edge); `textInset` =
@@ -130,7 +129,7 @@ export function editNameStart(touch: boolean, padLeft: number): number {
 const NAME_STILL_PX = 2;
 
 /**
- * r13-kb1 (KB1-E2, P12-B4 rest, Robin V024 „oft ruckig“): where a head's content starts its glide when the name's start changes from
+ * r13-kb1 (KB1-E2, P12-B4 rest, V024): where a head's content starts its glide when the name's start changes from
  * `before` to `after` (the mode begins or ends) – at the touch the first 16 px of the head belong to the „+“ field, so the name
  * stands 16 px further right in the mode than outside it; instead of jumping there, the head's content starts where the name
  * stood (offset `before − after`) and glides into place with BM-09 (transform only). With the mouse it stands within 2 px:
@@ -208,8 +207,7 @@ export const SLOTS_ROW_H_TOUCH = 44;
 const SLOTS_ROW_SEPARATOR = ' · ';
 
 /**
- * r13-fk1 (FK1-E1; Robin N159 V519: „fächer und kategorien in bearbeitung stärker trennen. schon weiterhin dort aber nicht unter
- * fächer, gespaltene ansicht pro spalte.“): the row under the heads holds two buttons per column side by side, each half the head
+ * r13-fk1 (FK1-E1; N159 V519): the row under the heads holds two buttons per column side by side, each half the head
  * wide – „Fächer“ (left) and „Kategorien“ (right) –, and each opens its own window (FK1-E2). Until r13-fk1 one button opened the
  * window „Fächer und Kategorien“ (R13-U11-B3, r13-g3).
  */
@@ -237,8 +235,7 @@ export interface ColumnMenuLine {
 }
 
 /**
- * The column head's menu (r14-kg1, Auftrag runde14-1.1-marke-2 Paket KG1, ME15; Robin N319 „Spaltenkopf … Entscheide dich da
- * einfach selbst“): „Umbenennen“, „Spalte ausblenden“ · line · „Fächer bearbeiten“, „Kategorien bearbeiten“ (the windows' own words,
+ * The column head's menu (r14-kg1, Auftrag runde14-1.1-marke-2 Paket KG1, ME15; N319): „Umbenennen“, „Spalte ausblenden“ · line · „Fächer bearbeiten“, „Kategorien bearbeiten“ (the windows' own words,
  * columnPartTitle – in a project column too, as its window says „Fächer“) · line · „Spalten bearbeiten“ (only `wide`, from 768 px:
  * the phone's board has no edit mode), „Spalten verwalten“. The same on every device; the two middle rows are a shortcut to the
  * windows the details' links „Fächer …“ and „Kategorien …“ opened before (überholt: r14-kf E33).
@@ -397,7 +394,7 @@ export interface PartWindowFrame {
 }
 
 /**
- * r14-kf (Auftrag runde14-1.0.2-teil-c Paket KF, E33; Robin N257): the window of a column's part opened from the details' links
+ * r14-kf (Auftrag runde14-1.0.2-teil-c Paket KF, E33; N257): the window of a column's part opened from the details' links
  * („Fächer …“, „Kategorien …“) – the menus' rule at an element (placeMenuAtElement, r14-mf) with the details' rectangle as the
  * element: under, over, beside the details on the side with more room, never on them, only else clamped – deliberately unlike E24
  * for a button in the details, so the details stay in view. `measured`: the window's height once measured (before: `estimate`); it

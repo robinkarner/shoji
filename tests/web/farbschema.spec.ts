@@ -1,4 +1,4 @@
-// Farbschema: wie das Gerät, Hell oder Dunkel (r14-fs, Auftrag 1.0.2 Teil A Paket FS; E1, Robin N214-17; acceptance (c)).
+// Farbschema: wie das Gerät, Hell oder Dunkel (r14-fs, Auftrag 1.0.2 Teil A Paket FS; E1, N214-17; acceptance (c)).
 // In the browser the device is `prefers-color-scheme` (page.emulateMedia), the stored choice `theme` stays `auto` by default:
 // - „Wie das Gerät“ follows a switch of the device in the running app: the shown view at once, a mounted but hidden tab after it
 //   caught up in idle time (D3, ThemeNameContext), the page's `color-scheme` (form controls, scroll bars) with it;

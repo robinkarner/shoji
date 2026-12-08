@@ -1,5 +1,4 @@
-// The list structure of Markdown as the reader reads it (r13-g16; Robin N098 V420 „tabs in aufzählungen muss multilayer
-// aufzählungen ermögöliceh in md.“): which lines open a list item, how deep the item stands, which item a line belongs to. The
+// The list structure of Markdown as the reader reads it (r13-g16; N098 V420): which lines open a list item, how deep the item stands, which item a line belongs to. The
 // rule is CommonMark's, like the reader's md4c – a line is inside an item when it reaches the item's content column (after
 // „- “ two columns, after „1. “ three), a nested item starts at most three columns past it – with the parts a writer meets:
 // blank lines inside a list, continuation and lazy lines, code fences, a paragraph without indentation ending the list, an

@@ -1,4 +1,4 @@
-// The mouse pointer over a draggable element (Paket r14-ks, E22; Robin N236: no grip any more). Without the grip's dots the
+// The mouse pointer over a draggable element (Paket r14-ks, E22; N236: no grip any more). Without the grip's dots the
 // element itself shows that it can be dragged: the open hand („grab“) while the mouse is over a card, a calendar block or a tray
 // chip, the closed hand („grabbing“) everywhere while one of them is dragged with the mouse. Web with a fine pointer only;
 // natively and at the touch nothing changes (the hold lifts there).

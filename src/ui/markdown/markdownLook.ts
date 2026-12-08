@@ -1,4 +1,4 @@
-// The look of styled writing (r13-u14 requirement 2; U-E16, Robin N069 „Gestaltet, Zeichen leise“): writing looks almost like
+// The look of styled writing (r13-u14 requirement 2; U-E16, N069): writing looks almost like
 // reading – the reader's face and sizes (READER_STEPS), headings H1–H3 in the reader's steps, bold bold, the marks (`#`, `**`,
 // `-`, `[ ]`, backticks) quiet in `muted` and one step smaller, code blocks and tables monospace and nothing else. One table for
 // both platforms: the web field turns it into CSS (CodeMirrorField.web.tsx), natively it styles the field's Text pieces

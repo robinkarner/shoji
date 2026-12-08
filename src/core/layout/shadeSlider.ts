@@ -1,5 +1,4 @@
-// The shade slider of a category (r13-g20, Auftrag runde13-los-m Paket G20, G20-E2; Robin N096 V413 „Regler Stufe 1–10
-// (Empfehlung)“, N091 V399 „vorsicht was hier für farbtöne zugelassen werden … gleichzeitg aber dem nutzer flexiblität gewähren“):
+// The shade slider of a category (r13-g20, Auftrag runde13-los-m Paket G20, G20-E2; N096 V413, N091 V399):
 // a band of the ten shades of the ladder (G19's categoryShade, left the quietest), led by a narrow field „ohne“ in the tone without a
 // category that cannot be chosen. The band is one target: a point on it is a shade (`shadeAtX`, also in the gesture's worklets),
 // the keys of a WAI-ARIA slider step it (`shadeKeyStep`), and dots under the fields show where the column's other categories stand

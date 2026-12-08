@@ -48,8 +48,7 @@ type HoverState = PressableStateCallbackType & { hovered?: boolean };
 export type MenuIcon = ComponentType<{ size?: number; color?: string; strokeWidth?: number }>;
 
 /**
- * One row of a menu. r14-mw (E23, Auftrag runde14-1.0.2-teil-c Paket MW requirement 6; Robin N222 „So kleine Menüs dann
- * verschachtelt“): a menu is at most one level deep – a row may open a submenu, a row of a submenu (SubmenuRow) never opens one, and
+ * One row of a menu. r14-mw (E23, Auftrag runde14-1.0.2-teil-c Paket MW requirement 6; N222): a menu is at most one level deep – a row may open a submenu, a row of a submenu (SubmenuRow) never opens one, and
  * tsc refuses a second level (a list typed ContextMenuItem[] is no submenu's rows either: its rows may carry a submenu).
  */
 export interface ContextMenuItem extends MenuRowFields {
@@ -77,7 +76,7 @@ interface MenuRowFields {
    */
   hint?: string;
   /**
-   * Sammelrunde Los 1.0.2-A (R14-SCHLUSS-N1; Robin N222 „brutale Schlitzer“): a mono tail that belongs to the row's name – a time
+   * Sammelrunde Los 1.0.2-A (R14-SCHLUSS-N1; N222): a mono tail that belongs to the row's name – a time
    * range's bounds („07:00–11:45“), as the details' range chips keep theirs whole (r14-gf8). It stands whole at the right end; the
    * name gives way first and ends in „…“ (before, as a hint, the times ended in „07:00–11:…“ at 400 px).
    */
@@ -571,7 +570,7 @@ function submenuNeed(rows: readonly SubmenuRow[]): number {
 }
 
 /**
- * Sammelrunde Los 1.0.1 (R14-GF17-G1; Robin N222 „nicht robust in jedem Format“): a submenu is as wide as its longest row needs
+ * Sammelrunde Los 1.0.1 (R14-GF17-G1; N222): a submenu is as wide as its longest row needs
  * („Vormittag konzentriert, ohne Besprechungen 08:00–12:00“ was cut at 288 px with room beside it), at least SUBMENU_WIDTH, at most
  * SUBMENU_MAX and never wider than the free room on the wider side of its menu – it never covers more of its menu than before; only
  * beyond that a name ends in „…“.

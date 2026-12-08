@@ -1,6 +1,4 @@
-// Kalenderkopf (r13-kk1; Auftrag runde13-los-m, Paket KK1; ADR 0020; Robin N113 „Ja, mit dem neuen Wähler (Empfehlung)“, N025
-// „Hute oben rechts zu Akutelle KW“, N022 „mit etwasmehr margin von oben zur trennlinie“, N017 „auch pfeile nächste vorherige
-// woche größer“, N022 „seiten abstands links zu alle interessen projekte sport zu groß in ipad ansicht“). Abnahme in Zahlen:
+// Kalenderkopf (r13-kk1; Auftrag runde13-los-m, Paket KK1; ADR 0020; N113, N025, N022, N017, N022). Abnahme in Zahlen:
 // - a click on the title opens the month (1st click), a click on a week or a day jumps (2nd click) – week, 3 days, day and the
 //   phone (4 cases) after KK1-E1 (a day shows that day, a week its Monday; the week view shows the picked week);
 // - the grid 0 px during the jump, the day columns in every frame (no empty page);
@@ -447,7 +445,7 @@ test.describe('Kalenderkopf: „Aktuelle KW“ und Pfeile (Maus 1440)', { tag: [
     await expect(cur).toHaveText('Aktuelle KW');
   });
 
-  // r13-gk5 (Robin N195 „das Kalenderwoche switchen … gehört in diese oberste Leiste“): ‹ Aktuelle KW › left the tray – N022
+  // r13-gk5 (N195): ‹ Aktuelle KW › left the tray – N022
   // („mit etwasmehr margin von oben zur trennlinie“). r14-ka2 (E15, L-78): at 1024 the tray is the drawer below the calendar's
   // head; its own head row („Ablage einklappen“, „Ablage · 4 offen“, „⋯“) is as high as the head and centred in it – the button
   // stands 11 px under the line above it. Überholt durch r14-ka2: „der Kopf der Ablage-Zeile 14 px unter der Trennlinie“.
@@ -566,7 +564,7 @@ test.describe('Kalenderkopf am Handy (390 × 844)', { tag: ['@mobile', '@kalende
 });
 
 // ---------------------------------------------------------------------------------------------------------------------------
-// r13-gk2 (Robin N187 „Zeitbereiche, Stunden komplett hässlich … vom Design abweichen“, „was ist, wenn das Seitenmenü offen ist“;
+// r13-gk2 (N187;
 // docs/runde13/n187/SPEZ.md §4.2 to §4.4, §9 A7 and A8): Zeitbereiche | Stunden in the calendar's head as the same switch in the
 // same size as Tag | 3 Tage | Woche; the head 57 px high (61 at the touch), its surfaces 34 (44); what yields when it gets tight;
 // no overflow from 600 to 1920 px with and without tray and details.
@@ -802,7 +800,7 @@ test.describe('Kalenderkopf: Zeitbereiche | Stunden als zweiter Umschalter (Maus
 });
 
 // ---------------------------------------------------------------------------------------------------------------------------
-// Rework r13-gk2 (R13-GK2-G1, R13-GK2-G2; Robin N187 „was ist, wenn das Seitenmenü offen ist“): the head beside a details overlay
+// Rework r13-gk2 (R13-GK2-G1, R13-GK2-G2; N187): the head beside a details overlay
 // (768 to 1327 px: the panel lies over the calendar) – what steers the view stays whole beside the overlay (tray button, both
 // switches, the title), what creates and pages steps back while it stands; never a word or a segment cut by the overlay's edge.
 // The picture of the specification: docs/runde13/n187/attrappe/k-1024-dunkel-seitenleiste.png. And one width shows one head,
@@ -1030,8 +1028,7 @@ test.describe('Kalenderkopf am iPad (Touch) neben der überlagernden Details-Lei
   for (const side of ['right', 'left'] as const) {
     // r13-gk5 (R7-E6 c): beside the 320-px overlay of an upright iPad the title and the week control keep their level and stand
     // whole; the switches find no room (500 px beside the overlay, `headBeside` 'none') and step back with the create buttons (the
-    // keys 1, 3, 7 still choose the view; closing the overlay brings them back). Überholt durch N195: „beide Umschalter und der
-    // Titel stehen ganz neben der Leiste“ (r13-gk2, R13-GK2-G1)
+    // keys 1, 3, 7 still choose the view; closing the overlay brings them back). Überholt durch N195 (r13-gk2, R13-GK2-G1)
     test(`Details ${side === 'right' ? 'rechts' : 'links'} bei 820, 768 und 834 px: Titel und Wochenwechsel stehen ganz neben der Leiste – lesbar, volle 44-px-Ziele; das schwebende Paar legt weiter an`, async ({ page }) => {
       // three widths, each settled and every target probed (the 90 s of one case are too few on the touch)
       test.setTimeout(180_000);
@@ -1072,7 +1069,7 @@ test.describe('Kalenderkopf am iPad (Touch) neben der überlagernden Details-Lei
   }
 });
 
-// R13-GK2-B7 (Robin N187 „was ist, wenn das Seitenmenü offen ist“; D11): beside the overlay the head stands in a place of its own
+// R13-GK2-B7 (N187; D11): beside the overlay the head stands in a place of its own
 // (left of it, or shifted right of it, R7-E6 c). A real press – held, not Playwright's 0-ms click – closed the overlay at the press,
 // the head moved back under the pointer and the press did nothing. The head now keeps the overlay (InspectorOverlay KEEP_OPEN):
 // its control acts, the details stay.
@@ -1205,8 +1202,7 @@ test.describe('Kalenderkopf am iPad (Touch): Größen, Lesbarkeit, Enge', { tag:
     await expectLesbar(sideHead.getByText(/^Ablage/).first(), { name: 'Ablage · n offen' });
   });
 
-  // Nachbesserung r14-ka2 (R14-KA2-B2; Robin N222 „brutale Schlitzer … nicht robust in jedem Format“, N224 „grundlegende
-  // Kompatibilität“): beside the open bar (E15: „Tag“ and „3 Tage“ at 820 and 780) the head ran 32 to 72 px over the window's
+  // Nachbesserung r14-ka2 (R14-KA2-B2; N222, N224): beside the open bar (E15: „Tag“ and „3 Tage“ at 820 and 780) the head ran 32 to 72 px over the window's
   // edge, „Stunden anzeigen“ cut or out of reach. The head's levels reckon with the bar's width: at the touch the week control
   // without its arrows (level 6, as on the phone), then the mode switch into the menu „Ansicht“ (level 7) – nothing cut, nothing
   // lost.
@@ -1336,7 +1332,7 @@ test.describe('Kalenderkopf am Handy: Heute, KW, Tag | 3 Tage, Symbolpaar', { ta
 });
 
 // ---------------------------------------------------------------------------------------------------------------------------
-// r13-gk5 (Robin N195, N198; docs/runde13/n195/SPEZ-N195.md §5, §7, §11 N2, N6 to N8; Auftrag runde13-release-1.0 Paket GK5,
+// r13-gk5 (N195, N198; docs/runde13/n195/SPEZ-N195.md §5, §7, §11 N2, N6 to N8; Auftrag runde13-release-1.0 Paket GK5,
 // Abnahmen in Zahlen): the head in Robin's order [▯ 4] KW … ▾ [‹ │ ▣ Aktuelle KW │ ›] ⟷ [Tag | 3 Tage | Woche] 12 [Zeitbereiche |
 // Stunden] 24 [+ Aufgabe] 8 [Termin]; nothing moves when the view, the mode, the tray or the month changes; the bar's head as high
 // as the calendar's; „Ablage einklappen“ and the handle at one edge; every tray row from x 16; the tray's week behind „⋯“; one
@@ -1582,7 +1578,7 @@ test.describe('Kalenderkopf nach N195 und N198 (Maus): Reihenfolge, Lage, Ablage
     }
   });
 
-  // R13-GK5-B1/G1 (Robin N195 „macht das auf jeden Fall einheitlich“; Anf. 6): the case above with Robin's scroll bars. Playwright
+  // R13-GK5-B1/G1 (N195; Anf. 6): the case above with Robin's scroll bars. Playwright
   // hides them (--hide-scrollbars) – with them „Stunden“ scrolls and „Zeitbereiche“ at 1440 × 900 not, and the columns of
   // „Stunden“ lost the bar's width (Sunday 9 px off). A launch option cannot change inside a describe: the test starts its own
   // Chrome with the bars (as r12-fs-kalender, r13-g14).

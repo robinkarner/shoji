@@ -35,7 +35,7 @@ function plusPlace(): { bottom: number; right: number; translateX: number } {
   return { bottom: s.bottom, right: s.right, translateX: s.transform?.[0]?.translateX ?? 0 };
 }
 
-// r14-gf7 (Robin N215-6 „das größte Problem, dass es nicht ganz unten in der Ecke ist … wie bei Google … in jedem Format“): the safe
+// r14-gf7 (N215-6): the safe
 // area exists only natively – the „+“ stands 16 px from the right and on the home indicator's edge (iPhone 34, iPad 20), without
 // one 16 px from the foot; before 20 px from the right and 20 px ABOVE the safe area (iPad 40, iPhone 54).
 describe('CreateFab: in the corner (r14-gf7)', () => {
@@ -69,7 +69,7 @@ describe('CreateFab: in the corner (r14-gf7)', () => {
   });
 });
 
-// r14-al1 (E48; Robin N214-12 „wieso ein Icon ein Plus ist und das andere ein Kalender Plus“, N283, N215-6): ONE „+“ in the corner;
+// r14-al1 (E48; N214-12, N283, N215-6): ONE „+“ in the corner;
 // it opens the sheet „Neu“ – the columns as chips (the one the host offers chosen), „Aufgabe“ and „Termin“ with the elements'
 // symbols; a button creates in the chosen column and closes the sheet.
 describe('CreateFab: one „+“ and the sheet „Neu“ (r14-al1)', () => {
@@ -110,7 +110,7 @@ describe('CreateFab: one „+“ and the sheet „Neu“ (r14-al1)', () => {
     expect(screen.queryByText('Neu')).toBeNull();
   });
 
-  // r14-fa (ME2, Robin N292 „Bengara ruhig“): the „+“ is a filled face – accentFill with the white Plus, in Deep the deeper Bengara
+  // r14-fa (ME2, N292): the „+“ is a filled face – accentFill with the white Plus, in Deep the deeper Bengara
   // #BB4D38 (≥ 3:1 on the sheet), never the rosé accent
   it('r14-fa: the „+“ is filled in accentFill, its Plus in accentContrast – in both themes', async () => {
     for (const name of ['lite', 'deep'] as const) {

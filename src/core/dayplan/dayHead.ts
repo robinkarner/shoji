@@ -1,5 +1,4 @@
-// The head of the day plan and which day it shows (r14-tp2, Auftrag runde14-1.1-tagesplan Paket TP2, TP-E9 and TP-E12; Robin N291
-// „einfügen in das Gesamtkonzept“, N292 „Bengara ruhig“). Taken from the prototype's DayHeader and DayBody (Zweig varianten/tagesplan,
+// The head of the day plan and which day it shows (r14-tp2, Auftrag runde14-1.1-tagesplan Paket TP2, TP-E9 and TP-E12; N291, N292). Taken from the prototype's DayHeader and DayBody (Zweig varianten/tagesplan,
 // 5399ce25, DayPlanA2.tsx) and corrected: the address ?tag= must name a real date (the prototype took „2026-02-31“), the session's
 // day follows today over midnight only while today was shown, the words come from the app's one date source (isoWeek), the
 // progress line says „Nichts geplant“ on an empty day instead of „0 von 0 erledigt“. Pure TypeScript, deterministic.

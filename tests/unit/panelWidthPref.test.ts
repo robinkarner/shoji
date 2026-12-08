@@ -1,5 +1,4 @@
-// r14-sl1 (Auftrag runde14-1.0.2-teil-b Paket SL1 requirement 5, E20; Robin N235 Frage 6 „Gemerkte Breite, je Gerät,
-// eindeutig.“): the store of the panels' and the tray's widths (src/ui/state/panelWidthPref.ts) against a repository double – read
+// r14-sl1 (Auftrag runde14-1.0.2-teil-b Paket SL1 requirement 5, E20; N235 Frage 6): the store of the panels' and the tray's widths (src/ui/state/panelWidthPref.ts) against a repository double – read
 // once at the start, per view and class, written at once, kept over a rebuild of the data set, never changed by a narrower window.
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';

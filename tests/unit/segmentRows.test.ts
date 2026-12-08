@@ -20,7 +20,7 @@ describe('rowCells', () => {
     expect(rowCells(8, 40, 44)).toBe(1);
     expect(rowCells(0, 100, 44)).toBe(0);
   });
-  // r14-gf8 (Robin N218-1): the repeat editor's seven weekdays at the touch – one row on the phone, four and three in the panel
+  // r14-gf8 (N218-1): the repeat editor's seven weekdays at the touch – one row on the phone, four and three in the panel
   it('the seven weekdays: one row at 358 px, four and three at 288 px (never six and one)', () => {
     // 44-px targets with a 4-px gap: the row's width + gap over the cell + gap
     expect(rowCells(7, 358 + 4, 44 + 4)).toBe(7);

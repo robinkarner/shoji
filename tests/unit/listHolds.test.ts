@@ -1,4 +1,4 @@
-// r13-k2 (Auftrag runde13-kleinpaket Paket K2, K-E2, AS-32 (b) Robin N094): holds in the phone's gap model (listReflow
+// r13-k2 (Auftrag runde13-kleinpaket Paket K2, K-E2, AS-32 (b) N094): holds in the phone's gap model (listReflow
 // holdAboveTarget). The section under the finger only ever widens around it at a target change (its top never moves down, its
 // bottom never moves up); what lies below stays unless the new gap is taller than what the old one gives back. A simulation of the
 // hand of r12-p13 gripDrag (one look, one re-grab) on the page of R13-U9-B3 reproduces today's misses and shows the hits with holds

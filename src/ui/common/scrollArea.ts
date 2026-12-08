@@ -17,7 +17,7 @@ const STYLE_ID = 'scrollarea-style';
 export const SCROLL_AREA = (Platform.OS === 'web' ? { dataSet: { scrollarea: '1' } } : {}) as object;
 
 /**
- * R13-GK5-B1 (Robin N195 „macht das auf jeden Fall einheitlich“): a scroll area that keeps its bar's lane while nothing scrolls
+ * R13-GK5-B1 (N195): a scroll area that keeps its bar's lane while nothing scrolls
  * (`scrollbar-gutter: stable`) – the calendar's day body: „Stunden“ scrolls and „Zeitbereiche“ often does not, and the columns of
  * the one were the bar's width narrower than the other's. Part of the rule below, so only where bars take room (Chrome with
  * hidden or floating bars would keep an empty 15-px lane). One dataSet: two spread ones overwrite each other.

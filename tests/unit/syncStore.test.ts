@@ -2134,7 +2134,7 @@ describe('A2 (d) Arbeitsbereich im Ziel gelöscht oder ersetzt (R13-S-REST d)', 
   });
 });
 
-// r14-pw (Auftrag runde14-1.0.2-teil-c Paket PW, E28 (3); Robin N237, N079): the write limit of card widths after a run – in memory
+// r14-pw (Auftrag runde14-1.0.2-teil-c Paket PW, E28 (3); N237, N079): the write limit of card widths after a run – in memory
 // only (no flag), from the device files of the run; the own device runs this code and counts as reading wide cards
 describe('syncStore: write limit of card widths (r14-pw, E28)', () => {
   const otherDevice = (appVersion: string, daysAgo: number) =>

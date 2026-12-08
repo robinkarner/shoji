@@ -211,7 +211,7 @@ describe('hyphenationKeepsText (R13-SI1-B2: a block cut with „…“ hyphenate
     expect(hyphenationKeepsText(plain, hyphenated, 64, 5, mono)).toBe(true);
   });
 
-  // Überholt durch R14-KA1-B11 (Sammelrunde Los 1.0.2-B, Robin N222 „brutale Schlitzer“): before, plain won here with more
+  // Überholt durch R14-KA1-B11 (Sammelrunde Los 1.0.2-B, N222): before, plain won here with more
   // characters – its lines tore the word between two letters („Donaudam / pfschiff“)
   it('cut with „…“: plain tears a word between its shown lines, the syllables do not → hyphenated even with fewer characters', () => {
     // 2 lines at 64 px: plain „Donaudam / pfschiff“ (16 characters), hyphenated „Donau‐ / dampf‐“ (10)
@@ -288,7 +288,7 @@ describe('syllableLines (r14-ka1, requirement 6)', () => {
     expect(lines.every((l) => l.length > 1)).toBe(true);
     expect(lines.some((l) => l.length < 3)).toBe(false);
   });
-  // Nachbesserung R14-KA1-G2 (Robin N222 „brutale Schlitzer“): „W… / nu…“ – the rest of a cut word read as a second fragment
+  // Nachbesserung R14-KA1-G2 (N222): „W… / nu…“ – the rest of a cut word read as a second fragment
   it('a cut syllable takes the rest of its word, the next line begins with the next word', () => {
     // „Woh‐“ (30 px) does not fit 28: the line holds „Wohnung“ (the view: „Wo…“), the next one „Bad“ – never „nung“
     expect(at('Wohnung Bad', 28)).toEqual(['Wohnung', 'Bad']);

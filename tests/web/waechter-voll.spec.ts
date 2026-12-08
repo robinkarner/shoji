@@ -1,5 +1,4 @@
-// Guards with the test profile „voll“ in the real formats (r14-gf12, Auftrag runde14-1.0.1 Paket GF12 requirements 1 to 3; Robin
-// N218 „Bitte da von Haus aus robust arbeiten“, N222 „diese Overflows … brutale Schlitzer … nicht robust in jedem Format“).
+// Guards with the test profile „voll“ in the real formats (r14-gf12, Auftrag runde14-1.0.1 Paket GF12 requirements 1 to 3; N218, N222).
 // `?seed=voll` (src/core/store/seedVoll.ts) loads long names and titles, every field, 8 and 30 elements in a cell and the year's
 // turn; the rows VOLL_STATES of the one state table (tests/web/gestaltungZustaende.ts, the picture sheet takes them with --voll)
 // are walked in every format of the project – the touch context options come from the project, the size from the format:
@@ -94,7 +93,7 @@ for (const [project, keys] of Object.entries(FORMATS)) {
       const width = WIDTHS.find((w) => w.key === key)!;
       const wide = width.device !== 'handy';
 
-      // r14-gf8 closed KNOWN.details (Robin N218, GF8 requirements 2, 3, 5 and 6): chips at most as wide as their place, the range's
+      // r14-gf8 closed KNOWN.details (N218, GF8 requirements 2, 3, 5 and 6): chips at most as wide as their place, the range's
       // name cut and its time whole, „eigene“ a chip of the row, the editor's controls one height, long words broken in the reader
       test(`${key}: Details-Leiste mit allen Feldern – kein Überlauf, Reihen einheitlich`, async ({ page }) => {
         test.setTimeout(240_000);

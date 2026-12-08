@@ -1,5 +1,5 @@
-// The topbar's view choice „Karton“ in the iOS app (r14-kz, E39; Robin N287 „darf es nicht rund sein … professionell, elegant“,
-// N289 „ich finde ehrlich C am besten. Vielleicht mit ein bisschen deutlicher noch die Schrift … die Icons logischerweise“;
+// The topbar's view choice „Karton“ in the iOS app (r14-kz, E39; N287,
+// N289;
 // jest-expo, iOS – always a touch pointer):
 // - every stage the touch reaches (1 to 8; since r14-ph six views and ten stages, 9 and 10 below 794 px or only in the columns
 //   edit mode; before r14-ph 1 to 6 of eight) renders the views on the

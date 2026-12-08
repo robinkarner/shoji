@@ -1,5 +1,4 @@
-// The introduction „Möchtest du sehen, wie Fächer funktionieren?“ in the compartments editor (r13-u10, U10 requirements 1–4; Robin
-// N061 V355; worded so since r13-g3):
+// The introduction „Möchtest du sehen, wie Fächer funktionieren?“ in the compartments editor (r13-u10, U10 requirements 1–4; N061 V355; worded so since r13-g3):
 // the remembering – once per device through the repository's flag store (written when the question shows, so „Später“ counts),
 // read back in a later session; never where a column already has another kind than „Eigene“ or where the column has compartments;
 // an unreadable flag counts as seen. And the answers: „Später“ only closes it, „Ansehen“ shows the cards with their pictures and

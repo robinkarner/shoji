@@ -1,5 +1,4 @@
-// Sideways scroll of the board (r12s/p11, Robin N025: „zu enen ganz rechts kommmt man garnicht (krass das ist sogar im normalen
-// modus so (major problem)“). When the columns do not fit beside each other at their least width, the board shows every column
+// Sideways scroll of the board (r12s/p11, N025). When the columns do not fit beside each other at their least width, the board shows every column
 // and scrolls sideways instead of hiding some (Runde 11 D8 is overturned there). The KW column stays as a frozen pane on the left,
 // the heads stay on top. These are the pure rules the drag controller (UI thread) and the board share: whether the board scrolls
 // sideways, where a point of the screen lies in the board's content (world coordinates), how far it can scroll, and the sideways
@@ -142,7 +141,7 @@ export function sideAutoScrollVelocity(localX: number, side: SideScroll | null, 
  * CSS string and for glides driven by script (P11-B6, below).
  */
 export const GLIDE_CURVE = [0.2, 0, 0, 1] as const;
-/** The glide's duration (BM-09, Robin N037 „entspannter“): one source for the web transitions and the native glides (r13-kb1). */
+/** The glide's duration (BM-09, N037): one source for the web transitions and the native glides (r13-kb1). */
 export const GLIDE_MS = 260;
 
 /** y of the CSS cubic-bezier (x1, y1, x2, y2) at progress x (0…1): x(u) solved by bisection, deterministic. */

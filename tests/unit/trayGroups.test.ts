@@ -1,4 +1,4 @@
-// The tray's groups (r14-kr2, Auftrag runde14-1.0.2-teil-d Paket KR2 Abnahme (a), E57 (3); Robin N310): columns with elements first,
+// The tray's groups (r14-kr2, Auftrag runde14-1.0.2-teil-d Paket KR2 Abnahme (a), E57 (3); N310): columns with elements first,
 // then those without, each in the order of the columns; a filter leaves one column.
 
 import { describe, expect, it } from 'vitest';

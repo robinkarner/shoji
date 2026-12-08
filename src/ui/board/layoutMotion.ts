@@ -1,4 +1,4 @@
-// r14-ws (Robin N266, E36): how the board's cards, rows, frames and fields move to a newly published geometry – the reflow spring
+// r14-ws (N266, E36): how the board's cards, rows, frames and fields move to a newly published geometry – the reflow spring
 // as before, or, when the publish is the chosen card's week step (DragContext `layoutStep`), the step's curve and time, the same
 // as the gliding card and the board's scroll (core/physics/springs WEEK_STEP_MS): so a card fixed at the edge stays put while the
 // board scrolls under it, and its neighbours make room in the same time. Besides: each row hands its drawn top (top + shift) to its

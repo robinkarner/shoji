@@ -1,6 +1,5 @@
 // Width of the element panel and of the calendar's tray in stages (r14-sl1, Auftrag runde14-1.0.2-teil-b Paket SL1, E17, E19,
-// E20; Robin N214 „Also da ist die Standardeinstellung von der Seitenansicht echt ganz minimal bemessen“, N218 „das ist schon sehr,
-// sehr knapp insgesamt“, N222 „das Seitenboard etwas horizontal quasi verschieben lassen“, N235 Wahl B). Fixed stages per class of
+// E20; N214, N218, N222, N235 Wahl B). Fixed stages per class of
 // the window instead of 24 % of it (überholt: inspectorWidthFor, 320–520 px):
 //
 //   class    window       narrow (default)   wide

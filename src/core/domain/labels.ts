@@ -1,16 +1,14 @@
-// Labels per column (r13-u11, Auftrag runde13-oberflaeche Paket U11; Robin N061 V340, N072 question 12 „Etiketten je Spalte
-// (Empfehlung)“; U-E11): a label is stored app-wide (its own kind, data stage v6) and bound to a column; the surface shows it per
-// column. One label per item (`Item.labelId`), a symbol of LABEL_ICONS and a name – no colour of its own (N072: „Zeichen und
-// Name“, no „hervorheben“, the card's style stays after N025).
+// Labels per column (r13-u11, Auftrag runde13-oberflaeche Paket U11; N061 V340, N072 question 12; U-E11): a label is stored app-wide (its own kind, data stage v6) and bound to a column; the surface shows it per
+// column. One label per item (`Item.labelId`), a symbol of LABEL_ICONS and a name – no colour of its own (N072, no „hervorheben“, the card's style stays after N025).
 // The rule of one source: whether an item shows a label is said here alone (shownLabelOf) – the board's layout (the meta line in
 // the card's height), the card, the phone card, the calendar's blocks and chips, the pinboard's item card, the details and the
 // detail card read it. A label of another column stays stored on the item and shows nowhere; back in its column it shows again
 // (requirement 4). Pure TypeScript, deterministic.
-// r13-g3 (Robin N091 V398, N096 question 1 V412): the surface calls a label „Kategorie“ (die Kategorie, sie); the code keeps
+// r13-g3 (N091 V398, N096 question 1 V412): the surface calls a label „Kategorie“ (die Kategorie, sie); the code keeps
 // `label`, the stored keys stay. Code `CATEGORY`, `categorySoft`, `theme.cat` mean the column colours.
 
-// r13-g19 (Robin N091 V399 „standarmäßg einfach eine standard abstufung pro etikette … im nachhinein änderbar pro etikette“, N096
-// V413 „Regler Stufe 1–10“; G19-E3): a label's shade (1–10) – stored, or the default by the order of its sequence's creation
+// r13-g19 (N091 V399, N096
+// V413; G19-E3): a label's shade (1–10) – stored, or the default by the order of its sequence's creation
 // (shadeOf); the labels of a column form one sequence, the labels without a column another. A card's tone is the shade of the label
 // it shows in its column's colour (shownShadeOf; 0 = none). Changing a shade or removing a label writes the defaults of the later
 // labels without a shade (frozenShadePatches), so no label changes its tone without an action on it.
@@ -96,8 +94,7 @@ export function sameLabelName(a: string, b: string): boolean {
 }
 
 /**
- * r14-kf (Auftrag runde14-1.0.2-teil-c Paket KF, E32; Robin N257: „Kategorien … wenn man einen Termin erstellt hat, auch erstellen
- * können dort“): the label a name typed at an item stands for in the item's column `columnId` – the one of the column's choice
+ * r14-kf (Auftrag runde14-1.0.2-teil-c Paket KF, E32; N257): the label a name typed at an item stands for in the item's column `columnId` – the one of the column's choice
  * (columnLabels) with the same name (sameLabelName: no second „Sport“), else a new one at the end of the column's list (newLabel:
  * name cut to LABEL_NAME_MAX_CHARS, the first free symbol, the shade of its turn). 'full': no such name and the column has
  * LABELS_PER_COLUMN_MAX of its own already. undefined: the name is empty (nothing to do).
@@ -166,7 +163,7 @@ export function newLabels(fields: readonly { id: Id; name: string; icon?: LabelI
   return made;
 }
 
-// r13-fk1 (FK1-E3, FK1-E4; Robin N159 V520: „als automatisierte kategorie vorschlag, prioritäten standardmäßig 3 level.“): the
+// r13-fk1 (FK1-E3, FK1-E4; N159 V520): the
 // suggestion „Prioritäten“ – 2 to 5 levels, 3 by default; one symbol for all (the level shows in the shade), the shades evenly from 9
 // (top) to 2 (bottom), rounded. Once taken they are ordinary labels.
 

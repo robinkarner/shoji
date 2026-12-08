@@ -1,4 +1,4 @@
-// The picture of the kind „Heute“ (r13-g23, G23-E3; Robin V415 „Bleibt in „Heute“ mit Hinweis“): natively (jest-expo renders as
+// The picture of the kind „Heute“ (r13-g23, G23-E3; V415): natively (jest-expo renders as
 // iOS) with „Bewegung reduzieren“ it is a still image – the day turned („Heute · Di“ shown, „Heute · Mo“ gone), the card in
 // „Heute“ with „seit Mo“ (its first day „Mo“ gone) – and it stands whatever the clock says. Without it the loop follows the clock:
 // at the start the card is invisible in the free area and the first names show. Decorative: hidden from assistive technology.

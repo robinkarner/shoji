@@ -1,5 +1,4 @@
-// Fotos (r14-ph, ME20, ADR 0025; Robin N314 „Und dann fügst du noch jetzt einmal in der 1.1 eine Comes Later, wie wir es
-// ursprünglich auch dann in Tagesplan hatten“): the sixth view of the bar, only a page that says it comes later – the day plan's
+// Fotos (r14-ph, ME20, ADR 0025; N314): the sixth view of the bar, only a page that says it comes later – the day plan's
 // PlaceholderPage with a sketch of pictures on a timeline. The address stays /fotos should the working name change; the scene is
 // lazy (it mounts on the first visit, the start does not load it). Its menu „Ansicht“ is disabled; Rückgängig works app-wide.
 

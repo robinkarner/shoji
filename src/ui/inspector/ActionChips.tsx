@@ -3,12 +3,11 @@
 // the item where it stands, as the menu does), „Kopie nächste Woche“ names the week in its toast, „Auf Pinnwand legen …“ lays the
 // item on the one pinboard at once (toast with „Anzeigen“) or offers the choice in a menu. Each one undo entry. r14-gf17 (GF17
 // requirement 7, K16): the names come from the one table (core/domain/menuText ACTION_NAMES) the item menu uses too.
-// r14-kl (Robin N224 question 9, E4; Systemanalyse N6): one section for the details and the calendar's detail card – the card's „⋯“
+// r14-kl (N224 question 9, E4; Systemanalyse N6): one section for the details and the calendar's detail card – the card's „⋯“
 // is gone, its ways stand there as the details' sections. The pinboard choice is the section's own state (before r14-kl the
 // Inspector's): per item, only while its view is the visible one; a view switch closes it like every menu (W10), and it goes with
 // the section (unmount). Opening it renders neither the details nor the card.
-// r14-dz (Auftrag runde14-1.0.2-teil-d Paket DZ, E46; Robin N283 „Aktionen … in einem eigenen Bereich … wie in A … so
-// untereinander“): in the details the section is a list of rows in the menus' build (ActionRow: symbol, whole name from
+// r14-dz (Auftrag runde14-1.0.2-teil-d Paket DZ, E46; N283): in the details the section is a list of rows in the menus' build (ActionRow: symbol, whole name from
 // ACTION_NAMES, with a mouse the key; 36 / 44 px) under a line in borderStrong; the detail card keeps the chips. A press does what
 // it did (one action, one undo entry, the same toast).
 
@@ -89,7 +88,7 @@ export function ActionChips({ theme, item, touch, height, fromDetails }: ActionC
     />
   );
   if (fromDetails) {
-    // r14-dz (E46; Robin N283 „Aktionen schon noch bitte in einem eigenen Bereich … wie in A … so untereinander“): the details' own
+    // r14-dz (E46; N283): the details' own
     // section – list rows under each other as in the menus (symbol, the whole name, with a mouse the key), a line in borderStrong
     // above it; the calendar's detail card keeps its chips (below)
     return (

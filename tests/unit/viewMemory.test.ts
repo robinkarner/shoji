@@ -1,4 +1,4 @@
-// Memory per view (r12fs/fs5, Robin N056 point 2, V284; Auftrag runde12-feinschliff Paket fs5 Anf. 1 and 11): parking and
+// Memory per view (r12fs/fs5, N056 point 2, V284; Auftrag runde12-feinschliff Paket fs5 Anf. 1 and 11): parking and
 // restoring for all four views, a jump replaces the target's memory, deleted items fall out, the columns edit mode only on the
 // board, „nur Griffe“ only with its selection – and draftChanges (an unchanged draft over a changed item changes nothing, Z8) and
 // followDrafts (r14-gf14: a typed field is never overwritten by a change of its item, Z-4).
@@ -110,7 +110,7 @@ describe('handOver', () => {
   });
 });
 
-// r14-wo (Auftrag runde14-1.0.2-teil-a, Paket WO, requirements 2 and 3; Robin N224 question 10 „Ich würde es synken“, E5)
+// r14-wo (Auftrag runde14-1.0.2-teil-a, Paket WO, requirements 2 and 3; N224 question 10, E5)
 describe('handOver: the week in view goes along', () => {
   const at = (shown: ViewKey, week?: string): ViewMemory => (week === undefined ? { shown, parked: {} } : { shown, parked: {}, week });
 

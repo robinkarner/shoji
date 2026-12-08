@@ -141,7 +141,7 @@ const previewShows = (text: string) => shownTextPattern(text, false);
 const PREVIEW_IN_DAY = { pruefung: 'breite', grund: 'die Vorschau steht am Ort in ihrer Tagesspalte; schmale Tage brechen ihren Text in bis zu drei Zeilen (R13-KD4-B2)' } as const;
 
 test.describe('Lesbarkeit iPad hoch (Touch 820): Blatt, Vorschau, Zeit-Menü', { tag: ['@ipad', '@kalender'] }, () => {
-  // R14-GF6-G1 (Robin N214-5 „im Vortag“): the 99-px day cannot give a readable field – the title is written in the card's head (before:
+  // R14-GF6-G1 (N214-5): the 99-px day cannot give a readable field – the title is written in the card's head (before:
   // a sheet over the neighbouring days, R13-KD3-B3); the same rules there
   test('R13-KD3-B3: the title of a 30-min block with 120 characters is readable – field ≥ 120 px, ≥ 8 characters a line, no word cut, nothing cut', async ({ page }) => {
     await scene(page, 820, 1180);

@@ -1,6 +1,5 @@
 // Load writer (Paket r13-wk3, Auftrag runde13-werkzeug „Paket W3 · Last am PC nach N157“, Anf. 1): how busy the PC is while
-// agents work, so `npm run messung` can clean tool times afterwards (scripts/messung/lastfaktor.cjs). Robin N157: „… dass auch
-// genug Rechenpower am Gerät gerade zur Verfügung ist … die Verfälschungen dahingehend auch so gut es geht herauszurechnen“.
+// agents work, so `npm run messung` can clean tool times afterwards (scripts/messung/lastfaktor.cjs). N157.
 //
 //   node scripts/messung/last.mjs --aus <datei.jsonl> [--takt 30] [--max-h 16] [--referenz-alle <min>]
 //

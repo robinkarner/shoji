@@ -93,7 +93,7 @@ export function boardGeometry(layout: BoardLayout): BoardGeometry {
 }
 
 /**
- * Delete zone of a cell (r12s/p05, Robin N038 point 2: „+ Element verwandelt sich zu löschen“): the „+ Element“ field at the foot
+ * Delete zone of a cell (r12s/p05, N038 point 2): the „+ Element“ field at the foot
  * of the cell, as a hit rectangle in content coordinates. `cell` is the cell's rectangle (BoardGeometry.rects – as tall as its
  * row), `hitH` the field's hit height (mouse ADD_FIELD_H, touch ADD_FIELD_HIT). Same place as the board draws the field
  * (WeekRow AddField: inset CELL_PADDING left and right, the visible ADD_FIELD_H strip CELL_PADDING above the row's bottom, the
@@ -221,7 +221,7 @@ export function cardOnScreen(box: { x: number; y: number; w: number; h: number }
 /**
  * The ring's clip on screen (r12c/p16b2, P16B2-B3): the rows' viewport right of the frozen KW pane, without what the details
  * cover when they lie over one side of the board (768–1327 px) – a card half under the panel never gets a ring drawn over it.
- * r13-g5 (Robin N083/V408): the board's overlay stands at the right edge – then the clip ends at its left edge (the mirror);
+ * r13-g5 (N083/V408): the board's overlay stands at the right edge – then the clip ends at its left edge (the mirror);
  * details beside the board (in flow, either side) shorten nothing.
  */
 export function ringClip(view: ScreenRect, frozenLeft: number, blocked: ScreenRect | null): ScreenRect {

@@ -1,7 +1,6 @@
-// r12fs/fs8 (Auftrag runde12-feinschliff, Paket fs8; Robin N056 point 11, V293: „löschen von element über seitenleiste bitte
-// bestätigen lassen und das ... menü rechts davon ist redudnant.“; point 7, V289c: „bzw (neu) in der seitenleiste definierbar“;
+// r12fs/fs8 (Auftrag runde12-feinschliff, Paket fs8; N056 point 11, V293; point 7, V289c;
 // FS-E7, FS-E12, FS-E13, G7, G12): the details panel in the real browser.
-// - r14-ru (E30; Robin N237 to VARIANTEN-2 question 3 – V293 overruled for a single element; L-78): the bin deletes a single item
+// - r14-ru (E30; N237 to VARIANTEN-2 question 3 – V293 overruled for a single element; L-78): the bin deletes a single item
 //   at once with „Rückgängig“ – the item, its document link and its pinboard card come back –, the focus goes to the neighbour's
 //   card. A week item of a series still asks („„<Titel>“ löschen?“ with its ways right-aligned under the bin, „Abbrechen“ with the
 //   focus); Esc and „Abbrechen“ keep it. A view switch (browser back) closes an open question; the item stays.
@@ -177,7 +176,7 @@ for (const [label, tags] of [
   ['Tablet 1024', ['@tablet']],
 ] as const) {
   test.describe(`Details-Leiste: Löschen, ${label}`, { tag: [...tags, '@details', '@board'] }, () => {
-    // r14-ru (E30; Robin N237 to VARIANTEN-2 question 3, L-78): V293 „löschen von element über seitenleiste bitte bestätigen lassen“
+    // r14-ru (E30; N237 to VARIANTEN-2 question 3, L-78): V293
     // is overruled for a single element – the bin deletes at once, „Rückgängig“ takes it back. Überholt: „der Mülleimer fragt …“
     test('der Mülleimer löscht ein einzelnes Element ohne Rückfrage; „Rückgängig“ bringt es samt Dokument und Pinnwand-Karte; der Fokus steht danach am Nachbarn', async ({ page }) => {
       await gotoReady(page, '/');
@@ -264,7 +263,7 @@ for (const [label, tags] of [
 // ── no „Mehr“; the right click keeps the full menu; section order; Aktionen; week list; Fach; chips (1440) ──
 
 test.describe('Details-Leiste bei 1440 (Maus)', { tag: ['@desktop', '@details', '@board', '@kalender'] }, () => {
-  // Sammelrunde Los 1.0.1 (R14-GF3S-B3, Robin N222): the panel kept the previous item's scroll offset – the next one showed its
+  // Sammelrunde Los 1.0.1 (R14-GF3S-B3, N222): the panel kept the previous item's scroll offset – the next one showed its
   // middle or end instead of its title
   test('ein anderes Element beginnt oben bei seinem Titel, auch wenn die Leiste vorher ganz unten stand (R14-GF3S-B3)', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 600 });
@@ -304,7 +303,7 @@ test.describe('Details-Leiste bei 1440 (Maus)', { tag: ['@desktop', '@details', 
     const doneBox = await boxOf(d.getByRole('checkbox', { name: 'Erledigt', exact: true }));
     expect(Math.abs(doneBox.x + doneBox.width - 6 - (panel.x + panel.width - 16)), 'the done circle at the content edge').toBeLessThanOrEqual(1.5);
 
-    // calendar: a block's details – since r13-u2 (U-E7, Robin N069/N073) a click opens the block's card; its „Details“ the panel
+    // calendar: a block's details – since r13-u2 (U-E7, N069/N073) a click opens the block's card; its „Details“ the panel
     await gotoReady(page, '/calendar');
     const block = await onScreen(page.locator('[data-calpage="current"] [data-itemid]'), { inset: { top: 200, bottom: 40 } });
     await block.click();
@@ -338,10 +337,10 @@ test.describe('Details-Leiste bei 1440 (Maus)', { tag: ['@desktop', '@details', 
     const menu = page.getByRole('menu', { name: /^Element: / });
     await expect(menu).toBeVisible();
     const labels = await menu.getByRole('menuitem').evaluateAll((els) => els.map((e) => e.getAttribute('aria-label') ?? ''));
-    // r13-u6 (U-E10, Robin N072 Frage 11): „Als Termin“ (K) after „Erledigt“ – one of the four ways to an appointment; r13-w3 (W3
+    // r13-u6 (U-E10, N072 Frage 11): „Als Termin“ (K) after „Erledigt“ – one of the four ways to an appointment; r13-w3 (W3
     // requirement 7): „Wiederholen …“ after „Verschieben nach …“; r14-gf17 (GF17 requirement 7, K16): „Kopie nächste Woche“, the
-    // name of the details (one table of action names); r14-kf (E32, Robin N257; L-78): „Kategorie ›“ in every item menu, also
-    // where the item's column has no categories yet (its last row „Neue Kategorie …“); r14-ma1 (E53, Robin N283; L-78):
+    // name of the details (one table of action names); r14-kf (E32, N257; L-78): „Kategorie ›“ in every item menu, also
+    // where the item's column has no categories yet (its last row „Neue Kategorie …“); r14-ma1 (E53, N283; L-78):
     // „Auswählen“ after „Titel bearbeiten“
     expect(labels).toEqual(['Öffnen', 'Titel bearbeiten', 'Auswählen', 'Erledigt', 'Als Termin', 'Kategorie', 'Verschieben nach …', 'Wiederholen …', 'Eine Woche früher', 'Eine Woche später', 'Duplizieren', 'Kopie nächste Woche', 'Auf Pinnwand legen …', 'Löschen']);
     await menu.getByRole('menuitem', { name: 'Löschen' }).click();
@@ -350,7 +349,7 @@ test.describe('Details-Leiste bei 1440 (Maus)', { tag: ['@desktop', '@details', 
     await expect(toast(page)).toContainText('Element gelöscht');
   });
 
-  // r13-g9 (G9-E1, Robin N084 V392 „kurznotiz muss weiter rauf“): the short note stands right under the title row, without heading
+  // r13-g9 (G9-E1, N084 V392): the short note stands right under the title row, without heading
   test('Abschnitte nach G12 und r13-g9: Titelzeile → Kurznotiz → Spalte → Fach → Woche → Tag → Zeit → Aktionen → Dokumente; „Aktionen“ steht ab dem ersten Bild', async ({ page }) => {
     await gotoReady(page, '/');
     const task = await plainTask(page);
@@ -423,7 +422,7 @@ test.describe('Details-Leiste bei 1440 (Maus)', { tag: ['@desktop', '@details', 
     const copies = async () => (await readStore<StoredItem>(page, 'items')).filter((i) => !known.has(i.id));
     // Duplizieren: the details follow the copy, its title marked
     const dup = d.getByRole('button', { name: 'Duplizieren', exact: true });
-    // r14-dz (E46, N283 „wie in A … so untereinander“; L-78, überholt: a 32-px chip with the key as its tooltip): a list row of the
+    // r14-dz (E46, N283; L-78, überholt: a 32-px chip with the key as its tooltip): a list row of the
     // menus' build, 36 px with the mouse, the key shown at its end
     expect((await boxOf(dup)).height, 'Listenzeile 36 px').toBeCloseTo(36, 0);
     await expect(dup).toContainText('Strg+D');
@@ -593,7 +592,7 @@ test.describe('Details-Leiste bei 1440 (Maus)', { tag: ['@desktop', '@details', 
     await page.screenshot({ path: test.info().outputPath('fach-1440.png'), clip: { ...(await boxOf(d)), height: 300 } });
   });
 
-  // r14-gf8 Nachbesserung (R14-GF8-G3, Robin N222 „diese Overflows … brutale Schlitzer“; überholt: the one-line row that faded at
+  // r14-gf8 Nachbesserung (R14-GF8-G3, N222; überholt: the one-line row that faded at
   // its edges and scrolled with the wheel, fs8 Anf. 8): four documents wrap into lines, every chip whole inside the row
   test('Chips: vier Dokumente, nach dem Öffnen angelegt – die Reihe bricht um, kein Chip am Rand geschnitten, nichts rollt seitlich; ein Dokument steht ungekürzt, „+“ neben der Überschrift', async ({ page }) => {
     await gotoReady(page, '/');
@@ -605,7 +604,7 @@ test.describe('Details-Leiste bei 1440 (Maus)', { tag: ['@desktop', '@details', 
     const title = chip.locator('div[dir="auto"]').last();
     expect(await title.evaluate((el) => el.scrollWidth <= el.clientWidth), 'the title whole').toBe(true);
     const cb = await boxOf(details(page).locator('[data-docchip]').first());
-    // r13-g10 (G10-E1, Robin V411): „Neues Dokument“ is a small symbol beside the heading „Dokumente“, above the chip row (before:
+    // r13-g10 (G10-E1, V411): „Neues Dokument“ is a small symbol beside the heading „Dokumente“, above the chip row (before:
     // right after the last chip)
     await expectPlusBesideHeading(page, plus, cb);
     for (const t of ['Route Harzquerung', 'Proviant und Wasser', 'Notfallnummern']) await newDocument(page, t);

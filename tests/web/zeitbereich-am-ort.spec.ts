@@ -1,5 +1,4 @@
-// Einen Zeitbereich dort anlegen, wo man ihn wählt (Paket r14-ko, Auftrag runde14-1.1-marke-1, KE4; Robin N257 „auch alles andere, was da
-// irgendwie versteckt ist, muss man schon voll bedienen können“, N314: kein Link mit drei Punkten in den Details).
+// Einen Zeitbereich dort anlegen, wo man ihn wählt (Paket r14-ko, Auftrag runde14-1.1-marke-1, KE4; N257, N314: kein Link mit drei Punkten in den Details).
 // - Details (Leiste; am Handy die Seite) and the calendar's detail card: a „+“ beside the choice, only while „Zeitbereich“ is chosen. A
 //   press makes a range, the item takes it, the editor of the settings opens beside the panel (the phone: the sheet from below) with the
 //   new name marked; „Fertig“ and Esc give the focus back. The row „Bereich“ and the card are not higher than without the „+“.

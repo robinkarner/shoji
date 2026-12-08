@@ -1,5 +1,4 @@
-// What is up now in the day plan (r14-tp1, Paket TP1 requirement 1, TP-E7; Robin N177 „auf den aktuellen Tag, auf die Routinen,
-// Tagesroutinen“): on today exactly one element is highlighted, with at most three actions. Order: a running open task or routine
+// What is up now in the day plan (r14-tp1, Paket TP1 requirement 1, TP-E7; N177): on today exactly one element is highlighted, with at most three actions. Order: a running open task or routine
 // day (the one begun last); else a running appointment (no „Erledigt“: prototype bug 3); else the first open item without a clock
 // time in the current range, in the shown order – a task or a routine day, no appointment („jetzt dran“); else the next open task
 // or routine day with a clock time („als Nächstes · in 25 min“). Taken from the prototype's spotOf (Zweig varianten/tagesplan,

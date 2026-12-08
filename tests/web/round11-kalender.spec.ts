@@ -313,7 +313,7 @@ test.describe('Kalender: Anlegen und Wegklicken (D6)', { tag: ['@desktop', '@kal
 // ---------------------------------------------------------------------------------------------------------------------------
 
 test.describe('Kalender: Rand-Verweilen', { tag: ['@desktop', '@kalender'] }, () => {
-  // r12c2/p15-tempo (Anf. 8): the case runs in the @timing runs alone. r14-gf3 (GF3 requirement 2, Robin N215-2): one flip per
+  // r12c2/p15-tempo (Anf. 8): the case runs in the @timing runs alone. r14-gf3 (GF3 requirement 2, N215-2): one flip per
   // visit of the edge – two weeks are two visits (before: two dwells while the pointer stayed, and the test had to leave the edge
   // right after the second)
   test('zwei Besuche am Rand, dann Drop: das Element landet zwei Wochen weiter', { tag: '@timing' }, async ({ page }) => {
@@ -432,7 +432,7 @@ test.describe('Kalender am Handy (Touch)', { tag: ['@mobile', '@kalender', '@han
 
   // r14-ks (E22, ADR 0024; L-78): the block lifts by the hold in the mobile web as natively – let go without a target the lift is a
   // cancel (r14-gf3, E1, N215-3), nothing chosen; before the body only tapped there and the long tap chose it (D4). A tap chooses.
-  // r14-mt (E26, Robin N235; L-78): let go without a move the block's menu opens beside it – it is closed before the tap
+  // r14-mt (E26, N235; L-78): let go without a move the block's menu opens beside it – it is closed before the tap
   test('langer Tipp (600 ms) ohne Bewegung hebt den Block, losgelassen ein Abbruch – nichts gewählt, das Menü des Blocks (E26); ein Tipp wählt aus (D4)', async ({ page }) => {
     await gotoReady(page, '/calendar');
     await showHours(page, true);
@@ -573,7 +573,7 @@ test.describe('Kalender am iPad hoch (Touch)', { tag: ['@mobile', '@kalender', '
 
   // r13-kd3 (V429, V461, KD-E4 B): from 768 px the first tap opens the title in the block as on the board, the double tap writes
   // there (r13-u2 to r13-kd3: in the block's detail card); the field stays focused through the compatibility click (L-41).
-  // R14-GF6-G1/B1 (Robin N214-5): the week upright gives a day 99 px – too narrow for a readable field, so the title is written in
+  // R14-GF6-G1/B1 (N214-5): the week upright gives a day 99 px – too narrow for a readable field, so the title is written in
   // the card's head right below the block, the block opens no sheet; R14-GF6-B8: the second tap on the own block keeps it writing
   test('Doppeltipp auf einen kurzen Block: der Titel steht im Kopf der Karte im Schreiben und bleibt offen, das Kasterl öffnet kein Blatt', async ({ page }) => {
     await gotoReady(page, '/calendar');
@@ -631,7 +631,7 @@ test.describe('Kalender am iPad quer (Touch)', { tag: ['@mobile', '@kalender', '
 
   // r14-ka1 (E12, Attrappe A; Nachbesserung R14-KA1-B1; L-78): „+ Bereich“ at the strip's end below the last band, in the pair's room
   // of the scroll content – the bands keep the window's height (before: in the date bar's axis cell, without scrolling).
-  // Sammelrunde Los 1.0.2-B (R14-KA1-B7, Robin V098 „+bereich unten nicht im sichtfeld“; L-78): below the last band it lay under the
+  // Sammelrunde Los 1.0.2-B (R14-KA1-B7, V098; L-78): below the last band it lay under the
   // window's edge at rest – now in the date bar's cell above the strip as with the mouse, 44 × 44, seen without scrolling
   test('„+ Bereich“ steht in der Achszelle über dem Streifen, ist ohne Scrollen sichtbar und 44 px groß; ein Tipp legt einen Bereich an', async ({ page }) => {
     await gotoReady(page, '/calendar');
@@ -649,7 +649,7 @@ test.describe('Kalender am iPad quer (Touch)', { tag: ['@mobile', '@kalender', '
   });
 
   // r14-ks (E22, ADR 0024; L-78): the chip lifts by the hold (before the body only tapped and the long tap chose it) – let go in
-  // place the lift is a cancel (E1): no card; a tap chooses it and opens its card (r13-u2, U-E7). r14-mt (E26, Robin N235; L-78):
+  // place the lift is a cancel (E1): no card; a tap chooses it and opens its card (r13-u2, U-E7). r14-mt (E26, N235; L-78):
   // let go without a move the chip's menu opens beside it – it is closed before the tap
   test('langer Tipp (500 ms) auf einen Ablage-Chip hebt ihn, losgelassen ein Abbruch ohne Karte, das Menü des Chips (E26); ein Tipp wählt aus', async ({ page }) => {
     await gotoReady(page, '/calendar');

@@ -1,4 +1,4 @@
-// r14-na (Auftrag runde14-1.0.2-teil-a, Paket NA Anf. 2 and 4 (b); R14-L2; Robin N222 „eindeutige Fehler … gleich verbessern“):
+// r14-na (Auftrag runde14-1.0.2-teil-a, Paket NA Anf. 2 and 4 (b); R14-L2; N222):
 // a lifted card dragged past its neighbour and back to exactly where it started lands at its place – no reorder, so no
 // „Umsortiert“ in the undo. Before: the probe of r14-gf3's Prüfung 1 (80 px away and back: „Umsortiert“, 30 px: right). The cause,
 // shown here in the counter case: the insertion rule compares the ghost's centre (board) or the finger (phone) with the

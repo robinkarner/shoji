@@ -1,5 +1,4 @@
-// Several cards chosen at once on the board (r13-u12, Robin N061 V332 „mehrfachauswahl“, N073 Frage 17 „Eigener Knopf
-// „Auswählen““; U-E14): which cards a Strg/Cmd- or Umschalt-click (or a tap in the touch mode „Auswählen“) chooses, when the bar
+// Several cards chosen at once on the board (r13-u12, N061 V332, N073 Frage 17; U-E14): which cards a Strg/Cmd- or Umschalt-click (or a tap in the touch mode „Auswählen“) chooses, when the bar
 // „3 ausgewählt · Erledigt · Verschieben … · Löschen · Fertig“ shows, what Esc does, and what each of the bar's actions writes –
 // ONE patch list per action (the store turns it into ONE undo entry). Pure TypeScript, deterministic (Plan §4.3 rules 4–5): the
 // clock and the column's compartments come in as parameters.
@@ -33,7 +32,7 @@ export function selectionBarShown(count: number, mode: boolean): boolean {
 
 /**
  * Do the chosen cards carry the strong left edge of the multiple choice (r14-ma1, E52)? As the bar: in the mode from the first one,
- * with the mouse from the second – one card chosen alone keeps the ring only, so the two look different (Robin N217-1, N283).
+ * with the mouse from the second – one card chosen alone keeps the ring only, so the two look different (N217-1, N283).
  */
 export function choiceMarked(count: number, mode: boolean): boolean {
   return count > 0 && selectionBarShown(count, mode);

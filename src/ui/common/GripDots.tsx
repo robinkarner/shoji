@@ -1,10 +1,9 @@
-// The corner dots of an element (r14-gp, Auftrag runde14-1.0.2-teil-c Paket GP, E35; Robin N265: „diese 2 Reihen vertikalen
-// Punkte, ganz oben dezent im Eck, ganz klein … kaum Breite nehmend … für alle größeren Devices“): 2 × 2 dots of 2 px with 2 px
-// between in `muted` – the form before r14-ks (Robin V040: „die punkte in der ecke 2 reichen“), now without any grip.
+// The corner dots of an element (r14-gp, Auftrag runde14-1.0.2-teil-c Paket GP, E35; N265): 2 × 2 dots of 2 px with 2 px
+// between in `muted` – the form before r14-ks (V040), now without any grip.
 // - Where: in the padding of the element's top right corner, as core/layout/cardCheckbox.ts places them (cardGripDots).
 // - When: gripDotsOpacity – with a mouse only while the pointer is over the element, at the touch always quiet (0.35), never in
 //   the phone's operation (the caller draws nothing then).
-// - Where not (r14-gk, E41, Robin N293: „Kalender würde ich sie eher ganz weglassen“): nowhere in the calendar – blocks, all-day
+// - Where not (r14-gk, E41, N293): nowhere in the calendar – blocks, all-day
 //   items, sections, tray chips and its drag ghost draw none; the board's cards (CardView, also a routine's and the ghost) keep them.
 // - What they are not: no target (pointerEvents 'none' – a press goes to the element beneath, its lift, tap and checkbox as after
 //   r14-ks), no name for assistive tech, no room (absolute: title, checkbox and line breaks stay exactly as without them).
@@ -36,7 +35,7 @@ export function GripDots({ place, border, color, opacity }: GripDotsProps) {
       {...HIDDEN}
       {...(Platform.OS === 'web' ? { dataSet: { gripdots: place.corner } } : null)}
     >
-      {/* two rows of two (Robin V040: „die punkte in der ecke 2 reichen 3 untereinander ist unnötig“) */}
+      {/* two rows of two (V040) */}
       {[0, 1].map((r) => (
         <View key={r} style={styles.row}>
           <View style={[styles.dot, { backgroundColor: color }]} />

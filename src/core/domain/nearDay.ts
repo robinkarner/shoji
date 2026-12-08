@@ -1,9 +1,7 @@
-// „heute“ und „morgen“ (r14-gf9, Robin N220: „in so einer Ansicht wie Wochenboard will ich nicht Montag, sondern heute, wenn
-// das heute ist“; Systemanalyse K17: today stood on the same board three ways – „Heute · Mi 4.“, „heute Mo“, „Mo“). ONE source for
+// „heute“ und „morgen“ (r14-gf9, N220; Systemanalyse K17: today stood on the same board three ways). ONE source for
 // the words the board names a near day by: the meta line of a card (placement metaLabel), the compartment „Heute · Mi 4.“ (slots
 // todayFrameLabel, TODAY_NAME) and a routine's rows (recurrence/face). Only the board speaks so (board, phone board, the board's card
-// on the pinboard); the details, the date picker, the calendar and the exports keep weekday and date (N220: „Wo das Datum selbst
-// zählt“). „gestern“ is not one of them: a past day keeps its weekday (and „seit Mo“ in „Heute“).
+// on the pinboard); the details, the date picker, the calendar and the exports keep weekday and date (N220). „gestern“ is not one of them: a past day keeps its weekday (and „seit Mo“ in „Heute“).
 // Pure TypeScript, deterministic: the caller reads the clock (todayLocal in the store's day clock) and hands `today`; the day after
 // is string arithmetic over day numbers (addDays), so a change of the clock (summer time) or of the year never shifts it.
 

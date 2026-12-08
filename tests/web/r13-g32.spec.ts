@@ -1,5 +1,4 @@
-// r13-g32 (Auftrag runde13-gestaltung, Paket G32, G32-E1 to E4; Robin N098 V433 „vl sogar in felder einblenbar machen (könnte auch
-// problematisch sein …“ – „vl“: a device's choice, off by default): with „Kurznotizen im Kasterl“ on, a board or phone card with a
+// r13-g32 (Auftrag runde13-gestaltung, Paket G32, G32-E1 to E4; N098 V433 –: a device's choice, off by default): with „Kurznotizen im Kasterl“ on, a board or phone card with a
 // short note shows exactly one line of it below its title – the start of the note in ink2, in the meta line's size and line height,
 // cut with „…“ – and G31's sign goes at that card. The line is a fixed addition to the card's height through `extra` (core/layout/
 // cardNote): the board's layout, the card, its ghost and its landing height count it. Off, nothing changes.

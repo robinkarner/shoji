@@ -1,5 +1,4 @@
-// The device's choice „Kurznotizen im Kasterl“ (r13-g32, Auftrag runde13-gestaltung Paket G32, G32-E1 and E4; Robin N098 V433 „vl
-// sogar in felder einblenbar machen“ – off by default): on, a board or phone card with a short note shows one line of it below its
+// The device's choice „Kurznotizen im Kasterl“ (r13-g32, Auftrag runde13-gestaltung Paket G32, G32-E1 and E4; N098 V433 – off by default): on, a board or phone card with a short note shows one line of it below its
 // title instead of G31's sign (core/layout/cardNote). Its own small store beside the app store, like wheelSnapPref.ts: the value is
 // no setting – a key of the repository's flag store (CARD_NOTES_FLAG, absent = off), never exported, never synced, no field in
 // Settings (that would lift the sync schema).

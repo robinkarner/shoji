@@ -30,7 +30,7 @@ import { safeFileName, uniquePath } from './paths';
 import { type ArchiveFile, writeZip } from './zip';
 
 /**
- * Format a new package writes (r13-rb1, Robin N191; R6-E4: neutral and fixed, never from APP_FILE). Packages exported before 1.0
+ * Format a new package writes (r13-rb1, N191; R6-E4: neutral and fixed, never from APP_FILE). Packages exported before 1.0
  * say LEGACY_PACKAGE_FORMAT: the import reads both for good (R6-E5); anything else is no package.
  */
 export const PACKAGE_FORMAT = 'kalender-kanban-export';

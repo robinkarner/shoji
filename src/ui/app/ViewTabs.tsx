@@ -1,9 +1,6 @@
-// The views in the topbar (six since r14-ph, ME20: „Fotos“ at the end; r13-gk3; Robin N187 „Wochenboard, Kalender, Pinnwand und Editor-Dateien … verschönern … Dass es
-// etwas präsenter ist, dass es hübscher ausschaut und etwas dominanter ist im Design“; N197 „das Wochenboard zum minimal
-// hervorzuheben … eine Abgrenzung oben, dass das mehr wie ein Menü noch aussieht“; SPEZ N187 §2.2, §2.3, §2.6, NOTIZ N197 §4 K1).
+// The views in the topbar (six since r14-ph, ME20: „Fotos“ at the end; r13-gk3; N187; N197; SPEZ N187 §2.2, §2.3, §2.6, NOTIZ N197 §4 K1).
 // ViewTabs: the group of tabs on its track (3 px inside; its look since r14-kz below). A tab at rest has no surface; every label
-// reserves its semibold width, so choosing moves nothing. The week board looks and behaves like the other tabs (Robin N208 „Wochenboard nicht
-// mehr hervorheben, wie die anderen Reiter“; überholt: its symbol in accent in every state, N197 H1, GK3 Anf. 9). Which tabs say
+// reserves its semibold width, so choosing moves nothing. The week board looks and behaves like the other tabs (N208; überholt: its symbol in accent in every state, N197 H1, GK3 Anf. 9). Which tabs say
 // their name follows the stage (core/layout/topbarFit); a bare symbol names itself in a web tooltip. Web: role tablist/tab with
 // aria-selected (natively accessibilityRole „tab“ with `selected`) and the mark `data-viewswitch` – a press on it is no „tap
 // beside“ (InspectorOverlay, ColumnHeader).
@@ -12,8 +9,7 @@
 // opens the views as a menu 248 wide, 6 px under the bar, left-aligned; the chosen row semibold with a check (N208: the week
 // board's like the others). Two taps change the view; the bar at the bottom follows in 1.1. Its menu has the corners of every
 // menu (r14-fm2, ME12: surface 6, rows 2; not the 4 of E64 a).
-// r14-kz „Karton“ (E39; Robin N287 „darf es nicht rund sein … professionell, elegant“, N289 „ich finde ehrlich C am besten.
-// Vielleicht mit ein bisschen deutlicher noch die Schrift … die Icons logischerweise“; Art-Direktion Richtung C): the track is a
+// r14-kz „Karton“ (E39; N287, N289; Art-Direktion Richtung C): the track is a
 // hollow let into the bar (`viewWell`, radius 4, a 1-px shadow inside at the top), the chosen view lies on it as a card
 // (`viewCard`, radius 2, `viewCardShadow`) – material instead of colour, no accent. Names and symbols in `ink` in every state
 // (before: ink2 at rest), the chosen name semibold 600, the others 500; symbols stroke 2. Hover `viewHover`, pressed
@@ -112,7 +108,7 @@ function ViewTab({ theme, viewKey, label, chosen, named, size, touch, onChange }
         },
       ]}
     >
-      {/* symbol and name in ink in every state (N289 „deutlicher … die Icons logischerweise“); the chosen one by its card and weight */}
+      {/* symbol and name in ink in every state (N289); the chosen one by its card and weight */}
       <Icon size={TAB_ICON} strokeWidth={2} color={theme.c.ink} />
       {named ? (
         <Text

@@ -1,10 +1,9 @@
-// Titel direkt im Kasterl bearbeiten (Design-Runde 7; r12s/p10: a single tap on the card opens it, caret at the end – Robin N024):
+// Titel direkt im Kasterl bearbeiten (Design-Runde 7; r12s/p10: a single tap on the card opens it, caret at the end – N024):
 // dieselbe Schrift, Größe, Zeilenhöhe und Farbe wie der Titel, kein Rahmen, keine Fläche – nur der Cursor zeigt, dass bearbeitet
 // wird. Enter oder Wegklicken speichert (eine Store-Aktion mit Undo), Esc verwirft die Eingabe und beendet die Bearbeitung (die
 // Auswahl bleibt); ein leerer Titel bleibt beim alten. Zeilenumbrüche gibt es nicht. Every keystroke is mirrored into the details'
 // title (useTitleDraft: „das wird live gesynkt seitlich in die Leiste“).
-// Eben angelegt (Runde 11 D6, useTitleEdit.freshId): „Neues Element“ ist vollständig markiert, Tippen ersetzt es. r12s/p10 (Robin
-// N044): an unchanged new item stays as „Neues Element“ – nothing is discarded any more (before: the store took it away again).
+// Eben angelegt (Runde 11 D6, useTitleEdit.freshId): „Neues Element“ ist vollständig markiert, Tippen ersetzt es. r12s/p10 (N044): an unchanged new item stays as „Neues Element“ – nothing is discarded any more (before: the store took it away again).
 // Wegklicken speichert; the blur marks the press ('title', markDismissPress) – on the board a press on a card, a checkbox, „+ Element“
 // or free space acts at once all the same (cardTap.consumeDismissTap/endEditForTap), in the calendar a click into the void only ends
 // the edit (D6).
@@ -24,14 +23,14 @@
 // press exactly on the text belongs to the text: the field publishes its line rectangles (`zone`, the same wrap as the height)
 // for the card's pan, which gives up in onTouchesDown, and the mouse shows the text cursor there, the hand beside it. userSelect
 // and the touch callout are set on the field itself, never through a key (L-36).
-// r13-k1 (Robin N093 „bitte eifnach die box nach unten wachsen lassen“, K-E1): the field wraps and shows the whole title, never a
+// r13-k1 (N093, K-E1): the field wraps and shows the whole title, never a
 // scroll field. In a card it fills the title area, which the board lays out with the draft's lines (Board, core/layout/titleDraft:
 // the same wrap as at rest, so nothing jumps at the save; natively the field reports its own lines, `onContentLines`); in a
 // calendar block it grows by itself (`grow`) as an overlay over the block (DayColumn). A pasted line break becomes a space and at
 // most TITLE_MAX_CHARS characters stay (titleEdit) – before, the breaks were removed and the words stuck together; the caret
 // stays where the paste put it.
 // r13-gk1 (N187 R9, SPEZ §8.1): a textarea scrolls in the browser by itself (overflow auto, react-native-web sets none) – one px too
-// little and Windows' Chrome drew a 15-px bar, at a title's height only its two arrows (Robin N187-5.png). The field never scrolls:
+// little and Windows' Chrome drew a 15-px bar, at a title's height only its two arrows (N187-5.png). The field never scrolls:
 // on the web overflow hidden without a bar (NO_SCROLL), natively scrollEnabled false; in a card its height is the board's line
 // count × line height (`lines`, flexShrink 0) instead of the rest of the body – a taller neighbour (the meta line with the time
 // in mono was 17 px instead of 16) can no longer take a px from it.
@@ -333,8 +332,7 @@ function TitleField({ item, theme, lineHeight, onDone, fontSize = TYPE.cardTitle
     if (pendingSelection?.id === item.id) return { start: pendingSelection.start, end: pendingSelection.end };
     return undefined;
   });
-  // r14-gf5 (requirement 4, Robin N215-4 „dann sollte man dann schon automatisch vielleicht in der Titelspalte sein und ready
-  // sein“): natively frisch angelegt marks the whole title when the field takes the focus (UIKit's selectAll, the pattern of
+  // r14-gf5 (requirement 4, N215-4): natively frisch angelegt marks the whole title when the field takes the focus (UIKit's selectAll, the pattern of
   // CanvasEdgeChoice) – a selection set before the focus (the controlled `selection`, until 1.0.0) was lost: UIKit put the caret
   // at the end and the first letter was appended to „Neue Aufgabe“. The web keeps select() at the opening. Used up by the first
   // change (a focus that comes back later – „Abbrechen“ of the delete question – keeps what was typed)
@@ -608,7 +606,7 @@ function TitleField({ item, theme, lineHeight, onDone, fontSize = TYPE.cardTitle
 
   /**
    * Bearbeitung abschließen: in diesem Feld geänderten, nicht leeren Titel schreiben (eine Store-Aktion mit Undo) – gleich, welches
-   * Feld die Bearbeitung gerade hat. Esc (`cancel`) writes nothing; an unchanged new item stays as it is (r12s/p10, Robin N044).
+   * Feld die Bearbeitung gerade hat. Esc (`cancel`) writes nothing; an unchanged new item stays as it is (r12s/p10, N044).
    * Rückgabe: hatte dieses Feld die Bearbeitung?
    */
   function save(raw: string, cancel = false, quiet = false): boolean {

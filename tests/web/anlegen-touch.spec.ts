@@ -1,6 +1,4 @@
-// Anlegen am Touch und ohne Auswahl (r14-gf5, Auftrag runde14-1.0.1 Paket GF5; Robin N214-2 „manchmal, wenn ich einfach in ein
-// leeres Feld drücke … kommt es einfach nicht“, „Das getippte Feld soll sich dezent abheben“; N215-4 „dann sollte man dann schon
-// automatisch vielleicht in der Titelspalte sein und ready sein“; Systemanalyse K1). What the browser can show of it – the native
+// Anlegen am Touch und ohne Auswahl (r14-gf5, Auftrag runde14-1.0.1 Paket GF5; N214-2; N215-4; Systemanalyse K1). What the browser can show of it – the native
 // hit test, the keyboard and UIKit's focus are Jest (tests/components/anlegenTouch.test.tsx) and Robin's hand list:
 // - iPad: a tap into an empty cell raises it one quiet step (laneRaised) and shows its field; a tap into another cell moves both;
 //   the field's two buttons are 44-px targets and rest at full opacity (only their faces fade);

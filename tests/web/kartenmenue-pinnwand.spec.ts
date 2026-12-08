@@ -1,5 +1,4 @@
-// The pinboard's card menu, flat and beside its card (r14-mf, Auftrag runde14-1.0.2-teil-c Paket MF; Robin N222 „So kleine Menüs dann
-// verschachtelt“, N237; E23, E24; R14-GF17-G2):
+// The pinboard's card menu, flat and beside its card (r14-mf, Auftrag runde14-1.0.2-teil-c Paket MF; N222, N237; E23, E24; R14-GF17-G2):
 // - The card menu of an element card has no level „Element …“ any more: its rows stand under the head „Element“ (the details'
 //   eyebrow) in the order of the former submenu – for a task without repetition in a column with categories „Erledigt“, „Als
 //   Termin“, „Kategorie“, „Verschieben nach …“, „Wiederholen …“, „Duplizieren“; the other rows as before. ↓ skips the head (no menu
@@ -154,7 +153,7 @@ async function roomOf(page: Page): Promise<{ top: number; island: number }> {
 }
 
 /**
- * Nachbesserung (R14-MF-G1, R14-MF-B1; Robin N222 „nicht robust in jedem Format“): the menu (and every submenu `more`) keeps the
+ * Nachbesserung (R14-MF-G1, R14-MF-B1; N222): the menu (and every submenu `more`) keeps the
  * head bar free (8 px below it); a menu that fits between the head bar and the tools island stays above the island.
  */
 async function expectInRoom(page: Page, menu: Locator, what: string, more: Locator[] = []): Promise<void> {

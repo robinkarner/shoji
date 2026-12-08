@@ -1,4 +1,4 @@
-// What a tap on a pinboard card does (r13-u3 requirement 1, U-E4; Robin N061 V349 „Bearbeiten direkt im Feld, ohne Seitenleiste“).
+// What a tap on a pinboard card does (r13-u3 requirement 1, U-E4; N061 V349).
 // From 768 px a tap chooses a card WITHOUT the details panel (the panel only on „⋯ › Details“ or the key I); a second tap on the
 // card that is chosen alone – or a double tap – writes a note or a document in the card itself. An item card is a Kasterl: its tap
 // puts the caret into its title in the card as on the board (U-E8 „gewählt“), not below 40 % (the title level only chooses). An
@@ -109,7 +109,7 @@ export function fieldChipPlace(cardWidth: number, chipWidth: number): FieldChipP
 
 /**
  * The size grips' hit band across a card's right and bottom edge, screen px whatever the zoom (r12c/p17b requirement 5; r13-gk4
- * had one corner grip instead – back with r14-pw, E27, Robin N214 „Diese schönen Verzugssymbole, jeweils rechts und unten“).
+ * had one corner grip instead – back with r14-pw, E27, N214).
  */
 export const GRIP_BAND = { mouse: 12, touch: 44 } as const;
 
@@ -123,7 +123,7 @@ export function gripInset(band: number, screenSize: number): number {
 }
 
 /**
- * How far the right band may reach into a card, screen px (R14-PW-B1, -G1; Robin N214 „am iPad auch nicht so optimal“): an item
+ * How far the right band may reach into a card, screen px (R14-PW-B1, -G1; N214): an item
  * card's circle (CardCheckbox, W20) stands at the right in the middle – its band lies above the circle's hit but ends where the
  * drawn circle begins (CARD_CHECKBOX_RIGHT world units in from the edge), so a finger on the pill pulls and a tap on the circle
  * ticks. Without a circle there is no such bound. A worklet.

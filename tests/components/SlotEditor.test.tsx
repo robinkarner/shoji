@@ -367,7 +367,7 @@ describe('SlotEditor: kinds of compartments („Fächer“)', () => {
   });
 });
 
-// r13-g22 (G22-E1; Robin V390 „sonder fächer typ: heute“): the card „Heute“ at the end; on a fresh column its one compartment at
+// r13-g22 (G22-E1; V390): the card „Heute“ at the end; on a fresh column its one compartment at
 // once, from another kind a question that names what happens, and back. The store's day (`today`) counts the cards in „Heute“.
 describe('SlotEditor: the kind „Heute“ (r13-g22)', () => {
   beforeEach(() => {

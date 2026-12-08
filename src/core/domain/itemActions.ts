@@ -204,8 +204,7 @@ export function duplicatePlan(items: Record<Id, Item> | readonly Item[], itemId:
 }
 
 /**
- * The second line of the question before the details' bin deletes an item (r12fs/fs8 Anf. 2, Robin N056 point 11 „löschen von
- * element über seitenleiste bitte bestätigen lassen“, G7: it says what stays and where): `docs` = documents hung on the item (they
+ * The second line of the question before the details' bin deletes an item (r12fs/fs8 Anf. 2, N056 point 11, G7: it says what stays and where): `docs` = documents hung on the item (they
  * stay, Konzept §15), `cards` = its cards on pinboards (they go with it; at most one per pinboard, so the number of pinboards).
  * Without either it says that the step can be undone – the dialog keeps one height.
  */

@@ -1,5 +1,5 @@
 // The short note of a whole series, written from one of its week items (r13-g24, Auftrag runde13-los-m Paket G24, G24-E1, E3, E5;
-// Robin N098 V434 „hier muss auch bei wh syncing ermöglicht werden wenn man das will“). One source (G24-E1): the series' note
+// N098 V434). One source (G24-E1): the series' note
 // lives only on its first section (`id === seriesId`, read with seriesNoteOf); a week item's own note (`Item.note`) is the note of
 // that week only and wins where it has one (shownNote). „Für alle Wochen“ on: the text becomes the series' note and the item's own
 // note goes; with „Ersetzen“ (G24-E5) the other weeks' own notes go too – nothing else is ever overwritten. A series' note never

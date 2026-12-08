@@ -1,7 +1,5 @@
 // The panel's edge dragged with the mouse, snapping at Spaltenfugen, two columns from a threshold (r14-sz, Auftrag
-// runde14-1.0.2-teil-b Paket SZ requirements 1 to 6 and Abnahme (b) to (f); E17, E18, E20; Robin N222 „das Seitenboard etwas
-// horizontal quasi verschieben lassen … Vor allem natürlich auf den Web-Versionen“, N235 aus C „wie du da ganz unten rastet an
-// Spaltenfugen breit, zweispaltig“):
+// runde14-1.0.2-teil-b Paket SZ requirements 1 to 6 and Abnahme (b) to (f); E17, E18, E20; N222, N235 aus C):
 // - the edge (8 px at the panel's inner edge) dragged with the mouse: on release the panel's width is a snap point (± 0.5 px), on the
 //   board then a Spaltenfuge (whole columns beside it, ± 1 px); a press on the edge closes nothing and chooses nothing; Esc while
 //   dragging takes it back; the shield shows „Breite“, the points and the nearest one; at the touch no zone (iPad);
@@ -43,7 +41,7 @@ async function openBoardCard(page: Page): Promise<string> {
   if (test.info().project.use.hasTouch) await page.touchscreen.tap(at.x, at.y);
   else await page.mouse.click(at.x, at.y);
   await expect(details(page)).toHaveAttribute('data-detailsitem', id);
-  // the press opened the title – Esc ends it; r14-et (Robin N310, L-78): at the touch too (r14-al1, E40 (2): none there)
+  // the press opened the title – Esc ends it; r14-et (N310, L-78): at the touch too (r14-al1, E40 (2): none there)
   await page.keyboard.press('Escape');
   return id;
 }
@@ -233,7 +231,7 @@ async function expectTwoColumns(page: Page): Promise<void> {
   await expect(left.getByRole('button', { name: /^Duplizieren/ }).first()).toBeAttached();
   const columnName = (await columnHeads(page).first().getAttribute('aria-label'))?.replace(/^Spalte\s+/, '').split(/[,:·]/)[0]?.trim();
   if (columnName) await expect(left.getByRole('button', { name: columnName, exact: true }).first(), 'die Spalten-Chips links').toBeAttached();
-  // r14-dz (E45, Robin N283; L-78, überholt: the headings „ZEIT“ and „WIEDERHOLEN“): „Zeit“ and „Wiederholen“ are the form's rows
+  // r14-dz (E45, N283; L-78, überholt: the headings and): „Zeit“ and „Wiederholen“ are the form's rows
   for (const t of ['WOCHE', 'TAG']) await expect(right.getByText(t, { exact: true }).first(), `${t} rechts`).toBeAttached();
   await expect(right.locator('[data-timeform]'), 'die Form „Zeit“ rechts').toHaveCount(1);
   await expect(right.locator('[data-formrow="Wiederholen"]'), '„Wiederholen“ rechts').toHaveCount(1);
@@ -252,7 +250,7 @@ async function expectTwoColumns(page: Page): Promise<void> {
   const days = right.locator('[data-segmented]').filter({ has: page.getByRole('button', { name: 'kein Tag', exact: true }) }).first().getByRole('button');
   const tops = await Promise.all((await days.all()).map(async (d) => Math.round((await boxOf(d)).y)));
   expect(new Set(tops).size, `Tag-Wahl einzeilig (${tops.join(', ')})`).toBe(1);
-  // the duration in its column: r14-dz (E45, Robin N283; L-78, überholt: its chips in one row, R14-SZ-G3) one choice „… ˅“ in the
+  // the duration in its column: r14-dz (E45, N283; L-78, überholt: its chips in one row, R14-SZ-G3) one choice „… ˅“ in the
   // row „Dauer“ – inside the column, nothing wraps
   const touch = !!test.info().project.use.hasTouch;
   const durations = right.locator('[data-formrow="Dauer"]');

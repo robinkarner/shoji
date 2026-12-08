@@ -1,4 +1,4 @@
-// Start des Kalenders nach der Tagesbreite (r14-ka1, E14; Robin N235 Frage 1 „Woche. Du brauchst nicht überlegen, mach einfach“):
+// Start des Kalenders nach der Tagesbreite (r14-ka1, E14; N235 Frage 1):
 // the week where each day keeps 88 px – (grid without safe sides − strip − 1 px) / 7, without an open panel – else three days.
 import { describe, expect, it } from 'vitest';
 

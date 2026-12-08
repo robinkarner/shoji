@@ -1,5 +1,5 @@
-// r13-g14 (Robin V395, N088: „man scrollt am pc nämlich immer sehr ungeau und hat aktelle woche fast nie in einer linie“; V418,
-// N097: „Knopf und sanftes Einrasten“; Auftrag runde13-gestaltung Paket G14): after a run of the mouse wheel the board glides
+// r13-g14 (V395, N088; V418,
+// N097; Auftrag runde13-gestaltung Paket G14): after a run of the mouse wheel the board glides
 // gently to a week boundary within 72 px (never back to or behind where the run began), else it stays; every input during the
 // glide stops it where it is. The snap is off in every other spec (fixtures.ts wheelSnapOff); here wheelSnapOn. The specs wait
 // for the snap's decision in `window.__appWheelSnap` (src/ui/board/wheelSnap.web.ts), never for a time (L-42).

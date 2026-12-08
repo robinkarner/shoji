@@ -1,4 +1,4 @@
-// r14-ws (Robin N266, E36): the chosen card changes its week while the board shows it – ‹ › in the details, the sheet „Verschieben
+// r14-ws (N266, E36): the chosen card changes its week while the board shows it – ‹ › in the details, the sheet „Verschieben
 // nach“, a key, the menu, „Rückgängig“. The card glides from where it is drawn into its new cell, and the board scrolls only where
 // the new place would leave the view: just so far that the card stands at the edge (REVEAL_TOP under the heads, REVEAL_BOTTOM
 // above the foot), step by step („solange es nicht aus dem Sichtfeld … weicht, dann natürlich schon nachgehen, immer schrittweise

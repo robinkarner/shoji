@@ -1,4 +1,4 @@
-// r14-gf8 (Überläufe Fund 5, Robin N222 „brutale Schlitzer“): the stage chip of the calendar's detail card in two texts – the
+// r14-gf8 (Überläufe Fund 5, N222): the stage chip of the calendar's detail card in two texts – the
 // range's name (cut first) and its bounds or load (never cut); the clock time and „Ganztägig“ in one.
 
 import { describe, expect, it } from 'vitest';

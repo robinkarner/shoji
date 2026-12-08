@@ -5,9 +5,9 @@
 // Prüfung 11: Rechtsklick auf ein anderes Element bei offenem Menü öffnet es dort neu (wie Windows/macOS) statt im Scrim zu
 // versanden; Esc als oberste Ebene (D18), Tastatur wie ein Menü (erster Eintrag fokussiert, Pfeile, Fokus zurück zum Kasterl);
 // der Scrim schließt erst nach der Schonfrist; am Touch sind die Zeilen 44 px hoch (D7).
-// r12s/p06 (Robin N038 Punkt 4: „+ spalte weg alles in bearbeiten“): das Spalten-Menü legt keine Spalte mehr selbst an – am
+// r12s/p06 (N038 Punkt 4): das Spalten-Menü legt keine Spalte mehr selbst an – am
 // Board führt „Spalten bearbeiten“ in den Modus mit den „+“-Feldern, sonst (Handy) „Spalten verwalten“ in den Spalten-Manager.
-// Runde 11 (KAL-08) had the same menu behind a „⋯“ in the details' title row for iPad and phone – overruled by Robin N056 point 11
+// Runde 11 (KAL-08) had the same menu behind a „⋯“ in the details' title row for iPad and phone – overruled by N056 point 11
 // (V293, r12fs/fs8: „das ... menü rechts davon ist redudnant“): the details carry its rows themselves (Aktionen, the week list of
 // the stepper), the right click keeps the full menu. Am Touch zeigt das Menü keine Tasten-Hinweise (D, Entf, Klick): ohne Tastatur
 // sind sie Rauschen.
@@ -301,13 +301,13 @@ export function ItemMenuHost() {
       {
         Icon: Pencil,
         label: 'Titel bearbeiten',
-        // r12s/p10 (Robin N024): one click edits the title in the card – the double click marks a word (P10-B4). Sammelrunde Los
+        // r12s/p10 (N024): one click edits the title in the card – the double click marks a word (P10-B4). Sammelrunde Los
         // 1.0.1 (R14-GF17-G6): no hint „Klick“ – a gesture is no key (the hints are set as keys), and the calendar's menu had none
         // for the same row; the shortcuts dialog names the click
         // r13-u4 (U-E8): asked for on purpose – the title writes at once (a pull on its text marks)
         onPress: () => (request.inlineEdit ? useTitleEdit.getState().start(id, false, true) : openDetailsFor(id)),
       },
-      // r14-ma1 (E53; Robin N283 „wie heute“, Durchsicht KF row 7): the multiple choice starts with this element – the week board and
+      // r14-ma1 (E53; N283, Durchsicht KF row 7): the multiple choice starts with this element – the week board and
       // the phone (the calendar follows in r14-ma2)
       ...chooseMenuRow(id, currentView() === 'board', touch),
       // the same store action as the checkbox and the key D (r12s/p04); an appointment has no „Erledigt“ (r13-u6, U-E10)
@@ -407,7 +407,7 @@ const COLUMN_ROWS: Record<ColumnMenuRow, { Icon: MenuIcon; hint?: string }> = {
  * ausblenden · Fächer bearbeiten, Kategorien bearbeiten · Spalten bearbeiten (nur am Board), Spalten verwalten (core
  * columnMenuLines). Vorher blendete der Rechtsklick sofort aus – ein Fehlklick ließ eine Spalte verschwinden, ohne dass klar war, wo
  * sie hin ist.
- * r14-kg1 (Auftrag runde14-1.1-marke-2 Paket KG1, ME15; Robin N319 „krasser Unterschied zwischen Handy und normal“): „Fächer
+ * r14-kg1 (Auftrag runde14-1.1-marke-2 Paket KG1, ME15; N319): „Fächer
  * bearbeiten“ and „Kategorien bearbeiten“ open the column's window – the details' links are gone (N314). This host owns it
  * (useColumnPartWindow; one window of a column at a time, the edit mode's closes it and the other way round): from 768 px under the
  * column head (its rectangle, columnHeadViews), on the phone the sheet from below. The edit mode stays off. The window opens only

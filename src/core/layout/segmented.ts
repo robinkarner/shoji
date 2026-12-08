@@ -1,5 +1,4 @@
-// Geometry of the quiet switch (Segmented `quiet`; r13-gk2, Robin N187 „Zeitbereiche, Stunden komplett hässlich … vom Design
-// abweichen“; docs/runde13/n187/SPEZ.md §4.1): ONE recipe for every quiet switch of the app – a track with 2 px padding and 2 px
+// Geometry of the quiet switch (Segmented `quiet`; r13-gk2, N187; docs/runde13/n187/SPEZ.md §4.1): ONE recipe for every quiet switch of the app – a track with 2 px padding and 2 px
 // between its faces, the faces 4 px lower than the track, each label keeps its semibold width (choosing a segment moves nothing).
 // Two sizes: the head size (a page head: track 34 with a mouse, 44 at the touch, Inter 14/20) and the small one (menus, the
 // details: track 28, Inter 13/18). The numbers stand here once – Segmented.tsx draws with them, the calendar head's rule

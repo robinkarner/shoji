@@ -163,8 +163,7 @@ export const test = base.extend<object, { offBrowser: void }>({
 });
 
 /**
- * iOS hit rule (r14-gf11, Systemanalyse M2; Robin N214-2 „manchmal, wenn ich einfach in ein leeres Feld drücke … kommt es
- * einfach nicht“). UIKit leaves a view and its whole subtree out of the hit test when the view's own alpha is below 0.01
+ * iOS hit rule (r14-gf11, Systemanalyse M2; N214-2). UIKit leaves a view and its whole subtree out of the hit test when the view's own alpha is below 0.01
  * (Fabric RCTViewComponentView `betterHitTest`); Chrome hits such an element. In the touch projects every touch that starts on
  * an element whose own opacity or an ancestor's is below 0.01 fails the test at its end – on the iPad and the iPhone that
  * touch lands on whatever lies beneath. Checked at the touch's pointerdown in the capture phase of the window, before the app
@@ -460,7 +459,7 @@ export async function mouseDrag(page: Page, from: Point, to: Point, opts: { step
 }
 
 /**
- * r14-ks (E22, Robin N236): the hold that lifts an element at the touch (GESTURE.holdMs 250 ms) – the mobile web has no grip any
+ * r14-ks (E22, N236): the hold that lifts an element at the touch (GESTURE.holdMs 250 ms) – the mobile web has no grip any
  * more; every element lifts at its body after the hold, as natively.
  */
 export const TOUCH_HOLD_MS = 250;

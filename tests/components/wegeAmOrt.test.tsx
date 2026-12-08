@@ -1,4 +1,4 @@
-// Ways at the place in the iOS app (r14-ko, Auftrag runde14-1.1-marke-1 Paket KO Abnahme (b), KE3, KE4; Robin N257; jest-expo, iOS, the
+// Ways at the place in the iOS app (r14-ko, Auftrag runde14-1.1-marke-1 Paket KO Abnahme (b), KE3, KE4; N257; jest-expo, iOS, the
 // seed on the real store over fake-indexeddb):
 // - „Wiederholen“: the toast „Rückgängig: …“ has exactly one button, at least 44 × 44; a press brings the step back, the toast
 //   „Wiederholt: …“ has none;
@@ -171,7 +171,7 @@ describe('„+“ beside „Zeitbereich“ on the element’s page at the iPhone
     const item = await task('Arzt anrufen', state().timeRanges[0]);
     const before = state().timeRanges.map((r) => r.id);
     await showPage(item.id);
-    // no link with three dots in the row (Robin N314)
+    // no link with three dots in the row (N314)
     expect(screen.queryByText('Zeitbereiche …')).toBeNull();
     const user = userEvent.setup();
     await user.press(screen.getByRole('button', { name: ADD }));

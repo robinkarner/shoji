@@ -164,7 +164,7 @@ describe('onTitleText and titlePressOwner (U-E8: „genau auf den Text“ = the 
     expect(titlePressOwner('writing', 20, 10, null)).toBe('card');
   });
 
-  // r14-tz (E56, Robin N214-3): the zones „text“ and „beside“ of an open title
+  // r14-tz (E56, N214-3): the zones „text“ and „beside“ of an open title
   it('at the touch the text keeps its presses as soon as the title is open; with the mouse only while it writes (U-E8)', () => {
     expect(textKeepsPress('selected', true)).toBe(true);
     expect(textKeepsPress('writing', true)).toBe(true);

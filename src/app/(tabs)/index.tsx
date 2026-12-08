@@ -1,5 +1,5 @@
-// Board-Route: Matrix ab 768 px, darunter das Mobile-Board. Element-Details rechts (r13-g5, Robin N083/V408; vorher links), nur mit Auswahl (Eigentümer 2026-10-10: ohne
-// Auswahl nichts, auch keine Schiene; Robin N038 Punkt 8: kein eingeklappter Streifen – nur offen oder zu): in-flow ab 1328 px,
+// Board-Route: Matrix ab 768 px, darunter das Mobile-Board. Element-Details rechts (r13-g5, N083/V408; vorher links), nur mit Auswahl (Eigentümer 2026-10-10: ohne
+// Auswahl nichts, auch keine Schiene; N038 Punkt 8: kein eingeklappter Streifen – nur offen oder zu): in-flow ab 1328 px,
 // darunter als Overlay über dem Board, unter 768 px die Vollbild-Route (r12s/p10, E-06 A: vorher schon unter 1024 px). Hülle und Zustand der Leiste kommen aus dem einen
 // gemeinsamen Baustein (useSidePanel/DetailsSide, r12s/p08), den jede Ansicht nutzt.
 // Reiter (D2, Prüfung 11): die Ansicht bleibt montiert, auch während Kalender, Pinnwand oder eine Route oben liegen. Ist ein

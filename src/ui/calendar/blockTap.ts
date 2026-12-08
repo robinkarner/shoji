@@ -1,5 +1,4 @@
-// A tap on a calendar item (r13-kd3, Auftrag runde13-los-m Paket KD3; KD-E3 A, V429; Robin N098 „vl auch bearbeitung des textes
-// mehr wie bei wochenboard (wenn kompatibel)“, N111 „würde eher wie board vorschlagen“): a block in the hour grid, an item in a
+// A tap on a calendar item (r13-kd3, Auftrag runde13-los-m Paket KD3; KD-E3 A, V429; N098, N111): a block in the hour grid, an item in a
 // section or the all-day row, a tray chip – the board's rule (cardTap.handleCardTap). ONE click selects it, shows the detail card
 // (the panel closed; with the panel open the panel follows) and opens its title in the item itself, caret at the end – „gewählt“
 // (U-E8): every pull still drags the item, Entf asks; a character, a further click into the text or a double click writes. A

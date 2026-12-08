@@ -1,4 +1,4 @@
-// r12s/p07 (Robin N038 points 5 and 7, N042): "Erledigte ausblenden" must not move the week view (reading anchor: the week at
+// r12s/p07 (N038 points 5 and 7, N042): "Erledigte ausblenden" must not move the week view (reading anchor: the week at
 // the top – or a selected card in view – stays on the same screen spot, every frame, and rows stay flush while they settle);
 // the toggle has its own symbol, always text and names how many it hides (E-07 default A). The past weeks keep the lane
 // structure of the current and future ones and differ only by a quiet, lighter tone (contrast 1.10–1.20:1 to the present),
@@ -13,7 +13,7 @@
 // from the first frame that moves; the time from the click is noted in the Nachweis); hiding glides in the
 // start position too; a single card back by „Rückgängig“ (check-off with the filter on, Entf, delete by drag) follows the same
 // rule; a fresh card („+ Element“) shows at once; the active toggle names the number at every width (✓ n in the tightest step).
-// r13-u13 (U13, U-E15; Robin N074 Frage 18 „Menü „Ansicht““): the toggle left the bar for the menu „Ansicht ▾“ – the switch
+// r13-u13 (U13, U-E15; N074 Frage 18): the toggle left the bar for the menu „Ansicht ▾“ – the switch
 // „Erledigte anzeigen“ there (with the number, on = shown). The board's anchors and glides below are unchanged; the toggle's own
 // cases (symbol, text, number, nothing moves) are rewritten for the menu row and the menu's button.
 
@@ -232,8 +232,7 @@ function drift(values: (number | undefined)[]): { first: number; last: number; m
 /**
  * Consecutive mounted rows meet without gap or overlap in every frame (the height springs with the top) – where the meeting is on
  * screen (in the scroll area). Off screen the windowing's spare row (one beyond the visible ones, visibleRows) mounts at its place
- * while its neighbour still springs in screen space; that meeting lies outside the view by construction. Since r12fs/fs2 (Robin
- * N056 point 12) the board has rows up to KW 1 above the current week, so such a spare row exists above the view too.
+ * while its neighbour still springs in screen space; that meeting lies outside the view by construction. Since r12fs/fs2 (N056 point 12) the board has rows up to KW 1 above the current week, so such a spare row exists above the view too.
  */
 function expectFlush(frames: Frame[], label: string): void {
   let worst = 0;
@@ -473,7 +472,7 @@ test.describe('r12s/p07 "Erledigte ausblenden" keeps the week view in place', { 
   });
 });
 
-// r12fs/fs6 (Robin N056 point 3, V285): the toggle keeps its text in both states and shows the number of done items (E-07 A „zeigt
+// r12fs/fs6 (N056 point 3, V285): the toggle keeps its text in both states and shows the number of done items (E-07 A „zeigt
 // die Zahl der Erledigten“). r13-u13 (U-E15): it is the switch „Erledigte anzeigen“ in the menu „Ansicht ▾“ – its own symbol (the
 // round done check), its text and the number in the row in both states, aria-checked = shown; the bar shows the menu's dot while
 // they are hidden. Überholt durch U13: „Erledigte ausblenden“ mit Zahl als Pille im Reiter (fs6) und seine Breiten-Fälle.
@@ -629,7 +628,7 @@ test.describe('r12s/p07n a single card back: it fades in once its place is free 
     await page.mouse.click(p.box.x + 14, p.box.y + p.box.h / 2);
     await expect(page).toHaveURL(new RegExp(`item=${p.id}`));
     await page.waitForTimeout(500);
-    // r12s/p10 (Robin N024): the click opened the title in the card – Esc ends that edit, then Entf acts on the card
+    // r12s/p10 (N024): the click opened the title in the card – Esc ends that edit, then Entf acts on the card
     await page.keyboard.press('Escape');
     await page.keyboard.press('Delete');
     // r13-u4 (U-E9): Entf asks at the card or block, the second Entf confirms
@@ -685,7 +684,7 @@ test.describe('r12s/p07n a single card back: it fades in once its place is free 
     expect(expectReturnedWithin400(rec, 'undo').back).toBe(1);
   });
 
-  // r14-ws (Robin N266, E36; L-78): before, the chosen card was the reading anchor here (P07-B7) – the board followed it to the next
+  // r14-ws (N266, E36; L-78): before, the chosen card was the reading anchor here (P07-B7) – the board followed it to the next
   // week and back (every card on the screen glided ≈ 1600 px) and the card mounted invisible and faded in (P07N-B3). Now it glides
   // from its place into the next week and back at full strength; the board scrolls only so far that it stands at the edge (the
   // seed's weeks are taller than the view: at the foot, back at the top – board-wochenwechsel.spec.ts measures the edges). The other
@@ -822,11 +821,11 @@ async function bandStyles(page: Page): Promise<BandStyles> {
 
 test.describe('r12s/p07 past weeks: same structure, a quiet lighter tone', { tag: ['@desktop', '@board'] }, () => {
   for (const theme of ['lite', 'deep'] as const) {
-    // r13-u9 (Robin N061 V335–V337, N073; U-E13, VORGABE r13-u9a §3): the current week is a quiet band without an edge (its cell
+    // r13-u9 (N061 V335–V337, N073; U-E13, VORGABE r13-u9a §3): the current week is a quiet band without an edge (its cell
     // in laneCurrent with the lane's edges, its table in groundCurrent) and one joint crosses every row (KW column, lanes, gaps) –
     // above and below the band in borderCurrent; the hairline under the past band and the bottom edge per lane are gone; the KW
     // column of future weeks in ink like the current one (before ink2). The past band itself is unchanged.
-    // r13-g4 (Robin N098 V419: „nicht orangeton sonder etwas dunkler als zukünftige wochen“; G4-E1/E2): the band is no longer 4 %
+    // r13-g4 (N098 V419; G4-E1/E2): the band is no longer 4 %
     // accent but one neutral step darker – its cell and table darker than the lane and the ground, Lite 1.06–1.12:1, Deep 1.04–1.10:1,
     // red−blue and red−green at most 1 above the counterpart (before: any quiet step of 1.03–1.10:1, the accent's warmth allowed)
     test(`${theme}: lanes run through the past with their edges; the past tone is lighter by 1.10–1.20:1; the current week a quiet darker band; one joint across every row`, async ({ page }) => {
@@ -884,7 +883,7 @@ test.describe('r12s/p07 past weeks: same structure, a quiet lighter tone', { tag
         expect(ratio, `${name}: ${p} against ${now} = ${ratio.toFixed(3)}:1`).toBeLessThanOrEqual(1.2);
       }
       // r13-u9: one joint at the foot of every row, across its whole width – no table edge any more (the hairline under the past is
-      // gone). r14-wt (E37, Robin N267, N271; L-78 – before: 1 px, borderCurrent above and below the band, border elsewhere, ≥ 1.15:1):
+      // gone). r14-wt (E37, N267, N271; L-78 – before: 1 px, borderCurrent above and below the band, border elsewhere, ≥ 1.15:1):
       // 2 px in one tone for every week (weekLine), ≥ 1.7:1 on the ground and on the band (wochentrennung.spec.ts has the pixels)
       for (const week of [PAST, CURRENT, FUTURE]) {
         const j = s.joints[week];

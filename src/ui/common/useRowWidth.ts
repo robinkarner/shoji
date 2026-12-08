@@ -1,4 +1,4 @@
-// The width a row of cells is laid out for (r14-gf8, Robin N218-1): measured – on the web once before the first paint and then
+// The width a row of cells is laid out for (r14-gf8, N218-1): measured – on the web once before the first paint and then
 // whenever the element changes its size (ResizeObserver), natively by onLayout – and until then the caller's hint (the details'
 // content width), so the first frame already stands in its rows, natively too. A panel that glides open or a window that changes
 // its size measures again. The caller owns the ref (on the measured element) and passes it in.

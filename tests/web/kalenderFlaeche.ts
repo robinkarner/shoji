@@ -1,6 +1,4 @@
-// The chosen place of the calendar for the specs (r14-al2, Auftrag runde14-1.0.2-teil-d Paket AL2, E51 with E40 (1) and (4); Robin
-// N283 „Immer wenn ich es ausgewählt habe, habe ich eben Aufgaben und Termin angezeigt. Und ein weiterer Klick macht dann das, was
-// es ist“): a click or tap on the free area no longer creates – it chooses the place; the second press on a kind creates. r14-ak
+// The chosen place of the calendar for the specs (r14-al2, Auftrag runde14-1.0.2-teil-d Paket AL2, E51 with E40 (1) and (4); N283): a click or tap on the free area no longer creates – it chooses the place; the second press on a kind creates. r14-ak
 // (E62): the place is a ring in its day (`data-createring`, with the place's word where it fits) and one bar in a layer of its own
 // (`data-createspot`, its value the side it stands on) with „Aufgabe“ `data-createkind="task"`, „Termin“ `data-createkind="event"` and
 // the column `data-createcolumn`. Specs that created with one click (L-78 with N283) take `anlegenAmOrt` – the click and the kind that

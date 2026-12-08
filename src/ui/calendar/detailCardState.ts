@@ -1,4 +1,4 @@
-// The calendar's selection without the panel (r13-u2, Auftrag runde13-oberflaeche U-E7, requirement 4; Robin N069 question 1).
+// The calendar's selection without the panel (r13-u2, Auftrag runde13-oberflaeche U-E7, requirement 4; N069 question 1).
 // From 768 px a click on an event selects it and shows the detail card; the details panel and the address ?item= belong only to
 // the OPEN panel – it opens on „Details“ in the card or the key I and then follows the selection as before, without a card.
 // - `panelOpen` is the calendar's wish for its panel; the panel shows while it holds AND something is selected. Clearing the
@@ -166,7 +166,7 @@ export function cardMode(): boolean {
 }
 
 /**
- * R14-GF6-G1, G2, B1 (Robin N214-5 „die neue Aufgabe ist komplett verpackt irgendwie im Vortag“): the item whose open title is
+ * R14-GF6-G1, G2, B1 (N214-5): the item whose open title is
  * written in the detail card's head – its block's own day cannot hold a readable field (core titleWritePlace 'card'). Set by the
  * block while the edit runs there (a layout effect: the card shows the field before the paint), read by the card's title.
  */
@@ -197,7 +197,7 @@ export interface MeasurableView {
 }
 
 /**
- * r13-g6 (G6-E2, Robin N083/V408; G5-E4 as on the board): a double tap writes a block's title while the panel is open – in the
+ * r13-g6 (G6-E2, N083/V408; G5-E4 as on the board): a double tap writes a block's title while the panel is open – in the
  * block, or in the details' title when the overlay lies over the block (on the right – the default; r13-kl1: or on the left as the
  * device chose it, the same rule mirrored – its right edge right of the overlay's left
  * edge: Sunday under it, a half covered day too); typing into a field nobody fully sees helps nobody. In flow and on the phone

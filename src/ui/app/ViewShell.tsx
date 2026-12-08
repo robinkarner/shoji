@@ -1,11 +1,10 @@
-// Page shell of a view (r12c/p15a, Auftrag runde12-los-c Paket 15a Anf. 3, C-E3; Robin N037: „strukturell nachdenken wie man die
-// neuen 2 pages … in das bestehende system integriert“, „bitte immer links“): what every view is made of, once – the topbar
+// Page shell of a view (r12c/p15a, Auftrag runde12-los-c Paket 15a Anf. 3, C-E3; N037): what every view is made of, once – the topbar
 // (compact below 768 px), the body on the table tone (`ground`, safe-area insets at the sides; the route pads only the top) and
 // ONE side panel (DetailsSide/useSidePanel from Los B P8+9): `selection` (board, calendar, pinboard: closed without a selection,
 // the details' placement rule, same width, glide and X everywhere) or `persistent` (the library of „Editor & Dateien“, 16a). The
 // shell sets no boundary of its own – placement comes from inspectorPlacement/sidePlacement, the edge from sideEdge: Element-Leiste
-// rechts (Robin N083, N095, V408; r13-g5, r13-g6, r13-g7) – the details of board, calendar and pinboard on the right, the library
-// on the left (Robin's earlier „bitte immer links“, N037, holds for the library only).
+// rechts (N083, N095, V408; r13-g5, r13-g6, r13-g7) – the details of board, calendar and pinboard on the right, the library
+// on the left (Robin's earlier, N037, holds for the library only).
 // The view brings its tab actions (a component that calls useViewActions) and its double action: the second tap of a double
 // tap belongs to the element tapped first, also where the view glided away under the pointer (secondTapAction, guard of B P8+9) –
 // board and calendar edit the title as built; the pinboard brings its own (17b Anf. 6).

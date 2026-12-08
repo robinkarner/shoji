@@ -4,8 +4,8 @@
 //   2027“, „15.11.“) or picked in the month; a number the year does not have is named, never bent into another week.
 // - the question before a time range that holds items goes (V068): „3 Elemente verlieren den Zeitbereich und bleiben am Tag“. A range
 //   without items goes at once as before (the toast offers „Rückgängig“ either way).
-// - r12fs/fs8: the question of the details' bin „„<Titel>“ löschen?“ (Robin N056 point 11); since r13-u4 (U-E9) also of Entf and
-//   Rücktaste on a card or block, at that element – there a second Entf confirms. r14-ru (E30, Robin N237): the bin of a single
+// - r12fs/fs8: the question of the details' bin „„<Titel>“ löschen?“ (N056 point 11); since r13-u4 (U-E9) also of Entf and
+//   Rücktaste on a card or block, at that element – there a second Entf confirms. r14-ru (E30, N237): the bin of a single
 //   item no longer asks (askDeleteItem deletes with „Rückgängig“); it asks only at a week item of a series.
 //   r13-w4 (W-E6): at a week item of a series it asks „Nur <Tag> · Ab hier beenden · Ganze Routine“ (deleteChoices) – bin, menu
 //   and Entf alike; and the menu of one day of a routine (RoutineDayMenuHost).

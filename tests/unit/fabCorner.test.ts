@@ -1,4 +1,4 @@
-// r14-gf7 (Robin N215-6 „das größte Problem, dass es nicht ganz unten in der Ecke ist … wie bei Google … in jedem Format“; Auftrag
+// r14-gf7 (N215-6; Auftrag
 // runde14-1.0.1 Paket GF7 requirement 2): the floating „+“ in the corner – Material's 16 px, on the safe area's edge where the
 // system keeps a zone at the bottom, never the margin on top of the zone (core/layout/fabCorner.ts).
 

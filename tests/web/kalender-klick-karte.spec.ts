@@ -1,5 +1,4 @@
-// Klick und Karte im Kalender (r13-kd3; Auftrag runde13-los-m, Paket KD3; KD-E3 A, V429; Robin N098 „vl auch bearbeitung des
-// textes mehr wie bei wochenboard (wenn kompatibel)“, N111 „würde eher wie board vorschlagen“). Maus 1440 × 900:
+// Klick und Karte im Kalender (r13-kd3; Auftrag runde13-los-m, Paket KD3; KD-E3 A, V429; N098, N111). Maus 1440 × 900:
 // - One click on a calendar item – a block in the hour grid, an item in a section (Zeitbereiche), an all-day item, a tray chip –
 //   selects it, opens the detail card and puts the caret at the end of the title IN THE ITEM (the card has no title field, its
 //   reading title steps aside while the sheet is open – requirement 5); a click beside it closes both and creates nothing.
@@ -216,7 +215,7 @@ async function expectTitleOpenAtEnd(page: Page, id: string): Promise<void> {
 }
 
 /**
- * R14-GF6-G1/G2/B1 (Robin N214-5 „die neue Aufgabe ist komplett verpackt irgendwie im Vortag“): where the item's own day cannot give
+ * R14-GF6-G1/G2/B1 (N214-5): where the item's own day cannot give
  * a readable field, its open title is written in the card's head – focused there, the caret at the end; the item opens no sheet.
  */
 async function expectTitleOpenInCard(page: Page, id: string): Promise<void> {
@@ -505,7 +504,7 @@ test.describe('Kalender Maus: ein Klick wie im Board', { tag: ['@desktop', '@kal
   });
 });
 
-// Sammelrunde Los 1.0.2-D (R14-KR1-B4, Robin N079 „erhalten bleiben“): the wheel and a press on ‹ › close the card before an open
+// Sammelrunde Los 1.0.2-D (R14-KR1-B4, N079): the wheel and a press on ‹ › close the card before an open
 // field in it loses the focus – what was typed was lost. Every open field of the card, every way that closes it.
 test.describe('Kalender Maus: ein offenes Feld der Detailkarte geht beim Blättern und Scrollen nicht verloren', { tag: ['@desktop', '@kalender'] }, () => {
   /** Free ground of the grid right of the items (Sunday), in the hour grid's middle. */
@@ -849,8 +848,7 @@ test.describe('Kalender iPad (Touch): der Kopf der Detailkarte', { tag: ['@ipad'
 });
 
 // KD-E4 B (V461): at 820 px with a finger the first tap does what the mouse's click does, as on the board; a timed block shows its
-// grips with it (requirements 2 and 4). The native iPad: Handtest. R14-GF6-G1 (Robin N214-5 „die neue Aufgabe ist komplett verpackt
-// irgendwie im Vortag“; before: R13-KD3-B3 let the sheet reach out over the neighbouring days – it covered the whole Monday): the
+// grips with it (requirements 2 and 4). The native iPad: Handtest. R14-GF6-G1 (N214-5; before: R13-KD3-B3 let the sheet reach out over the neighbouring days – it covered the whole Monday): the
 // iPad's week upright (99-px days) cannot give a readable field, so the title is written in the card's head right below the block –
 // the block stays in its column, nothing lies over the day before or after (this spec's old expectations „über den Nachbartag“,
 // L-78). The 3-day view gives the block room: there it writes in its sheet in its day, the end grip a circle on the time edge.
@@ -1025,7 +1023,7 @@ async function expectSheetInDay(page: Page, sheet: { x: number; y: number; width
   expect(before, 'im Vortag liegt kein Blatt').toBe(false);
 }
 
-// r14-gf6 (Auftrag runde14-1.0.1 GF6 requirement 1; Robin N214-5 „die neue Aufgabe ist komplett verpackt irgendwie im Vortag“,
+// r14-gf6 (Auftrag runde14-1.0.1 GF6 requirement 1; N214-5,
 // pictures 1 and 7: on his iPad across, the week, the sheet of the item being written reached 33 pt into the day before – the old
 // rule wanted 160 px for the title, the day held 131): nothing of the item being written lies over the day before – a new item in
 // a time range (picture 1), an item of a range tapped (picture 7), a 30-min block of the hour grid. R14-GF6-B1/B5: the web's grip
@@ -1094,7 +1092,7 @@ test.describe('Kalender iPad quer (Touch, Robins Format 1366 × 1024): nichts im
     expect(kb.x + kb.width, 'kk-section: endet im Donnerstag').toBeLessThanOrEqual(thu.right + 0.5);
   });
 
-  // r14-gf6 (requirement 5, Robin's picture 5: „+ Aufgabe · Nachmittagsschicht“ stood on while an item was dragged to Friday): the
+  // r14-gf6 (requirement 5, Robin's picture 5 stood on while an item was dragged to Friday): the
   // preview goes when a drag begins and does not come back during it (natively the lift holds it away, holdCreateSpot – Jest
   // calendarNative.test.tsx; the web discards it at the press)
   test('Bild 5: die Vorschau „+ Aufgabe …“ verschwindet, sobald ein Zug beginnt, und bleibt während des Zugs weg', async ({ page }) => {

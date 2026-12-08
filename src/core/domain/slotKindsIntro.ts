@@ -1,5 +1,4 @@
-// The introduction „Möchtest du sehen, wie Fächer funktionieren?“ (r13-u10, worded so since r13-g3; Robin N061 V355: „standard
-// mit kleiner schönen animation beim ersten mal wie es eingestellt ist. Angefangen mit "Möchtest du Buckettypen ansehnen"“; FT §7,
+// The introduction „Möchtest du sehen, wie Fächer funktionieren?“ (r13-u10, worded so since r13-g3; N061 V355; FT §7,
 // SPEZ-DIALOG Runde 4): when the
 // question is due. It never comes at the app's start – only where someone wants compartments: the first time the compartments of
 // a column without any are opened (the board's window under the head, the column manager of the settings). Once per device: a

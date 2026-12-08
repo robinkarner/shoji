@@ -28,7 +28,7 @@ describe('partWindowAtElement (r14-kf, E33)', () => {
     expect(f.maxHeight).toBe(900 - 8 - 64);
   });
 
-  // Nachbesserung r14-kr2 (R14-KR2-G1; E57 (2), Robin N257 „muss man schon voll bedienen können“): opened low in the calendar's tray
+  // Nachbesserung r14-kr2 (R14-KR2-G1; E57 (2), N257): opened low in the calendar's tray
   describe('beside the tray from a button far down: the window moves up until its content is whole', () => {
     for (const [name, vw, vh] of [
       ['iPad across 1180 × 820', 1180, 820],

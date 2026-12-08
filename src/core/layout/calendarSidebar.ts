@@ -1,5 +1,4 @@
-// Place of the calendar's tray (r14-ka2, Auftrag runde14-1.0.2-teil-b Paket KA2, E15; Robin N214 „es ist irgendwie schon komisch,
-// dass das nicht seitlich angezeigt wird“, N224 „Logischerweise muss die Ablage dann rechts sein oder links, je nachdem.“, N235
+// Place of the calendar's tray (r14-ka2, Auftrag runde14-1.0.2-teil-b Paket KA2, E15; N214, N224, N235
 // Wahl A, Frage 3). The tray always stands at the side – BESIDE the grid as the bar while every day of the shown view keeps
 // DAY_COLUMN_MIN next to it, otherwise as the DRAWER from the left over the grid (no scrim, the grid does not move); in the
 // phone's operation (E11) always the drawer:

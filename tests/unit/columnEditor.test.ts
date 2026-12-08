@@ -1,5 +1,5 @@
 // r12s/p12 Nachbesserung: a lifted head let go without travel is a tap on the control under the finger (P12-B2, tap rule D4).
-// r12fs/fs4: the compartments row under the heads (slotsRowFace); the legend in the KW column and its rules are gone (Robin N056
+// r12fs/fs4: the compartments row under the heads (slotsRowFace); the legend in the KW column and its rules are gone (N056
 // point 8).
 
 import { describe, expect, it } from 'vitest';

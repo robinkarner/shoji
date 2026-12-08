@@ -188,8 +188,8 @@ export interface DragShared {
   /** Kasterl, das gerade gedrückt wird (PHASE_PRESSING), sonst ''. Der Drag selbst gehört `activeId`. */
   pressId: SharedValue<string>;
   /**
-   * The armed delete zone while a card is lifted (r12s/p05, Robin N038 point 2; one zone at the hand since r12fs/fs2, Robin N056
-   * point 4 „nur akutelles feld wird zu löschen“): the board's cell (index in geometry.cells) whose „+ Element“ field shows
+   * The armed delete zone while a card is lifted (r12s/p05, N038 point 2; one zone at the hand since r12fs/fs2, N056
+   * point 4): the board's cell (index in geometry.cells) whose „+ Element“ field shows
    * „Löschen“ – the source cell at the lift, then the cell under the pointer (core armedDeleteCell); -1 = none. Written only when
    * the armed cell changes, at the release or cancel (after a deletion: when the ghost has vanished) – never per frame. The phone
    * board's one bar is armed with 0.

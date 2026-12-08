@@ -1,5 +1,5 @@
 // The sideways wheel pages the calendar (r14-kr1, E55; docs/runde13/n195/SPEZ-N195.md §9.4, §9.6 Nr. 1 „waagrechtes Rad“ and Nr. 10;
-// Robin N195 „wenn man auf Stunden geht, funktioniert einfach das Kalenderwoche switchen nicht mehr“).
+// N195).
 // Abnahme in Zahlen:
 // - matrix: view {Zeitbereiche, Stunden} × tray {open, shut} × window {1440 × 900, 1229 × 584} – over the date bar, the all-day row
 //   and the day body one step each way, the title, the shown days and the tray's count follow; Tag and 3 Tage by their own step;

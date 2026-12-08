@@ -1,5 +1,5 @@
 // What the details panel and the calendar's detail card change by the same rule (r13-kd3, Auftrag runde13-los-m Paket KD3
-// requirement 8, KD3-E1; Robin N037 „solche sachen bitte erkennen und vereinheitlichen“): the pick of the date picker in „week or
+// requirement 8, KD3-E1; N037): the pick of the date picker in „week or
 // day“ (core weekOrDayPlan; a new week takes the end of that week's cell as its sort key), a change of the column (one patch
 // `columnId` with the target cell's sort key – the label stays stored, shownLabelOf shows it only in its own column, U11
 // requirement 4) and the busy days the picker dots. The callers apply the patch as one undo entry (applyAction).

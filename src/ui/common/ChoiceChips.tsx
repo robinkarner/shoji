@@ -1,5 +1,4 @@
-// The choice of one thing as chips (r14-kg1, Auftrag runde14-1.1-marke-2 Paket KG1, ME13 form E; Robin N319 „einfach ein Plus als
-// immer letztes Symbol, das dann eins hinzufügt“, N314 „nicht zu viel höher … flexibel ist von der Breite“): at most two rows, the
+// The choice of one thing as chips (r14-kg1, Auftrag runde14-1.1-marke-2 Paket KG1, ME13 form E; N319, N314): at most two rows, the
 // rest under „n weitere ˅“ (its list shows exactly that rest), „Ohne“ and the chosen one always in sight – the rule is
 // core/layout/choiceRows (shownChoices, tiedCount). With `add` the last chip is always „+“; where it no longer fits into a row it takes
 // the chip before it along, so it never stands alone. A press on „+“ opens the field of a new name: over „+“ to the row's end where

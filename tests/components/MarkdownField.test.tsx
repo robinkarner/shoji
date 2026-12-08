@@ -85,7 +85,7 @@ describe('MarkdownField natively styled (r13-u14)', () => {
   });
 });
 
-// r13-g16 (G16-E5, G16-E6; Robin N098 V420): by touch the toolbar has „Einrücken“ and „Ausrücken“ after „Checkbox“, with mouse and
+// r13-g16 (G16-E5, G16-E6; N098 V420): by touch the toolbar has „Einrücken“ and „Ausrücken“ after „Checkbox“, with mouse and
 // keyboard not (Tab does it there); natively they nest the caret's list item like Tab; a sub-item's spaces are drawn as wide as
 // the reader's level (letter spacing on their own piece).
 describe('Einrücken und Ausrücken (r13-g16)', () => {

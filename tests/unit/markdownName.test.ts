@@ -1,5 +1,4 @@
-// The document view's name „Markdown“ (r14-ze, ME19; Robin N314 „Dann benennst du Markdown Editor nur zu Markdown um.“, N315
-// „markdown statz markdown-editor“; Auftrag runde14-1.1-marke-2, Paket ZE requirements 6 and 7): one test per text with exactly
+// The document view's name „Markdown“ (r14-ze, ME19; N314, N315; Auftrag runde14-1.1-marke-2, Paket ZE requirements 6 and 7): one test per text with exactly
 // its wording. As a place the view is „unter „Markdown““ („bleibt im Markdown“ would be wrong German). The short name „Editor“
 // is gone; the address /dateien and the key `library` stay.
 

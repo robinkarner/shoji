@@ -1,6 +1,6 @@
 // Runde 11, Handy-Board (390 × 844, Touch über CDP): Pager ohne Neuaufbau und mit jedem Tipp (D13, handy-14), langer Druck
 // auf den Abschnittstitel öffnet das Spalten-Menü statt still auszublenden (D10, handy-03), das Kasterl scrollt beim Streifen
-// und hebt nach dem Halten (handy-13; r14-ks, E22, Robin N236, L-78: am Körper statt am Griff, der Griff ist weg), Tipp-Regel und
+// und hebt nach dem Halten (handy-13; r14-ks, E22, N236, L-78: am Körper statt am Griff, der Griff ist weg), Tipp-Regel und
 // Druck-Rückmeldung (D4, D5), FAB-Menü über dem Toast (handy-11), Touch-Ziele (D7).
 
 import type { CDPSession, Locator, Page } from '@playwright/test';
@@ -240,7 +240,7 @@ test.describe('Runde 11: Handy-Board', { tag: ['@mobile', '@handy'] }, () => {
 
   // r12c2/p15-tempo (Anf. 8): „exactly one week“ holds only when the test leaves the edge within a frame of the paging – under
   // load it stays longer and the edge rightly pages again (Plan §5.6); so the case runs in the @timing runs alone
-  // r14-nf (Robin N305 „rechts nächste Woche“; L-78): the next week lies at the right edge by default, as before r14-hw
+  // r14-nf (N305; L-78): the next week lies at the right edge by default, as before r14-hw
   test('Kasterl: über die rechte Kante gezogen blättert die Woche, das Kasterl landet in KW 42', { tag: '@timing' }, async ({ page }) => {
     const card = await visibleCard(page);
     const label = (await card.getAttribute('aria-label'))!;
@@ -285,11 +285,10 @@ test.describe('Runde 11: Handy-Board', { tag: ['@mobile', '@handy'] }, () => {
     await expect.poll(() => pageX(page, '2026-W42').then((x) => Math.round(x)), { timeout: 3000 }).toBe(0);
   });
 
-  // r14-gf3 (E1, Robin N215-3 „wenn man dann das wieder loslässt … dann ist er automatisch in der Detail-View der Aufgabe. Das ist
-  // auch komplett unerwünscht“): the hold lifts – let go there without a target, the lift is a cancel: no details, the card back in
+  // r14-gf3 (E1, N215-3): the hold lifts – let go there without a target, the lift is a cancel: no details, the card back in
   // its place (until then the long tap of rule D4 opened the details). r14-ks (E22, ADR 0024; L-78): the body lifts in the mobile
   // web as natively (before only the grip did, and a calm press on the body stayed a tap however long) – a tap opens the details.
-  // r14-mt (E26, Robin N235; L-78): let go without a move after the lift, the card's menu opens beside it (until then nothing
+  // r14-mt (E26, N235; L-78): let go without a move after the lift, the card's menu opens beside it (until then nothing
   // showed) – it is closed before the tap
   test('Körper gehalten und ohne Ziel losgelassen ist ein Abbruch – keine Details (N215-3, wie nativ), das Menü des Kasterls öffnet sich (E26); ein Tipp öffnet die Details', async ({ page }) => {
     const card = await visibleCard(page);
@@ -347,7 +346,7 @@ test.describe('Runde 11: Handy-Board', { tag: ['@mobile', '@handy'] }, () => {
   });
 
   test('FAB-Menü liegt frei vom Toast; Esc und Tipp daneben schließen es', async ({ page }) => {
-    // r13-g12 (Robin V410, G12-E6): the floating „+“ is „Aufgabe anlegen“ (beside it „Termin anlegen“), its chips „Aufgabe in …“
+    // r13-g12 (V410, G12-E6): the floating „+“ is „Aufgabe anlegen“ (beside it „Termin anlegen“), its chips „Aufgabe in …“
     const fab = page.locator('[data-createfab="task"] [role="button"]');
     const tapOn = async (loc: Locator) => {
       const b = await boxOf(loc);

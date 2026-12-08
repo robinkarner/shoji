@@ -1,4 +1,4 @@
-// The second line of an element (r14-zz, Auftrag runde14-1.1-marke-1 Paket ZZ; KE14, KE15; Robin N300): what stands in it at a given
+// The second line of an element (r14-zz, Auftrag runde14-1.1-marke-1 Paket ZZ; KE14, KE15; N300): what stands in it at a given
 // width. Reckoned before it is drawn, from the widths the view draws its texts with – a part stands whole or not at all, never a half
 // sign at the edge, never „…“ in a clock time or a day. Where everything fits, nothing is left out.
 // - Calendar (blockLine, KE14): the time of a block and the signs after it. The note's sign goes first, then the category, then the

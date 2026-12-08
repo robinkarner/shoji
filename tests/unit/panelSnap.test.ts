@@ -1,5 +1,5 @@
 // Snap points of the dragged panel edge and the two-column panel (r14-sz, Auftrag runde14-1.0.2-teil-b Paket SZ requirement 7 (a);
-// E17, E18; Robin N235 aus C): the board's Spaltenfugen at 1440 and 1024 with 3, 5 and 8 columns (least column from r14-ks), the
+// E17, E18; N235 aus C): the board's Spaltenfugen at 1440 and 1024 with 3, 5 and 8 columns (least column from r14-ks), the
 // 48-px steps of calendar and pinboard, the tray (narrow, steps, 384, no day under 110 px), only between narrow and the most; the
 // two checks of N235: 3 columns at 1440 – the most (800) is two-column; 8 columns – the point with 4 columns beside (660) too.
 

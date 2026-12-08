@@ -1,4 +1,4 @@
-// Load at the PC after Robin N157 (Paket r13-wk3, Auftrag runde13-werkzeug „Paket W3 · Last am PC nach N157“): the review of
+// Load at the PC after N157 (Paket r13-wk3, Auftrag runde13-werkzeug „Paket W3 · Last am PC nach N157“): the review of
 // earlier Lose (Anf. 3) and the cleaning of tool times (Anf. 4) for scripts/messung/auswertung.cjs. Pure functions over the
 // Playwright reports, the Jest and Vitest outputs in logs and transcripts, the lock protocol, the load writer
 // (scripts/messung/last.mjs) and the reference runs (scripts/messung/referenz.mjs); IO only in the loaders at the end.

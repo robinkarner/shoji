@@ -1,5 +1,4 @@
-// „Verschieben nach …“ of the item menu (r12c/p18, Konzept §9 „Verschieben nach …“). r14-mw (E23, E25; Robin N222 „So kleine Menüs
-// dann verschachtelt“, N237; überholt: the submenu of five groups Woche › Spalte › Tag › Zeitbereich › Uhrzeit …): one row without
+// „Verschieben nach …“ of the item menu (r12c/p18, Konzept §9 „Verschieben nach …“). r14-mw (E23, E25; N222, N237; überholt: the submenu of five groups Woche › Spalte › Tag › Zeitbereich › Uhrzeit …): one row without
 // a submenu – a press closes the menu and opens the sheet „Verschieben nach“ (MoveSheet.tsx) at the element, with all its targets
 // at once. The groups' rows stay for the pinboard's field window at an item card (CanvasCardMenu `from: 'fields'`, E23: one level):
 // Woche (the item's own and four either side, „Andere …“ with a week number), Spalte (the visible columns, the item's own checked),

@@ -1,5 +1,4 @@
-// The menu „Ansicht“ of every page (r13-gk3; Robin N187 „Macht da einfach ein Standard-Einstellungsmenü, das sich pro Seite
-// einfach ändert, ganz rechts“; docs/runde13/n187/SPEZ.md §3, R5-E3). One look for all pages: the one menu hull (ContextMenu, look
+// The menu „Ansicht“ of every page (r13-gk3; N187; docs/runde13/n187/SPEZ.md §3, R5-E3). One look for all pages: the one menu hull (ContextMenu, look
 // `view`) min(window − 16, 320) wide (since Sammelrunde Los 1.0.2-C; before 288 from 768 px), right-aligned with the bare symbol button of the bar, 6 px under its hairline;
 // the head „ANSICHT · <SEITE>“ with the page's symbol is its only reference to the page; rows 36 / 44 with symbol, text and check;
 // „Details-Seite“ is one row with the small switch „Links | Rechts“. Switches and the side act and the menu stays open (`toggle`,
@@ -56,7 +55,7 @@ const VIEW_MENU_W_MAX = 320;
 export const VIEW_MENU_HEAD_H = 8 + 16 + 6;
 
 /**
- * The menu's width (VIEW_MENU_W_MAX). Sammelrunde Los 1.0.2-B (R14-KA2-B8, Robin N222 „brutale Schlitzer“): the row „Raster“ with
+ * The menu's width (VIEW_MENU_W_MAX). Sammelrunde Los 1.0.2-B (R14-KA2-B8, N222): the row „Raster“ with
  * its switch „Zeitbereiche | Stunden“ needs 320 px – at 288 the switch left the name 37 of its 43 px („Ra…“); Sammelrunde Los
  * 1.0.2-C (R14-SCHLUSS-B-P2): every menu „Ansicht“ that wide, with or without that row.
  */

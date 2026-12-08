@@ -1,5 +1,5 @@
 // Paket r13-u14 – Markdown gestaltet schreiben (Auftrag runde13-oberflaeche, Paket U14 Anf. 1 bis 6, grobe Kriterien a bis c;
-// U-E16, Robin N069 Frage 3 „Gestaltet, Zeichen leise“). The writing field is CodeMirror 6 (since the building-in without a
+// U-E16, N069 Frage 3). The writing field is CodeMirror 6 (since the building-in without a
 // switch; `localStorage['boardy.schreiben'] = 'textfeld'` is the way back). Geprüft im Browser (desktop, Maus 1440):
 // - `## ` makes the line a heading in the reader's size and the hashes quiet (muted, one step smaller); `**` stays visible,
 //   the text between is bold;

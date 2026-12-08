@@ -1,7 +1,7 @@
 // Chip (Plan §7.1 Zustandsleiter): Ruhe als leise Taste (Lite weiß mit Hairline, Deep transparent mit Kante),
 // Hover controlHover, gedrückt controlPressed (hover1 war in Deep auf surface2 mit 1,06:1 nicht zu sehen).
 // Aktiv = Rand in accent (≥ 3:1 gegen controlBg und surface2): Auswahl hängt an der Kante, nicht an einer Fläche (§7.1, §11).
-// r14-fa (ME4, Robin N292 „Bengara ruhig“): no wash under a chosen chip any more – an outline in accent on controlBg; `filled`
+// r14-fa (ME4, N292): no wash under a chosen chip any more – an outline in accent on controlBg; `filled`
 // is a dialog's main button, the face in accentFill with its label in accentContrast. Toggle-Chips zusätzlich mit Haken = Form.
 // tone 'label' = reine Beschriftung ohne Akzent (KW-Label, Zähler) – Akzent bleibt echter Auswahl vorbehalten.
 // disabled = bleibt als Knopf erkennbar (Rolle button, Zustand „deaktiviert“), 45 % wie der Icon-Knopf, ohne Druck und Hover.
@@ -11,13 +11,13 @@
 // Touch-Ziel (Entscheidung D7, Plan §7.2): Taste (Pressable) und Fläche sind zwei Ebenen. Am Touch ist die Taste mindestens
 // 44 × 44 px, die Fläche behält ihre Höhe und sitzt mittig darin – ein Filter-Chip bleibt 28 px hoch, trifft aber auf 44 px.
 // Kein hitSlop: react-native-web 0.21 wertet es an Pressable nicht aus. Mit feinem Zeiger ist die Taste so groß wie die Fläche.
-// r12fs/fs6 (Robin N056 point 3, V285; KZ-2, G2, G3): the topbar tab's buttons (size 'l') draw their symbol through `glyph` –
+// r12fs/fs6 (N056 point 3, V285; KZ-2, G2, G3): the topbar tab's buttons (size 'l') draw their symbol through `glyph` –
 // ink2 at rest, ink on hover and while active – and a toggle's check takes the symbol's own box (`glyphSize`), so the width
 // never changes when it toggles; `badge` adds the count pill, `chevron` the ▾ of a menu, `popup` its aria state (the face
 // shows while the menu is open), `hoverFill` the tab's hover tone, `reserve` the width of another state with the content
 // centered (Bearbeiten ↔ Fertig), `title` the web tooltip of a bare symbol, `labelMax` the widest a menu's value may be.
 // `align` is gone (no reserved holes).
-// r14-gf8 (Überläufe Fund 5; Robin N222 „brutale Schlitzer“): a chip is at most as wide as its place – the button and the face take
+// r14-gf8 (Überläufe Fund 5; N222): a chip is at most as wide as its place – the button and the face take
 // at most 100 % of the row, the label shrinks and ends in „…“ (before, chips of long names reached up to 56 px over the details
 // panel). `trail` is a second text after the label that never shrinks (a time range's bounds: only its name is cut).
 

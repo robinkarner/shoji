@@ -1,5 +1,4 @@
-// The phone's week title as the way to any week (Paket r14-hw, Auftrag runde14-1.0.2-teil-d E43; Robin N215-7 „Das ist ja logisch
-// oben im Menü“; Systemanalyse N2): „KW 48“ with its range („23.–29. Nov“) between the arrows is a button; a tap opens the calendar's
+// The phone's week title as the way to any week (Paket r14-hw, Auftrag runde14-1.0.2-teil-d E43; N215-7; Systemanalyse N2): „KW 48“ with its range („23.–29. Nov“) between the arrows is a button; a tap opens the calendar's
 // window „Springen zu“ (WeekJump: the date picker in „week or day“, on the phone a sheet from below) and the picked week becomes the
 // page. At rest it has no frame; a press shows the face of the head's controls (controlHover, controlPressed) 8 px beyond the text,
 // its hit area at least 44 px high.

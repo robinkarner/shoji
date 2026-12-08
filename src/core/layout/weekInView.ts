@@ -1,4 +1,4 @@
-// r14-wo (Auftrag runde14-1.0.2-teil-a, Paket WO; Robin N224 question 10: „Ich würde es synken“; Systemanalyse K12, E5): the
+// r14-wo (Auftrag runde14-1.0.2-teil-a, Paket WO; N224 question 10; Systemanalyse K12, E5): the
 // „Woche im Blick“ – the one week the week board, the phone's board and the calendar share when the view changes. What each view
 // counts as its week, and where the calendar stands in a week it is handed. The hand-over itself (one synchronous step with the
 // navigation, V061) is core/domain/viewMemory handOver; the UI side registers the views (src/ui/app/viewMemory.ts registerWeekView).

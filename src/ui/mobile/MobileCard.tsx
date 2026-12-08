@@ -1,4 +1,4 @@
-// Kasterl am Handy: volle Breite; nativ und im Mobile-Web hebt Halten am ganzen Kasterl (250 ms; r14-ks, E22, Robin N236 und
+// Kasterl am Handy: volle Breite; nativ und im Mobile-Web hebt Halten am ganzen Kasterl (250 ms; r14-ks, E22, N236 und
 // ADR 0024: kein Griff mehr – bis dahin hob im Mobile-Web nur der 44-px-Griff), mit der Maus ab 4 px. Wer beim Scrollen über das
 // Kasterl wischt, scrollt (touch-action pan-y; der Pan scheitert vor dem Halten ab 15 px); ab dem Heben hält der Hörer am Körper die
 // Seite still (holdPageScroll.ts).

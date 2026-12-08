@@ -1,4 +1,4 @@
-// The pinboard's islands and how they stand beside each other (r13-gk2, Robin N187 „was ist, wenn das Seitenmenü offen ist“;
+// The pinboard's islands and how they stand beside each other (r13-gk2, N187;
 // docs/runde13/n187/SPEZ.md §6.1; rework R13-GK2-B1). The tools stand in the middle of the free room – the surface beside an open
 // details overlay –, the zoom at the room's right end. Where the room is too narrow for both that way (the iPad upright beside
 // the details: 448 to 514 px; a 768-px window with the mouse), the tools step left just as far as it takes to keep `apart` from

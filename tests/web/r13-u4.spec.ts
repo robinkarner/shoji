@@ -1,5 +1,5 @@
 // Paket r13-u4 – Kasterl-Bedienung: Ziehen oder Text, Entf mit Rückfrage (Auftrag runde13-oberflaeche, Paket U4; U-E8, U-E9;
-// Robin N069 Frage 2, N061 V331 und V339). Geprüft im Browser, Maus 1440 × 900 und iPad hoch (Touch über CDP):
+// N069 Frage 2, N061 V331 und V339). Geprüft im Browser, Maus 1440 × 900 und iPad hoch (Touch über CDP):
 // - Ziehen bleibt die Regel: nach einem Klick (Titel bereit, Cursor am Ende) verschiebt ein Zug über den Text das Kasterl.
 // - Nach einem zweiten Klick in den Text schreibt der Titel: ein Zug über den Text markiert Text (geprüft an der Auswahl im Feld),
 //   das Kasterl bleibt stehen; ein Zug am Rand verschiebt es auch jetzt. Der Mauszeiger zeigt es (Textcursor über dem Text, die
@@ -493,12 +493,12 @@ test.describe('r13-u4 Ziehen oder Text, Rücktaste – iPad hoch (Touch)', { tag
 
   test('holding on the text while writing lifts nothing (the text’s), holding at the rim lifts; Rücktaste after a tap on the card asks, after a tap on the text deletes a letter', async ({ page }) => {
     await gotoReady(page, '/');
-    // a card the overlay does not cover, its title edited in the card – r13-g5 (Robin N083/V408): the overlay stands on the right,
+    // a card the overlay does not cover, its title edited in the card – r13-g5 (N083/V408): the overlay stands on the right,
     // so the card lies left of its 320 px (before: the right half, the overlay on the left)
     const c = (await cardsInView(page, 10)).find((k) => k.x + k.w <= 820 - 320 - 4)!;
     expect(c, 'a card left of the overlay').toBeTruthy();
     await finger(page, rim(c));
-    // r14-et (Robin N310, L-78): the first tap opens the title „selected“ (a second tap from r14-al1 until then, E40 (2))
+    // r14-et (N310, L-78): the first tap opens the title „selected“ (a second tap from r14-al1 until then, E40 (2))
     const f = field(page, c.id);
     await expect(f).toBeFocused();
     await page.waitForTimeout(500);

@@ -1,4 +1,4 @@
-// Paket r13-k4 – Versionsanzeige (Auftrag runde13-kleinpaket, Paket K4, Anforderungen 1, 2 und 7; K-E4; Robin N080, N098).
+// Paket r13-k4 – Versionsanzeige (Auftrag runde13-kleinpaket, Paket K4, Anforderungen 1, 2 und 7; K-E4; N080, N098).
 // desktop (Maus 1440): die Fußzeile des Konto-Menüs zeigt ohne stand.json „Shoji <Version> · Entwicklungsstand (nicht geprüft)“
 // und darunter den Sync-Teil – die Testfassung (Dev-Export) fragt nie nach /stand.json (Chrome meldet jede 404 als
 // Konsolenfehler); mit eingeschalteter Abfrage (`__APP_STAND_JSON__`, Antwort aus page.route) Version (Bau) · Stand · Datum,

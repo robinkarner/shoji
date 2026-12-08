@@ -1,5 +1,4 @@
-// Form language B „Maßvoll“ in the browser (r14-fm2, Auftrag runde14-1.1-marke-2 Paket FM2 requirement 10 c; Robin N309: „maßvoll
-// aber denken wo überalle zu ändern vorsicht.“; .werkstatt/varianten-formsprache/DURCHSICHT.md §3 and §7 „Kommt dazu“ 3): three
+// Form language B „Maßvoll“ in the browser (r14-fm2, Auftrag runde14-1.1-marke-2 Paket FM2 requirement 10 c; N309; .werkstatt/varianten-formsprache/DURCHSICHT.md §3 and §7 3): three
 // corners the rule decides against the first drafts, measured where they show (demo data, as the picture sheet):
 // - the ring round a chosen place in the calendar is 6 – a block (6) comes into being there (Widerspruch 2; before 8);
 // - the chosen row of the file list is 4 – a row with its own frame, no element (Widerspruch 1; before 8);

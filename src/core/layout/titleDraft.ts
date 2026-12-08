@@ -1,4 +1,4 @@
-// The title while it is typed (r13-k1, Robin N093: „bitte eifnach die box nach unten wachsen lassen“, K-E1): one rule for what a
+// The title while it is typed (r13-k1, N093, K-E1): one rule for what a
 // title field takes – a pasted line break becomes a space (the words stay apart), at most TITLE_MAX_CHARS characters (code
 // points, like validateItem) – and for what the board lays out while a card's title is typed: the draft, cleaned as the save
 // cleans it, so the card is as tall while typing as afterwards at rest. The board lays out anew only when the draft's line count
@@ -106,7 +106,7 @@ export interface FirstInput {
 }
 
 /**
- * r13-ts1 (Robin N148 V500 „schon bei erster text/titel eingabe im feld“, TS1-E1): the details of a card just created open with the
+ * r13-ts1 (N148 V500, TS1-E1): the details of a card just created open with the
  * first change of its title text – a character typed, a paste, a dictation: the field differs from the title it opened with. Keys
  * that change no text (arrows, Pos1/Ende, Umschalt, Tab, Esc, Enter without text) never reach here. Once per item: closed again,
  * further keys do not open them.

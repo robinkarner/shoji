@@ -1,4 +1,4 @@
-// The one question of a change to a routine (r13-w3, W3 requirement 4; W-E6 „Rückfrage nur wo nötig“, Robin N071 Frage 10): two or
+// The one question of a change to a routine (r13-w3, W3 requirement 4; W-E6 „Rückfrage nur wo nötig“, N071 Frage 10): two or
 // three ways – „Nur <Tag> · Ab hier · Ganze Routine“ or „Ab hier · Ganze Routine“ – with „Ab hier“ chosen, Esc cancels. What asks
 // puts its request here; the window (RecurrenceAskHost at the app's root) shows it and runs the chosen way. No store imports, so
 // the app store can hand its own requests over (the key K, the menus' „Als Termin“ on a week item) without a cycle.

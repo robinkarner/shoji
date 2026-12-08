@@ -525,8 +525,7 @@ test.describe('r12fs/fs10: Kästchen ab 768 px abhaken @ipad', { tag: ['@ipad', 
 
 // ── Anf. 6: the grips; Anf. 7 (W20): the circle before the grip band ──
 
-// r14-pw (Auftrag runde14-1.0.2-teil-c Paket PW, E27; Robin N214 „Diese schönen Verzugssymbole, jeweils rechts und unten, waren
-// eigentlich ganz schön“; L-78): the two pills on the ring again (fs10 Anf. 6) – überholt: r13-gk4's corner grip of the chosen card
+// r14-pw (Auftrag runde14-1.0.2-teil-c Paket PW, E27; N214; L-78): the two pills on the ring again (fs10 Anf. 6) – überholt: r13-gk4's corner grip of the chosen card
 // (N187, SPEZ §6.3 „ein Eckgriff … Er ersetzt die zwei Griff-Pillen“). The ring's middle line now lies 2 px outside (ring 2 px wide,
 // 3 px out since GK4).
 

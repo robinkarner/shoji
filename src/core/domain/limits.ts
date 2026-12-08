@@ -20,7 +20,7 @@ export const STAGES_MIN = 2;
 export const STAGES_MAX = 6;
 /** Name of a label in characters (r13-u5w1, U5 requirement 1). */
 export const LABEL_NAME_MAX_CHARS = 24;
-/** Shade of a label, whole numbers (r13-g17, G17-E1; Robin N096 V413 „Regler Stufe 1–10“). */
+/** Shade of a label, whole numbers (r13-g17, G17-E1; N096 V413). */
 export const LABEL_SHADE = { min: 1, max: 10 } as const;
 /** Estimated duration of an item without a clock time in whole minutes (r13-g17, G17-E4): 5 min to one minute short of a day. */
 export const ITEM_DURATION = { min: 5, max: 1439 } as const;
@@ -32,7 +32,7 @@ export const MARKDOWN_IMPORT_MAX_BYTES = 5_000_000;
 /** Largest fixed height of a card on the pinboard in px (the content scrolls inside). */
 export const CANVAS_CARD_MAX_HEIGHT_PX = 4000;
 /**
- * r14-pw (E28 (1), Robin N214 „die maximale [Breite], wieso?“, N237): the largest width of a card of every kind this version READS
+ * r14-pw (E28 (1), N214, N237): the largest width of a card of every kind this version READS
  * (validateCanvasCard: sync, import, merge, actions). What it WRITES is the write limit (core/canvas/cardWidth.ts): the kind's
  * CARD_SIZES maxWidth until every active device reads this limit – 1.0.0 and 1.0.1 refuse a wider card on import.
  */

@@ -1,7 +1,7 @@
 // App-Symbole erzeugen; Aufruf: node scripts/app-icons.mjs [--web | --app] (gerendert mit Playwright im System-Chrome; ohne
 // Schalter schreibt ein Lauf alle Bilder, mit --web nur die der Web-Hülle, mit --app nur die der App).
 //
-// Eine Quelle für alle Symbole (ME9; Robin N276, Icon F3 „Faltblatt mit aufgedrucktem Wochenboard“, abgenommen N277): die
+// Eine Quelle für alle Symbole (ME9; N276, Icon F3, abgenommen N277): die
 // SVG-Vorlagen des Icons in assets/marke/ (nicht im App-Bündel; nichts importiert sie). Jedes Bild entsteht aus einer Vorlage,
 // nur in seiner Größe; Geometrie und Farben stehen allein in den Vorlagen.
 //
@@ -9,7 +9,7 @@
 // Manifests (512 und 1024, dasselbe 512er auch als „maskable“) in public/icons/, dazu assets/images/favicon.png (Expo macht
 // daraus /favicon.ico).
 //
-// App (r14-ic, Robin N216 „Es muss auch eine Dark-Variante geben“, N319): iOS hell, dunkel und getönt (app.json ios.icon),
+// App (r14-ic, N216, N319): iOS hell, dunkel und getönt (app.json ios.icon),
 // Android adaptiv (Vordergrund, Hintergrund, monochrom) und das Startbild – Größen und Transparenz wie im Exportsatz der
 // Vorlage (EINBAU.md); tests/unit/brandMark.test.ts prüft Liste, Größen, Transparenz und die sichere Zone.
 

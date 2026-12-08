@@ -1,5 +1,4 @@
-// „Wiederholen“ in der Meldung nach einem Rückgängig (Paket r14-ko, Auftrag runde14-1.1-marke-1, KE3; Robin N257 „auch alles andere,
-// was da irgendwie versteckt ist, muss man schon voll bedienen können“): am iPad hoch und am iPhone fehlt ↷ in der Leiste – dort ging
+// „Wiederholen“ in der Meldung nach einem Rückgängig (Paket r14-ko, Auftrag runde14-1.1-marke-1, KE3; N257): am iPad hoch und am iPhone fehlt ↷ in der Leiste – dort ging
 // Wiederholen nur über Halten auf ↶.
 // - After „Rückgängig“ in a toast, after ↶ in the bar and after Strg+Z the toast „Rückgängig: …“ has exactly one button, „Wiederholen“:
 //   one press brings the step back; „Wiederholt: …“ has none. In the sheet „Verschieben nach“ too (its toast over the scrim).

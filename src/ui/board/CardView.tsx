@@ -1,6 +1,6 @@
 // Das Kasterl als reine Darstellung (Plan §7.4): Soft-Füllung + 3-px-Streifen + Hairline + Meta-Zeile + runder Zustandspunkt.
-// r12s/p04 (Robin N038 Punkt 1): the round checkbox is always there, at the right in the vertical middle of the card (r12fs/fs7,
-// Robin N056 Punkt 1); the board and phone card draw an interactive one over the card (externalCheckbox, Card/CardCheckbox), the
+// r12s/p04 (N038 Punkt 1): the round checkbox is always there, at the right in the vertical middle of the card (r12fs/fs7,
+// N056 Punkt 1); the board and phone card draw an interactive one over the card (externalCheckbox, Card/CardCheckbox), the
 // drag ghost shows this decorative one at the same place – no jump on lifting.
 // r13-u6 (U-E10): an appointment shows the quiet calendar sign there instead (EventMark, the same box), is named „Termin“ for
 // assistive tech and, on a past day, reads quieter: its title in ink2 like a done task's, without the strike (BM-10).
@@ -14,9 +14,9 @@
 // right below the title (CardNoteLine) instead of G31's sign; its height is the layout's fixed addition (core/layout/cardNote).
 // r13-g19 (G19-E1): the fill is the column colour in the shade of the shown category (LabelTag.tsx useShownShade; the tone without one unchanged);
 // the stripe stays the column colour, symbol and name stay small in the meta line.
-// r14-gp (E35, Robin N265): the corner dots top right (GripDots, `dotsOpacity` from the caller: the board's card by input and hover,
+// r14-gp (E35, N265): the corner dots top right (GripDots, `dotsOpacity` from the caller: the board's card by input and hover,
 // the ghost as at rest) – in the padding, no width taken; none on the phone, the pinboard, the landing place.
-// r14-ma1 (1a, Robin N283): the ring of a chosen card is one outline (selectionSign.tsx); the strong left edge of a card chosen
+// r14-ma1 (1a, N283): the ring of a chosen card is one outline (selectionSign.tsx); the strong left edge of a card chosen
 // together with others is a layer of its own over the card (CardChoiceEdge), never on the ghost or the landing place.
 // r14-zz (KE15): what stands in the meta line at the width it has is reckoned before (core/layout/secondLine, lineRoom.ts) – each part
 // whole or not at all; the strike of a done title ends at each line's last letter (struckText.ts).
@@ -70,7 +70,7 @@ import { liveSignsWidth, RoutineLiveSigns, RoutineRows, RoutineSigns } from './R
 import type { Theme } from '@/ui/theme/useTheme';
 
 // Frame, paddings, the checkbox and the title width live in core/layout/cardCheckbox.ts: the board measures titles with the same
-// numbers (cardTextWidth), otherwise it would spring after loading (Runde 11 D9). r14-ks (E22, Robin N236): no grip and no dots in
+// numbers (cardTextWidth), otherwise it would spring after loading (Runde 11 D9). r14-ks (E22, N236): no grip and no dots in
 // any input mode – the whole card is dragged (mouse from 4 px, natively and in the mobile web after the hold), the title runs up to
 // the checkbox everywhere.
 const BODY_RESERVE = cardBodyReserve();
@@ -526,7 +526,7 @@ export function CardView({ item, since, colorKey, timeRanges, theme, density, li
             ) : null}
             {/* r14-zz (KE15): the text's parts that fit, each whole – the date with its time or range, a routine's pattern or note */}
             {shownText ? <MetaLineText line={shown} color={theme.c.ink2} lineHeight={m.metaLineHeight} /> : null}
-            {/* R13-N209-1 (Robin N209 „Das ist auch ein Bug dieser Abstand.“): after text – date, time range, a routine's pattern or
+            {/* R13-N209-1 (N209): after text – date, time range, a routine's pattern or
                 note – the estimate follows the date's own separator „ · “ (Inter, ink2) instead of the row's 8-px gap; after a label
                 alone or nothing it keeps the gap of the signs */}
             {shown.estimate && shownText ? (

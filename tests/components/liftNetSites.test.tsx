@@ -1,6 +1,5 @@
 // The calendar's lift net and no rebuild of a pressed element (r14-gf3, collected round of Los 1.0.1: R14-GF2-B3 and R14-GF2-B4 of
-// Paket r14-gf2; Auftrag runde14-1.0.1 Paket GF2 requirements 1, 4 and 6; Robin N214: „dann freest es. Dann kann ich nicht mehr
-// Drag and Drop machen“). The iOS app's views as holdGestureSites.test.tsx renders them, with the test profile „voll“.
+// Paket r14-gf2; Auftrag runde14-1.0.1 Paket GF2 requirements 1, 4 and 6; N214). The iOS app's views as holdGestureSites.test.tsx renders them, with the test profile „voll“.
 // - R14-GF2-B3: the calendar's drag controller (useCalendarDrag → src/ui/drag/liftNet.ts useLiftNet) ends a lift that gets no end,
 //   like the board's and the phone's (liftWithoutEnd.test.tsx): once the block's pan reports its pointers cancelled (iOS resets the
 //   failed recognizer at the release) the lift ends after LIFT_NET.goneGraceMs, frees the ghost and dragBusy, and another block

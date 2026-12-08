@@ -1,4 +1,4 @@
-// The small scene of a kind's card (r13-u10, U10 requirement 2; Robin N061 V355 „mit kleiner schönen animation“): rows of
+// The small scene of a kind's card (r13-u10, U10 requirement 2; N061 V355): rows of
 // compartments as in the board (U9: a name across a quiet row) and one card of the column's colour that shows what the kind does –
 // „Projekt“ walks it by its arrow from „Plan“ to „Done“ and checks it, „Wochentage“ drops it into Wednesday of this week („Mi 28.“),
 // „Eigene“ lifts it from the free area into a compartment of its own, „Heute“ (r13-g23) lifts it into „Heute · Mo“, the day turns to

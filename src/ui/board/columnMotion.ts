@@ -1,5 +1,4 @@
-// Column motion of the board's edit mode (r12s/p12, Robin N024/V049: „Spaltenkopf greifen, waagrecht ziehen, die anderen Köpfe
-// und Lanes weichen per Feder aus“). Each column id owns two SharedValues – `shift` (px, translateX of everything that belongs to
+// Column motion of the board's edit mode (r12s/p12, N024/V049). Each column id owns two SharedValues – `shift` (px, translateX of everything that belongs to
 // the column: head, lane strip, cells, „+ Element“ fields, cards) and `lift` (1 while the column is the dragged one) – created once
 // with makeMutable and stable for the board's life. Each view captures only the two values of its own column (CLAUDE.md rule 3):
 // while a column is dragged only that column's mappers run per frame; the others run while their spring settles. No React render

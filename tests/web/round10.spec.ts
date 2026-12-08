@@ -35,7 +35,7 @@ async function createElement(page: Page): Promise<void> {
 }
 
 test.describe('Auswählen und Titel im Kasterl: reaktiv', { tag: ['@desktop', '@board', '@details'] }, () => {
-  // r12s/p08 (Robin N046 „soll sich anfühlen wie bei google kalender“): the panel opens WITH the click – before it waited the
+  // r12s/p08 (N046): the panel opens WITH the click – before it waited the
   // double-tap window (380 ms) and the board stood still that long
   for (const twin of TIMING_TWINS) test(twin.title('a click selects at once (card highlighted) and the details open with it – no delay'), twin.details(), async ({ page }) => {
     await gotoReady(page, '/');
@@ -48,7 +48,7 @@ test.describe('Auswählen und Titel im Kasterl: reaktiv', { tag: ['@desktop', '@
   });
 
   // r12s/p08: the double tap edits the title in the card and KEEPS the selection – the details stay open (before, D12: the
-  // selection was cleared so that the panel, which waited 380 ms, would not open after the writing; overtaken by Robin N046)
+  // selection was cleared so that the panel, which waited 380 ms, would not open after the writing; overtaken by N046)
   test('a double click edits the title in the card; the details stay open and the selection stays', async ({ page }) => {
     await gotoReady(page, '/');
     const card = await pickCard(page);
@@ -84,7 +84,7 @@ test.describe('Auswählen und Titel im Kasterl: reaktiv', { tag: ['@desktop', '@
 });
 
 test.describe('Details: Titelzeile mit Erledigt und Löschen', { tag: ['@desktop', '@details'] }, () => {
-  // r13-g8 (G8-E1, G8-E2; Robin N095 V409 „In die Kopfzeile“): Löschen moved from the title row into the head beside Schließen;
+  // r13-g8 (G8-E1, G8-E2; N095 V409): Löschen moved from the title row into the head beside Schließen;
   // the title row is Titel · Erledigt
   test('Kopf trägt Löschen und Schließen; Erledigt steht rechts in der Titelzeile, nicht mehr darunter', async ({ page }) => {
     await gotoReady(page, '/');
@@ -124,8 +124,8 @@ test.describe('Details: Titelzeile mit Erledigt und Löschen', { tag: ['@desktop
     await expect(done).toHaveAttribute('aria-checked', 'false');
   });
 
-  // r14-ru (E30; Robin N237 to VARIANTEN-2 question 3, L-78): the bin removes a single element at once with the undo toast
-  // (überholt: fs8, V293 „the bin asks first“)
+  // r14-ru (E30; N237 to VARIANTEN-2 question 3, L-78): the bin removes a single element at once with the undo toast
+  // (überholt: fs8, V293)
   test('Löschen im Kopf entfernt das Element ohne Rückfrage mit Undo-Toast', async ({ page }) => {
     await gotoReady(page, '/');
     await createElement(page);
@@ -137,7 +137,7 @@ test.describe('Details: Titelzeile mit Erledigt und Löschen', { tag: ['@desktop
     await expect.poll(() => page.locator('[data-itemid]').count()).toBeLessThan(before);
   });
 
-  // r12s/p08 (Robin N038 Punkt 8): only open or closed – „Schließen“ clears the selection (before: collapsed to a strip with
+  // r12s/p08 (N038 Punkt 8): only open or closed – „Schließen“ clears the selection (before: collapsed to a strip with
   // „Aufklappen“, the selection stayed)
   test('Schließen (X) hebt die Auswahl auf und schließt die Leiste; die nächste Auswahl öffnet sie wieder', async ({ page }) => {
     await gotoReady(page, '/');
@@ -221,7 +221,7 @@ test.describe('Spalten bearbeiten', { tag: ['@desktop', '@spalten'] }, () => {
     await page.keyboard.press('Escape');
   });
 
-  // r12s/p12 (Robin N025 „das einbleden augesybol zu einem x entfernen“): the mode has no eye any more – an X removes (with a
+  // r12s/p12 (N025): the mode has no eye any more – an X removes (with a
   // confirmation, r12-p12.spec.ts); hiding stays in the column menu, the top bar's menu „Ansicht ▾“ (r13-u13) and the key H
   test('Ausblenden: kein Auge in den Köpfen, weder im Alltag noch im Bearbeitungsmodus (dort X); das Spalten-Menü blendet aus', async ({ page }) => {
     await gotoReady(page, '/');
@@ -326,8 +326,7 @@ test.describe('Spalten bearbeiten', { tag: ['@desktop', '@spalten'] }, () => {
 const SEED_COLS = ['Interessen/Projekte', 'Medizin', 'Sport', 'Freunde und Unternehmungen'];
 
 // --- Kalender: ein Klick legt an (Block C) ----------------------------------------------------------------------------------
-// r14-al2 (Auftrag runde14-1.0.2-teil-d Paket AL2, E51, E40 (4); L-78 with Robin N283 „Immer wenn ich es ausgewählt habe, habe ich
-// eben Aufgaben und Termin angezeigt. Und ein weiterer Klick macht dann das, was es ist“): the click chooses the place, the second
+// r14-al2 (Auftrag runde14-1.0.2-teil-d Paket AL2, E51, E40 (4); L-78 with N283): the click chooses the place, the second
 // click on the kind that fits it creates (anlegenAmOrt) – überholt: „ein Klick legt an“.
 
 /** Mitte der Tagesspalte unter dem Kopf mit diesem Namen („Mi 7“). */
@@ -352,7 +351,7 @@ test.describe('Kalender: ein Klick legt an', { tag: ['@desktop', '@kalender'] },
     await expect(page.locator('[aria-label^="Zahnarzt Termin, Termin, 10:00–11:00"]')).toBeVisible();
   });
 
-  test('Esc nach dem Anlegen beendet nur die Bearbeitung – das neue Element bleibt (r12s/p10, Robin N044; vorher nahm Esc es zurück)', async ({ page }) => {
+  test('Esc nach dem Anlegen beendet nur die Bearbeitung – das neue Element bleibt (r12s/p10, N044; vorher nahm Esc es zurück)', async ({ page }) => {
     await gotoReady(page, '/calendar');
     await page.getByRole('button', { name: 'Stunden anzeigen' }).click();
     await page.waitForTimeout(700); // das Raster scrollt nach dem Umschalten auf den Tagesbeginn

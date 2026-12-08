@@ -1,4 +1,4 @@
-// r14-pw (Auftrag runde14-1.0.2-teil-c Paket PW, E27; Robin N214 „Diese schönen Verzugssymbole, jeweils rechts und unten“), native
+// r14-pw (Auftrag runde14-1.0.2-teil-c Paket PW, E27; N214), native
 // (iOS preset): the chosen card's controls carry the size pills again – a right band „Breite ändern“ and, for a note or a document, a
 // bottom band „Höhe ändern“, no corner grip („Größe ändern“ of GK4); a connection at the right side splits the right band in two
 // pieces around its free middle; an element card has the right band only (its height follows its title), with a fixed height both.
@@ -89,7 +89,7 @@ describe('CanvasCardControls: the size pills right and bottom (r14-pw, E27), nat
     expect([count('Breite ändern'), count('Höhe ändern')]).toEqual([1, 1]);
   });
 
-  // R14-PW-B1 (Robin N214 „am iPad auch nicht so optimal“): natively the later sibling takes the touch – the checkbox lies above the
+  // R14-PW-B1 (N214): natively the later sibling takes the touch – the checkbox lies above the
   // bottom band and below the right band, which ends where the drawn circle begins (cardTap bandInnerMax)
   it('an element card with a fixed height: bottom band, then its checkbox, then the right band (a finger on the right pill pulls)', async () => {
     useAppStore.setState({ items: { r1: makeItem({ id: 'r1' }) } });

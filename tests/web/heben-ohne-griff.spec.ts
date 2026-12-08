@@ -1,5 +1,4 @@
-// Elements without a grip (Paket r14-ks, Auftrag runde14-1.0.2-teil-b Paket KS; Robin N236: „dieses Punkteformat … wertvolle Breite
-// wegnimmt … überleg, ob es nicht generell weggehört“; E21, E22, ADR 0024).
+// Elements without a grip (Paket r14-ks, Auftrag runde14-1.0.2-teil-b Paket KS; N236; E21, E22, ADR 0024).
 // - No grip (requirement 1): no element „Griff zum Verschieben“ or „Ziehen“ and no dots in the board, the phone and the calendar, in
 //   every project; the card's title runs up to the checkbox (its right edge 6 px before the ring) – the place of the ring as
 //   natively and with the mouse.
@@ -22,7 +21,7 @@ const GRIPS = '[aria-label="Griff zum Verschieben"], [aria-label="Ziehen"]';
 const PHONE_PAGE = '[data-mpage="2026-W41"]';
 
 /**
- * Visible 2 × 2-px boxes inside the elements of `sel` – the grip's dots were such boxes (two rows of two). r14-gp (E35, Robin N265;
+ * Visible 2 × 2-px boxes inside the elements of `sel` – the grip's dots were such boxes (two rows of two). r14-gp (E35, N265;
  * L-78): the corner dots in the element's padding (`data-gripdots`, tests/web/eckpunkte.spec.ts) are no grip and are left out – from
  * 768 px they are back; `corner` counts them instead (in the phone's operation there are none either).
  */

@@ -26,7 +26,7 @@
 // r12c/p17c: „Anzeigen“ in the toast of „Auf Pinnwand legen …“ (another view) asks for a card (requestCardShow); once this surface
 // stands on that pinboard – visible, laid out, its remembered view placed – the camera flies to it (goToCard) and frees it from
 // under the panel like a chosen card. The surface's size is remembered for placements from other views (rememberSurfaceSize).
-// Element-Leiste rechts (Robin N083 V389, N095 V408; r13-g7, G7-E1 to E3): the details panel stands over the surface's right edge
+// Element-Leiste rechts (N083 V389, N095 V408; r13-g7, G7-E1 to E3): the details panel stands over the surface's right edge
 // like the board's and the calendar's – the freeing after a click and „Anzeigen“ use the one rule (cameraBesidePanel with the
 // panel's end place, panelNow): a card more than half under it ends with its right edge 24 px left of it.
 // r13-kl1 (KL1-E1): the side is the device's choice (right by default); panelNow reads it at the moment of the call – on the left the
@@ -1185,7 +1185,7 @@ export function CanvasSurface({ canvasId, select }: CanvasSurfaceProps) {
   /** The room a menu on the surface may take: under the head bar, where it fits above the tools island (R14-MF-G1, -B1). */
   const menuRoom = useCallback(() => menuRoomOf({ x: zLeft.value, y: zTop.value, width: vw.value, height: vh.value }, bottomIslandsReach(touch, safeBottom)), [zLeft, zTop, vw, vh, touch, safeBottom]);
   /**
-   * r14-pt (E26, E61; Robin N222): a card held at the touch and let go without moving – its menu at the card, the one its „⋯“ and a
+   * r14-pt (E26, E61; N222): a card held at the touch and let go without moving – its menu at the card, the one its „⋯“ and a
    * right click open; a card chosen with others: the menu of all of them. Nothing is chosen by it. While a text is written in the
    * card, holding stays as it was (an element card's title that was only tapped is not written in: its menu opens); in „Mehrere
    * auswählen“ a card that is not chosen keeps its menu closed (the choice stays as it is).
@@ -1218,8 +1218,7 @@ export function CanvasSurface({ canvasId, select }: CanvasSurfaceProps) {
           clearMovingCards();
         });
       }
-      // r14-gf3 (E1, Robin N215-3 „wenn man dann das wieder loslässt … dann ist er automatisch in der Detail-View der Aufgabe. Das
-      // ist auch komplett unerwünscht“; R14-GF3-B1): a card lifted by the hold and let go in place is a cancel – it glided back
+      // r14-gf3 (E1, N215-3; R14-GF3-B1): a card lifted by the hold and let go in place is a cancel – it glided back
       // (release), nothing is chosen, the phone opens no route; as on the board (core/physics/liftRelease.ts); r14-pt (E61): its menu
       // opens. A press that never lifted stays a tap however long (the card's Tap, Plan §13); the mouse never tapped here (its long
       // click is that Tap too).
@@ -1666,7 +1665,7 @@ export function CanvasSurface({ canvasId, select }: CanvasSurfaceProps) {
             <Animated.View style={[styles.guide, { backgroundColor: theme.c.accent }, vGuide]} {...GUIDE_MARK} />
             <Animated.View style={[styles.guide, { backgroundColor: theme.c.accent }, hGuide]} {...GUIDE_MARK} />
           </Animated.View>
-          {/* r13-g1 (G1-E5, Robin N098 V423 „transparent und nur rahmen“): no fill – what lies below stays fully visible */}
+          {/* r13-g1 (G1-E5, N098 V423): no fill – what lies below stays fully visible */}
           <Animated.View style={[styles.marquee, { borderColor: theme.c.accent }, marqueeStyle]} {...MARQUEE_MARK} />
           {/* r13-pw1 (PW1-E4): the note an empty marquee becomes – a card's shape dashed in the frames' `controlEdge` above the
               selection's `accent` frame, its face a light `surface` (it shows only where the marquee touches no card: nothing it

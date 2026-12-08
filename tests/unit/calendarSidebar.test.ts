@@ -23,7 +23,7 @@ import { RANGE_STRIP } from '@/core/layout/timeRangeLayout';
 /** r14-sl1 (E17): the in-flow details at 1366 and 1440 – the medium class's narrow stage (überholt: 24 % of the window, 328 / 346). */
 const DETAILS = PANEL_STAGE_WIDTHS.medium.narrow;
 
-// r14-ka2 (E15, Robin N214, N224, N235 Wahl A, Frage 3): the tray stands beside the grid while every day of the shown view keeps
+// r14-ka2 (E15, N214, N224, N235 Wahl A, Frage 3): the tray stands beside the grid while every day of the shown view keeps
 // 110 px, otherwise as the drawer over it; in the phone's operation always the drawer. L-78: the window rule (1280 px, 1.45), the
 // row at the top and the head place are gone – their old expectations (sidebarPossible, trayPlacement, trayToggle) went with them.
 const HOURS_AXIS = 56;

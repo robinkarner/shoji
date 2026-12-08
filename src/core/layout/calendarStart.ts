@@ -1,4 +1,4 @@
-// Start of the calendar's view (r14-ka1, E14; Robin N235 Frage 1 „Woche. Du brauchst nicht überlegen, mach einfach“, Ansatz A R4):
+// Start of the calendar's view (r14-ka1, E14; N235 Frage 1, Ansatz A R4):
 // Tag | 3 Tage | Woche can be chosen in every format; without a choice in the session the calendar begins with the week where
 // each of its days keeps at least WEEK_DAY_MIN px, else with three days. A day of the week: the grid without the safe area's sides,
 // minus the strip of the ranges (E12) and its 1-px line, by seven – reckoned without an open side panel (the details or the tray

@@ -1,4 +1,4 @@
-// Confirmation of a column head's X in the edit mode (r12s/p12, req. 1; Robin N025: „x entfernen (mit bestätigungspopup)“; E-05
+// Confirmation of a column head's X in the edit mode (r12s/p12, req. 1; N025; E-05
 // default A). Under the X: „Spalte „<Name>“ entfernen?“ – an empty column with „Abbrechen“ and „Entfernen“; one with elements
 // asks „wohin?“ as the column manager does (ColumnDeleteChoices: a target column, „mit löschen“ or „Abbrechen“). Removing goes
 // through the store's deleteColumn: toast „Spalte gelöscht · Rückgängig“, undo brings back the column, its place, its colour and

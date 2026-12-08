@@ -1,4 +1,4 @@
-// The content of a column's head glides into place instead of jumping (r13-kb1, KB1-E2, P12-B4 rest, Robin V024 „oft ruckig“):
+// The content of a column's head glides into place instead of jumping (r13-kb1, KB1-E2, P12-B4 rest, V024):
 // at the touch the first 16 px of a head belong to the „+“ field in the edit mode, so the name stands 16 px further right there
 // than outside it. When the name's start changes (the mode begins or ends), the row – colour square or dot, name or name field,
 // X – starts where the name stood and glides to its place with BM-09 (260 ms, cubic-bezier(0.2, 0, 0, 1)); what follows it (the

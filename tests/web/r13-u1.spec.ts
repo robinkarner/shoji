@@ -1,4 +1,4 @@
-// Paket r13-u1 – Lesen und Schreiben einheitlich (Auftrag runde13-oberflaeche, Paket U1, Anforderung 7; U-E1, U-E2; Robin V330,
+// Paket r13-u1 – Lesen und Schreiben einheitlich (Auftrag runde13-oberflaeche, Paket U1, Anforderung 7; U-E1, U-E2; V330,
 // V352). Geprüft im Browser:
 // desktop (Maus 1440): ein Klick in gelesenen Text schreibt genau an der Stelle – in den Details, in „Editor & Dateien“ und in
 // einer Pinnwand-Notiz (dort der Doppelklick, der sie schreibt); die angeklickte Zeile bleibt in den Details auf ihrer Höhe; ein Zug
@@ -11,7 +11,7 @@
 // Details-Route mit 300 Zeichen zeigt den Hinweis und nimmt nach 1.000 nichts mehr an.
 // Gesammelte Verbesserungsrunde r13-u3: ein Klick auf das schon aktive „Schreiben“ lässt das Schreiben offen (R13-U1-B1); die
 // angeklickte Zeile steht schon im ersten gezeichneten Bild an ihrer Höhe, nach Esc springt die Lesekarte nicht (R13-U1-B2).
-// r13-g10 (Robin V411 „Ein Feld, Umschalter weg“, G10-E1 to E3): the details read at rest and have no switch – without a document
+// r13-g10 (V411, G10-E1 to E3): the details read at rest and have no switch – without a document
 // a click on the empty area writes, an empty document reads after a click away too (the empty area); the case R13-U1-B1 now checks
 // a second click into the writing field and Strg+E.
 
@@ -282,7 +282,7 @@ test.describe('r13-u1: Lesen und Schreiben in den Details, Maus 1440', { tag: ['
     expectLineHeldFromFirstFrame(await frames, at.y, 30, 'Details');
   });
 
-  // r13-g10 (G10-E1, Robin V411 „Ein Feld, Umschalter weg“): the details have no switch any more – R13-U1-B1's concern (asking for
+  // r13-g10 (G10-E1, V411): the details have no switch any more – R13-U1-B1's concern (asking for
   // the writing again while writing keeps field and caret) stays as a second click into the writing field; Strg+E reads (G10-E5)
   test('R13-U1-B1: ein zweiter Klick ins schreibende Feld lässt das Schreiben offen, Feld und Cursor an der Stelle; Strg+E liest', async ({ page }) => {
     const { d } = await detailsWithDocument(page, DOC);
@@ -487,7 +487,7 @@ test.describe('r13-u1: Kurznotiz bis 1.000 Zeichen, Maus 1440', { tag: ['@deskto
     const d = details(page);
     const note = d.getByRole('textbox', { name: 'Kurznotiz' });
     const hint = d.locator('[data-notehint]');
-    // r13-g9 (G9-E2, V434 „nicht permantentne schreibfeld“): the note is text at rest – a click on it writes
+    // r13-g9 (G9-E2, V434): the note is text at rest – a click on it writes
     await d.getByRole('button', { name: 'Kurznotiz bearbeiten', exact: true }).click();
     await expect(note).toBeFocused();
     await page.keyboard.insertText('x'.repeat(279));
@@ -569,7 +569,7 @@ test.describe('r13-u1: dasselbe Muster in „Editor & Dateien“ und auf der Pin
     await mouse.detach();
     const field = page.locator(`${SCENE} [data-cardediting]`).getByRole('textbox', { name: 'Dokument' });
     await expect(field).toBeFocused();
-    // r13-u3 (U-E8 „Doppelklick (Wort)“, Robin N069): the double click marks the word it hit – before, the caret stood in it
+    // r13-u3 (U-E8 „Doppelklick (Wort)“, N069): the double click marks the word it hit – before, the caret stood in it
     const marked = () =>
       page.evaluate(() => {
         const t = document.activeElement as HTMLTextAreaElement | null;

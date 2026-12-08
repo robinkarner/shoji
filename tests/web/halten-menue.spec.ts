@@ -1,5 +1,4 @@
-// Holding opens the element's menu at the touch (Paket r14-mt, Auftrag runde14-1.0.2-teil-c Paket MT, Abnahme (b); E26, E24; Robin
-// N235 „wie man am iPad arbeitet normalerweise“, N222 „von den Funktionen bleibt das ident“). In the mobile web holding lifts every
+// Holding opens the element's menu at the touch (Paket r14-mt, Auftrag runde14-1.0.2-teil-c Paket MT, Abnahme (b); E26, E24; N235, N222). In the mobile web holding lifts every
 // element (Paket KS, Teil B: the board's card, the phone's card, the calendar's block and all-day element, the tray chip) – so the
 // rule is the same as natively: held until it lifts and let go without a move, the element stays at its place and the menu its
 // right click opens shows at it, under, over or beside it, never on it (the rectangles meet by at most 0.5 px), with „Verschieben

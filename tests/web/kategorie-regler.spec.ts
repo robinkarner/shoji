@@ -1,6 +1,4 @@
-// Regler mit Vorschau und „Wie funktionieren Kategorien?“ (Paket r13-g20; Auftrag runde13-los-m, Paket G20; Robin N096 V413
-// „Regler Stufe 1–10 (Empfehlung)“, N091 V399 „im nachhinein änderbar pro etikette … alle sollten noch zum gesamtdesign fürs
-// wochenboard passen“, V401 „genaus für Etiketten jetzt Kategorien“). Geprüft im Browser, Maus 1440 × 900 (Board-Fenster der
+// Regler mit Vorschau und „Wie funktionieren Kategorien?“ (Paket r13-g20; Auftrag runde13-los-m, Paket G20; N096 V413, N091 V399, V401). Geprüft im Browser, Maus 1440 × 900 (Board-Fenster der
 // Spalte), dazu Handy 390 × 844 und iPad hoch 820 × 1180 (Touch, Spalten-Manager der Einstellungen und Board-Fenster):
 // - Der Ton-Knopf einer Kategorie öffnet unter der Zeile das Feld „Abstufung“: Vorschau (Kasterl „Beispiel“ im Ton der Stufe) und
 //   Regler mit 10 Feldern in den Tönen des Boards, Punkte unter den Stufen der anderen Kategorien, „ohne“ im Ton ohne Kategorie.

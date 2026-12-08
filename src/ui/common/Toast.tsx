@@ -25,7 +25,7 @@ import { useAppStore } from '@/ui/state/appStore';
 
 /**
  * Abstand über dem FAB des Handy-Boards ohne Safe-Area (MobileBoard): der Toast sitzt 12 px über dem „+“. r14-gf7: one rule with
- * the button's place (core/layout/fabCorner, N215-6 „ganz unten in der Ecke“) – without a safe area 16 + 56 + 12.
+ * the button's place (core/layout/fabCorner, N215-6) – without a safe area 16 + 56 + 12.
  */
 export const TOAST_ABOVE_FAB = fabToastInset(0);
 

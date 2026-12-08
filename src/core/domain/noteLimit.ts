@@ -1,5 +1,4 @@
-// The short note's limit (r13-u1 requirement 6; SPEZ-DIALOG round 5, valid after N073: „Kurznotiz am Kasterl bis 1.000 Zeichen;
-// ab 280 der Hinweis „als Dokument anlegen““). Counted in code points like the title (an emoji is one). The field takes no more
+// The short note's limit (r13-u1 requirement 6; SPEZ-DIALOG round 5, valid after N073). Counted in code points like the title (an emoji is one). The field takes no more
 // than the limit: typing beyond it is refused, a paste is cut (the caller says so in a toast). A note already longer (an import,
 // an older device – validateItem does not check notes) keeps all of it: an edit may shorten or replace, never grow it.
 // Pure; the details' field and the calendar's detail card (U2) use it.

@@ -1,6 +1,6 @@
 // Paket r13-g1 – Pinnwand: Karte bleibt beim Schreiben groß, Text-Cursor im Feld, Auswahl nur als Rahmen (Auftrag
-// runde13-gestaltung, Paket G1; Robin N098 V421 „bug md pinnwand groß gemacht klick auf bearbeitungsview plötzlich wieder klein“,
-// V422 „ständig handsymbol obwohl das schreibsymbol angebracht“, V423 „auswahl … muss transparent und nur rahmen sein“; G1-E1
+// runde13-gestaltung, Paket G1; N098 V421,
+// V422, V423; G1-E1
 // bis G1-E5). Geprüft im Browser:
 // (a) eine gesetzte Höhe gilt auch beim Schreiben (Dokument 720 am Griff gezogen, Notiz 400): vor, während und nach dem Schreiben
 //     ± 1 px, das Feld füllt die Karte und scrollt innen;
@@ -621,7 +621,7 @@ test.describe('r13-g1: Mauszeiger im Schreiben und Rechteck-Auswahl (Maus 1440)'
         );
         console.log(`(e) ${scheme} ${zoom * 100} %: ${JSON.stringify(seen)}`);
         expect(seen!.fill, 'no fill').toBe('rgba(0, 0, 0, 0)');
-        // r14-fa (Robin N292 „Bengara ruhig“, L-78): the accent is Bengara #AE4230 in Lite, the rosé #E7A794 in Deep
+        // r14-fa (N292, L-78): the accent is Bengara #AE4230 in Lite, the rosé #E7A794 in Deep
         expect(seen!.edge).toBe(scheme === 'light' ? 'rgb(174, 66, 48)' : 'rgb(231, 167, 148)');
         expect(Math.abs(seen!.screen - 1), '1 px on the screen').toBeLessThanOrEqual(0.05);
       }

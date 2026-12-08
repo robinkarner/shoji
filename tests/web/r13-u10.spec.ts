@@ -1,6 +1,4 @@
-// Paket r13-u10 – Einführung „Möchtest du Fächer-Arten ansehen?“ (Auftrag runde13-oberflaeche, Paket U10; Robin N061 V355:
-// „standard mit kleiner schönen animation beim ersten mal wie es eingestellt ist. Angefangen mit "Möchtest du Buckettypen
-// ansehnen"“; FT §7). Geprüft im Board, Maus 1440 × 900, dazu das Handy (390 × 844, Touch) im Spalten-Manager:
+// Paket r13-u10 – Einführung „Möchtest du Fächer-Arten ansehen?“ (Auftrag runde13-oberflaeche, Paket U10; N061 V355; FT §7). Geprüft im Board, Maus 1440 × 900, dazu das Handy (390 × 844, Touch) im Spalten-Manager:
 // - Frage einmal: nie beim Start der App; beim ersten Öffnen des Fächer-Fensters einer Spalte ohne Fächer oben die Frage mit
 //   „Später“ und „Ansehen“, der erste Fokus bleibt auf der ersten Karte; danach (auch nach „Später“, auch nach dem Neuladen) nie
 //   wieder auf diesem Gerät; der Merker liegt in der Flag-Ablage (`intro.slotKinds`).
@@ -11,7 +9,7 @@
 //   Laufzeit rendert die Bilder neu, danach stehen sie still. „Bewegung reduzieren“ beim Laden: stehende Bilder, Kasterl am Ziel.
 // - Fenster im Bild (R13-U10-B1): in niedrigen Fenstern (Maus 1440 × 760, iPad quer 1024 × 768 Touch) rückt das Fenster nach
 //   „Ansehen“ und nach dem Link so weit hoch wie nötig; „Fertig“ und „+ Etikett“ bleiben erreichbar.
-// - r13-fk1 (FK1-E2, FK1-E5; Robin N161 V525): the compartments and the categories have a window each – the button of a column's half
+// - r13-fk1 (FK1-E2, FK1-E5; N161 V525): the compartments and the categories have a window each – the button of a column's half
 //   says „Fächer von „Sport“ bearbeiten“, the window „Fächer · Sport“; R13-U10-B1 is strict again: „+ Fach“ and, in the window
 //   „Kategorien“ with its picture, „+ Kategorie“ stand in view without scrolling (their fixed head) – the relaxed case of r13-g22
 //   („+ Kategorie“ over the list) is replaced by it (L-78).

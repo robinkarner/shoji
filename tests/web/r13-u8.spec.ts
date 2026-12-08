@@ -1,4 +1,4 @@
-// Paket r13-u8 – Fächer-Art „Projekt“ (Auftrag runde13-oberflaeche, Paket U8, Anforderungen 1 bis 11; Robin N061 V354, V356,
+// Paket r13-u8 – Fächer-Art „Projekt“ (Auftrag runde13-oberflaeche, Paket U8, Anforderungen 1 bis 11; N061 V354, V356,
 // V357, N072 Fragen 13 und 14; U-E12). Geprüft im Board, Maus 1440 × 900, dazu das iPad (820 × 1180, Touch) und das Handy (390):
 // - Pfeil: in offenen Stufen ein Pfeil nach unten im Ring (ein Knopf „Weiter nach „Do““, Tooltip, gleiche Box wie der Kreis); er
 //   schiebt ans Ende der nächsten Stufe, Toast „Nach „Do““ mit Rückgängig; aus der vorletzten in die letzte = erledigt.

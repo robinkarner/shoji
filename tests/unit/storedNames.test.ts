@@ -1,7 +1,7 @@
 // Wächtertest für gespeicherte Namen (S-E4, DMG-12, r13-s1 Anforderung 11). Was auf Geräten, in Sicherungen oder in Sync-Zielen
 // schon gespeichert ist, bleibt lesbar – sonst fände die App die Datenbank, die Schlüssel, die Flags oder die Umschläge nicht
 // wieder. Wer hier etwas ändern will, braucht einen Weg für die vorhandenen Daten, kein Suchen und Ersetzen.
-// r13-rb1 (Robin N191, 2026-11-14: „boardy clearen (vorsicht)“): Kennungen, unter denen die App speichert, austauscht oder
+// r13-rb1 (N191, 2026-11-14): Kennungen, unter denen die App speichert, austauscht oder
 // zwischenlegt, heißen ab 1.0 markenneutral und fest (R6-E4) – nie aus APP_NAME/APP_FILE abgeleitet. Formate: beide lesen, den
 // neuen schreiben (R6-E5); native Namen frisch (R6-E6). Die alten Schreibungen stehen nur in src/core/domain/legacyNames.ts.
 // Bleiben (R6-E3, R6-E7): die fünf Browser-Datenbanken, die Schlüssel im Browser-Speicher, die ICS-UID …@boardy und die
@@ -143,7 +143,7 @@ describe('gespeicherte Namen bleiben lesbar (S-E4, r13-rb1)', () => {
   });
 });
 
-describe('neue Kennungen ab 1.0, markenneutral und fest (r13-rb1, Robin N191)', () => {
+describe('neue Kennungen ab 1.0, markenneutral und fest (r13-rb1, N191)', () => {
   it('Formate: neue Arbeitsbereiche und Pakete schreiben den neuen Namen (K2-13, K2-14)', () => {
     expect(SYNC_FORMAT).toBe('kalender-kanban-sync'); // N191: was „boardi-sync“; read both, write the new (R6-E5)
     expect(PACKAGE_FORMAT).toBe('kalender-kanban-export'); // N191: was „boardi-export“; the import reads both forever (R6-E5)

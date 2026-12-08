@@ -581,7 +581,7 @@ function useHeadLevel(input: Omit<CalendarHeadInput, 'cover'>): HeadLevel {
 }
 
 /**
- * The wide head's two groups (from 768 px; r13-gk5, Robin N198, SPEZ-N195 §5.1): the place group – the tray's handle, the title,
+ * The wide head's two groups (from 768 px; r13-gk5, N198, SPEZ-N195 §5.1): the place group – the tray's handle, the title,
  * the week control – from the left, the view group – both switches – and the create buttons anchored to the right. Its own
  * component, because it reads how much of the calendar a details overlay covers (sideCover): opening and closing the overlay
  * render this head, never the calendar. Beside an overlay (R7-E6 c, the reverse of r13-gk2) the place group keeps its level and
@@ -668,7 +668,7 @@ export function Calendar({ onSelect, startView, areaWidth, areaTargetWidth }: Ca
   const measureEpoch = useMeasureEpoch();
   const { today } = useToday();
   const [nowMin, setNowMin] = useState(() => nowMinutesLocal(new Date()));
-  // r14-wo (Robin N224 question 10, E5): a switch that handed the calendar a week before it was mounted (its first visit) – it
+  // r14-wo (N224 question 10, E5): a switch that handed the calendar a week before it was mounted (its first visit) – it
   // begins in that week (calendarStartAnchor: today when it lies in it, else its Monday); the same week keeps what it remembered
   const [anchor, setAnchor] = useState<IsoDate>(() =>
     calendarStartAnchor(calendarMemory.today === today && calendarMemory.anchor ? calendarMemory.anchor : today, startModeOf(startView), arrivalWeek('calendar'), today),
@@ -802,7 +802,7 @@ export function Calendar({ onSelect, startView, areaWidth, areaTargetWidth }: Ca
     });
   }, []);
 
-  // r14-kr3 (E59; SA-K11, Robin N310 „ja“): a day's head in „3 Tage“ and „Woche“ opens that day in „Tag“ – the view's change and the
+  // r14-kr3 (E59; SA-K11, N310): a day's head in „3 Tage“ and „Woche“ opens that day in „Tag“ – the view's change and the
   // paging as one step, so the new page stands where the old one stood (realignOrigin); a chosen place goes at once (E62)
   const spanFocusDue = useRef(false);
   const openDay = useCallback(
@@ -1166,7 +1166,7 @@ export function Calendar({ onSelect, startView, areaWidth, areaTargetWidth }: Ca
     jumpTo(todayRef.current);
     requestAnimationFrame(() => scrollToNowRef.current());
   }, [jumpTo]);
-  // r14-wo (Robin N224 question 10, E5; requirements 1 and 2): the calendar's week in view is the week of its first day shown (the
+  // r14-wo (N224 question 10, E5; requirements 1 and 2): the calendar's week in view is the week of its first day shown (the
   // wanted anchor and view, as paging reckons); a switch that hands it another week keeps day, 3 days or week and begins there –
   // today when it lies in that week, else its Monday. Urgent, not a transition like paging, and the track does not move: the new
   // week's page takes the place the track rests at (a new origin, as a switch of day | 3 days | week does), in stages – the visible
@@ -1245,7 +1245,7 @@ export function Calendar({ onSelect, startView, areaWidth, areaTargetWidth }: Ca
     [onSnapTarget],
   );
   const onLockedDrop = useCallback((_id: Id, reason: 1 | 2) => useAppStore.getState().showToast(reason === 2 ? ROUTINE_DAY_TIMED_TOAST : ROUTINE_DAY_LOCK_TOAST), []);
-  // r14-kl (Robin N224 question 7, E3, requirement 4): dropped on „Löschen“ – deleted without a question, „Rückgängig“ in the toast
+  // r14-kl (N224 question 7, E3, requirement 4): dropped on „Löschen“ – deleted without a question, „Rückgängig“ in the toast
   // (the store's deleteItem, as the board's zones and the phone's bar); the ghost keeps a copy while the item leaves the store
   const onDeleteDrop = useCallback((id: Id) => {
     const item = useAppStore.getState().items[id];
@@ -1395,7 +1395,7 @@ export function Calendar({ onSelect, startView, areaWidth, areaTargetWidth }: Ca
   const gridRef = useRef<View>(null);
   useWeekWheel({ targetRef: gridRef, gestures: drag.ui, onStep: step });
 
-  // r14-ka1 (E12, Robin N224 „das Problem mit der zu breiten Vormittag-, Nachmittagsschicht, Abendaktivität mit dieser Spalte“,
+  // r14-ka1 (E12, N224,
   // N235 Ansatz A R2): the ranges in a strip of 44 px at the touch, 36 with a mouse, in every format; the hours keep their 56 px.
   // Überholt durch E12 (r13-gk5, K3): from 768 px ONE axis for both views, as wide as the names and at least „GANZTÄGIG“.
   const axisW = rangesMode ? rangeStripWidth(drag.isTouch) : TIME_AXIS_W_HOURS;
@@ -1437,7 +1437,7 @@ export function Calendar({ onSelect, startView, areaWidth, areaTargetWidth }: Ca
   // such room: a room below the bands made „Zeitbereiche“ scroll at rest (R14-KL-B2, KV-08), one inside the last band took the
   // others its few px wherever that band is short for its short name (Robin's „Abendaktivität“ at 1024 × 768: 23 px) – there the
   // button stands at the strip's head, in the date bar's cell above it (addInHead), where it stood before r14-ka1.
-  // Sammelrunde Los 1.0.2-B (R14-KA1-B7, Robin V098 „+bereich unten nicht im sichtfeld“, G1 Einheit): one place for every pointer
+  // Sammelrunde Los 1.0.2-B (R14-KA1-B7, V098, G1 Einheit): one place for every pointer
   // that is seen at rest and takes the bands no height – the date bar's cell above the strip, at the touch a 44 × 44 target in the
   // strip's 44 × 48 (below the last band it lay under the window's edge in every touch format: the bands fill the window). Only
   // the phone's low row (844 × 390: day heads 32 px, too low for 44) keeps it at the strip's end
@@ -1453,21 +1453,19 @@ export function Calendar({ onSelect, startView, areaWidth, areaTargetWidth }: Ca
   // Breite: im Web die Zielbreite der Route (areaWidth, Runde 11c) – die Details gleiten auf und zu, der Kalender rechnet im selben
   // Rendern mit dem Ziel (Seitenleiste offen ↔ Schiene, Spaltenbreiten aufgeschoben), statt erst die gemessene Zwischenbreite zu
   // übernehmen (vorher: Details ohne Übergang, Tagesspalten sprangen in einem Frame 147 → 98 px und glitten dann auf 126). Nativ
-  // gemessen (Peer-Befund 10); bis zur ersten Messung die Zielbreite bzw. Fenster minus Inspector in-flow. r13-g6 (G6-E1, Robin
-  // N083/V408): the details stand RIGHT of the calendar (DetailsSide in the route, the hull after it) – from the left tray bar |
+  // gemessen (Peer-Befund 10); bis zur ersten Messung die Zielbreite bzw. Fenster minus Inspector in-flow. r13-g6 (G6-E1, N083/V408): the details stand RIGHT of the calendar (DetailsSide in the route, the hull after it) – from the left tray bar |
   // grid | details; the grid gives its room from the right, its left edge and the tray bar stay (r12s/p08 to r13-g5 the details
   // stood on the left and the bar lay between them and the grid) (the route always passes areaWidth; without it the whole window)
   const targetW = Math.max(1, areaWidth ?? width);
   const fullW = Platform.OS === 'web' ? targetW : layoutW > 0 ? layoutW : targetW;
-  // r14-ka2 (E15, Robin N214, N224, N235 Wahl A, Frage 3; core/layout/calendarSidebar trayPlace): the tray stands BESIDE as the
+  // r14-ka2 (E15, N214, N224, N235 Wahl A, Frage 3; core/layout/calendarSidebar trayPlace): the tray stands BESIDE as the
   // bar while every day of the shown view keeps 110 px next to it, else as the DRAWER from the left over the grid; in the phone's
   // operation always the drawer. fullW is the width beside in-flow details and includes the bar – the decision never acts back on
   // its input. Decided on the width AFTER the glide (web: the route's target; native: the measured width; see areaTargetWidth),
   // in the same commit as the selection, so the bar glides shut with the details hull. Überholt durch r14-ka2: ab 1280 px im
   // Querformat (sidebarPossible), sonst als Zeile oben; der Ort „Kopf“ und die gepinnte Zeile neben den Details (`rowPinned`).
   const decisionW = Platform.OS === 'web' ? Math.max(1, areaTargetWidth ?? targetW) : fullW;
-  // r12fs/fs3 Anf. 1 (Robin N056 point 9, V291: „bug zwischen ganztägig und den zeitbereichen darunter, spalten breite (pro tag)
-  // nicht gleich“): in the web a classic scrollbar of the day body takes width inside the scroll area – the day columns of the
+  // r12fs/fs3 Anf. 1 (N056 point 9, V291): in the web a classic scrollbar of the day body takes width inside the scroll area – the day columns of the
   // body were narrower than those of the date bar and the all-day row above. The bar is measured (before the paint, then by a
   // ResizeObserver when it comes or goes or the browser zoom changes it) and the columns are computed without it; date bar and
   // all-day row keep a joint of its width on the right, in `ground` (Board pattern P11-B7, as Google Calendar). Native: 0.
@@ -2060,7 +2058,7 @@ export function Calendar({ onSelect, startView, areaWidth, areaTargetWidth }: Ca
   );
   const trayFilter = <TrayFilter theme={theme} touch={drag.isTouch} columns={trayColumns} value={filter} countOf={filterCountOf} onChoose={setFilter} />;
 
-  // r13-gk5 (Robin N195 „das Kalenderwoche switchen … gehört in diese oberste Leiste“, SPEZ-N195 §3.2 rule 1): ONE week control
+  // r13-gk5 (N195, SPEZ-N195 §3.2 rule 1): ONE week control
   // ‹ │ ▣ Aktuelle KW │ ›, in the calendar's head right after the title, in every state – never in the tray. Below 768 px the
   // touch keeps „Heute“ alone (R5-E6), a mouse gets the whole control where it fits (K11).
   // Überholt durch N195: `navInTray` (‹ Aktuelle KW › in der offenen Ablage-Zeile und der Seitenleiste).
@@ -2381,7 +2379,7 @@ export function Calendar({ onSelect, startView, areaWidth, areaTargetWidth }: Ca
   // vor der Messung (Web, erster Durchgang) keine Seiten: Bänder und Blöcke entstehen einmal, mit den echten Maßen (D14)
   const pages = measured ? shownPages : NO_PAGES;
 
-  // r14-ka1 (requirement 7, Robin N224 „Das Problem heute sieht man quer vom Kalender nichts.“, Attrappe A 844 × 390): lower than
+  // r14-ka1 (requirement 7, N224, Attrappe A 844 × 390): lower than
   // 500 px the head joins the phone's bar – [Kalender ▾] KW 47 ▾ [▣] … [Tag | 3 Tage | Woche] [↶] [⚙] [R] in one row; the bar
   // draws it between its switcher and its tools (topbarInline). Zeitbereiche | Stunden stands in the menu „Ansicht“ there.
   const inlineHead = useMemo(
@@ -2489,7 +2487,7 @@ export function Calendar({ onSelect, startView, areaWidth, areaTargetWidth }: Ca
                 ) : null}
               </View>
             ) : null}
-            {/* r13-gk5 (Robin N198; SPEZ-N195 §5.1 with the title first): [▯ 4] KW 46 November 2026 ▾ [‹ │ ▣ Aktuelle KW │ ›] ⟷
+            {/* r13-gk5 (N198; SPEZ-N195 §5.1 with the title first): [▯ 4] KW 46 November 2026 ▾ [‹ │ ▣ Aktuelle KW │ ›] ⟷
                 [Tag | 3 Tage | Woche] 12 [Zeitbereiche | Stunden] 24 [+ Aufgabe] [Termin] – every surface 34 px with the mouse and
                 44 at the touch, both switches the same Segmented; what yields when it gets tight: core/layout/calendarHead. The
                 handle only where the bar is shut into the head; then the whole head is the drop target „zurück in die Ablage“. */}
@@ -2626,8 +2624,7 @@ export function Calendar({ onSelect, startView, areaWidth, areaTargetWidth }: Ca
           <Detect gesture={bodyGesture} touchAction="pan-y">
             <View ref={bodyRef} style={styles.body} onLayout={onBodyLayout}>
               <NativeScrollWrap gesture={drag.scrollNative} touchAction="pan-y">
-                {/* R13-GK5-B1/G1 (Robin N195 „macht das auf jeden Fall einheitlich“, Anf. 6 „die Tagesspalten stehen beim Umschalten
-                    still“): the body keeps its bar's lane while nothing scrolls (SCROLL_AREA_STABLE) – with Windows' bars „Stunden“
+                {/* R13-GK5-B1/G1 (N195, Anf. 6): the body keeps its bar's lane while nothing scrolls (SCROLL_AREA_STABLE) – with Windows' bars „Stunden“
                     scrolls and „Zeitbereiche“ often not, and Sunday stood 9 px apart at 1440 */}
                 {/* r14-gf5 (requirement 3, N214-5): with the keyboard up the default „never“ swallowed the first press on a button
                     inside (the preview „+ Aufgabe …“, a block's chip); the tray row above the same */}
@@ -2747,7 +2744,7 @@ export function Calendar({ onSelect, startView, areaWidth, areaTargetWidth }: Ca
               </NativeScrollWrap>
               <EdgeZone side={-1} inset={axisW} width={drag.isTouch ? EDGE_INSIDE_TOUCH : EDGE_INSIDE_MOUSE} owner={dragOwner} theme={theme} />
               <EdgeZone side={1} inset={barW} width={drag.isTouch ? EDGE_INSIDE_TOUCH : EDGE_INSIDE_MOUSE} owner={dragOwner} theme={theme} />
-              {/* r14-kl (Robin N224 question 7, E3): „Löschen“ while a block or chip is lifted – the phone's bar at the height of the
+              {/* r14-kl (N224 question 7, E3): „Löschen“ while a block or chip is lifted – the phone's bar at the height of the
                   „+“, between the two day edges; it takes no pointer (the „+“ stays free at rest) */}
               <CalendarDeleteBar theme={theme} owner={dragOwner} barRef={deleteBarRef} insetBottom={insetBottom} left={axisW + edgeInside + EDGE_GUTTER} right={barW + edgeInside + EDGE_GUTTER} bodyLeft={sideW} drawer={drawerShown} />
             </View>

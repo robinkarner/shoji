@@ -1,10 +1,9 @@
-// r13-g3 (Auftrag runde13-gestaltung Paket G3 requirement 1 and 1a; Robin N091 V398 „etiketten in kategorien umbenannt“, V400
-// „facherarten zu Fächer“, N096 question 1 V412): the surface says „Kategorie“ and „Fächer“ – no string of src/** says „Etikett“ or
+// r13-g3 (Auftrag runde13-gestaltung Paket G3 requirement 1 and 1a; N091 V398, V400, N096 question 1 V412): the surface says „Kategorie“ and „Fächer“ – no string of src/** says „Etikett“ or
 // „Fächer-Art“ any more, and no string of the measuring tools (tests/perf/tools/**, they search the surface's texts) looks for them.
 // Strings, not comments: the TypeScript parser yields every string literal, template part, JSX text and regular expression
 // (comments with Robin's quotes stay as they are). A string that is a plain key (lower case, digits, „-“, „_“ – a scenario's name,
 // a data attribute) is no surface text. Code names (`label`, `labelId`, `LABELS_TITLE`) are identifiers and never looked at.
-// r14-bg (Auftrag runde14-1.0.2-teil-c Paket BG requirement 3, E31; Robin N224 on question 11, N237): one word per thing – no
+// r14-bg (Auftrag runde14-1.0.2-teil-c Paket BG requirement 3, E31; N224 on question 11, N237): one word per thing – no
 // text of src/** says „Kasterl“, none „Block“, „Blöcke“ or „Blocks“ as a word of its own (the item is the „Element“, the
 // calendar's floating card the „Detailkarte“); no `hint` of an object literal (the menus' rows) names a gesture („Klick“,
 // „Doppelklick“ …): a hint is a key. These rules read src only – tests/perf/tools/** keeps „Kasterl“ in its logs and descriptions.

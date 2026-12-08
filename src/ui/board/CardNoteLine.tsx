@@ -1,5 +1,4 @@
-// The line of a short note below a card's title (r13-g32, Auftrag runde13-gestaltung Paket G32, G32-E2; Robin N098 V433 „vl sogar
-// in felder einblenbar machen“): with „Kurznotizen im Kasterl“ on, a board or phone card with a note shows exactly one line of it –
+// The line of a short note below a card's title (r13-g32, Auftrag runde13-gestaltung Paket G32, G32-E2; N098 V433): with „Kurznotizen im Kasterl“ on, a board or phone card with a note shows exactly one line of it –
 // the start of the note (core/layout/cardNote cardNoteText) in ink2, in the meta line's size and line height, cut with „…“. Its box
 // has the fixed height the layout adds (cardNoteLineHeight: the meta line's margin and height), so the text never moves a card.
 // The line reads its text from the store by the item's id – a string of its own: writing in a note renders this line and no card

@@ -249,7 +249,7 @@ describe('ringClip and edgeScrollVelocity (P16B2-B3, P16B2-B2)', () => {
     expect(ringClip({ x: 346, y: 96, w: 1079, h: 789 }, 76, { x: 0, y: 56, w: 346, h: 844 })).toEqual({ x: 422, y: 96, w: 1003, h: 789 });
   });
 
-  // r13-g5 (Robin N083/V408): the board's details stand on the right
+  // r13-g5 (N083/V408): the board's details stand on the right
   it('the clip ends left of the details lying over the board’s right part; beside the board on the right they shorten nothing', () => {
     const v1024: ScreenRect = { x: 0, y: 96, w: 1024, h: 600 };
     expect(ringClip(v1024, 76, { x: 704, y: 56, w: 320, h: 700 })).toEqual({ x: 76, y: 96, w: 628, h: 600 });

@@ -1,5 +1,4 @@
-// The short note as the cards show it (r13-g31, Auftrag runde13-gestaltung Paket G31, G31-E1 to E4; Robin N098 V433 „kurznotiz zu
-// unauffällig“ – the sign itself is the Leitung's proposal beyond his words): whether an item shows a note, the start of it for
+// The short note as the cards show it (r13-g31, Auftrag runde13-gestaltung Paket G31, G31-E1 to E4; N098 V433 – the sign itself is the Leitung's proposal beyond his words): whether an item shows a note, the start of it for
 // the pointer's tooltip, and when a changed item still looks the same to its card. One source for the board card, the phone card,
 // the calendar block, the tray chip and (r13-g17) the calendar export. The note shown is the item's own (`Item.note`); r13-g17
 // (G17-E3) adds the series' note (`seriesNoteOf`) as an optional second argument of `shownNote` and `hasShortNote` – callers

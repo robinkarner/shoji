@@ -1,5 +1,4 @@
-// The suggestion „Prioritäten“ in the categories of a column (r13-fk1, Auftrag runde13-feinschliff Paket FK1; Robin N159 V520: „außerdem
-// als automatisierte kategorie vorschlag, prioritäten standardmäßig 3 level.“; FK1-E3, FK1-E4). It stands right under „+ Kategorie“
+// The suggestion „Prioritäten“ in the categories of a column (r13-fk1, Auftrag runde13-feinschliff Paket FK1; N159 V520; FK1-E3, FK1-E4). It stands right under „+ Kategorie“
 // (LabelEditor: in a window in its fixed head): in a column without categories open by itself – the names with their tone, the
 // levels 2 to 5 (− and +, 3 at first) and „Übernehmen“ –, in a column with categories as one line that opens it. It does not show
 // while a category of the column bears one of its names (core prioritySuggested). „Übernehmen“ makes the categories in one action

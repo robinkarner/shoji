@@ -1,5 +1,4 @@
-// Example data of the demo version (r13-ad1, Auftrag runde13-los-m Paket AD1, AD-E4 to AD-E10; Robin V479: „eine unabhängige
-// version … die von anfang an perfekt schön input hat den man in der werbug herzeigen kann“). The demo server
+// Example data of the demo version (r13-ad1, Auftrag runde13-los-m Paket AD1, AD-E4 to AD-E10; V479). The demo server
 // (scripts/serve-werbung.mjs, port 8086) puts a marker into every index.html it serves; only with it the app fetches
 // /werbung/kennung.json, /werbung/daten.json (a JSON backup v1) and its pictures. Without the marker nothing here has any effect:
 // the checked version (8085), the test build and the apps never ask (demoPlan 'none', demoBlocksSync false).

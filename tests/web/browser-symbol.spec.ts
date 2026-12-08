@@ -1,4 +1,4 @@
-// Das Browser-Symbol und die Bilder der Web-Hülle (r14-ze, ME9; Robin N291 „natürlich auch das Logo ist noch alt“; Auftrag
+// Das Browser-Symbol und die Bilder der Web-Hülle (r14-ze, ME9; N291; Auftrag
 // runde14-1.1-marke-2, Paket ZE Anf. 3 und 11 (c)): alle aus assets/marke/ gerendert (scripts/app-icons.mjs --web). Geprüft:
 // - die <link>-Zeilen im Kopf der Seite in der Reihenfolge favicon.svg (Vorrang), PNG 32, PNG 16, apple-touch-icon 180;
 //   Expo hängt danach /favicon.ico an (aus assets/images/favicon.png, app.json expo.web.favicon);

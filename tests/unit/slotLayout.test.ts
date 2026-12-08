@@ -53,7 +53,7 @@ describe('layoutCell with compartments', () => {
     const heights = [44, 60, 44, 44];
     const r = layoutCell(heights, W, 2, 8, CELL_FOOTER_ADD, [2, 0, 1, 1], undefined);
     const left = SLOT_EDGE + SLOT_LABEL_W;
-    // r12fs/fs2 (Robin N056 point 5): „Allgemein“ at x = 8 over the cell's width less its padding, as a plain cell
+    // r12fs/fs2 (N056 point 5): „Allgemein“ at x = 8 over the cell's width less its padding, as a plain cell
     expect(r.xs).toEqual([left, left, left, CELL_PADDING]);
     expect(r.widths).toEqual([428, 428, 428, W - 2 * CELL_PADDING]);
     expect(W - 2 * SLOT_EDGE - SLOT_LABEL_W - SLOT_INSET).toBe(428);

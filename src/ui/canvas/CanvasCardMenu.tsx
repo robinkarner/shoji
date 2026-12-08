@@ -166,7 +166,7 @@ export function CanvasCardMenuHost() {
         const route = cardRoute(one.id);
         if (route) router.push(route);
       };
-      // r14-mf (E23, Robin N222 „So kleine Menüs dann verschachtelt“): the item's rows stand in the card menu under the head
+      // r14-mf (E23, N222): the item's rows stand in the card menu under the head
       // „Element“ – no level „Element …“ any more, same rows in the same order. Nachbesserung (R14-MF-G3, the mock-up): the group
       // right after „Details“, the element's own actions first; the rows after it keep their order (the next rule ends the group).
       // r14-mw (E24, E25): „Verschieben nach …“ opens the sheet at the card – the menu's own place at the card (its „⋯“, its list

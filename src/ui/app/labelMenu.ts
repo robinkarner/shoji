@@ -4,7 +4,7 @@
 // entry, toast with „Rückgängig“). No row where the item's column has no labels (überholt durch r14-kf, see below).
 // r13-g3 (G3-E1): the row says „Kategorie ›“, the chip of none „Ohne Kategorie“ for assistive tech.
 // r14-gf17 (GF17 requirement 1): the item's own category stands as the row's `value` (before a `hint`, which cut the name to „K…“).
-// r14-kf (Auftrag runde14-1.0.2-teil-c Paket KF, E32; Robin N257 „man muss da Kategorien … auch erstellen können dort“): the row
+// r14-kf (Auftrag runde14-1.0.2-teil-c Paket KF, E32; N257): the row
 // stands in every item menu, also where the column has no categories yet (then „Ohne“ and „Neue Kategorie …“); „Neue Kategorie …“
 // is its last row – it opens the item's details with the field of „+ Kategorie“ ready (openLabelField). One level (E23).
 

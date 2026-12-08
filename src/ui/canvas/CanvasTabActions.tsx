@@ -1,11 +1,11 @@
 // The pinboard's page actions and menus (r12c/p17b requirement 2, declared through useViewActions). Renders the menus and the
 // small name and delete dialogs; nothing renders while the view pans.
-// r13-gk2 (Robin N187 „Also die Menüleiste oben ist Katastrophe“; docs/runde13/n187/SPEZ.md §6.1): what only the pinboard can do
+// r13-gk2 (N187; docs/runde13/n187/SPEZ.md §6.1): what only the pinboard can do
 // lives on its surface – the pinboard's name with its list at the top left, the tools (Auswählen, Notiz, Dokument, Bild) at the
 // bottom, the zoom at the bottom right (CanvasToolbar.tsx). The logic stays here and in canvasActions – choosing, renaming,
 // creating and deleting a pinboard, the zoom's menu, „Einpassen“ –, only the buttons moved: the islands ask for a menu through
 // canvasUi (`pageMenu`), this component shows it.
-// r13-gk3 (Robin N187 „Macht da einfach ein Standard-Einstellungsmenü, das sich pro Seite einfach ändert, ganz rechts“; SPEZ §3.2):
+// r13-gk3 (N187; SPEZ §3.2):
 // the pinboard's menu „Ansicht“ opens from the bar's one menu button – „Als Liste zeigen“, „Alles zeigen“, at the touch „Mehrere
 // auswählen“, the side of the details (from 768 px), cards without a target; on the phone first „Pinnwand · <Name> ›“ with the
 // pinboards as a submenu (choose, new, rename, delete; R13-GK2-B4 b: the chip left the bar). The look is the one of every page's

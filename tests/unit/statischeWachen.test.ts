@@ -1,4 +1,4 @@
-// r14-gf11 (Auftrag runde14-1.0.1 Paket GF11 requirements 1 and 2; Robin N222 „du sollst bitte solche Fehler finden“): the four
+// r14-gf11 (Auftrag runde14-1.0.1 Paket GF11 requirements 1 and 2; N222): the four
 // rules of the static guards (scripts/statische-wachen.mjs, npm run check:statisch) on small sources in memory. Each rule has a
 // counter-probe that must be red (a new violation) and fine cases that must stay silent; the known list may only shrink.
 

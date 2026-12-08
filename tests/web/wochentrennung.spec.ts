@@ -1,7 +1,4 @@
-// Weeks clearly apart in the board (Paket r14-wt, Auftrag runde14-1.0.2-teil-d Paket WT, E37; Robin N267: „die Trennungslinien
-// von den Kalenderwochen im Wochenboard, die sind zu dezent noch. Man kann zu schlecht unterscheiden, was jetzt welche Woche ist.
-// Es muss ein bisschen entweder dicker, größer, dunkler, whatever. Vielleicht beim Dark Layout sogar auch“; N271: „A mit großer
-// KW-Nummer“):
+// Weeks clearly apart in the board (Paket r14-wt, Auftrag runde14-1.0.2-teil-d Paket WT, E37; N267; N271):
 // - between two weeks a line of 2 px in `weekLine` across the whole row – KW column, lanes and gaps, the frozen KW pane while the
 //   board scrolls sideways and the lane of the scroll bar –, light and dark, at the current week's band and in the past weeks too
 //   (pixels at the row's foot, not only the style);

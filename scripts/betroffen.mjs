@@ -8,7 +8,7 @@
 //   node scripts/betroffen.mjs --dateien a.tsx,b.ts     show the selection for these paths (no git; for checks)
 //
 // The run itself: npm run test:web:betroffen [basis] (scripts/test-web.mjs --betroffen).
-// Closing run at the end of a package (E8-A, Paket r13-h3b; stage (a) by cases after Robin N135, Paket r13-t2): plan, cases
+// Closing run at the end of a package (E8-A, Paket r13-h3b; stage (a) by cases after N135, Paket r13-t2): plan, cases
 // and share below as pure functions („closing run“); npm run test:web:betroffen -- --abschluss [basis] [--projekt=<name>]
 // [--nur-plan] counts and runs it.
 
@@ -119,8 +119,8 @@ export function describeSelection(selection, files) {
 }
 
 // ------------------------------------------------------------------------------------------------ closing run (E8-A)
-// Once at the end of a package (Fahrplan §3.6 Punkt 2; E8-A, Robin N104): (a) the changed and new specs with the specs
-// named on the command line (earlier fixes of the same function, L-78, L-82), by cases after Robin N135 (3) (below, „cases of
+// Once at the end of a package (Fahrplan §3.6 Punkt 2; E8-A, N104): (a) the changed and new specs with the specs
+// named on the command line (earlier fixes of the same function, L-78, L-82), by cases after N135 (3) (below, „cases of
 // stage (a)“): new and changed cases ×3 in all projects, the other cases ×3 in mobile, ipad and tablet and ×1 in desktop, all
 // without retry; (b) the cross-section @smoke once in all projects; (c) the computed selection from the areas of the
 // changed source files only (a changed spec's own area tags left out) once in desktop and the touched projects – but only
@@ -163,7 +163,7 @@ const inRepo = (p) => existsSync(join(REPO, p));
 const projectArgs = (projects) => projects.map((p) => `--project=${p}`);
 
 // ------------------------------------------------------------------------------------------------ cases of stage (a) (N135)
-// Robin N135 (3), 2026-11-07: „Alte Tests am PC nur noch einmal, neue und geänderte Tests sowie alle Touch-Geräte (iPad,
+// N135 (3), 2026-11-07: „Alte Tests am PC nur noch einmal, neue und geänderte Tests sowie alle Touch-Geräte (iPad,
 // Handy, Tablet) weiter dreimal.“ Terms (H2-E4): new or changed = a case of a new spec, a case with a new title or a case
 // whose test body the diff touches; a diff outside every test body (helpers, hooks, describe options) changes all cases of
 // the spec; named specs (earlier fixes, L-78, L-82) are old tests. Test bodies come from the TypeScript parser (no type check,
