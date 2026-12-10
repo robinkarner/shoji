@@ -43,22 +43,6 @@ Für alles, was noch keine feste Ordnung hat: Bilder, Notizen, Dokumente und Auf
 - Export als ZIP in offenen Formaten: Markdown, iCalendar (ICS), JSON Canvas
 - Helles und dunkles Design, Rückgängig, Tastenkürzel im Browser
 
-## Technik
-
-Eine Codebasis für Browser, iPad und iPhone: Expo und React Native, im Browser über react-native-web, alles in TypeScript.
-
-- **Kern ohne Oberfläche:** Die Regeln für Wochen, Wiederholungen, Layout und Abgleich sind reines TypeScript und werden für sich getestet. ESLint achtet darauf, dass die Schichten sauber getrennt bleiben.
-- **Flüssiges Ziehen:** Gesten laufen mit Reanimated 4 und Gesture Handler. Während man zieht, rendert React nichts neu.
-- **Daten:** IndexedDB (Dexie) im Browser, SQLite (Drizzle) in der App, dazu tägliche Sicherungen.
-- **Abgleich ohne eigenen Server:** Jedes Gerät schreibt ein verschlüsseltes Protokoll (AES-256-GCM) in einen Speicherort, den man schon hat. Eine hybride logische Uhr bringt die Änderungen in die richtige Reihenfolge, Konflikte werden Feld für Feld gelöst.
-- **Tests:** rund 6.800 Kern-Tests (Vitest), gut 900 Komponententests (Jest) und rund 3.100 Fälle im Browser in vier Bildschirmgrößen (Playwright).
-
-## Wie es entsteht
-
-Der Code entsteht mit KI-Agenten (Claude). Ich lege fest, was gebaut wird; die Agenten setzen es in kleinen Paketen mit klaren Anforderungen um, und ein zweiter Agent prüft jedes Paket, bevor es übernommen wird. Getestet wird automatisch und von Hand am Gerät.
-
-Entwickelt wird in einem privaten Repository, hierher kommt der Code jeder ausgelieferten Version. Nummern im Code wie „N135“ oder „Plan §4“ verweisen auf die Unterlagen dort.
-
 ## Ausprobieren
 
 Mit Node.js 22 und npm, im Projektordner:
@@ -71,15 +55,15 @@ node scripts/serve-werbung.mjs --dir dist --port 8090 --neu
 
 Dann läuft Shoji unter `http://localhost:8090`, mit Beispieldaten für die aktuelle Woche. `npm run web` startet stattdessen den Entwicklungsserver mit leerem Planer, `npm run check` führt Linter, Typprüfung und die schnellen Tests aus.
 
-## Wohin es geht
+## Ausblick
 
-Version 1.0.9 läuft im Browser und als App auf iPad und iPhone. Als Nächstes:
+Shoji ist ein eigenes Projekt, an dem ich weiterbaue, wenn ich Lust habe. Hier liegt Version 1.0.9, neue Stände kommen ab und zu dazu. Geplant sind noch ein paar Ausbauschritte:
 
-- **Tagesplan:** ein Tag als Zeitstrahl über alle Bereiche, geplant für 1.1
-- **Neuer Markdown-Editor**, ebenfalls für 1.1
-- **iPad:** Ziehen und Bedienung mit dem Finger noch flüssiger
-- **Mehr zum Einstellen:** etwa die Farben der Spalten selbst wählen
-- **Mehr Speicherorte:** OneDrive, Dropbox und Google Drive
+- **Tagesplan:** ein Tag als Zeitstrahl über alle Bereiche
+- **Neuer Markdown-Editor**, näher an einer Textverarbeitung
+- **Feinschliff** in der Bedienung, vor allem mit dem Finger am iPad und am Handy
+- **Eigene Farben** für die Bereiche
+- **Hosting:** irgendwann eine Version im Netz, die man ohne Installation öffnet, mit Konto und Abgleich in Echtzeit
 - **Vielleicht:** eine Anbindung für KI, etwa über das Model Context Protocol (MCP)
 
 Was sich je Version geändert hat, steht im [Änderungsverlauf](CHANGELOG.md).
