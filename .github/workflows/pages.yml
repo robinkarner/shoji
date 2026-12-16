@@ -1,0 +1,60 @@
+# GitHub Pages: builds the web version from exactly this commit and publishes it at https://robinkarner.github.io/shoji/.
+# Comes from the template of the skill shoji-oeffentlich (shoji-dev); a change belongs there, not here.
+# A red build publishes nothing: the version online stays as it was. In a public repository the run costs nothing.
+# Node: the same version as ci.yml (filled in from ci.yml when this file is written), so the published build and the tested
+# one use the same toolchain. checkout and setup-node in the same major versions as ci.yml.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['README.md', 'CHANGELOG.md', 'bilder/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Typen
+        run: npm run typecheck
+      # the sub path only here in the runner: app.json in the repository stays as it is (the own deliveries need /)
+      - name: Unterpfad /shoji setzen (nur im Runner)
+        run: node .github/pages/nachbau.mjs vorbereiten /shoji
+      - name: Web-Export
+        run: npx expo export -p web --output-dir dist
+      - name: Nachbau und Prüfung (Pfade unter /shoji/, 404.html, Stand, Service-Worker-Marker)
+        run: node .github/pages/nachbau.mjs nachbau dist /shoji
+        env:
+          STAND_COMMIT: ${{ github.sha }}
+      - uses: actions/configure-pages@v6
+      # no Jekyll: the artifact is served as it is (Jekyll would drop _expo/ and the fonts under assets/node_modules/)
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  veroeffentlichen:
+    needs: bauen
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.ausrollen.outputs.page_url }}
+    steps:
+      - id: ausrollen
+        uses: actions/deploy-pages@v5
