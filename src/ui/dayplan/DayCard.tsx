@@ -17,7 +17,7 @@
 // sign in the meta line instead of over the card's text, the routine circle with the board's geometry (44 px at the touch).
 
 import { memo, use, useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { type LayoutChangeEvent, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { type LayoutChangeEvent, Platform, Pressable, type PressableStateCallbackType, StyleSheet, View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import { useSharedValue } from 'react-native-reanimated';
 
@@ -62,9 +62,8 @@ function keepTitleFocus(e: { target?: unknown; preventDefault?: () => void }): v
   if (tag !== 'TEXTAREA' && tag !== 'INPUT') e.preventDefault?.();
 }
 
-interface HoverState {
-  hovered?: boolean;
-}
+// the web adds hovered to the press state (react-native-web); typed here, so tsc needs no generated expo-env.d.ts (public build)
+type HoverState = PressableStateCallbackType & { hovered?: boolean };
 
 export interface DayCardProps {
   entry: DayEntry;
