@@ -478,6 +478,49 @@ test.describe('Zustand je Ansicht beim Wechsel (fs5, V284)', { tag: ['@desktop',
   });
 });
 
+// R14-GL4-B6 (Sammelrunde „schluss“ of Los 1.1-GL): at 820 the chosen card's column is brought in sideways beside the opening
+// details (revealCard). That reveal was the browser's smooth scroll, which animates both axes and held the vertical one at its start:
+// a wheel step during it was swallowed (the Rundgang above was red whenever its wheel fell into the reveal). The board glides only
+// its sideways offset now – a wheel step in the middle of the reveal scrolls, and the card still arrives whole.
+test.describe('Zustand je Ansicht: Mausrad während des Einblendens (R14-GL4-B6)', { tag: ['@ipad', '@board', '@details'] }, () => {
+  test.beforeEach(async ({ page }) => {
+    await boardPanelRight(page);
+  });
+  test('Karte wählen, mitten im seitlichen Einblenden das Mausrad – das Board scrollt, die Karte kommt trotzdem ins Bild', async ({ page }) => {
+    await gotoReady(page, '/');
+    const vp = page.viewportSize()!;
+    await page.mouse.move(Math.round(vp.width * 0.3), Math.round(vp.height * 0.6));
+    const left = () => page.evaluate(() => {
+      let el = document.querySelector('[data-tabscene="active"] [data-itemid]') as HTMLElement | null;
+      while (el && !(el.scrollHeight > el.clientHeight + 4 && /(auto|scroll)/.test(getComputedStyle(el).overflowY))) el = el.parentElement;
+      return el?.scrollLeft ?? 0;
+    });
+    const before = await left();
+    const id = await selectBoardCard(page);
+    // the reveal is under way: the offset moved, not yet at its end
+    await page.waitForFunction(
+      (from) => {
+        let el = document.querySelector('[data-tabscene="active"] [data-itemid]') as HTMLElement | null;
+        while (el && !(el.scrollHeight > el.clientHeight + 4 && /(auto|scroll)/.test(getComputedStyle(el).overflowY))) el = el.parentElement;
+        return !!el && el.scrollLeft > from + 4;
+      },
+      before,
+      { polling: 'raf', timeout: 5000 },
+    );
+    const start = await boardScrollTop(page);
+    await page.mouse.wheel(0, 700);
+    await expect.poll(() => boardScrollTop(page), { message: 'the wheel step scrolled the board' }).toBeGreaterThan(start + 200);
+    // the card came in whole beside the details
+    await expect
+      .poll(async () => {
+        const card = await boxOf(page.locator(`${SCENE} [data-itemid="${id}"]`).first());
+        const details = await boxOf(page.locator(`${SCENE} [data-panel="details"][data-detailsitem="${id}"]`).first());
+        return card.x >= 0 && card.x + card.width <= details.x + 1;
+      }, { message: 'the chosen card whole beside the details' })
+      .toBe(true);
+  });
+});
+
 test.describe('Zustand je Ansicht: Zurück/Vor und Renders (fs5, V284)', { tag: ['@desktop', '@navigation', '@details'] }, () => {
   // Board → calendar → pinboard, then back, back, forward: every step lands in an entry the router knows, the scenes stay mounted
   // (a mark on the scene node survives, no frame without a scene). A forward into the NEWEST entry is a case below (B1). Also at

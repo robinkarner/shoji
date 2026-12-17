@@ -35,6 +35,7 @@ import { OAUTH_TEST_CLIENTS_GLOBAL } from '../../src/platform/sync/oauthClients'
 import { OAUTH_TEST_CLIENTS_GLOBAL as SPEC_TEST_CLIENTS_GLOBAL } from '../web/oauthDoubles';
 import { RECOVERY_SECRET_PREFIX, SECRET_CONNECTION } from '../../src/platform/sync/types';
 import { SYNC_HANDLE_DB_NAME, SYNC_PICKER_ID } from '../../src/platform/sync/transport.web';
+import { TAB_CHANNEL_NAME, TAB_ID_KEY, TAB_LOCK_PREFIX } from '../../src/platform/tabChannel.web';
 import { ACTIVE_CANVAS_FLAG, viewportFlag } from '../../src/ui/canvas/canvasViewStore';
 import { DEVICE_SYNC_FLAGS } from '../../src/ui/state/appStore';
 import { MEDIA_ORPHAN_FLAG } from '../../src/ui/state/mediaActions';
@@ -49,7 +50,7 @@ const source = (path: string) => readFileSync(new URL(`../../${path}`, import.me
 
 describe('gespeicherte Namen bleiben lesbar (S-E4, r13-rb1)', () => {
   it('die fünf Browser-Datenbanken heißen weiter so (R6-E3)', () => {
-    // R6-E3: Robin's real data on 8085 live in them – a rename would start the PC empty; a move is a package of its own
+    // R6-E3: Robin's real data on 8082 live in them – a rename would start the PC empty; a move is a package of its own
     expect([DB_NAME, BACKUP_DB_NAME, SYNC_HANDLE_DB_NAME, KEY_DB_NAME, ASSET_DB_NAME]).toEqual(['boardy', 'boardy-backups', 'boardy-sync', 'boardy-keys', 'boardy-assets']);
   });
 
@@ -168,8 +169,13 @@ describe('neue Kennungen ab 1.0, markenneutral und fest (r13-rb1, N191)', () => 
     expect(html.match(/window\.__\w+__ = l\.search/g)).toEqual([`window.${OAUTH_EARLY_GLOBAL} = l.search`]);
   });
 
+  it('r14-w1: zwei Tabs – Kanal, Kennung des Tabs im sessionStorage, Präfix seiner Sperre', () => {
+    // the tab's id stays over a reload (its undo entries with it): a rename would hand them to the next tab that reads the log
+    expect([TAB_CHANNEL_NAME, TAB_ID_KEY, TAB_LOCK_PREFIX]).toEqual(['tab-changes', 'tab-id', 'tab-']);
+  });
+
   it('kein neuer Name nennt eine Marke oder kommt aus APP_FILE (R6-E4)', () => {
-    const names = [SYNC_FORMAT, PACKAGE_FORMAT, 'keys.', 'keys.registry', SYNC_PICKER_ID, OAUTH_EARLY_GLOBAL, 'daten.db'];
+    const names = [SYNC_FORMAT, PACKAGE_FORMAT, 'keys.', 'keys.registry', SYNC_PICKER_ID, OAUTH_EARLY_GLOBAL, 'daten.db', TAB_CHANNEL_NAME, TAB_ID_KEY, TAB_LOCK_PREFIX];
     for (const name of names) expect(name, name).not.toMatch(new RegExp(`board[yi]|shoji|${APP_FILE}`, 'i'));
   });
 

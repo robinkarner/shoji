@@ -241,6 +241,26 @@ test.describe('Halten auf dem Titel: Wochenboard, iPad hoch (G-E2)', { tag: ['@i
       await situation(page, lage);
     });
 
+  // R14-GL2-B4: before only Jest checked the menu; the web cases pressed Esc without looking
+  test('angetippt: Halten auf dem Titeltext und am Ort loslassen öffnet das Element-Menü; nichts bewegt, nichts getippt', async ({ page }) => {
+    await scene(page, '/');
+    await tapOpen(page, 'gl-a');
+    const from = await onTitleText(page, 'gl-a');
+    // one finger over CDP: down, held until the ghost shows, up at once where it went down
+    const cdp = await page.context().newCDPSession(page);
+    try {
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: from.x, y: from.y, id: 1 }] });
+      expect(await holdUntilLifted(page, 4000), 'held on the title text: lifted').toBe(true);
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    } finally {
+      await cdp.detach();
+    }
+    await ghostGone(page);
+    await expect(page.getByRole('menu').filter({ visible: true }), 'released in place: the element menu (E26)').toHaveCount(1);
+    await page.keyboard.press('Escape');
+    expect(await stored(page, 'gl-a'), 'nothing moved, nothing typed').toMatchObject({ columnId: 'col-1', title: 'Zahnarzt anrufen' });
+  });
+
   test('angetippt: ein Tipp auf den Titeltext setzt den Cursor dorthin und schreibt; dann hebt Halten im Text nicht mehr', async ({ page }) => {
     await scene(page, '/');
     const f = await tapOpen(page, 'gl-a');
@@ -395,6 +415,75 @@ test.describe('Halten auf dem Titel: Kalender, iPad (G-E2)', { tag: ['@ipad', '@
     await page.waitForTimeout(800);
     await page.keyboard.press('Enter');
     await expect.poll(async () => (await stored(page, 'gl-block'))?.title, { message: 'nothing typed is lost' }).toBe('Friseur EFAB');
+  });
+});
+
+/**
+ * R14-GL2-B1 (requirement 5 in the calendar's default: the week at the sections, a narrow block): with the details open and their
+ * title writing, a tap on the block and the keys typed right after it – every key reaches the title, none acts as an item command
+ * (D marks done, the space lifts: keyboardCommand).
+ */
+async function firstKeysInWeek(page: Page, keys: string): Promise<void> {
+  await scene(page, '/calendar');
+  await page.waitForTimeout(600);
+  const el = elementOf(page, 'gl-block');
+  await el.scrollIntoViewIfNeeded();
+  const at = async (): Promise<Point> => {
+    const b = await boxOf(el);
+    return { x: Math.min(12, b.width / 2), y: Math.min(12, b.height / 2) };
+  };
+  await el.tap({ position: await at() });
+  await page.waitForTimeout(600);
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(400);
+  await page.locator(SCENE).getByRole('button', { name: 'Details', exact: true }).first().tap();
+  const row = page.locator('[data-titlerow]').filter({ visible: true }).first();
+  await expect(row, 'the details are open').toBeVisible();
+  await page.waitForTimeout(800);
+  await row.tap({ position: { x: 30, y: 12 } });
+  await page.waitForTimeout(500);
+  await page.keyboard.press('End');
+  await page.keyboard.type(' EF');
+  await el.tap({ position: await at() });
+  await page.keyboard.type(keys);
+  await page.waitForTimeout(800);
+  expect(await ghostShown(page), 'nothing lifted').toBe(false);
+  await page.keyboard.press('Enter');
+  await expect.poll(async () => (await stored(page, 'gl-block'))?.title, { message: 'every key reached the title' }).toBe(`Friseur EF${keys}`);
+  const done = await page.evaluate(
+    (key) =>
+      new Promise<unknown>((resolve) => {
+        const req = indexedDB.open('boardy');
+        req.onsuccess = () => {
+          const g = req.result.transaction('items').objectStore('items').get(key);
+          g.onsuccess = () => {
+            req.result.close();
+            resolve((g.result as { doneAt?: number } | undefined)?.doneAt);
+          };
+        };
+      }),
+    'gl-block',
+  );
+  expect(done, 'not marked done').toBeUndefined();
+  expect((await stored(page, 'gl-block'))?.date, 'not moved').toBe(FRIDAY);
+}
+
+test.describe('Erste Tasten: Kalender Woche, Zeitbereiche, Details offen, iPad hoch (R14-GL2-B1)', { tag: ['@ipad', '@kalender', '@details'] }, () => {
+  test('Block antippen und sofort „CD“ tippen – der Titel endet auf „CD“', async ({ page }) => {
+    await firstKeysInWeek(page, 'CD');
+  });
+  test('Block antippen und sofort „ CD“ tippen – der Titel endet auf „ CD“, nichts hebt', async ({ page }) => {
+    await firstKeysInWeek(page, ' CD');
+  });
+});
+
+test.describe('Erste Tasten: Kalender Woche, Zeitbereiche, Details offen, iPad quer 1180 (R14-GL2-B1)', { tag: ['@ipad', '@kalender', '@details'] }, () => {
+  test.use({ viewport: { width: 1180, height: 820 }, hasTouch: true });
+  test('quer: Block antippen und sofort „CD“ tippen – der Titel endet auf „CD“', async ({ page }) => {
+    await firstKeysInWeek(page, 'CD');
+  });
+  test('quer: Block antippen und sofort „ CD“ tippen – der Titel endet auf „ CD“, nichts hebt', async ({ page }) => {
+    await firstKeysInWeek(page, ' CD');
   });
 });
 

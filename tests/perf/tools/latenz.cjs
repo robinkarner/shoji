@@ -26,8 +26,11 @@
 // by a click, the details open on the key I (times from the keydown's mark), then a click on another card while they are open, Esc.
 // R13-G19-B1: KATEGORIEN=1 – three categories per column and one on every second item (lib.cjs labelScene), written once the data
 // stand; the result file names the number („kategorien“).
-// Parameters (environment): BASE (http://localhost:8082 | :8091 export via npm run perf:dist), RUNS (5, plus one warm-up),
-// CPUS (1 | 1,4), VIEWS (board,calendar; also calendar-hours, canvas), SEED (address query; default the standard seed SEED_STANDARD
+// r14-tp3 (Auftrag runde14-1.1-tagesplan TP3 Abnahme (e), R14-TP2-B2): VIEWS=dayplan – the day plan of today (/tagesplan): a card
+// of its timeline left of the details (they open on the right beside the day, TP-E10) is clicked as the board's, the same frames and
+// marks (the card's data-itemid with data-inline, „ausgewählt“ in its name, the details' hull); compare VIEWS=board,dayplan.
+// Parameters (environment): BASE (http://localhost:8088 | :8091 export via npm run perf:dist), RUNS (5, plus one warm-up),
+// CPUS (1 | 1,4), VIEWS (board,calendar; also calendar-hours, canvas, dayplan), SEED (address query; default the standard seed SEED_STANDARD
 // of lib.cjs), KATEGORIEN (1 = categories in the scene), LABEL (part of the file name and of the result), PAKET (p15-mess), OUT
 // (explicit result file; must not exist), RENDERS (hook | fenster, see above).
 // Result: tests/perf/web-chrome-<date>-<paket>[-<label>].json (never overwrites, L-21); an aborted run goes to
@@ -157,9 +160,12 @@ function missedIn(frames, from, to) {
   return { frames: n, missed, missedPct: n + missed > 0 ? L.round((100 * missed) / (n + missed), 1) : 0, maxFrameMs: L.round(max, 1) };
 }
 
+/** r14-tp3: the day plan's address (the views of lib.cjs VIEW_PATH are the board's and the calendar's). */
+const DAYPLAN_PATH = '/tagesplan';
+
 async function openView(S, view, opts) {
   const { page } = S;
-  if (!L.VIEW_PATH[view] && view !== 'canvas') throw new Error(`VIEWS: unbekannte Ansicht ${view} (board, calendar, calendar-hours, canvas)`);
+  if (!L.VIEW_PATH[view] && view !== 'canvas' && view !== 'dayplan') throw new Error(`VIEWS: unbekannte Ansicht ${view} (board, calendar, calendar-hours, canvas, dayplan)`);
   // a fresh context on the dev server seeds the standard seed by itself (__DEV__); everything else loads via the address
   if (PROD || SEED !== L.SEED_STANDARD || opts.hud) await L.loadSeedProd(page, BASE, SEED, { hud: !!opts.hud });
   // R13-G19-B1 (KATEGORIEN=1): the categories written once the data stand, then the view loads again with them
@@ -169,7 +175,11 @@ async function openView(S, view, opts) {
     labelled = await L.labelScene(page);
   }
   // R13-G22-B4: the pinboard shows no „KW“ for waitReady – the board first, then the view switch
-  await L.gotoReady(page, BASE, view === 'canvas' ? '/' : L.VIEW_PATH[view]);
+  await L.gotoReady(page, BASE, view === 'canvas' ? '/' : view === 'dayplan' ? DAYPLAN_PATH : L.VIEW_PATH[view]);
+  if (view === 'dayplan') {
+    await page.waitForSelector('[data-tabscene="active"] [data-dayrail]', { timeout: 60000 });
+    await page.waitForTimeout(800);
+  }
   if (view === 'canvas') {
     // R14-GF8-B1 (Sammelrunde Los 1.0.1): the views are tabs of the top bar (role tab, ViewTabs), outside the scene
     await page.locator('[data-viewswitch]').getByRole('tab', { name: 'Pinnwand', exact: true }).first().click();
@@ -201,6 +211,25 @@ async function canvasTargets(page) {
       if (!hit || !el.contains(hit)) continue;
       const name = (el.getAttribute('aria-label') || '').replace(/^[^:]*:\s*/, '').split(',')[0];
       out.push({ id: el.getAttribute('data-canvascard'), title: name, x: r.left + r.width / 2, y: r.top + Math.min(20, r.height / 2), left: r.left });
+    }
+    out.sort((a, b) => a.y - b.y || a.left - b.left);
+    return out;
+  });
+}
+
+/**
+ * r14-tp3: the day plan's cards (timeline and list without a clock time) left of the future details (on the right beside the day,
+ * ≈ 420 px), whole in the window below the head and hit at their centre; the title is the first part of the card's name.
+ */
+async function dayplanTargets(page) {
+  return page.evaluate(() => {
+    const out = [];
+    for (const el of document.querySelectorAll('[data-tabscene="active"] [data-dayplan="live"] [data-itemid][data-inline="1"]')) {
+      const r = el.getBoundingClientRect();
+      if (r.top < 200 || r.bottom > innerHeight - 40 || r.width < 100 || r.left < 20 || r.right > innerWidth - 440) continue;
+      const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      if (!hit || !el.contains(hit) || hit.closest('[data-checkfor]')) continue;
+      out.push({ id: el.getAttribute('data-itemid'), title: (el.getAttribute('aria-label') || '').split(',')[0], x: r.left + Math.min(r.width / 2, 120), y: r.top + r.height / 2, left: r.left });
     }
     out.sort((a, b) => a.y - b.y || a.left - b.left);
     return out;
@@ -403,7 +432,7 @@ async function detailsScenario(browser, result) {
       const { items, labelled } = await openView(S, view, { hud: WINDOW_RENDERS });
       if (CATEGORIES) result.kategorien = labelled;
       const canvas = view === 'canvas';
-      const pick = (pg) => (canvas ? canvasTargets(pg) : L.targetsOf(pg, view));
+      const pick = (pg) => (canvas ? canvasTargets(pg) : view === 'dayplan' ? dayplanTargets(pg) : L.targetsOf(pg, view));
       const targetsInView = canvas
         ? await page.locator('[data-tabscene="active"] [data-canvascard]').count()
         : L.isCalendarView(view)
@@ -600,7 +629,7 @@ async function themeScenario(browser, result) {
     }
     await S.context.close();
   }
-  const own = { board: 'Board', calendar: 'Calendar', 'calendar-hours': 'Calendar' };
+  const own = { board: 'Board', calendar: 'Calendar', 'calendar-hours': 'Calendar', dayplan: 'DayPage' };
   result.zusammenfassung = Object.fromEntries(
     VIEWS.map((view) => {
       const rs = result.runs.filter((r) => r.view === view);

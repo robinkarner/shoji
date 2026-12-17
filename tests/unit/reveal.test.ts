@@ -17,7 +17,8 @@ const base: BoardLayoutInput = {
   viewportHeight: 900,
   inspectorWidth: 0,
   density: 'compact',
-  settings: { stdColumnWidth: 300, maxSubColumns: 2 },
+  // G-E4: the fixture's columns at the standard width (columnFill 1; they fill the board since 1.1-WN)
+  settings: { stdColumnWidth: 300, maxSubColumns: 2, columnFill: 1 },
   columns: [{ id: 'c1' }, { id: 'c2' }],
   weeks: [
     { week: '2026-W40', cells: { c1: measures(['a', 'c']), c2: measures(['e']) } },
@@ -161,7 +162,7 @@ describe('revealTravel', () => {
   });
 
   it('a second sub-column (more cards in the cell): the cards also move sideways and narrow – the widest edge way counts', () => {
-    const wide: BoardLayoutInput = { ...base, settings: { stdColumnWidth: 520, maxSubColumns: 2 } };
+    const wide: BoardLayoutInput = { ...base, settings: { stdColumnWidth: 520, maxSubColumns: 2, columnFill: 1 } };
     const p = computeBoardLayout(withCells('2026-W41', { c1: measures(['f']), c2: measures(['h']) }, wide));
     const n = computeBoardLayout(withCells('2026-W41', { c1: measures(['f', 'b']), c2: measures(['h']) }, wide));
     expect(n.rows[1].cells[0].subColumns).toBe(2);

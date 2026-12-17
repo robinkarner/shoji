@@ -151,8 +151,8 @@ export interface Palette {
   /**
    * The topbar's view choice „Karton“ (r14-kz, E39; N287, N289
    * Art-Direktion .werkstatt/varianten-kopfzeile/ART-DIREKTION.md Richtung C): a hollow let into the bar
-   * (`viewWell`, radius RADIUS.control, a 1-px shadow inside at the top `viewWellShadow`), the chosen view lies on it as a card
-   * (`viewCard`, radius RADIUS.part, `viewCardShadow`: a fine shadow, in Deep with a 1-px light cut edge on top) – material, no
+   * (`viewWell`, radius RADIUS.view since r14-gl3, a 1-px shadow inside at the top `viewWellShadow`), the chosen view lies on it as a
+   * card (`viewCard`, radius RADIUS.viewFace since r14-gl3, `viewCardShadow`: a fine shadow, in Deep with a 1-px light cut edge on top) – material, no
    * accent. A tab that is not chosen hovers in `viewHover` and is pressed in `viewPressed` (one step further). Every value but the
    * shadows is a tone of the palette. Contrast test: tests/unit/contrast.test.ts „Ansichtswahl“ (names in `ink` at rest ≥ 9:1 on
    * the hollow, chosen ≥ 10:1 on the card, the card against the hollow, the hollow against the bar).
@@ -635,16 +635,19 @@ function nearestHex(lab: readonly [number, number, number]): string {
  *   the card's corner plus the inset around it (8 + 4; r13-u9). Only the files of DURCHSICHT §4.6 use these three.
  * Everything else:
  * - `surface` what lies on or over the page and carries other things (menu, dialog, sheet, toast, island, box);
- * - `control` what you press or fill in (button, chip, field, a row with its own frame, a symbol button), and the topbar's view
- *   choice (its hollow, r14-kz, E39; N287);
- * - `part` what sits inside a surface or control (menu row, chosen part, key, button in a field, colour square), and in the topbar
- *   the chosen view, its symbol buttons and „Fertig“; `fab` the big „+“.
+ * - `control` what you press or fill in (button, chip, field, a row with its own frame, a symbol button);
+ * - `part` what sits inside a surface or control (menu row, chosen part, key, button in a field, colour square); `fab` the big „+“.
+ * The topbar's view choice only (r14-gl3, G-E17; N377; mock-up of the branch varianten/n373-menue): `view` its hollow (8) and
+ * `viewFace` a tab with its hover and press face, the phone's view switch and the topbar's buttons right (↶ ↷, „Ansicht“, light/dark,
+ * „Fertig“) (6). Before r14-gl3 the hollow took `control` (4; r14-kz, E39, N287) and the rest `part`
+ * (2). Every other switch stays a `control` with a `part` inside (4 and 2).
  * Inner never rounder than outer; at the edge of a surface the fill is its corner minus the border, a ring outside its corner plus
- * the gap. Same numbers, two names (`block`, `surface`): one may change without the other. No calculation like „chip + 2“.
- * Every switch (`Segmented`, both variants) is a control with a part inside: track 4, chosen face 2 (r14-fm2, ME12). The old
- * names `chip`, `panel`, `barWell`, `barFace` are gone (r14-fm2); the watch tests/unit/radien.test.ts keeps loose numbers out.
+ * the gap. Same numbers, two names (`block`, `surface`; `card`, `view`; `block`, `viewFace`): one may change without the other. No
+ * calculation like „chip + 2“. Every switch (`Segmented`, both variants) is a control with a part inside: track 4, chosen face 2
+ * (r14-fm2, ME12). The old names `chip`, `panel`, `barWell`, `barFace` are gone (r14-fm2); the watch tests/unit/radien.test.ts keeps
+ * loose numbers out.
  */
-export const RADIUS = { card: 8, block: 6, slot: 12, surface: 6, control: 4, part: 2, fab: 8 } as const;
+export const RADIUS = { card: 8, block: 6, slot: 12, surface: 6, control: 4, part: 2, fab: 8, view: 8, viewFace: 6 } as const;
 export const SPACE = { xs: 4, s: 8, m: 16, l: 24 } as const;
 /**
  * Zeilenhöhe in Menüs (Konto-Menü, Element- und Spalten-Menü): mit Maus kompakt, am Touch ein volles Ziel (Entscheidung D7,

@@ -21,7 +21,8 @@
 // „Fertig“) stay. The menu button opens the page's menu „Ansicht“ (ViewMenu; every view announces its opener, viewActions); on the
 // photos page (r14-ph) it stays in its place, disabled – on the day plan too until r14-tp2 (and again with DAYPLAN_LIVE false).
 // r14-kz „Karton“ (E39; N287, N289 „C“): the views as a hollow with the chosen one as a card
-// (ViewTabs.tsx); ↶ ↷, the menu, light/dark and „Fertig“ take the card's radius 2 (RADIUS.part), the account stays a circle.
+// (ViewTabs.tsx); ↶ ↷, the menu, light/dark and „Fertig“ take the tab's corner 6 (RADIUS.viewFace; r14-gl3, G-E17, N377;
+// before RADIUS.part, 2), the account stays a circle. The switches below the bar keep 4 and 2.
 // Überholt durch N187 (r13-gk3): der Reiter mit den Aktionen der Seite im Ton der Seite (TopbarTab, r13-kz1), das gewählte Feld
 // als Reiter in die Seite (SegmentTab), die Ansichts-Spur als Segmented primary, die gemeinsame Stufe aller vier Reiter
 // (`chromeStep`, fs6) und „Bearbeiten“ als Knopf links von Rückgängig (V129, R5-E3).
@@ -261,7 +262,7 @@ export function Topbar({ title, compact }: TopbarProps) {
         {tools.theme ? (
           <View style={{ marginLeft: tools.gap.theme }}>
             {/* G3: a bare symbol names itself in a web tooltip */}
-            <IconButton onPress={toggleTheme} label={dark ? 'Helle Darstellung' : 'Dunkle Darstellung'} title={dark ? 'Helle Darstellung' : 'Dunkle Darstellung'} rest="ink2" theme={theme} size={tools.btn} radius={RADIUS.part}>
+            <IconButton onPress={toggleTheme} label={dark ? 'Helle Darstellung' : 'Dunkle Darstellung'} title={dark ? 'Helle Darstellung' : 'Dunkle Darstellung'} rest="ink2" theme={theme} size={tools.btn} radius={RADIUS.viewFace}>
               {(c) => (dark ? <Sun size={18} color={c} strokeWidth={2} /> : <Moon size={18} color={c} strokeWidth={2} />)}
             </IconButton>
           </View>
@@ -303,7 +304,7 @@ function NavSlot({ stage, touch, view, done, redo, insetLeft, insetsX, children 
 /**
  * „Fertig“ while the columns edit mode runs (SPEZ §2.2, §3.3, R5-E3): a running mode's chip – accentSoft with a 1-px accentLine
  * inside, „Fertig“ ink 600 – 12 px before ↶ (phone: in the menu's place). Esc or „Fertig“ ends the mode.
- * r14-kz (E39): radius 2 like the view choice's card (before 8, the chosen tabs' recipe until N289).
+ * r14-kz (E39): radius 2 like the view choice's card (before 8, the chosen tabs' recipe until N289); since r14-gl3 (G-E17) the tab's 6.
  * Nachbesserung r14-ph (R14-PH-B2): the word alone, padding 10 | 10 (before a check in accent, 84 px wide) – at 1440 px the six
  * views keep their stage and pixels when the mode begins (R13-GK3-B2).
  */
@@ -360,7 +361,7 @@ function MenuButton({ theme, btn, phone, view, action, style }: MenuButtonProps)
         rest="ink2"
         theme={theme}
         size={btn}
-        radius={RADIUS.part}
+        radius={RADIUS.viewFace}
         disabled={!action}
         disabledOpacity={DISABLED_OPACITY}
         held={!!action?.active}
@@ -430,7 +431,7 @@ function HistoryButtons({ theme, btn, phone, redo: redoButton, redoGap, view }: 
           rest="ink2"
           theme={theme}
           size={btn}
-          radius={RADIUS.part}
+          radius={RADIUS.viewFace}
           disabled={!canUndo && !canRedo}
           disabledOpacity={DISABLED_OPACITY}
           webData={COLEDITOR_DATA}
@@ -444,11 +445,11 @@ function HistoryButtons({ theme, btn, phone, redo: redoButton, redoGap, view }: 
   // part of the columns edit mode too (r12s/p12): undoing a removed or moved column does not end the mode; the tooltip names the key
   return (
     <>
-      <IconButton ref={undoRef} onPress={undo} onLongPress={openRedoMenu} label={undoName} title={`${undoName} · Strg+Z`} rest="ink2" theme={theme} size={btn} radius={RADIUS.part} disabled={!canUndo} disabledOpacity={DISABLED_OPACITY} webData={COLEDITOR_DATA}>
+      <IconButton ref={undoRef} onPress={undo} onLongPress={openRedoMenu} label={undoName} title={`${undoName} · Strg+Z`} rest="ink2" theme={theme} size={btn} radius={RADIUS.viewFace} disabled={!canUndo} disabledOpacity={DISABLED_OPACITY} webData={COLEDITOR_DATA}>
         {(c) => <Undo2 size={icon} color={c} strokeWidth={2} />}
       </IconButton>
       <View style={{ marginLeft: redoGap }}>
-        <IconButton onPress={redo} label={redoName} title={`${redoName} · Strg+Y`} rest="ink2" theme={theme} size={btn} radius={RADIUS.part} disabled={!canRedo} disabledOpacity={DISABLED_OPACITY} webData={COLEDITOR_DATA}>
+        <IconButton onPress={redo} label={redoName} title={`${redoName} · Strg+Y`} rest="ink2" theme={theme} size={btn} radius={RADIUS.viewFace} disabled={!canRedo} disabledOpacity={DISABLED_OPACITY} webData={COLEDITOR_DATA}>
           {(c) => <Redo2 size={icon} color={c} strokeWidth={2} />}
         </IconButton>
       </View>
@@ -469,7 +470,7 @@ const styles = StyleSheet.create({
   leadGroup: { flexDirection: 'row', alignItems: 'center', flexShrink: 1, minWidth: 0 },
   account: { alignItems: 'center', justifyContent: 'center' },
   // r14-kz (E39): „Fertig“ is no rounder than the view choice's card
-  done: { flexDirection: 'row', alignItems: 'center', borderRadius: RADIUS.part, borderWidth: 1 },
+  done: { flexDirection: 'row', alignItems: 'center', borderRadius: RADIUS.viewFace, borderWidth: 1 },
   menuSlot: { position: 'relative' },
   dot: { position: 'absolute', width: DOT + 2 * DOT_RING, height: DOT + 2 * DOT_RING, borderRadius: (DOT + 2 * DOT_RING) / 2, borderWidth: DOT_RING, pointerEvents: 'none' },
 });

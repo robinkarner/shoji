@@ -521,7 +521,7 @@ const PULL_REACH = 64;
  * of now, width at the start) – E28 „nie schmaler“; while it runs a note or a document keeps its height (r14-gl5 Sammelrunde,
  * PW-10; measured at the new width after the release), an image keeps its aspect (r13-s6). The bottom pill sets a fixed height; a double
  * click on it gives the height back to the content. Each release is ONE resizeCard with undo; a lost pointer puts the size back.
- * r14-gl6: a pull starts after GRIP_LEAST (3 px, at the touch 8), a release without a net change (sizeChanged) and a pull the
+ * r14-gl6: a pull starts after GRIP_LEAST (5 px since GP4, at the touch 8), a release without a net change (sizeChanged) and a pull the
  * system cancelled write nothing, a single tap on a band is the card's (onBandTap); while the card is written at the touch the
  * bands reach into it only its padding (writeBandInset) and the bottom pill stays (E27).
  * An item card's checkbox (`checkbox`, W20) lies between the bands: above the bottom band, below the right band – which reaches
@@ -564,7 +564,7 @@ function Grips({ card, theme, px, py, w, h, zoom, resizing, touch, selected, arr
       'worklet';
       if (e.pointerType === PointerType.KEY) manager.fail();
     };
-    // r14-gl6 (PW-8, N378): the least way of a pull – 3 px with a mouse, 8 at the touch (a finger's jiggle on a tap is no
+    // r14-gl6 (PW-8, N378): the least way of a pull – 5 px with a mouse (GP4), 8 at the touch (a finger's jiggle on a tap is no
     // pull); a single tap on a band is the card's (onBandTap: as a tap on the card there – the chosen card writes), at the bottom
     // band after the double tap's window
     const least = touch ? GRIP_LEAST.touch : GRIP_LEAST.mouse;
@@ -640,7 +640,7 @@ function Grips({ card, theme, px, py, w, h, zoom, resizing, touch, selected, arr
           if (!success) return;
           // r14-gl6 (PW-7): back on the start's grid width – the start's size back (the height it drew meanwhile was an estimate),
           // nothing written
-          if (!sizeChanged(startW.value, startH.value, w.value, startH.value)) {
+          if (!sizeChanged(startW.value, startH.value, w.value, startH.value, least / zoom.value)) {
             w.value = startW.value;
             h.value = startH.value;
             resizing.value = 0;
@@ -692,8 +692,8 @@ function Grips({ card, theme, px, py, w, h, zoom, resizing, touch, selected, arr
           'worklet';
           // r14-gl6 (PW-11): a cancelled pull writes nothing (onFinalize puts it back)
           if (!success) return;
-          // r14-gl6 (PW-7): less than 2 world px away from the start: the start's height back, nothing written
-          if (!sizeChanged(w.value, startH.value, w.value, h.value)) {
+          // r14-gl6 (PW-7): less than 2 world px (or the least way, GP4) away from the start: the start's height back, nothing written
+          if (!sizeChanged(w.value, startH.value, w.value, h.value, least / zoom.value)) {
             h.value = startH.value;
             resizing.value = 0;
             scheduleOnRN(resizingJs, false);

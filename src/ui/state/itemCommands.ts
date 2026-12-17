@@ -3,7 +3,8 @@
 // What the store does (copyItem, moveItem) stays in appStore; what happens around it on screen – the title that opens marked, the
 // details that follow the copy, the time field that takes the focus – is decided here once.
 
-import { dragDuration, durationPlan } from '@/core/domain/duration';
+import { clockTimeInRange } from '@/core/domain/clockInRange';
+import { durationPlan } from '@/core/domain/duration';
 import type { DuplicateWhere } from '@/core/domain/itemActions';
 import { beforeOf } from '@/core/domain/moveRules';
 import { freeRangeSlot, itemsInTimeRange, newRangeIn } from '@/core/domain/timeRangeEdit';
@@ -16,9 +17,6 @@ import { focusNeighbourAfterDelete } from '@/ui/common/useKeyboardShortcuts';
 import { useAppStore } from './appStore';
 import { useDurationFieldRequest, useItemDeleteAsk, useLabelFieldRequest, useRangeRemoveAsk, useTimeFieldRequest, useTitleEdit } from './itemUi';
 import { hasRule } from './recurrenceCommands';
-
-/** Start of the day a clock time gets when „Uhrzeit …“ sets one (the same as the details' „Uhrzeit“ segment). */
-export const DEFAULT_TIME_START_MIN = 9 * 60;
 
 /**
  * Duplicate an item (the menu's „Duplizieren“ and „In nächste Woche duplizieren“, Strg/Cmd+D, Umschalt+D). A copy in the same cell
@@ -50,15 +48,16 @@ export async function duplicateWithEdit(id: Id, where: DuplicateWhere, fromDetai
 }
 
 /**
- * „Uhrzeit …“ of the detail card's time chip (CardChips.tsx; since r14-mw no longer in the item menu): the item gets a clock time when it has none (09:00 for the default duration – the day is needed),
- * the details open on it and their „Von“ field takes the focus. Nothing for an item without a day.
+ * „Uhrzeit …“ of the detail card's time chip (CardChips.tsx; since r14-mw no longer in the item menu): the item gets a clock time when
+ * it has none – r14-gl3 (G-E12, N372): at its range's start, without a range 09:00 (clockTimeInRange; before always 09:00) – the day
+ * is needed; the details open on it and their „Von“ field takes the focus. Nothing for an item without a day.
  */
 export async function openTimeField(id: Id): Promise<void> {
   const s = useAppStore.getState();
   const item = s.items[id];
   if (!item?.date) return;
   // r13-kd7 (KV-10 row 4): an item with a duration keeps it (dragDuration: its estimate, else the default)
-  if (!item.start) await s.moveItem(id, { kind: 'time', startMin: DEFAULT_TIME_START_MIN, durationMin: dragDuration(item, s.settings.defaultDurationMin) });
+  if (!item.start) await s.moveItem(id, { kind: 'time', ...clockTimeInRange(item, s.timeRanges, s.settings.defaultDurationMin) });
   useTimeFieldRequest.getState().request(id);
   useAppStore.getState().selectSynced(id);
 }

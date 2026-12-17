@@ -171,7 +171,7 @@ test.describe('r13-u4 Ziehen oder Text, Entf fragt – Board, Maus 1440', { tag:
     await gotoReady(page, '/');
   });
 
-  test('selected (after one click): a pull over the title text drags the card; Entf and Rücktaste ask instead of deleting letters', async ({ page }) => {
+  test('selected (after one click): a pull over the title text drags the card; Entf asks, the Rücktaste deletes a letter (N421)', async ({ page }) => {
     const c = (await cardsInView(page, 10))[0];
     const f = await selectCard(page, c);
     expect(await selection(f)).toEqual([c.title.length, c.title.length]);
@@ -188,16 +188,20 @@ test.describe('r13-u4 Ziehen oder Text, Entf fragt – Board, Maus 1440', { tag:
     await page.mouse.up();
     await page.waitForTimeout(900);
     expect((await boxOf(card(page, c.id))).x - before.x, 'moved one column on').toBeGreaterThan(before.width / 2);
-    // selected again: the Rücktaste asks, the title keeps every letter
+    // selected again: Entf asks (V331), the title keeps every letter
     const now = (await cardsInView(page, 1)).find((k) => k.id === c.id)!;
     const f2 = await selectCard(page, now);
-    await page.keyboard.press('Backspace');
+    await page.keyboard.press('Delete');
     await expect(question(page)).toBeVisible();
     await expect(question(page)).toContainText(`„${c.title}“ löschen?`);
     await page.keyboard.press('Escape');
     await expect(question(page)).toHaveCount(0);
     await expect(f2, 'Esc: the title is ready again').toBeFocused();
     expect(await f2.inputValue()).toBe(c.title);
+    // N421 (Robin: the delete key in the open title deletes a character): the Rücktaste deletes the last letter, no question
+    await page.keyboard.press('Backspace');
+    await expect(question(page)).toHaveCount(0);
+    expect(await f2.inputValue()).toBe(c.title.slice(0, -1));
   });
 
   test('writing (a second click on the text): a pull marks text and the card stays; at the rim it drags; the pointer shows it', async ({ page }) => {
@@ -491,7 +495,7 @@ test.describe('r13-u4 Ziehen oder Text, Rücktaste – iPad hoch (Touch)', { tag
   });
   test.use({ viewport: { width: 820, height: 1180 }, hasTouch: true, isMobile: true });
 
-  test('holding on the text while writing lifts nothing (the text’s), holding at the rim lifts; Rücktaste after a tap on the card asks, after a tap on the text deletes a letter', async ({ page }) => {
+  test('holding on the text while writing lifts nothing (the text’s), holding at the rim lifts; Rücktaste after a tap on the text deletes a letter, after a tap on the card too (N421)', async ({ page }) => {
     await gotoReady(page, '/');
     // a card the overlay does not cover, its title edited in the card – r13-g5 (N083/V408): the overlay stands on the right,
     // so the card lies left of its 320 px (before: the right half, the overlay on the left)
@@ -502,17 +506,10 @@ test.describe('r13-u4 Ziehen oder Text, Rücktaste – iPad hoch (Touch)', { tag
     const f = field(page, c.id);
     await expect(f).toBeFocused();
     await page.waitForTimeout(500);
-    // Rücktaste after a tap on the card: the question
-    await page.keyboard.press('Backspace');
-    await expect(question(page)).toBeVisible();
-    await page.keyboard.press('Escape');
-    await expect(question(page)).toHaveCount(0);
-    await expect(f).toBeFocused();
-    expect(await f.inputValue()).toBe(c.title);
     // a tap on the text: writing (the caret jumps there) – the Rücktaste deletes the letter before it, no question (R13-U4-B4: no
     // key in between, the tap alone writes)
-    const fb = await boxOf(f);
-    await finger(page, { x: fb.x + 30, y: fb.y + 9 });
+    const fb0 = await boxOf(f);
+    await finger(page, { x: fb0.x + 30, y: fb0.y + 9 });
     await page.waitForTimeout(300);
     const [caret, caretEnd] = await selection(f);
     expect(caret, 'the caret stands at the tap, inside the first line').toBe(caretEnd);
@@ -521,6 +518,19 @@ test.describe('r13-u4 Ziehen oder Text, Rücktaste – iPad hoch (Touch)', { tag
     await page.keyboard.press('Backspace');
     await expect(question(page)).toHaveCount(0);
     expect(await f.inputValue()).toBe(c.title.slice(0, caret - 1) + c.title.slice(caret));
+    // N421 (Robin: the keyboard's delete key in the open title deletes a character): Esc gives the title back; a tap on the card
+    // opens it ready again (the caret at the end) – the Rücktaste deletes the last letter, no question
+    await page.keyboard.press('Escape');
+    await expect(f).toHaveCount(0);
+    const again = await boxOf(card(page, c.id));
+    await finger(page, rim({ x: again.x, y: again.y, h: again.height }));
+    await expect(f).toBeFocused();
+    await page.waitForTimeout(500);
+    expect(await selection(f)).toEqual([c.title.length, c.title.length]);
+    await page.keyboard.press('Backspace');
+    await expect(question(page)).toHaveCount(0);
+    expect(await f.inputValue()).toBe(c.title.slice(0, -1));
+    const fb = await boxOf(f);
     // holding on the text: no lift – the hold of 450 ms and a move belong to the text (the system's loupe and selection)
     const t = { x: fb.x + 8, y: fb.y + 9 };
     let liftedOnText = true;

@@ -76,6 +76,7 @@ import { controlSize, isTouchPointer } from '@/ui/common/IconButton';
 import { Segmented } from '@/ui/common/Segmented';
 import { useAppStore } from '@/ui/state/appStore';
 import { canProcessImages } from '@/ui/state/mediaActions';
+import { registerOpenDraft } from '@/ui/state/openDrafts';
 import { FONT, LINE, RADIUS, TYPE } from '@/ui/theme/tokens';
 import { type Theme, useTheme } from '@/ui/theme/useTheme';
 
@@ -395,6 +396,8 @@ export function DocumentEditor({ documentId, createFor, variant, mode: controlle
   const [text, setText] = useState(first?.markdown ?? '');
   // width of the editor (R13-S6-B1: the toolbar's rows are balanced at it)
   const [wrapWidth, setWrapWidth] = useState(0);
+  /** r14-gl7 Nachbesserung (R14-GL7-B4): the width last laid out – one field takes it only once ready (onWrapLayout). */
+  const seenWrapWidth = useRef(0);
   // which document the text belongs to ('' = none): until it is the current id, the skeleton stands
   const [loadedFor, setLoadedFor] = useState<string | null>(first && documentId ? documentId : null);
   const loaded = loadedFor === (docId ?? '');
@@ -564,6 +567,12 @@ export function DocumentEditor({ documentId, createFor, variant, mode: controlle
     setMode((doc?.markdown || oneField) && draft === undefined ? 'read' : 'write');
   });
 
+  // r14-gl7 Nachbesserung (R14-GL7-B4): the width laid out before `ready` (onWrapLayout held it back), in the same render as the
+  // load's state below (one flush of effects, one render)
+  useEffect(() => {
+    if (ready && seenWrapWidth.current > 0) setWrapWidth(seenWrapWidth.current);
+  }, [ready]);
+
   // load the document (from the preload store in the same commit when it is there), keep it in the store while shown
   useEffect(() => {
     if (!ready) return;
@@ -581,9 +590,13 @@ export function DocumentEditor({ documentId, createFor, variant, mode: controlle
       const peek = s.peekDocument(docId);
       if (peek) show(docId, peek);
       else
-        void s.preloadDocument(docId).then((d) => {
-          if (alive) show(docId, d);
-        });
+        void s.preloadDocument(docId).then(
+          (d) => {
+            if (alive) show(docId, d);
+          },
+          // R14-WN3-B5: a read that fails (the database closed by another tab's lift) shows nothing – never an empty field
+          () => undefined,
+        );
     }
     return () => {
       alive = false;
@@ -601,6 +614,10 @@ export function DocumentEditor({ documentId, createFor, variant, mode: controlle
 
   // App pause or hidden tab: pending text out at once, not after the paused timer
   useEffect(() => onPause(flush), [flush]);
+  // r14-wn3 Nachbesserung (R14-WN3-B1): the field is an open draft like a title (ui/state/openDrafts.ts) – another tab lifting the
+  // database (saveBeforeLift), the last sync run and a version switch write the pending text at once; the field stays open. Before,
+  // text typed in the last 500 ms before a lift in a visible tab was lost without a word (only onPause and unmount flushed it).
+  useEffect(() => registerOpenDraft(flush), [flush]);
 
   // (a) live: a revision this instance did not write brings its text along
   const follow = useEffectEvent((rev: number) => {
@@ -626,7 +643,9 @@ export function DocumentEditor({ documentId, createFor, variant, mode: controlle
     const s = useAppStore.getState();
     const peek = s.peekDocument(docId);
     if (peek) adopt(peek);
-    else void s.preloadDocument(docId).then(adopt);
+    // R14-WN3-B5: a failed save after another tab's lift sets the index back and leads here – the read fails on the closed
+    // database; the field keeps its text (the draft stands under „Nicht gespeichert“), no unhandled rejection
+    else void s.preloadDocument(docId).then(adopt, () => undefined);
   });
 
   // (b) another instance writes this document: save, then read along
@@ -887,7 +906,10 @@ export function DocumentEditor({ documentId, createFor, variant, mode: controlle
     geo.current.wrapY = e.nativeEvent.layout.y;
     // R13-S6-B1: the toolbar's rows are balanced at this width (a render only when the width changes)
     const width = Math.round(e.nativeEvent.layout.width);
-    if (width !== wrapWidth) setWrapWidth(width);
+    seenWrapWidth.current = width;
+    // r14-gl7 Nachbesserung (R14-GL7-B4): one field before `ready` shows only its frame, nothing at this width – the width comes with
+    // the render that makes it ready (the effect at `ready`), not in a render of its own while the panel glides open
+    if ((ready || !oneField) && width !== wrapWidth) setWrapWidth(width);
   };
 
   /**
@@ -1145,10 +1167,13 @@ export function DocumentEditor({ documentId, createFor, variant, mode: controlle
     const s = useAppStore.getState();
     s.discardUnsavedDraft(docId);
     pending.current = null;
-    void s.preloadDocument(docId).then((d) => {
-      known.current = { id: docId, revision: d?.updatedAt, saved: d?.markdown ?? '' };
-      setText(d?.markdown ?? '');
-    });
+    void s.preloadDocument(docId).then(
+      (d) => {
+        known.current = { id: docId, revision: d?.updatedAt, saved: d?.markdown ?? '' };
+        setText(d?.markdown ?? '');
+      },
+      () => undefined, // R14-WN3-B5: the database is closed – the field keeps its text
+    );
   };
 
   const size = useMemo(() => utf8Size(text), [text]);

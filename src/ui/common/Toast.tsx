@@ -46,6 +46,8 @@ export function defaultToastBottom(pathname: string, phone: boolean, insetBottom
 /** The app's toast (at the root): its 5-s timer; drawn here unless an open window draws it (R13-U11-B2, WindowToast). */
 export function ToastHost() {
   const toast = useAppStore((s) => s.toast);
+  // r14-wn3 (LW-1): the standing hint stands whenever no toast does (ToastCard draws it, no timer)
+  const standing = useAppStore((s) => !!s.standingHint);
   const dismiss = useAppStore((s) => s.dismissToast);
   const insets = useSafeAreaInsets();
   const pathname = usePathname();
@@ -58,6 +60,6 @@ export function ToastHost() {
     const t = setTimeout(dismiss, 5000);
     return () => clearTimeout(t);
   }, [toast, dismiss]);
-  if (!toast || inWindow) return null;
+  if ((!toast && !standing) || inWindow) return null;
   return <ToastCard bottom={(inset ?? defaultToastBottom(pathname, phone, insets.bottom)) + insets.bottom} />;
 }

@@ -57,11 +57,17 @@ export function dayHeadTitle(day: IsoDate, short: boolean): string {
   return `${weekdayLabel(day)}, ${d}. ${MONTHS_LONG[m - 1]}`;
 }
 
-/** The progress line: „0 von 4“ (strong) and „ erledigt · 3 h 05 geplant“; an empty day „Nichts geplant“. */
+/**
+ * The progress line: „0 von 4“ (strong) and „ Aufgaben erledigt · 3 h 05 geplant“; a day with appointments only „Keine Aufgaben“,
+ * an empty day „Nichts geplant“. Nachbesserung r14-tp3 (R14-TP3-G5, B3; G8 „eine Aussage je Sache“): the line counts tasks and
+ * routine days only (TP-E5) and says so – the ranges below count the appointments too (rangeLoads, the calendar's numbers), and
+ * „Nichts geplant“ never stands over planned appointments.
+ */
 export function progressLine(p: DayProgress): { count: string; rest: string } {
-  if (p.total === 0) return { count: '', rest: 'Nichts geplant' };
+  if (p.total === 0) return { count: '', rest: (p.events ?? 0) > 0 ? 'Keine Aufgaben' : 'Nichts geplant' };
   const time = progressTime(p);
-  return { count: `${p.done} von ${p.total}`, rest: time ? ` erledigt · ${time}` : ' erledigt' };
+  const what = ` ${p.total === 1 ? 'Aufgabe' : 'Aufgaben'} erledigt`;
+  return { count: `${p.done} von ${p.total}`, rest: time ? `${what} · ${time}` : what };
 }
 
 /** The share of the 4-px stroke: done of all tasks and routine days (0 on an empty day). */

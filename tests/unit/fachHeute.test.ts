@@ -57,7 +57,8 @@ function input(): BoardLayoutInput {
     viewportHeight: 900,
     inspectorWidth: 0,
     density: 'compact',
-    settings: { stdColumnWidth: 300, maxSubColumns: 2 },
+    // G-E4: the fixture's columns at the standard width (columnFill 1; they fill the board since 1.1-WN)
+    settings: { stdColumnWidth: 300, maxSubColumns: 2, columnFill: 1 },
     columns: [{ id: 'c1' }, { id: 'c2', slotMode: 'today' }],
     cellFooter: CELL_FOOTER_ADD,
     slotMinHeights: { c2: [SLOT_MIN_H] },

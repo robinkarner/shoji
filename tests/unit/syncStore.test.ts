@@ -52,6 +52,7 @@ import {
 import { type SyncFolder, type SyncKeyStore, SYNC_UNAVAILABLE_NATIVE, SYNC_UNAVAILABLE_WEB, SyncUnavailableError } from '../../src/platform/sync/types';
 import { setRepositoryForTests, useAppStore } from '../../src/ui/state/appStore';
 import {
+  APPLY_HOLD_MAX_MS,
   applyDiffToData,
   AUTO_MIN_INTERVAL_MS,
   configureSync,
@@ -789,6 +790,64 @@ describe('syncStore: Basis an den Ordner gebunden', () => {
     release(); // zweite Freigabe wirkt nicht
     expect(await running).toMatchObject({ kind: 'synced', changes: 1 });
     expect(state().items['from-b']?.title).toBe('Von B');
+  });
+
+  it('Tastatur-Heben hält den Abgleich wie ein Ziehen: angewandt wird erst, wenn das Heben endet (WN1, RV-W1-3)', async () => {
+    const item = await createItem('Laufen');
+    await sync().pickFolder();
+    await new Remote('dev-b', folder).sync((d) => ({ ...d, items: d.items.map((i) => (i.id === item.id ? { ...i, title: 'Von B', updatedAt: i.updatedAt + 5 } : i)) }));
+
+    expect(state().liftKeyboard(item.id)).toBe(true);
+    const running = sync().syncNow();
+    await new Promise((resolve) => setTimeout(resolve, 30));
+    expect(sync().running).toBe(true);
+    expect(state().keyboardLift?.itemId).toBe(item.id);
+    expect(state().items[item.id].title).toBe('Laufen');
+    state().cancelKeyboardLift();
+    expect(await running).toMatchObject({ kind: 'synced', changes: 1 });
+    expect(state().items[item.id].title).toBe('Von B');
+    // a sync without a lift does not wait
+    pastThrottle();
+    expect(await sync().syncNow()).toMatchObject({ kind: 'synced' });
+  });
+
+  it('Tastatur-Heben: nach APPLY_HOLD_MAX_MS wendet der Abgleich an, ein zweiter im selben Heben wartet nicht (R14-WN1-B6)', async () => {
+    const item = await createItem('Laufen');
+    await sync().pickFolder();
+    const rename = (name: string) => (d: SyncData) => ({ ...d, columns: d.columns.map((c, i) => (i === 0 ? { ...c, name, updatedAt: c.updatedAt + 5 } : c)) });
+    // B renames a column only: the apply does not end the lift (an item or a removed column would)
+    await new Remote('dev-b', folder).sync(rename('Von B'));
+    // the cap's timer fires when the test says so; every other timer runs as usual
+    const caps: (() => void)[] = [];
+    const realSetTimeout = globalThis.setTimeout;
+    const spy = vi.spyOn(globalThis, 'setTimeout').mockImplementation(((fn: () => void, ms?: number) => {
+      if (ms === APPLY_HOLD_MAX_MS) {
+        caps.push(fn);
+        return 0 as unknown as ReturnType<typeof setTimeout>;
+      }
+      return realSetTimeout(fn, ms);
+    }) as typeof setTimeout);
+    try {
+      expect(state().liftKeyboard(item.id)).toBe(true);
+      const running = sync().syncNow();
+      await new Promise((resolve) => realSetTimeout(resolve, 30));
+      expect(sync().running).toBe(true);
+      expect(state().columns[0].name).not.toBe('Von B');
+      expect(caps).toHaveLength(1);
+      caps[0](); // the cap: the lift's hold counts as stuck
+      expect(await running).toMatchObject({ kind: 'synced' });
+      expect(state().columns[0].name).toBe('Von B');
+      expect(state().keyboardLift?.itemId).toBe(item.id);
+      // a second sync in the same lift does not wait again – no new cap, applied at once
+      await new Remote('dev-b', folder).sync(rename('Noch einmal B'));
+      pastThrottle();
+      expect(await sync().syncNow()).toMatchObject({ kind: 'synced' });
+      expect(state().columns[0].name).toBe('Noch einmal B');
+      expect(caps).toHaveLength(1);
+    } finally {
+      spy.mockRestore();
+      state().cancelKeyboardLift();
+    }
   });
 
   it('verworfene Halte (Zeitüberschreitung): eine alte Freigabe hebt einen neuen Halt nicht auf', async () => {

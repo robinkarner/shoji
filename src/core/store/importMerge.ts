@@ -1,12 +1,14 @@
 // Import while a sync target is connected (r13-s1b requirement 4, DMG-14): "merge" instead of "replace everything", which would
 // delete on every connected device what is not in the file. Merging by id: the younger `updatedAt` wins (equal: this device);
 // a document whose text differs keeps the younger text with the older one below it as a conflict copy (appendConflictCopy).
-// Records without a time stamp (time ranges, links) keep this device's version; a time range that would overlap is left out
-// (I7), an item of the file that would then be invalid as well. Settings stay this device's. Pure TypeScript, deterministic –
-// the label of a copy comes from the caller (local time).
+// Records without a time stamp (time ranges, links) keep this device's version; a time range that would overlap does not come
+// in (I7), but what lies in it does: r14-wn2 (R14-WSCH-B3) – items, sections and moved days go to the range it shares the most
+// minutes with (rangeCounterpart), else they keep their day without a range; before, they were left out silently. Settings stay
+// this device's. Pure TypeScript, deterministic – the label of a copy comes from the caller (local time).
 
 import { appendConflictCopy } from '../domain/markdownTasks';
 import { byItemThenLinkSort, byOrderThenId } from '../domain/order';
+import { rangeCounterpart } from '../domain/rangeOverlap';
 import type { CanvasCard, Document, Id, Item, ItemDocument, Millis } from '../domain/types';
 import { validateCanvasCard, validateItem, validateTimeRangeSet } from '../domain/validate';
 import type { ExportBundle } from './repository';
@@ -18,8 +20,34 @@ export interface ImportMergeStats {
   updated: number;
   /** Documents with a conflict copy. */
   copies: number;
-  /** Records of the file that were left out (overlapping time range, item without a valid place, card without its pinboard). */
+  /** Records of the file that were left out (item without a valid place, card without its pinboard, link without its item). */
   skipped: number;
+}
+
+/**
+ * The file's time ranges that overlap one here and did not come in (r14-wn2): range id → the range here that takes what lies in
+ * it, undefined = none shares a minute (the items keep their day without a range).
+ */
+export type JoinedRanges = ReadonlyMap<Id, Id | undefined>;
+
+/** `incoming` with every reference to a joined time range moved to its counterpart (or dropped when there is none). */
+function placedInRanges(incoming: ExportBundle, joined: JoinedRanges): ExportBundle {
+  if (joined.size === 0) return incoming;
+  const moved = <T extends object, K extends keyof T>(record: T, key: K): T => {
+    const from = record[key] as unknown;
+    if (typeof from !== 'string' || !joined.has(from)) return record;
+    const to = joined.get(from);
+    const next = { ...record };
+    if (to === undefined) delete next[key];
+    else (next as Record<K, unknown>)[key] = to;
+    return next;
+  };
+  return {
+    ...incoming,
+    items: incoming.items.map((it) => moved(it, 'timeRangeId')),
+    recurrences: (incoming.recurrences ?? []).map((r) => moved(r, 'timeRangeId')),
+    recurrenceDays: (incoming.recurrenceDays ?? []).map((d) => moved(d, 'movedTimeRangeId')),
+  };
 }
 
 export type ConflictCopyLabel = (origin: 'local' | 'import', at: Millis) => string;
@@ -71,24 +99,30 @@ function mergeDocuments(local: readonly Document[], incoming: readonly Document[
   return [...out.values()];
 }
 
-/** Local bundle + the file → the merged bundle (as a whole valid) and what happened. */
-export function mergeImportBundle(local: ExportBundle, incoming: ExportBundle, label: ConflictCopyLabel): { bundle: ExportBundle; stats: ImportMergeStats } {
+/**
+ * Local bundle + the file → the merged bundle (as a whole valid), what happened and the file's time ranges joined into one here
+ * (`joined`, r14-wn2).
+ */
+export function mergeImportBundle(local: ExportBundle, file: ExportBundle, label: ConflictCopyLabel): { bundle: ExportBundle; stats: ImportMergeStats; joined: JoinedRanges } {
   const stats: ImportMergeStats = { added: 0, updated: 0, copies: 0, skipped: 0 };
-  const columns = mergeStamped(local.columns, incoming.columns, stats).sort(byOrderThenId);
+  const columns = mergeStamped(local.columns, file.columns, stats).sort(byOrderThenId);
 
-  // time ranges: this device's version on equal id; new ones only without overlap (I7)
+  // time ranges: this device's version on equal id; new ones only without overlap (I7) – an overlapping one is joined into the
+  // range it shares the most minutes with, and what lies in it goes there (r14-wn2, R14-WSCH-B3: never left out)
   const timeRanges = [...local.timeRanges];
-  for (const r of incoming.timeRanges) {
+  const joined = new Map<Id, Id | undefined>();
+  for (const r of file.timeRanges) {
     if (timeRanges.some((t) => t.id === r.id)) continue;
-    if (validateTimeRangeSet([...timeRanges, r]).length) stats.skipped++;
+    if (validateTimeRangeSet([...timeRanges, r]).length) joined.set(r.id, rangeCounterpart(r, timeRanges));
     else {
       timeRanges.push(r);
       stats.added++;
     }
   }
   timeRanges.sort(byOrderThenId);
+  const incoming = placedInRanges(file, joined);
 
-  // items: younger wins; an item of the file that is invalid here (its time range left out) stays out, the local one stays
+  // items: younger wins; an item of the file that is invalid here stays out (counted), the local one stays
   const ctx = { columns, timeRanges };
   const localItems = new Map(local.items.map((i) => [i.id, i] as const));
   const items = new Map<Id, Item>(localItems);
@@ -161,6 +195,7 @@ export function mergeImportBundle(local: ExportBundle, incoming: ExportBundle, l
       canvasEdges: mergeStamped(local.canvasEdges ?? [], withinOrSkipped(incoming.canvasEdges ?? [], (e) => canvasIds.has(e.canvasId), stats), stats).sort(byId),
     },
     stats,
+    joined,
   };
 }
 

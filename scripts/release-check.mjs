@@ -22,11 +22,15 @@
 //      `npm run export:native` has left one under dist-native/_expo/static/js/<ios|android>/ (.hbc or .js), it must not contain
 //      a mark of a web-only library (WEB_ONLY_MARKS: CodeMirror, Dexie, IndexedDB) – an error; no bundle there: a hint. Not
 //      looked at with --weg web (that delivery has no app).
-// npm run stable (build-stable.mjs) runs the check for the web way with --release and only warns.
+//   6. Robin's data path (r14-wn2, Auftrag runde14-1.1-web-nacharbeit Paket WN2 requirement 3; N394): with --weg web or ios
+//      the command runs tests/datenweg/ (the last shipped version → today → back: database, backup and sync, checksum per table) –
+//      red makes the exit code 1. Without --weg only a hint (the check of the rules stays quick).
+// npm run stable (build-stable.mjs) runs the check for the web way with --release and only warns; it calls runReleaseCheck and
+// not the data path (that is the command's step, before the build).
 // Node built-ins only.
 
 import { Buffer } from 'node:buffer';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -299,6 +303,15 @@ export function runReleaseCheck({ release = false, way, appJsonPath } = {}) {
   return checkRelease({ app, versionen: tryRead('VERSIONEN.md') ?? '', stage, clean, release, way, bundles });
 }
 
+/** r14-wn2: the data path test (tests/datenweg/) as Node runs it – Vitest with its own config, without npx (Windows and CI alike). */
+export const DATENWEG_COMMAND = ['node_modules/vitest/vitest.mjs', 'run', '--config', 'tests/datenweg/vitest.config.mts', '--reporter=verbose'];
+
+/** Runs the data path test, its output on the console; true when green. */
+export function runDatenweg() {
+  const run = spawnSync(process.execPath, DATENWEG_COMMAND, { cwd: REPO, stdio: 'inherit' });
+  return run.status === 0;
+}
+
 function main(argv) {
   const opts = { release: false, way: undefined, appJsonPath: undefined };
   for (let i = 0; i < argv.length; i++) {
@@ -322,9 +335,18 @@ function main(argv) {
   if (opts.appJsonPath) opts.appJsonPath = resolve(process.cwd(), opts.appJsonPath);
   const result = runReleaseCheck(opts);
   console.log(reportText(result, opts));
+  // rule 6: a delivery (web or iOS) carries Robin's data – the last shipped version → today → back must hold
+  let datenweg = true;
+  if (opts.way) {
+    console.log(`\nDatenweg (zuletzt ausgeliefert → heute → zurück, tests/datenweg/):`);
+    datenweg = runDatenweg();
+    console.log(datenweg ? 'Datenweg: grün.' : `Datenweg: rot – release:check ${opts.release ? 'Auslieferung' : 'Vorprüfung'} (Weg ${opts.way}): rot.`);
+  } else {
+    console.log('Hinweis: Der Datenweg (zuletzt ausgelieferte Version → heute → zurück) läuft mit --weg web oder --weg ios, allein mit npm run test:datenweg.');
+  }
   const list = checklistFrom(readFileSync(join(REPO, 'docs', 'anleitungen', 'RELEASE.md'), 'utf8'));
   if (list.length) console.log(`\nPrüfliste (docs/anleitungen/RELEASE.md):\n${list.join('\n')}`);
-  process.exit(result.ok ? 0 : 1);
+  process.exit(result.ok && datenweg ? 0 : 1);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) main(process.argv.slice(2));

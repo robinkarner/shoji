@@ -68,28 +68,32 @@ import {
   withTodayView,
 } from '@/core/domain/slots';
 import { labelAppliesIn, labelChoicePatch, labelChoiceToast, labelForName, labelMadeToast, labelsFullText } from '@/core/domain/labels';
-import type { Asset, Canvas, CategoryColorKey, Column, ColumnSlot, DatasetEdit, Document, Id, IsoDate, IsoWeek, Item, ItemDocument, Label, Patch, Recurrence, RecurrenceDay, SectionEdit, Settings, TimeRange, UndoEntry, Weekday } from '@/core/domain/types';
+import type { Asset, Canvas, CanvasCard, CanvasEdge, CategoryColorKey, Column, ColumnFields, ColumnSlot, DatasetEdit, Document, Id, IsoDate, IsoWeek, Item, ItemDocument, Label, Patch, Recurrence, RecurrenceDay, SectionEdit, Settings, TimeRange, UndoEntry, Weekday } from '@/core/domain/types';
 import { DEFAULT_SETTINGS } from '@/core/domain/types';
 import { defaultColumns as coreDefaultColumns, defaultTimeRanges as coreDefaultTimeRanges } from '@/core/domain/defaults';
 import type { OtherNotes } from '@/core/recurrence/seriesNote';
 import { type ValidationError, validateItem, validateLabel, validateTimeRangeSet } from '@/core/domain/validate';
 import { createRepository } from '@/core/store/createRepository';
-import { datasetEditDiff, datasetEditOf, datasetEditSize, datasetViolations } from '@/core/store/datasetEdit';
-import { heldDocumentRow, heldInDiff, type HeldMemory, heldOfChangeSet, type HeldRecord, heldRewrite, type HeldRewrite, type HeldWrite, recordsOf, SETTINGS_RECORDS } from '@/core/store/heldWrites';
+import { basesIn, type DatasetBases, datasetEditBases, datasetEditDiff, datasetEditOf, datasetEditSize, datasetViolations, guardedDiffOnMemory } from '@/core/store/datasetEdit';
+import { diffRecordsIn, heldDocumentRow, heldInDiff, type HeldMemory, heldOfChangeSet, heldPatches, type HeldRecord, heldRewrite, type HeldRewrite, heldRows, heldSettings, type HeldWrite, memoryBases, memoryRow, patchBases, recordsOf, rowBases, SETTINGS_RECORDS } from '@/core/store/heldWrites';
+import { unsavedNames } from '@/core/store/unsavedNames';
+import { basesOf, byId, guardedMemoryRows, guardedPatch, guardedSettingsPatch, guardSkips, parentsWithForeignChildren, removableIds, rowToStore, sameRow, sameValue as sameStored } from '@/core/store/rowMerge';
+import { liveTabs, onTabReturn, openTabChannel, type TabChannelPort, type TabMessage, tabIdentity } from '@/platform/tabChannel';
 import type { ImportStats } from '@/core/exchange/importModes';
 import { type ImportMergeStats, mergeImportBundle } from '@/core/store/importMerge';
-import { type ChangeSet, changeSetIsEmpty, type ExportBundle, mergeSettings, parseExportBundle, type Repository, SEEDED_FLAG } from '@/core/store/repository';
+import { type ChangeSet, changeSetIsEmpty, type DocumentLinkRef, type ExportBundle, mergeSettings, parseExportBundle, type Repository, type RowBases, SEEDED_FLAG, type StoredRecords, type WriteNote } from '@/core/store/repository';
 import { DEFAULT_SEED, type SeedParams } from '@/core/store/seed';
 import { buildSeedBundle } from '@/core/store/seedVoll';
-import { applySectionsVia, hasUndoSections, invertPatches, plainSectionChangeSet, type UndoDirection, type UndoHooks, UndoManager, withoutPlainSections } from '@/core/store/undo';
+import { applySectionsVia, hasUndoSections, invertPatches, joinChangeSets, plainSectionChangeSet, type UndoDirection, type UndoHooks, UndoManager, withoutPlainSections } from '@/core/store/undo';
 import { mergeFirstTitle } from '@/core/store/undoMerge';
 import { diffSyncData, omitFromDiff, type SyncDataDiff, syncRecordKey } from '@/core/sync/materialize';
-import { linkId, RECORD_ENTITIES, SETTINGS_ID, splitLinkId, SYNC_LIST_OF, type SyncData, type SyncEntity, syncedSettingsOf } from '@/core/sync/schema';
+import { linkId, RECORD_ENTITIES, SETTINGS_ID, splitLinkId, SYNC_LIST_OF, type SyncData, type SyncEntity, syncedSettingsOf, type SyncListKey } from '@/core/sync/schema';
 import { IMPORT_UNDO_MAX_CHARS } from '@/core/domain/limits';
 import { canAddColumn, canRemoveColumn, insertColumnAt, LAST_COLUMN_REMOVE_HINT, MAX_COLUMNS, moveColumnOrders, nextColumnColorKey } from '@/core/domain/columns';
 import { doneInWeeks, hiddenAsDone } from '@/core/domain/doneFilter';
 import { canCheck, createdLabel, EVENT_NOT_DONE_TOAST, freshTitle, kindChangeLabel, type KindChoice, kindPatch, otherKind, storedKind } from '@/core/domain/itemKind';
 import { boardFirstWeek, windowAtEdge, windowForTop, windowWith } from '@/core/layout/weekWindow';
+import type { ToastClear } from '@/core/layout/toastClear';
 import { carryOf, carryPatchesOf } from '@/core/domain/todayCarry';
 import { errorMessage } from '@/core/domain/errors';
 import { documentsStay } from '@/core/domain/viewNames';
@@ -97,14 +101,15 @@ import { DEMO_FAILED_TEXT, DEMO_FLAGS, demoForToday, demoPlan } from '@/core/exc
 import { demoSource as platformDemoSource, type DemoSource } from '@/platform/demo';
 import { startFlow } from '@/dev/deviceLog';
 import { markColdStart, recordDbWrite } from '@/dev/perfMarks';
-import { isDragBusyJs, whenNoDrag } from '@/ui/drag/dragBusy';
+import { draggedItemJs, isDragBusyJs, whenNoDrag } from '@/ui/drag/dragBusy';
 import { newId } from '@/platform/ids';
 import { currentView, showView, timeViewOf, VIEW_LABEL, type ViewKey } from '@/ui/app/views';
+import { takeNextToastClear } from '@/ui/common/toastInset';
 
 import { useColumnEdit, useColumnsEditor, useTitleEdit } from './itemUi';
 
 import { type CanvasActions, type CanvasState, type CardsByCanvas, createCanvasSlice, ensureDefaultCanvas, removalChangeSet, removalSections } from './canvasSlice';
-import { createDocumentSlice, type DocumentActions, type DocumentState, type SectionPart } from './documentSlice';
+import { createDocumentSlice, type DocumentActions, type DocumentState, type RemovalLinks, type SectionPart } from './documentSlice';
 import { createLabelSlice, type LabelActions, type LabelState } from './labelSlice';
 import { ADOPT_FROM_HERE, cardChangeOf, createRecurrenceSlice, dayToggleLabel, GOAL_REACHED_TOAST, movesLockedWeek, ONLY_THIS_WEEK_TOAST, type RecurrenceActions, type RecurrenceState, ROUTINE_DAYS_TOAST, ROUTINE_WEEK_TOAST, routineCheckTarget, weekLocked } from './recurrenceSlice';
 import { recurringKindHandler } from './recurrenceAsk';
@@ -127,12 +132,28 @@ export interface Toast {
    * another entry (or none) is the next one to redo (dropStaleRedoToast).
    */
   redoEntryId?: Id;
+  /** GP3: what the toast keeps clear of (window px) – the card a pull at its grip just resized (toastInset setNextToastClear). */
+  clearOf?: ToastClear;
 }
 
 /** A toast's second action: its label and what a press does (the toast closes first). */
 export interface ToastAction {
   label: string;
   run: () => void;
+}
+
+/**
+ * r14-wn3 (Paket WN3 requirement 2, LW-1, R14-WSCH-B1): a hint that stands until it is used or closed, also when other toasts come
+ * – „Neue Version da · Jetzt laden“. Not a toast: the toast host draws it whenever no toast stands (a toast, even „Nicht
+ * gespeichert“, goes first; when it goes, the hint is back), with its action and a close button. Before, the hint was a sticky
+ * toast, and any later toast („Titel geändert“) replaced it until the next check.
+ */
+export interface StandingHint {
+  /** Which hint (the new version's commit): one the person closed is not offered again in this tab. */
+  id: string;
+  seq: number;
+  text: string;
+  action: ToastAction;
 }
 
 /** The entry on top of the undo or redo stack: what it did and where (r12c/p15a, C-E2). */
@@ -204,6 +225,8 @@ export interface AppState extends DocumentState, DocumentActions, CanvasState, C
   loadedTo: IsoWeek;
   selectedItemId?: Id;
   toast?: Toast;
+  /** r14-wn3 (LW-1): the standing hint, drawn by the toast host whenever `toast` is empty (showStandingHint). */
+  standingHint?: StandingHint;
   canUndo: boolean;
   canRedo: boolean;
   /** What undo and redo would take back or redo next, and in which view (C-E2: the buttons name both before a switch). */
@@ -304,6 +327,13 @@ export interface AppState extends DocumentState, DocumentActions, CanvasState, C
   /** `canUndo` bindet den Rückgängig-Knopf an den obersten Undo-Eintrag (ohne Eintrag: kein Knopf); `action` = zweite Aktion. */
   showToast(text: string, canUndo?: boolean, action?: ToastAction, opts?: { sticky?: boolean; redoEntryId?: Id }): void;
   dismissToast(): void;
+  /**
+   * r14-wn3 (LW-1): a standing hint („Neue Version da · Jetzt laden“) – shown whenever no toast stands, so it comes back after every
+   * other toast; ignored when the person closed the hint with this `id` before (until the tab reloads).
+   */
+  showStandingHint(hint: { id: string; text: string; action: ToastAction }): void;
+  /** The standing hint goes: its action was pressed (`closed` false) or the person closed it (`closed` true: not offered again). */
+  endStandingHint(closed: boolean): void;
   /** „Heute“ und aktuelle Woche zum Zeitpunkt `now` nachziehen (Mitternacht, Vordergrund); `true` = der Tag hat gewechselt. */
   refreshToday(now: Date): boolean;
   /**
@@ -567,6 +597,20 @@ function creationPatch(item: Item): Patch {
 }
 
 const isExistencePatch = (p: Patch) => 'id' in p.after;
+
+/**
+ * A column with the fields of an undo entry's column edit (undo/redo of a move, recolour or compartments, r12s/p12): null (or
+ * undefined) as the kind is „Eigene“, the absent field (r13-u5w1); „none“ as compartments is the absent field (r12s/p13).
+ */
+function columnWithFields(c: Column, f: ColumnFields, at: number): Column {
+  const { slotMode, ...rest } = f;
+  const merged: Column = { ...c, ...rest, updatedAt: at };
+  if ('slotMode' in f) {
+    if (slotMode) merged.slotMode = slotMode;
+    else delete merged.slotMode;
+  }
+  return 'slots' in f ? withSlots(merged, f.slots ?? []) : merged;
+}
 
 /** „Heute“ aus der Uhr – die einzige Stelle des Stores, die sie liest (Kern-Funktionen bekommen den Zeitpunkt übergeben). */
 const localToday = (): IsoDate => todayLocal(new Date());
@@ -1071,6 +1115,8 @@ export const SAVED_AGAIN_TEXT = 'Gespeichert';
 const unsavedWrites: HeldWrite[] = [];
 /** How often a write was held so far (undo and redo see whether one of theirs was: then the hint stands, not their toast). */
 let heldCount = 0;
+/** r14-wn3 (LW-1): the standing hints the person closed in this tab (showStandingHint offers them no more until a reload). */
+const closedStandingHints = new Set<string>();
 
 /** Runs `write`; refused, once more after WRITE_RETRY_MS. True when one of the two went through. */
 async function writeWithRetry(write: () => Promise<unknown>): Promise<boolean> {
@@ -1093,6 +1139,25 @@ async function writeWithRetry(write: () => Promise<unknown>): Promise<boolean> {
 /** Number of writes waiting for „Erneut versuchen“ (tests). */
 export function unsavedWriteCount(): number {
   return unsavedWrites.length;
+}
+
+/** The store's own ways for the module functions below (set when the store is made; before that nothing waits). */
+let heldWays: { retry(): Promise<boolean>; names(): string[] } = { retry: async () => unsavedWrites.length === 0, names: () => [] };
+
+/**
+ * r14-wn3 (RV-W34-3): the writes waiting for „Erneut versuchen“ once more, in the write chain and without a toast – before the tab
+ * closes its database for another tab's lift (ui/state/liftSave.ts). True when none waits any more.
+ */
+export function retryUnsavedWrites(): Promise<boolean> {
+  return heldWays.retry();
+}
+
+/**
+ * r14-wn3 (RV-W34-3): what waits for „Erneut versuchen“, in words (core/store/unsavedNames.ts) – changes of this device only; a
+ * sync's apply that waits is the other device's version, the next sync brings it again.
+ */
+export function unsavedChangeNames(): string[] {
+  return heldWays.names();
 }
 
 /** Bestands-Epoche: steigt zu Beginn und am Ende jedes Neuaufbaus (Seed, Import, Zurücksetzen). */
@@ -1284,8 +1349,101 @@ async function runStaged<T>(memory: () => Staged<T>): Promise<T> {
 
 const isDev = typeof __DEV__ !== 'undefined' && __DEV__;
 
+/**
+ * r14-w1 (Auftrag runde14-1.1-web-betrieb W1-1, Befund MT-1): two tabs of the web app share the database. Every write of the
+ * repository reports its records (WriteNote): the channel tells the other tabs, which read those rows anew (receiveTabChange);
+ * `differs` – rows stored otherwise than this tab wrote them (merged with another tab's fields, skipped by an undo's guard) – this
+ * tab reads anew itself. During a rebuild (seed, import, reset) the other tabs get one `all` at its end. Natively no channel.
+ */
+let tabChannel: TabChannelPort | undefined;
+let rebuilding = 0;
+/** r14-w1: a record memory changed while another tab's row was read is read again after this pause (not in a loop while typing). */
+export const REFRESH_AGAIN_MS = 300;
+/** The store's handlers (set inside the store): a message of another tab, and records this tab reads anew. */
+let tabReceiver: ((message: TabMessage) => void) | undefined;
+let refreshOwn: ((records: readonly HeldRecord[]) => void) | undefined;
+/**
+ * R14-W1-B4: how many writes of an undo or a redo left something as another tab changed it (WriteNote `skipped`) – undo and redo
+ * compare it before and after and say so in their toast.
+ */
+let guardSkipCount = 0;
+/**
+ * R14-W1-B4: the toast's addition after an undo or a redo that skipped a field changed since elsewhere. R14-WN1-B5: neutral – the
+ * change may come from another window, another device (a sync) or a discarded write, so it names no window (STAND AS-85).
+ */
+export const PARTLY_ELSEWHERE_NOTE = 'teils inzwischen anderswo geändert';
+
+/** R14-W1-B4: `text` with the note when the undo or redo (since `skips`) left a field as it was changed elsewhere since. */
+function withSkipNote(text: string, skips: number): string {
+  return guardSkipCount !== skips ? `${text} · ${PARTLY_ELSEWHERE_NOTE}` : text;
+}
+
+/**
+ * R14-WN1-B2 (W1-4): the links (linkId) this tab wrote itself and nobody rewrote since, as far as this tab heard (another tab's
+ * message, a sync's apply, a return from the back-forward cache take them out). An undo's or a redo's removal of an item takes
+ * along only these and the links its entry names; an item with any other stored link – another tab's, one whose message is still
+ * on the way, another device's, one from before a reload (memory only: a reloaded tab knows none) – stays with it, the toast
+ * says so. The safe side: what this tab cannot vouch for is never removed.
+ */
+const ownTabLinks = new Set<string>();
+
+/** R14-WN1-B2: links this tab wrote for another device (a sync's or an import's apply) – not this tab's own. */
+function notOwnLinks(links: readonly { itemId: Id; documentId: Id }[]): void {
+  for (const l of links) ownTabLinks.delete(linkId(l.itemId, l.documentId));
+}
+
+/** r14-w1: the repository's report of a write that went through (createRepository option `onWrite`; tests hand it in too). */
+export function tabWriteNote(note: WriteNote): void {
+  for (const r of note.records) if (r.entity === 'itemDocument') ownTabLinks.add(r.id);
+  if (note.skipped?.length) guardSkipCount += 1;
+  if (note.differs?.length) refreshOwn?.(note.differs);
+  if (rebuilding > 0) return;
+  if (note.all) tabChannel?.post({ all: true });
+  else if (note.records.length) tabChannel?.post({ records: note.records });
+}
+
+/** r14-w1: a message of another tab (the channel; tests call it directly). */
+export function receiveTabChange(message: TabMessage): void {
+  // R14-WN1-B2: a link another tab wrote is its own now; after its rebuild (import, reset) none is this tab's
+  if (message.all) ownTabLinks.clear();
+  for (const r of message.records ?? []) if (r.entity === 'itemDocument') ownTabLinks.delete(r.id);
+  tabReceiver?.(message);
+}
+
+/** WN1 (RV-W1-5): the store's reload of the whole data set (set inside the store). */
+let tabReloader: (() => void) | undefined;
+/** Whether the return of this tab is watched (once per page). */
+let returnWatched = false;
+
+/**
+ * WN1 (RV-W1-5): this tab is back from the back-forward cache or from being frozen (platform onTabReturn; tests call it directly) –
+ * the other tabs' messages of that time may be lost, so it reads the data set anew, as after another tab's import (its redo steps
+ * go with it, like at a rebuild).
+ */
+export function tabReturned(): void {
+  // R14-WN1-B2: a lost message may have rewritten one of this tab's links – none counts as its own any more (the safe side)
+  ownTabLinks.clear();
+  tabReloader?.();
+}
+
+/**
+ * R14-WN1 (W1-4): whether the repository writes an undo's or a redo's rows guarded (the web one, Repository.guardsUndo) – the
+ * memory part of an undo follows it: guarded only there, whole with the native repository (one window), as before W1.
+ */
+function undoGuarded(): boolean {
+  return getRepository().guardsUndo === true;
+}
+
 export function getRepository(): Repository {
-  if (!repo) repo = createRepository();
+  if (!repo) {
+    repo = createRepository(undefined, { tab: tabIdentity(), liveTabs, onWrite: tabWriteNote });
+    tabChannel ??= openTabChannel();
+    tabChannel?.listen(receiveTabChange);
+    if (!returnWatched) {
+      returnWatched = true;
+      onTabReturn(tabReturned);
+    }
+  }
   return repo;
 }
 
@@ -1297,10 +1455,14 @@ export function setRepositoryForTests(r: Repository): void {
   undoManager = undefined;
   initPromise = undefined;
   undoneCreationLinks.clear();
+  ownTabLinks.clear();
   removedColumnFlags.clear();
   liftTouched.clear();
   unsavedWrites.length = 0;
+  closedStandingHints.clear();
   writes = newWriteQueue(); // ein liegengebliebener Schreibteil zählt in seiner alten Kette weiter
+  if (undoClaim !== undefined) clearTimeout(undoClaim);
+  undoClaim = undefined;
 }
 
 /**
@@ -1308,6 +1470,15 @@ export function setRepositoryForTests(r: Repository): void {
  * that never got its end (N214-3) kept dragBusy and held the day, the routines and the sync until the app paused. About 2 minutes.
  */
 export const DAY_DRAG_WAIT_MS = 120_000;
+
+/**
+ * WN1 (RV-W1-4): after the start a tab takes the undo rows of a closed tab only when that tab's lock is still free this much later
+ * (Repository undo.claimClosed) – a tab starting at the same moment (a restored browser, two windows opened at once) holds its lock
+ * by then and keeps its rows. A few seconds: the lock is taken at once in a tab's start, the rows of a closed tab can wait.
+ */
+export const UNDO_CLAIM_CONFIRM_MS = 5_000;
+/** The second look's timer (one per load; a new load or repository drops it). */
+let undoClaim: ReturnType<typeof setTimeout> | undefined;
 
 /**
  * r13-g23 (G23-E1): what holds a new day back – a card being dragged (board, phone, calendar: dragBusy), a card lifted by the
@@ -1408,6 +1579,94 @@ export const useAppStore = create<AppState>((set, get) => {
     set({ items, itemsVersion: get().itemsVersion + 1 });
   };
 
+  /**
+   * WN1 (RV-W1-6): an undo's or a redo's item patches as memory takes them – each only with the fields memory still shows as its
+   * `before` (guardedPatch on memory's rows, one patch after the other), as the guarded write does on the stored rows: memory never
+   * shows for a moment a value the database will not hold (a field another tab changed, which this tab shows already, stays).
+   */
+  const guardedOnMemory = (patches: readonly Patch[]): Patch[] => {
+    // the native repository writes an undo whole (one window): memory too, so memory and database never part (R14-WN1)
+    if (!undoGuarded()) return [...patches];
+    const rows = new Map<Id, Item>();
+    const out: Patch[] = [];
+    for (const p of patches) {
+      const cur = rows.get(p.itemId) ?? get().items[p.itemId];
+      if (!cur) continue;
+      const g = guardedPatch(cur, p.before, p.after);
+      if (Object.keys(g.after).length === 0) continue;
+      rows.set(p.itemId, applyPatch(cur, g.after));
+      out.push({ ...p, after: g.after });
+    }
+    return out;
+  };
+
+  /** applyToMemory of an undo or a redo (WN1): only the guarded fields, no render when none is left. */
+  const undoToMemory = (patches: Patch[], at: number) => {
+    const guarded = guardedOnMemory(patches);
+    if (guarded.length) applyToMemory(guarded, at);
+  };
+
+  /**
+   * R14-WN1-B2 (W1-4): the links of `ids` an undo's or a redo's removal may take along (`own`) – the entry's (`entry`) and the
+   * stored ones this tab wrote itself (ownTabLinks: a copy's links, a link undone and redone); `held` – the items with any other
+   * stored link (another tab's, another device's, one from before a reload): they stay. Read before the write – a link added in
+   * between is in neither, the database keeps its item (the safe side) and this tab reads it anew (`differs`).
+   */
+  const ownLinksOf = async (ids: readonly Id[], entry: readonly DocumentLinkRef[] = []): Promise<RemovalLinks> => {
+    const named = entry.map((l) => ({ itemId: l.itemId, documentId: l.documentId }));
+    if (!undoGuarded() || ids.length === 0) return { own: named, held: new Set() };
+    const keys = new Set(named.map((l) => linkId(l.itemId, l.documentId)));
+    const own = [...named];
+    const children: { parent: Id; key: string }[] = [];
+    for (const l of await getRepository().documents.linksFor([...ids])) {
+      const key = linkId(l.itemId, l.documentId);
+      if (!keys.has(key) && ownTabLinks.has(key)) {
+        keys.add(key);
+        own.push({ itemId: l.itemId, documentId: l.documentId });
+      }
+      children.push({ parent: l.itemId, key });
+    }
+    return { own, held: parentsWithForeignChildren(children, keys) };
+  };
+
+  /**
+   * WN1 (RV-W1-2, RV-W1-6): the items of `ids` an undo or a redo takes out of memory – those memory holds as their guard row shows
+   * them (the row as the entry left it) or without a guard row; an item memory shows as another tab changed it stays, as one with a
+   * stored link that is not its own (R14-WN1-B2: `held`, ownLinksOf – also when the other tab's message is still on the way).
+   */
+  const leavingMemory = (ids: readonly Id[], guard: readonly Item[], held: ReadonlySet<Id> = new Set()): Id[] => {
+    const items = get().items;
+    const memory = new Map(ids.flatMap((id) => (items[id] ? [[id, items[id]] as const] : [])));
+    if (!undoGuarded()) return [...memory.keys()];
+    const { remove, kept } = removableIds(ids, byId(guard), memory);
+    const linked = remove.filter((id) => held.has(id));
+    // the toast says so (R14-W1-B4), also before the database's report
+    if (kept.length || linked.length) guardSkipCount += 1;
+    return remove.filter((id) => memory.has(id) && !held.has(id));
+  };
+
+  /**
+   * WN1 (RV-W1-2, W1-4): an undo's or a redo's removal of items – in the database each only while it is stored as `guard` shows it
+   * (else it stays as another tab changed it, `skipped`: the toast says so), in memory as leavingMemory. The links of an item memory
+   * let go but the database kept come back into the index. `before`: what to do with the items that leave memory first; `links`
+   * (R14-WN1-B2): the links the entry names – an item with a stored link neither these nor this tab's own stays with it (ownLinksOf).
+   */
+  const removeItemsGuarded = async (ids: Id[], guard: readonly Item[], before?: (leaving: Id[]) => void, links: readonly DocumentLinkRef[] = []) => {
+    const r = getRepository();
+    const found = await ownLinksOf(ids, links);
+    const leaving = leavingMemory(ids, guard, found.held);
+    before?.(leaving);
+    if (leaving.length) removeItemsFromMemory(leaving);
+    const selected = get().selectedItemId;
+    if (selected && leaving.includes(selected)) get().selectSynced(undefined);
+    docs.internals.itemsRemoved(leaving);
+    if (!(await saveOrHold(() => r.deleteItems(ids, { guard, links: found.own }), itemRecords(ids)))) return;
+    const kept = (await r.documents.linksFor(leaving)).filter((l) => leaving.includes(l.itemId));
+    if (kept.length) docs.internals.linksChanged(kept, []);
+    // an item memory kept for a link that went in between is read anew (no item memory shows that the database no longer holds)
+    if (found.held.size) refreshOwn?.(recordsOf('item', found.held));
+  };
+
   // documents (r12c/p15b): index, links and actions; the closures reach the helpers defined further down at call time
   const docs = createDocumentSlice({
     get,
@@ -1427,15 +1686,21 @@ export const useAppStore = create<AppState>((set, get) => {
     },
     actionView,
     conflictLabel,
-    applyItemPatchesToMemory: applyToMemory,
-    // r12c/p17c: undo/redo of „Als Aufgabe anlegen …“ creates or removes its item in the entry's one transaction
-    itemsExistenceToMemory: (created, removed) => {
+    // undo and redo of a composed entry (WN1, RV-W1-6): memory takes only the fields the guarded write keeps
+    applyItemPatchesToMemory: undoToMemory,
+    // r12c/p17c: undo/redo of „Als Aufgabe anlegen …“ creates or removes its item in the entry's one transaction; WN1: an item
+    // goes from memory only while memory shows it as the entry left it (`guard`, as the guarded removal in the database)
+    ownLinksOf: (ids, entry) => ownLinksOf(ids, entry),
+    itemsExistenceToMemory: (created, removed, guard, held) => {
       if (created.length) putItemsToMemory([...created]);
-      if (removed.length) {
-        removeItemsFromMemory([...removed]);
+      const leaving = guard ? leavingMemory(removed, guard, held) : [...removed];
+      if (leaving.length) {
+        removeItemsFromMemory(leaving);
         const selected = get().selectedItemId;
-        if (selected && removed.includes(selected)) get().selectSynced(undefined);
+        if (selected && leaving.includes(selected)) get().selectSynced(undefined);
       }
+      // R14-WN1-B2: an item kept for a link that went in between is read anew (as removeItemsGuarded)
+      if (guard && held?.size) refreshOwn?.(recordsOf('item', held));
     },
     // deleting a document takes its pinboard cards along (r12c/p17a; `canvas` exists by the time an action runs)
     cardsOfDocuments: (ids) => canvas.internals.removalFor('doc', ids),
@@ -1541,14 +1806,49 @@ export const useAppStore = create<AppState>((set, get) => {
     if (changeSetIsEmpty(plain)) return part;
     // r13-w2: series and day entries are in memory now – after the transaction
     return {
-      changeSet: { ...(part?.changeSet ?? {}), ...plain },
+      // r14-w1: the bases of both parts (field by field, guarded – W1-4)
+      changeSet: joinChangeSets(part?.changeSet ?? {}, plain),
       commit: () => {
         part?.commit();
-        recurrence.internals.commitRows(plain);
-        labels.internals.commitRows(plain);
+        // WN1 (RV-W1-6): memory takes what the guarded write keeps (a row memory shows changed by another tab stays)
+        const mem = guardedPlainMemory(plain);
+        recurrence.internals.commitRows(mem);
+        labels.internals.commitRows(mem);
         // r13-z0: the connections between pinboard cards
-        canvas.internals.commitEdgeRows(plain);
+        canvas.internals.commitEdgeRows(mem);
       },
+    };
+  };
+
+  /**
+   * WN1 (RV-W1-6): a guarded change set's rows of data stage v6 as memory takes them – guardedMemoryRows on memory's rows of each
+   * table with the set's bases: a row is put field by field where memory still shows its base, removed only while memory shows it
+   * as its base. Unguarded sets as they are.
+   */
+  const guardedPlainMemory = (cs: ChangeSet): ChangeSet => {
+    if (!cs.guarded || !undoGuarded()) return cs;
+    const s = get();
+    const table = <T extends { id: Id }>(entity: SyncEntity, put: readonly T[] | undefined, remove: readonly Id[] | undefined, bases: readonly T[] | undefined) => {
+      const memory = new Map<Id, T>();
+      for (const id of [...(put ?? []).map((row) => row.id), ...(remove ?? [])]) {
+        const row = memoryRow(s, entity, id) as T | undefined;
+        if (row) memory.set(id, row);
+      }
+      return guardedMemoryRows(memory, put ?? [], byId(bases), remove ?? []);
+    };
+    const labelRows = table('label', cs.labels, cs.deleteLabelIds, cs.before?.labels);
+    const recurrences = table('recurrence', cs.recurrences, cs.deleteRecurrenceIds, cs.before?.recurrences);
+    const days = table('recurrenceDay', cs.recurrenceDays, cs.deleteRecurrenceDayIds, cs.before?.recurrenceDays);
+    const edges = table('canvasEdge', cs.canvasEdges, cs.deleteCanvasEdgeIds, cs.before?.canvasEdges);
+    return {
+      labels: labelRows.put,
+      deleteLabelIds: labelRows.remove,
+      recurrences: recurrences.put,
+      deleteRecurrenceIds: recurrences.remove,
+      recurrenceDays: days.put,
+      deleteRecurrenceDayIds: days.remove,
+      canvasEdges: edges.put,
+      deleteCanvasEdgeIds: edges.remove,
     };
   };
 
@@ -1575,18 +1875,23 @@ export const useAppStore = create<AppState>((set, get) => {
     if (direction === 'undo') await cards();
   };
 
-  /** Undo or redo of an import (r13-s5): its rows before or after, applied like a sync inside the write chain. */
+  /**
+   * Undo or redo of an import (r13-s5): its rows before or after, applied like a sync inside the write chain. R14-WN1-B3 (W1-4):
+   * guarded in every list – a row, a document or a setting goes or changes only while it is as the import left it (the native
+   * repository, one window, writes it whole as before).
+   */
   const applyDatasetEntry = async (edit: DatasetEdit, direction: UndoDirection) => {
-    const staged = stageDataDiff(datasetEditDiff(edit, direction));
+    const staged = stageDataDiff(datasetEditDiff(edit, direction), undefined, undoGuarded() ? datasetEditBases(edit, direction) : undefined);
     if ('write' in staged) await staged.write();
   };
 
   /** Patches mit dem Zeitstempel der Aktion schreiben; mit `undo` in derselben Transaktion samt Undo-Eintrag. */
-  const persistPatches = async (patches: Patch[], at: number, undo?: UndoEntry) => {
-    await getRepository().applyPatches(
-      patches.map((p) => ({ ...p, after: { ...p.after, updatedAt: at } })),
-      undo,
-    );
+  const persistPatches = async (patches: Patch[], at: number, undo?: UndoEntry, guarded = false) => {
+    const stamped = patches.map((p) => ({ ...p, after: { ...p.after, updatedAt: at } }));
+    const r = getRepository();
+    // r14-w1 (W1-4): an undo or redo writes only the fields still as the entry left them (another tab's change stays)
+    if (guarded) await r.applyChangeSet({ itemPatches: stamped, guarded: true }, undo);
+    else await r.applyPatches(stamped, undo);
   };
 
   /** The hint for the writes waiting in unsavedWrites: sticky, its action tries them again. */
@@ -1611,14 +1916,17 @@ export const useAppStore = create<AppState>((set, get) => {
     return { ...s, items };
   };
 
-  /** The writes of heldRewrite: columns and time ranges first, then the one transaction and the settings, removals last. */
+  /**
+   * The writes of heldRewrite: columns and time ranges first, then the one transaction and the settings, removals last. R14-W1-B1:
+   * rows with a base go field by field onto the stored rows (a field another tab changed meanwhile stays; natively whole as before).
+   */
   const writeRewrite = async (rw: HeldRewrite) => {
     const r = getRepository();
-    if (rw.columns.put.length) await r.putColumns(rw.columns.put);
-    if (rw.timeRanges.put.length) await r.putTimeRanges(rw.timeRanges.put);
+    if (rw.columns.put.length) await r.putColumns(rw.columns.put, rw.columns.before ? { before: rw.columns.before } : undefined);
+    if (rw.timeRanges.put.length) await r.putTimeRanges(rw.timeRanges.put, rw.timeRanges.before ? { before: rw.timeRanges.before } : undefined);
     if (!changeSetIsEmpty(rw.changeSet)) await r.applyChangeSet(rw.changeSet);
     for (const doc of rw.documentsIfMissing) if (!(await r.documents.meta(doc.id))) await r.applyChangeSet({ documents: [doc] });
-    if (rw.settings) await r.putSettings(rw.settings);
+    if (rw.settings) await r.putSettings(rw.settings, rw.settingsBefore ? { before: rw.settingsBefore } : undefined);
     for (const id of rw.timeRanges.remove) await r.deleteTimeRange(id);
     for (const id of rw.columns.remove) await r.deleteColumn(id);
   };
@@ -1649,6 +1957,26 @@ export const useAppStore = create<AppState>((set, get) => {
       return ok;
     });
 
+  // r14-wn3 (RV-W34-3): the ways of retryUnsavedWrites and unsavedChangeNames (module functions; the tab's last save before another
+  // tab lifts the database, and the message after it)
+  heldWays = {
+    retry: () => enqueueWrite(flushUnsaved),
+    names: () => {
+      const s = get();
+      const ownWrites = unsavedWrites.filter((h) => !h.fromSync);
+      // R14-WN3-B1: a document's text that could not be saved (its draft waits in unsavedDrafts, not as a held write) is named too
+      const own = [...ownWrites.flatMap((h) => h.records), ...[...s.unsavedDrafts.keys()].map((id): HeldRecord => ({ entity: 'document', id }))];
+      // R14-WN3-B2: each record's row before its first held change (oldest write first), so the line can say what changed
+      const bases = new Map<string, unknown>();
+      for (const h of ownWrites) for (const [key, row] of h.bases ?? []) if (!bases.has(key)) bases.set(key, row);
+      return unsavedNames(
+        own,
+        { items: s.items, columns: s.columns, timeRanges: s.timeRanges, canvases: s.canvases, labels: s.labels, recurrences: s.recurrences, documentTitle: (id) => s.docIndex.get(id)?.title, documentTextUnsaved: (id) => s.unsavedDrafts.has(id) },
+        bases,
+      );
+    },
+  };
+
   /**
    * After a write of a way outside stageAction went through: the waiting writes go along – all through and the hint still standing
    * (a quiet way): „Gespeichert“; still refused: the hint stands again (in place of the way's toast, as stageAction does).
@@ -1676,7 +2004,8 @@ export const useAppStore = create<AppState>((set, get) => {
   };
 
   /** A change set of a way outside stageAction with the net (saveOrHold); with `undo` the entry in the same transaction. */
-  const persistChangeSet = (cs: ChangeSet, undo?: UndoEntry): Promise<boolean> => saveOrHold(() => getRepository().applyChangeSet(cs, undo), heldOfChangeSet(cs));
+  // R14-W1-B1: with the set's bases (its `before`, its patches' items as memory holds them now) – a retry writes field by field
+  const persistChangeSet = (cs: ChangeSet, undo?: UndoEntry): Promise<boolean> => saveOrHold(() => getRepository().applyChangeSet(cs, undo), heldOfChangeSet(cs, get().items));
 
   /** The records of items (and their fields), for the net of a way that writes item rows or patches. */
   const itemRecords = (ids: Iterable<Id>): HeldWrite => ({ records: recordsOf('item', ids) });
@@ -1781,6 +2110,25 @@ export const useAppStore = create<AppState>((set, get) => {
     await undoManager?.push(entry);
   };
 
+  /**
+   * r14-w1 (W1-2): settings to memory and database – only the keys this change made go onto the stored settings (`base`: the
+   * settings the change compares with, by default memory's before it; `guarded`: an undo or redo, a key another tab changed since
+   * stays).
+   */
+  const saveSettings = async (patch: Partial<Settings>, write?: { base?: Partial<Settings>; guarded?: boolean }) => {
+    settleLift(); // Ausblenden/Erledigte ändern, was das Board zeigt – Index und Spalte der Vorschau gälten nicht mehr
+    const previous = get().settings;
+    const before = write?.base ?? previous;
+    // R14-WN1-B4 (RV-W1-6): an undo or a redo – memory takes a key only while it shows it as the entry left it (as the guarded
+    // write does): a key another tab changed, which memory shows already, never flashes back
+    const shown = write?.guarded && undoGuarded() ? guardedSettingsPatch(previous, before, patch) : { patch, skipped: false };
+    if (shown.skipped) guardSkipCount += 1;
+    const settings = { ...previous, ...shown.patch };
+    set({ settings });
+    // r14-sp: with the net (refused twice: the setting stays, the hint stands; „Erneut versuchen“ writes memory's settings)
+    await saveOrHold(() => getRepository().putSettings({ ...previous, ...patch }, { before, guarded: write?.guarded }), heldSettings(before));
+  };
+
   const pruneSettingsFor = async (columns: readonly Column[]) => {
     const pruned = pruneColumnSettings(get().settings, columns);
     if (pruned) await get().updateSettings(pruned);
@@ -1790,8 +2138,22 @@ export const useAppStore = create<AppState>((set, get) => {
    * Spalten entfernen und die übrigen lückenlos 0..n-1 nummerieren (Speicher, Repository, gerätelokale Listen). r14-sp: with the
    * net (saveOrHold); false when the database refused twice (the columns wait for „Erneut versuchen“).
    */
-  const removeColumns = async (ids: Id[], at: number): Promise<boolean> => {
+  const removeColumns = async (all: Id[], at: number, guard?: readonly Column[]): Promise<boolean> => {
     const r = getRepository();
+    // WN1 (RV-W1-2): an undo or a redo (`guard`: the columns as the entry left them) removes a column only while it is as the entry
+    // left it – its place aside (the undo renumbered the places); memory first: one it shows changed by another tab stays
+    const guardOf = new Map<Id, Column>();
+    // the native repository removes whole (one window): memory too (R14-WN1)
+    for (const g of undoGuarded() ? (guard ?? []) : []) {
+      const mem = get().columns.find((c) => c.id === g.id);
+      guardOf.set(g.id, mem && sameRow({ ...mem, order: g.order }, g) ? mem : g);
+    }
+    const ids = all.filter((id) => {
+      const g = guardOf.get(id);
+      const mem = get().columns.find((c) => c.id === id);
+      return !g || !mem || sameRow(mem, g);
+    });
+    if (ids.length < all.length) guardSkipCount += 1;
     const { hiddenColumnIds, collapsedColumnIds } = get().settings;
     for (const id of ids) {
       const flags = { hidden: hiddenColumnIds.includes(id), collapsed: collapsedColumnIds.includes(id) };
@@ -1804,24 +2166,41 @@ export const useAppStore = create<AppState>((set, get) => {
     set({ columns: remaining });
     const saved = await saveOrHold(
       async () => {
-        for (const id of ids) await r.deleteColumn(id);
-        if (changed.length) await r.putColumns(changed);
+        for (const id of ids) await r.deleteColumn(id, guardOf.get(id));
+        // r14-w1 (W1-2): only the new orders onto the stored rows
+        if (changed.length) await r.putColumns(changed, { before: rest });
       },
-      { records: recordsOf('column', [...ids, ...changed.map((c) => c.id)]) },
+      heldRows('column', [...ids, ...changed.map((c) => c.id)], rest),
     );
     await pruneSettingsFor(remaining);
     return saved;
+  };
+
+  /**
+   * WN1 (RV-W1-2, RV-W1-6): an undo or a redo removes a time range only while it is as the entry left it (`guard`) – in memory (one
+   * memory shows changed by another tab stays) and in the database (one stored changed stays, `skipped`).
+   */
+  const removeTimeRangeGuarded = async (guard: TimeRange) => {
+    const mem = get().timeRanges.find((x) => x.id === guard.id);
+    if (mem && !sameRow(mem, guard) && undoGuarded()) {
+      guardSkipCount += 1;
+      return;
+    }
+    set({ timeRanges: get().timeRanges.filter((x) => x.id !== guard.id) });
+    await saveOrHold(() => getRepository().deleteTimeRange(guard.id, guard), { records: recordsOf('timeRange', [guard.id]) });
   };
 
   /** Brings deleted columns back to their old place: on an equal `order` the restored one comes first, then by id. */
   const restoreColumns = async (cols: Column[], at: number) => {
     const ids = new Set(cols.map((c) => c.id));
     const restoredFirst = (a: Column, b: Column) => a.order - b.order || Number(ids.has(b.id)) - Number(ids.has(a.id)) || byOrder(a, b);
-    const merged = [...cols, ...get().columns.filter((c) => !ids.has(c.id))].sort(restoredFirst);
+    const others = get().columns.filter((c) => !ids.has(c.id));
+    const merged = [...cols, ...others].sort(restoredFirst);
     const renumbered = merged.map((c, i) => (c.order === i ? c : { ...c, order: i, updatedAt: at }));
     set({ columns: renumbered });
     const put = renumbered.filter((c, i) => ids.has(c.id) || c !== merged[i]);
-    await saveOrHold(() => getRepository().putColumns(put), { records: recordsOf('column', put.map((c) => c.id)) });
+    // r14-w1 (W1-4): an undo – a restored column only while none is stored, the others' orders only where unchanged since
+    await saveOrHold(() => getRepository().putColumns(put, { before: others, guarded: true }), heldRows('column', put.map((c) => c.id), others));
   };
 
   /** Ausgeblendet/eingeklappt einer wiederhergestellten Spalte wie vor dem Löschen (gerätelokal, aus removedColumnFlags). */
@@ -1849,22 +2228,29 @@ export const useAppStore = create<AppState>((set, get) => {
     docs.internals.linksChanged(links, []);
     await saveOrHold(
       async () => {
-        await r.putItems(list);
+        // r14-w1 (W1-4): a redo brings the item back only while none is stored (never over another tab's)
+        await r.putItems(list, { guarded: true });
         for (const l of links) await r.documents.link(l);
       },
       { records: [...recordsOf('item', list.map((it) => it.id)), ...recordsOf('itemDocument', links.map((l) => linkId(l.itemId, l.documentId)))] },
     );
   };
 
-  /** Undo eines Anlegens: Element entfernen; die Dokumente bleiben in der Bibliothek, ihre Verknüpfungen merkt sich das Redo. */
-  const removeCreated = async (ids: Id[]) => {
-    const r = getRepository();
-    for (const l of await r.documents.linksFor(ids)) undoneCreationLinks.set(l.itemId, [...(undoneCreationLinks.get(l.itemId) ?? []), l]);
-    removeItemsFromMemory(ids);
-    const selected = get().selectedItemId;
-    if (selected && ids.includes(selected)) get().selectSynced(undefined);
-    docs.internals.itemsRemoved(ids);
-    await saveOrHold(() => r.deleteItems(ids), itemRecords(ids));
+  /**
+   * Undo eines Anlegens: Element entfernen; die Dokumente bleiben in der Bibliothek, ihre Verknüpfungen merkt sich das Redo. WN1
+   * (RV-W1-2): guarded – an item another tab changed since its creation stays (`guard`: the items as created), R14-WN1-B2 as one
+   * with a link neither `named` (the entry's: a copy's links) nor this tab wrote (removeItemsGuarded).
+   */
+  const removeCreated = async (ids: Id[], guard: readonly Item[], named: readonly ItemDocument[] = []) => {
+    const links = await getRepository().documents.linksFor(ids);
+    await removeItemsGuarded(
+      ids,
+      guard,
+      (leaving) => {
+        for (const l of links) if (leaving.includes(l.itemId)) undoneCreationLinks.set(l.itemId, [...(undoneCreationLinks.get(l.itemId) ?? []), l]);
+      },
+      named,
+    );
   };
 
   /**
@@ -1927,7 +2313,7 @@ export const useAppStore = create<AppState>((set, get) => {
 
   // Was der Undo-Stapel zum Anwenden eines Eintrags braucht (Speicher zuerst, dann Repository).
   const undoHooks: UndoHooks = {
-    applyPatches: async (patches) => {
+    applyPatches: async (patches, entry) => {
       const at = Date.now();
       // Reihenfolge Anlegen → Felder → Entfernen passt vorwärts wie invertiert (invertPatches kehrt die Liste um)
       const created = patches.filter((p) => isExistencePatch(p) && p.after.id === p.itemId);
@@ -1935,10 +2321,14 @@ export const useAppStore = create<AppState>((set, get) => {
       const fields = patches.filter((p) => !isExistencePatch(p));
       if (created.length) await restoreCreated(created.map((p) => applyPatch({} as Item, p.after)));
       if (fields.length) {
-        applyToMemory(fields, at);
-        await saveOrHold(() => persistPatches(fields, at), itemRecords(fields.map((p) => p.itemId)));
+        // WN1 (RV-W1-6): memory only the fields the guarded write keeps – no flash of a value the database will not hold
+        undoToMemory(fields, at);
+        // r14-w1 (W1-4): guarded – a field another tab changed since keeps its value (the tab re-reads it, `differs`)
+        await saveOrHold(() => persistPatches(fields, at, undefined, true), heldPatches(fields, get().items));
       }
-      if (removed.length) await removeCreated(removed.map((p) => p.itemId));
+      // WN1 (RV-W1-2): the item as the entry left it is the guard of its removal (an existence patch's `before`: the whole item)
+      // R14-WN1-B2: the links the entry names (a copy's) go with it, also after a reload
+      if (removed.length) await removeCreated(removed.map((p) => p.itemId), removed.map((p) => applyPatch({} as Item, p.before)), entry?.itemDocuments);
     },
     // r14-sp: every hook below changes memory first and writes with the net (saveOrHold) – refused twice, the undone state stays on
     // screen and waits for „Erneut versuchen“ instead of parting silently from the database
@@ -1952,32 +2342,36 @@ export const useAppStore = create<AppState>((set, get) => {
         const ranges = meta.timeRanges;
         const ids = new Set(ranges.map((t) => t.id));
         set({ timeRanges: [...get().timeRanges.filter((t) => !ids.has(t.id)), ...ranges].sort(byOrder) });
-        await saveOrHold(() => getRepository().putTimeRanges(ranges), { records: recordsOf('timeRange', ids) });
+        // r14-w1 (W1-4): a removed range comes back only while none is stored
+        await saveOrHold(() => getRepository().putTimeRanges(ranges, { guarded: true }), { records: recordsOf('timeRange', ids) });
       }
     },
+    // WN1 (RV-W1-2): a redo removes a column or a time range only while it is stored as the entry left it (removeColumns,
+    // removeTimeRangeGuarded); one another tab changed since stays, the toast says so
     deleteMeta: async (meta) => {
-      const r = getRepository();
-      if (meta.columns?.length) await removeColumns(meta.columns.map((c) => c.id), Date.now());
-      for (const t of meta.timeRanges ?? []) {
-        set({ timeRanges: get().timeRanges.filter((x) => x.id !== t.id) });
-        await saveOrHold(() => r.deleteTimeRange(t.id), { records: recordsOf('timeRange', [t.id]) });
-      }
+      if (meta.columns?.length) await removeColumns(meta.columns.map((c) => c.id), Date.now(), meta.columns);
+      for (const t of meta.timeRanges ?? []) await removeTimeRangeGuarded(t);
     },
     setTimeRanges: async (list) => {
-      let ranges = get().timeRanges;
-      for (const { id, value } of list) {
-        ranges = ranges.filter((t) => t.id !== id);
-        if (value) ranges = [...ranges, value];
-      }
-      set({ timeRanges: [...ranges].sort(byOrder) });
       const r = getRepository();
       const puts = list.flatMap((x) => (x.value ? [x.value] : []));
+      // r14-w1 (W1-4): field by field, only where the stored range is still as the entry left it
+      const bases = list.flatMap((x) => (x.value && x.from ? [x.from] : []));
+      // WN1 (RV-W1-2, RV-W1-6): a removal guarded by the range as the entry left it (`from`); memory as the guarded write
+      const guards = list.flatMap((x) => (!x.value && x.from ? [x.from] : []));
+      const removals = list.flatMap((x) => (x.value ? [] : [x.id]));
+      const memory = byId(get().timeRanges);
+      // the native repository writes whole (one window): memory too (R14-WN1)
+      const mem = undoGuarded() ? guardedMemoryRows(memory, puts, byId([...bases, ...guards]), removals) : { put: puts, remove: removals };
+      const drop = new Set([...mem.put.map((t) => t.id), ...mem.remove]);
+      set({ timeRanges: [...get().timeRanges.filter((t) => !drop.has(t.id)), ...mem.put].sort(byOrder) });
+      const guardOf = byId(guards);
       await saveOrHold(
         async () => {
-          if (puts.length) await r.putTimeRanges(puts);
-          for (const x of list) if (!x.value) await r.deleteTimeRange(x.id);
+          if (puts.length) await r.putTimeRanges(puts, { before: bases, guarded: true });
+          for (const id of removals) await r.deleteTimeRange(id, guardOf.get(id));
         },
-        { records: recordsOf('timeRange', list.map((x) => x.id)) },
+        heldRows('timeRange', list.map((x) => x.id), bases),
       );
     },
     restoreItems: async (items, links) => {
@@ -1988,16 +2382,16 @@ export const useAppStore = create<AppState>((set, get) => {
       docs.internals.linksChanged(kept, []);
       await saveOrHold(
         async () => {
-          await r.putItems(items);
+          // r14-w1 (W1-4): an undo brings a removed item back only while none is stored
+          await r.putItems(items, { guarded: true });
           for (const l of kept) await r.documents.link(l);
         },
         { records: [...recordsOf('item', items.map((i) => i.id)), ...recordsOf('itemDocument', kept.map((l) => linkId(l.itemId, l.documentId)))] },
       );
     },
-    deleteItems: async (ids) => {
-      removeItemsFromMemory(ids);
-      docs.internals.itemsRemoved(ids);
-      await saveOrHold(() => getRepository().deleteItems(ids), itemRecords(ids));
+    // WN1 (RV-W1-2): a redo of a deletion removes an item only while it is stored as the deletion took it (`rows`, the entry's)
+    deleteItems: async (ids, rows, links) => {
+      await removeItemsGuarded(ids, rows ?? [], undefined, links ?? []);
     },
     // entries with document sections (C-E12 (4), r12c/p15b) in one transaction; the others through the single hooks as before
     // r12c/p17a: an item deletion that took its pinboard cards along keeps the old path for its items (applyDeleteWithCards)
@@ -2022,34 +2416,47 @@ export const useAppStore = create<AppState>((set, get) => {
         const existing = new Set(get().columns.map((c) => c.id));
         patch.hiddenColumnIds = [...current, ...added.filter((id) => !current.includes(id) && existing.has(id))];
       }
-      await get().updateSettings(patch);
+      // r14-w1 (W1-4): guarded – a key only while the stored value is still the entry's (the hidden list: memory's, it was
+      // computed from it); a key another tab changed since stays
+      const base: Partial<Settings> = { ...get().settings, ...source, ...(target.hiddenColumnIds ? { hiddenColumnIds: get().settings.hiddenColumnIds } : {}) };
+      await saveSettings(patch, { base, guarded: true });
     },
     // undo/redo of a column move or recolour (r12s/p12): only the fields of the entry, the rest of the column (a later rename)
     // stays; a column removed meanwhile is skipped, the orders are numbered 0..n-1 again (a removed one left a hole)
     setColumnFields: async (edits) => {
       const at = Date.now();
       const fieldsOf = new Map(edits.map((e) => [e.id, e.fields]));
+      const fromOf = new Map(edits.map((e) => [e.id, e.from]));
       const before = get().columns;
+      // R14-WN1-B4 (RV-W1-6): memory takes a field only while it shows it as the entry left it (`from`), as the guarded write –
+      // a field another tab changed, which memory shows already, never flashes back
+      const guarded = undoGuarded();
+      let skipped = false;
       const edited = before.map((c) => {
         const f = fieldsOf.get(c.id);
         if (!f) return c;
-        const { slotMode, ...rest } = f;
-        const merged: Column = { ...c, ...rest, updatedAt: at };
-        // r13-u5w1: the kind of the compartments; null (or undefined) = „Eigene“, the absent field
-        if ('slotMode' in f) {
-          if (slotMode) merged.slotMode = slotMode;
-          else delete merged.slotMode;
-        }
-        // compartments (r12s/p13): „none“ is the absent field, as on a column that never had any
-        return 'slots' in f ? withSlots(merged, f.slots ?? []) : merged;
+        const target = columnWithFields(c, f, at);
+        const from = fromOf.get(c.id);
+        if (!guarded || !from) return target;
+        // the same rule as the database: the column with the entry's fields is the base (rowToStore guarded on memory's row)
+        const base = columnWithFields(c, from, c.updatedAt);
+        if (guardSkips(c, base, target)) skipped = true;
+        return rowToStore(c, base, target, true).write ?? c;
       });
+      if (skipped) guardSkipCount += 1;
       const sorted = [...edited].sort(byOrder);
       const next = sorted.map((c, i) => (c.order === i ? c : { ...c, order: i, updatedAt: at }));
       const old = new Map(before.map((c) => [c.id, c]));
       const changed = next.filter((c) => old.get(c.id) !== c);
       if (changed.length === 0) return;
       set({ columns: next });
-      await saveOrHold(() => getRepository().putColumns(changed), { records: recordsOf('column', changed.map((c) => c.id)) });
+      // r14-w1 (W1-4): guarded, each column compared with the fields as the entry left them – a field another tab changed since
+      // (a rename, another colour) stays
+      const bases = before.map((c) => {
+        const from = fromOf.get(c.id);
+        return from ? columnWithFields(c, from, c.updatedAt) : c;
+      });
+      await saveOrHold(() => getRepository().putColumns(changed, { before: bases, guarded: true }), heldRows('column', changed.map((c) => c.id), bases));
     },
   };
 
@@ -2099,7 +2506,9 @@ export const useAppStore = create<AppState>((set, get) => {
     unsubscribeUndo = manager.subscribe(syncUndoFlags);
     const pruned = pruneColumnSettings(meta.settings, meta.columns);
     const settings = pruned ?? meta.settings;
-    if (pruned) await r.putSettings(pruned);
+    if (pruned) await r.putSettings(pruned, { before: meta.settings });
+    // R14-W1-B3: what another tab wrote meanwhile goes after this load, not lost (a rebuild cleared it before: it reads everything)
+    const pending = pendingRefresh.size > 0;
     set({
       ready: true,
       assets: new Map(assetList.map((a) => [a.id, a] as const)),
@@ -2115,9 +2524,21 @@ export const useAppStore = create<AppState>((set, get) => {
       keyboardLift: undefined,
     });
     syncUndoFlags();
+    if (pending) scheduleRefresh([]);
     // the undo log after the first frame (P15B-B6): it carries text versions of documents (up to ≈ 5 MB) – the start path reads
     // no document text. Until it has read, undo, redo and new entries wait for it (UndoManager.whenLoaded); flags follow on emit.
     await manager.load();
+    // WN1 (RV-W1-4): the rows of a tab closed for good, on a second look – in the chain, so no undo runs while the log is read anew
+    if (undoClaim !== undefined) clearTimeout(undoClaim);
+    undoClaim = r.undo.claimClosed
+      ? setTimeout(() => {
+          undoClaim = undefined;
+          void enqueueOperation(async () => {
+            if (undoManager !== manager || !(await r.undo.claimClosed?.())) return;
+            await manager.load();
+          }).catch((e: unknown) => console.warn('Verlauf eines geschlossenen Tabs nicht übernommen', e));
+        }, UNDO_CLAIM_CONFIRM_MS)
+      : undefined;
     // r13-w2 (W-E9): the week items of the routines after the first render, in an idle moment
     recurrence.internals.scheduleEnsure();
   };
@@ -2129,24 +2550,246 @@ export const useAppStore = create<AppState>((set, get) => {
    * in den neuen Bestand. Die Bestands-Epoche steigt davor und danach – ein Abgleich, der irgendeinen Teil davon überdeckt,
    * erkennt es (syncStore) und verwirft sein Ergebnis, statt Grabsteine für den alten Bestand hochzuladen.
    */
-  const rebuild = (op: () => Promise<void>): Promise<void> =>
+  const rebuild = (op: () => Promise<void>, tell = true): Promise<void> =>
     enqueueOperation(async () => {
       datasetEpoch += 1;
+      rebuilding += 1;
       try {
         await op();
       } finally {
         datasetEpoch += 1;
+        rebuilding -= 1;
+        // r14-w1: the other tabs read the whole data set anew once (`tell`: not when this rebuild follows another tab's)
+        if (tell) tabChannel?.post({ all: true });
         for (const listener of [...rebuildListeners]) listener();
       }
     });
 
+  // ── r14-w1 (W1-1, MT-1): rows another tab wrote, read anew from the database ──
+
+  /** Records to read anew (by syncRecordKey), the one queued read and the one queued rebuild. */
+  const pendingRefresh = new Map<string, HeldRecord>();
+  let refreshQueued = false;
+  let reloadQueued = false;
+
+  // WN1 (RV-W1-3): the one deadline of a hold – a drag or a keyboard lift holds the other tab's rows at most DAY_DRAG_WAIT_MS
+  // from the first that waits; after it they are read at once (`late`), all but the held card, which comes when the hold ends
+  /** What waits for the end of the hold (or its deadline); the deadline's timer; whether it passed in this hold. */
+  const holdWaiters = new Set<(late: boolean) => void>();
+  let holdCap: ReturnType<typeof setTimeout> | undefined;
+  let holdLate = false;
+  /** The watches of the hold's end: the drag's (whenNoDrag, once) and the lift's (a subscription). */
+  let dragWatch: (() => void) | undefined;
+  let liftWatch: (() => void) | undefined;
+
+  const disturbed = () => isDragBusyJs() || !!get().keyboardLift;
+  /** The card a hold keeps as memory shows it: the lifted one, else the dragged one. */
+  const heldCard = (): Id | undefined => get().keyboardLift?.itemId ?? (isDragBusyJs() ? draggedItemJs() : undefined);
+
+  const runHoldWaiters = (late: boolean) => {
+    const list = [...holdWaiters];
+    holdWaiters.clear();
+    for (const run of list) run(late);
+  };
+
+  /** The hold may be over: a drag still going on is watched again, a lift calls again through its subscription. */
+  const checkHoldEnd = () => {
+    if (isDragBusyJs()) {
+      dragWatch ??= whenNoDrag(() => {
+        dragWatch = undefined;
+        checkHoldEnd();
+      });
+      return;
+    }
+    if (get().keyboardLift || (holdCap === undefined && !holdLate)) return;
+    liftWatch?.();
+    liftWatch = undefined;
+    if (holdCap !== undefined) clearTimeout(holdCap);
+    holdCap = undefined;
+    holdLate = false;
+    runHoldWaiters(false);
+    // the held card (and whatever else still waits) now
+    if (pendingRefresh.size) scheduleRefresh([]);
+  };
+
+  /**
+   * Runs `run` when no card is dragged and no card is lifted by the keyboard: rows of another tab never move a card under the finger
+   * or change the preview of a lift (as a new day and the week items of the routines wait, G2 no. 5) – they come right after the drop.
+   * A drag or a lift that goes on holds them at most DAY_DRAG_WAIT_MS (one deadline from the first that waits): then `run(true)`,
+   * and what comes later in the same hold runs at once, late as well.
+   */
+  const whenUndisturbed = (run: (late: boolean) => void) => {
+    if (!disturbed()) {
+      run(false);
+      return;
+    }
+    if (holdLate) {
+      run(true);
+      return;
+    }
+    holdWaiters.add(run);
+    if (holdCap !== undefined) return;
+    holdCap = setTimeout(() => {
+      holdCap = undefined;
+      holdLate = true;
+      runHoldWaiters(true);
+    }, DAY_DRAG_WAIT_MS);
+    liftWatch = useAppStore.subscribe((s) => {
+      if (!s.keyboardLift) checkHoldEnd();
+    });
+    checkHoldEnd();
+  };
+
+  /** Reads `records` anew at the end of the write chain – after this tab's pending writes, before its next action's memory part. */
+  const scheduleRefresh = (records: readonly HeldRecord[]) => {
+    for (const r of records) pendingRefresh.set(syncRecordKey(r.entity, r.id), r);
+    if (refreshQueued || pendingRefresh.size === 0) return;
+    refreshQueued = true;
+    whenUndisturbed((late) => {
+      void enqueueOperation(() => runRefresh(late)).catch((e: unknown) => console.warn('Änderung aus einem anderen Tab nicht gelesen', e));
+    });
+  };
+
+  /**
+   * Another tab replaced the data set (seed, import, reset), or this tab comes back from the back-forward cache (WN1, RV-W1-5): it
+   * reloads the data set like a rebuild (a running sync drops its result). After a hold's deadline a lift ends first – a reload
+   * cannot leave one card out.
+   */
+  const scheduleReload = () => {
+    if (reloadQueued) return;
+    reloadQueued = true;
+    whenUndisturbed((late) => {
+      if (late) settleLift();
+      void rebuild(async () => {
+        reloadQueued = false;
+        pendingRefresh.clear();
+        await reload();
+      }, false).catch((e: unknown) => console.warn('Bestand aus einem anderen Tab nicht geladen', e));
+    });
+  };
+
+  const runRefresh = async (late = false) => {
+    refreshQueued = false;
+    // a drag or a lift began meanwhile: after its drop (late: past the deadline, everything but the held card now)
+    const keep = disturbed() ? heldCard() : undefined;
+    if (disturbed() && !late) {
+      scheduleRefresh([]);
+      return;
+    }
+    const r = getRepository();
+    if (!r.readRecords) {
+      pendingRefresh.clear(); // natively one window: nothing to read
+      return;
+    }
+    // R14-W1-B3: before the start is through the records wait – the start may have read them before the other tab wrote them;
+    // reload() reads them once memory stands
+    if (!get().ready) return;
+    // a record a held write names keeps memory's version: this tab's change waits for „Erneut versuchen“ (as in a sync, heldInDiff)
+    const held = new Set(unsavedWrites.filter((h) => !h.fromSync).flatMap((h) => h.records.map((x) => syncRecordKey(x.entity, x.id))));
+    const keptKey = keep === undefined ? undefined : syncRecordKey('item', keep);
+    const records = [...pendingRefresh.values()].filter((x) => !held.has(syncRecordKey(x.entity, x.id)) && syncRecordKey(x.entity, x.id) !== keptKey);
+    for (const x of records) pendingRefresh.delete(syncRecordKey(x.entity, x.id));
+    for (const key of held) pendingRefresh.delete(key);
+    if (records.length === 0) return;
+    const start = get();
+    const stored = await r.readRecords(records);
+    // a record memory changed while it was read (a way outside the chain) keeps memory's version and is read again shortly – it
+    // waits in pendingRefresh meanwhile, so a sync's apply leaves it too (WN1)
+    const now = get();
+    const moved = records.filter((x) => memoryRow(start, x.entity, x.id) !== memoryRow(now, x.entity, x.id));
+    applyStored(stored, new Set(moved.map((x) => syncRecordKey(x.entity, x.id))));
+    // read past the deadline during a lift: a card its preview moved shows the stored row now – the end of the lift must not lay the
+    // fields from before the preview over it
+    if (late && get().keyboardLift) for (const x of records) if (x.entity === 'item' && !moved.includes(x)) liftTouched.delete(x.id);
+    if (moved.length) {
+      for (const x of moved) pendingRefresh.set(syncRecordKey(x.entity, x.id), x);
+      setTimeout(() => scheduleRefresh([]), REFRESH_AGAIN_MS);
+    }
+  };
+
+  /**
+   * The stored rows into memory – only those that differ from memory (an equal row keeps its object: no render, the sync's marks
+   * stay), never the records in `skip`. The same steps as the memory part of a sync's apply, without writing.
+   */
+  const applyStored = ({ diff, settings: storedSettings }: StoredRecords, skip: ReadonlySet<string>) => {
+    const s = get();
+    const differ = <T,>(entity: SyncEntity, id: Id, row: T) => !skip.has(syncRecordKey(entity, id)) && !sameStored(memoryRow(s, entity, id), row);
+    const gone = (entity: SyncEntity, id: Id) => !skip.has(syncRecordKey(entity, id)) && memoryRow(s, entity, id) !== undefined;
+    const table = <T extends { id: Id }>(entity: SyncEntity, d: { put: T[]; remove: Id[] }) => ({ put: d.put.filter((row) => differ(entity, row.id, row)), remove: d.remove.filter((id) => gone(entity, id)) });
+    const columns = table('column', diff.columns);
+    const ranges = table('timeRange', diff.timeRanges);
+    const items = table('item', diff.items);
+    const assets = table('asset', diff.assets);
+    const merged = <T extends { id: Id; order: number }>(list: readonly T[], d: { put: T[]; remove: Id[] }): readonly T[] => {
+      if (d.put.length + d.remove.length === 0) return list;
+      const drop = new Set([...d.put.map((t) => t.id), ...d.remove]);
+      return [...list.filter((t) => !drop.has(t.id)), ...d.put].sort(byOrder);
+    };
+    const next: Partial<AppState> = {};
+    if (columns.put.length + columns.remove.length) next.columns = merged(s.columns, columns) as Column[];
+    if (ranges.put.length + ranges.remove.length) next.timeRanges = merged(s.timeRanges, ranges) as TimeRange[];
+    if (items.put.length + items.remove.length) {
+      const map = { ...s.items };
+      for (const it of items.put) map[it.id] = it;
+      for (const id of items.remove) delete map[id];
+      next.items = map;
+      next.itemsVersion = s.itemsVersion + 1;
+    }
+    if (storedSettings && !skip.has(syncRecordKey('settings', SETTINGS_ID)) && !sameStored(storedSettings, s.settings)) next.settings = storedSettings;
+    if (assets.put.length + assets.remove.length) {
+      const map = new Map(s.assets);
+      for (const a of assets.put) map.set(a.id, a);
+      for (const id of assets.remove) map.delete(id);
+      next.assets = map;
+    }
+    if (Object.keys(next).length) set(next);
+    const selected = get().selectedItemId;
+    if (selected && items.remove.includes(selected)) get().selectSynced(undefined);
+    // pinboards, cards, connections, categories, series and day entries: the slices' own memory steps (as a sync's apply)
+    const canvases = table('canvas', diff.canvases);
+    const cards = table('canvasCard', diff.canvasCards);
+    canvas.internals.syncPart({ canvases, canvasCards: cards })?.commit();
+    const v6 = dataStageV6ChangeSet({ labels: table('label', diff.labels), recurrences: table('recurrence', diff.recurrences), recurrenceDays: table('recurrenceDay', diff.recurrenceDays), canvasEdges: table('canvasEdge', diff.canvasEdges) });
+    recurrence.internals.commitRows(v6);
+    labels.internals.commitRows(v6);
+    canvas.internals.commitEdgeRows({ ...v6, deleteCanvasIds: canvases.remove });
+    // documents (their index and preload; an open editor follows a revision it did not write – a pending draft goes out first and
+    // meets the other tab's text as a conflict copy, never lost) and links
+    const written = diff.documents.put.filter((d) => !skip.has(syncRecordKey('document', d.id)) && s.docIndex.get(d.id)?.updatedAt !== d.updatedAt);
+    docs.internals.documentsWritten(written);
+    docs.internals.documentsRemoved(diff.documents.remove.filter((id) => gone('document', id)));
+    const linked = diff.itemDocuments.put.filter((l) => differ('itemDocument', linkId(l.itemId, l.documentId), l));
+    const unlinked = diff.itemDocuments.remove.flatMap((id) => {
+      const pair = splitLinkId(id);
+      return pair && gone('itemDocument', id) ? [{ itemId: pair[0], documentId: pair[1] }] : [];
+    });
+    docs.internals.linksChanged(linked, unlinked);
+    if (items.remove.length) docs.internals.itemsRemoved(items.remove);
+  };
+
+  tabReceiver = (message) => {
+    if (message.all) scheduleReload();
+    else if (message.records?.length) scheduleRefresh(message.records);
+  };
+  refreshOwn = (records) => scheduleRefresh(records);
+  tabReloader = () => {
+    if (get().ready) scheduleReload();
+  };
+
   /**
    * The memory part of applying a data diff and its write part (applySyncDiff; since r13-s5 also an import and its undo/redo,
-   * which run inside the write chain and call this directly). With `guard`: see applySyncDiff.
+   * which run inside the write chain and call this directly). With `guard`: see applySyncDiff. R14-WN1-B1: every row put goes with
+   * a base – memory's row before this apply – so only the fields the diff changes are laid on the stored rows (W1-2). R14-WN1-B3
+   * (`undo`, an import's undo or redo; WN1 RV-W1-2): guarded in every list – a row, a document, a link or a setting changes or goes
+   * only while it is stored as the entry left it (`undo`: those rows), else it stays (`skipped`, the toast says so); memory takes
+   * only what the guarded write keeps (guardedDiffOnMemory, the slices' guarded parts).
    */
-  const stageDataDiff = (input: SyncDataDiff, guard?: SyncApplyGuard): Staged<SyncApplyReport> => {
+  const stageDataDiff = (given: SyncDataDiff, guard?: SyncApplyGuard, undo?: DatasetBases): Staged<SyncApplyReport> => {
     // Neuaufbau seit dem Lesen: der Diff rechnet mit einem Bestand, den es nicht mehr gibt
     if (guard && guard.mark.epoch !== datasetEpoch) return { done: { skipped: [], discarded: true } };
+    const input = given;
+    const undoRows = <T,>(list: SyncListKey): readonly T[] => (undo ? basesIn<T>(undo, list) : []);
+    const removeGuard = { columns: byId(undoRows<Column>('columns')), timeRanges: byId(undoRows<TimeRange>('timeRanges')) };
     // r14-sp (R14-SP-B2): a record a held write names keeps memory's version – this device's change waits for „Erneut versuchen“
     // (the database still holds the version the run read); out of the diff, and the base keeps the read version (`held`)
     const held: HeldRecord[] = guard ? heldInDiff(unsavedWrites, input, heldMemory()) : [];
@@ -2154,6 +2797,13 @@ export const useAppStore = create<AppState>((set, get) => {
     // Seit dem Lesen lokal Geändertes bleibt (vor dem Abbruch eines Tastatur-Hebens erhoben: der stellt Elemente her)
     const deferred = guard ? changedSinceMark(guard.mark, get(), input).filter((d) => !heldKeys.has(syncRecordKey(d.entity, d.id))) : [];
     if (guard && settingsChangedSinceMark(guard.mark, get().settings, input)) deferred.push({ entity: 'settings', id: SETTINGS_ID });
+    // WN1 (RV-W1-1): what another tab wrote and this tab has not read yet (its message waits behind a drag or a keyboard lift,
+    // pendingRefresh) waits like a change of this tab since the read – memory is not the stored state there, so neither the base
+    // nor a whole row may come from it; a waiting setting holds back every setting of the diff (memory's settings are one record)
+    if (guard && pendingRefresh.size) {
+      const known = new Set([...heldKeys, ...deferred.map((d) => syncRecordKey(d.entity, d.id))]);
+      for (const d of diffRecordsIn(input, new Set(pendingRefresh.keys()))) if (!known.has(syncRecordKey(d.entity, d.id))) deferred.push(d);
+    }
     const without = () => omitFromDiff(input, new Set([...heldKeys, ...deferred.map((d) => syncRecordKey(d.entity, d.id))]));
     let diff = deferred.length || held.length ? without() : input;
     // Eine Spalte bzw. ein Zeitbereich, auf die nach dem Anwenden noch ein Element zeigt (seit dem Lesen lokal dorthin gelegt
@@ -2171,44 +2821,85 @@ export const useAppStore = create<AppState>((set, get) => {
     const lift = get().keyboardLift;
     if (lift && (diff.items.put.length || diff.items.remove.length || diff.columns.remove.length)) get().cancelKeyboardLift();
     const s = get();
+    // R14-WN1-B3 (RV-W1-6): an import's undo or redo – memory takes only what the guarded write keeps (a row or a setting memory
+    // shows changed since stays, no flash); the toast says so
+    const shown = undo ? guardedDiffOnMemory(s, diff, undo) : undefined;
+    let mem = shown?.diff ?? diff;
+    // R14-WN1-B2: an item memory shows with a link neither the import nor this tab wrote stays (as in the database, ownLinksOf; one
+    // whose message is still on the way the database keeps and this tab reads anew); read anew after the write (linkHeld)
+    let linkHeld: Id[] = [];
+    if (undo && undoGuarded() && mem.items.remove.length) {
+      const known = new Set(undoRows<ItemDocument>('itemDocuments').map((l) => linkId(l.itemId, l.documentId)));
+      const foreign = (id: Id) =>
+        (s.docLinks.get(id) ?? []).some((l) => {
+          const key = linkId(l.itemId, l.documentId);
+          return !known.has(key) && !ownTabLinks.has(key);
+        });
+      linkHeld = mem.items.remove.filter(foreign);
+      if (linkHeld.length) {
+        mem = { ...mem, items: { ...mem.items, remove: mem.items.remove.filter((id) => !linkHeld.includes(id)) } };
+        guardSkipCount += 1;
+      }
+    }
+    if (shown?.skipped) guardSkipCount += 1;
     // 1) Speicher: ein Zustand, ein Render
-    const columnsChanged = diff.columns.put.length + diff.columns.remove.length > 0;
-    const rangesChanged = diff.timeRanges.put.length + diff.timeRanges.remove.length > 0;
-    const itemsChanged = diff.items.put.length + diff.items.remove.length > 0;
+    const columnsChanged = mem.columns.put.length + mem.columns.remove.length > 0;
+    const rangesChanged = mem.timeRanges.put.length + mem.timeRanges.remove.length > 0;
+    const itemsChanged = mem.items.put.length + mem.items.remove.length > 0;
     const merged = <T extends { id: Id; order: number }>(list: readonly T[], put: readonly T[], remove: readonly Id[]): T[] => {
       const drop = new Set([...put.map((t) => t.id), ...remove]);
       return [...list.filter((t) => !drop.has(t.id)), ...put].sort(byOrder);
     };
-    const columns = columnsChanged ? merged(s.columns, diff.columns.put, diff.columns.remove) : s.columns;
-    const timeRanges = rangesChanged ? merged(s.timeRanges, diff.timeRanges.put, diff.timeRanges.remove) : s.timeRanges;
+    const columns = columnsChanged ? merged(s.columns, mem.columns.put, mem.columns.remove) : s.columns;
+    const timeRanges = rangesChanged ? merged(s.timeRanges, mem.timeRanges.put, mem.timeRanges.remove) : s.timeRanges;
     let items = s.items;
     if (itemsChanged) {
       items = { ...s.items };
-      for (const it of diff.items.put) items[it.id] = it;
-      for (const id of diff.items.remove) delete items[id];
+      for (const it of mem.items.put) items[it.id] = it;
+      for (const id of mem.items.remove) delete items[id];
     }
-    let settings = Object.keys(diff.settings).length ? { ...s.settings, ...diff.settings } : s.settings;
+    let settings = Object.keys(mem.settings).length ? { ...s.settings, ...mem.settings } : s.settings;
     // gerätelokale Listen ohne Leichen entfernter Spalten (wie beim Löschen im Store)
     if (columnsChanged) settings = pruneColumnSettings(settings, columns) ?? settings;
     // media records (r13-s6): memory now, the rows in the write below
     let assets = s.assets;
-    if (diff.assets.put.length || diff.assets.remove.length) {
+    if (mem.assets.put.length || mem.assets.remove.length) {
       const next = new Map(s.assets);
-      for (const a of diff.assets.put) next.set(a.id, a);
-      for (const id of diff.assets.remove) next.delete(id);
+      for (const a of mem.assets.put) next.set(a.id, a);
+      for (const id of mem.assets.remove) next.delete(id);
       assets = next;
     }
     set({ columns, timeRanges, items, settings, assets, itemsVersion: itemsChanged ? s.itemsVersion + 1 : s.itemsVersion });
     const selected = get().selectedItemId;
     if (selected && s.items[selected] && !items[selected]) get().selectSynced(undefined);
-    // pinboards and cards (r12c/p17a): memory now, the rows in one transaction in the write below
-    const canvasPart = canvas.internals.syncPart(diff);
+    // pinboards and cards (r12c/p17a): memory now, the rows in one transaction in the write below; R14-WN1-B1: with memory's rows
+    // as bases (B3: an undo with the rows as the import left them, guarded)
+    const canvasPart = canvas.internals.syncPart(diff, undo ? { canvases: undoRows<Canvas>('canvases'), canvasCards: undoRows<CanvasCard>('canvasCards') } : undefined);
     canvasPart?.commit();
-    // r13-w2: series and day entries (memory now, the rows in the transaction of data stage v6 below)
-    const v6 = dataStageV6ChangeSet(diff);
-    recurrence.internals.commitRows(v6);
-    labels.internals.commitRows(v6);
-    canvas.internals.commitEdgeRows({ ...v6, deleteCanvasIds: diff.canvases.remove });
+    // r13-w2: series and day entries (memory now, the rows in the transaction of data stage v6 below); R14-WN1-B1: the bases from
+    // memory before it takes them, B3: an undo guarded with the rows as the import left them
+    const v6Rows = dataStageV6ChangeSet(diff);
+    const v6Bases: RowBases = undo
+      ? { labels: undoRows<Label>('labels'), recurrences: undoRows<Recurrence>('recurrences'), recurrenceDays: undoRows<RecurrenceDay>('recurrenceDays'), canvasEdges: undoRows<CanvasEdge>('canvasEdges') }
+      : memoryBases(v6Rows, s);
+    const v6: ChangeSet = changeSetIsEmpty(v6Rows) ? v6Rows : { ...v6Rows, before: v6Bases, ...(undo ? { guarded: true } : {}) };
+    const v6Memory = undo ? guardedPlainMemory(v6) : v6;
+    recurrence.internals.commitRows(v6Memory);
+    labels.internals.commitRows(v6Memory);
+    // a pinboard an undo left (R14-WN1-B2) keeps its connections in memory
+    const goneCanvases = diff.canvases.remove.filter((id) => !get().canvases.some((c) => c.id === id));
+    canvas.internals.commitEdgeRows({ ...v6Memory, deleteCanvasIds: goneCanvases });
+    // R14-WN1-B3: an undo removes the connections of the import in the pinboards' step – a pinboard it removes counts them as its
+    // own (the guard leaves a pinboard with a connection that is not)
+    let canvasSet = canvasPart?.changeSet;
+    let v6Set = v6;
+    if (undo && canvasSet?.deleteCanvasIds?.length && v6.deleteCanvasEdgeIds?.length) {
+      canvasSet = { ...canvasSet, deleteCanvasEdgeIds: v6.deleteCanvasEdgeIds, before: { ...canvasSet.before, canvasEdges: v6Bases.canvasEdges } };
+      const { deleteCanvasEdgeIds: _moved, ...rest } = v6;
+      v6Set = rest;
+    }
+    const undoDocs = byId(undoRows<Document>('documents'));
+    const undoLinks = new Map(undoRows<ItemDocument>('itemDocuments').map((l) => [linkId(l.itemId, l.documentId), l] as const));
     return {
       write: async () => {
         // 2) Repository: Anlegen/Ändern in Verweis-Reihenfolge (Spalten → Zeitbereiche → Elemente → Dokumente →
@@ -2228,10 +2919,34 @@ export const useAppStore = create<AppState>((set, get) => {
           return false;
         };
         const idsOf = (rows: readonly { id: Id }[]) => rows.map((row) => row.id);
-        if (settings !== s.settings) await step(SETTINGS_RECORDS, () => r.putSettings(settings));
-        if (diff.columns.put.length) await step(recordsOf('column', idsOf(diff.columns.put)), () => r.putColumns(diff.columns.put));
-        if (diff.timeRanges.put.length) await step(recordsOf('timeRange', idsOf(diff.timeRanges.put)), () => r.putTimeRanges(diff.timeRanges.put));
-        if (diff.items.put.length) await step(recordsOf('item', idsOf(diff.items.put)), () => r.putItems(diff.items.put));
+        // WN1 (RV-W1-1, W1-2): with a base – memory's rows and settings before this apply – so only what the diff changes is laid
+        // on the stored rows: a field or a setting another tab wrote since, whose message has not arrived yet, stays (a row
+        // memory does not hold is new: whole, as a creation). What differs from the written row, this tab reads (`differs`).
+        // R14-WN1-B3: an import's undo or redo – the rows and settings as the import left them, guarded (a field another tab
+        // changed since stays, `skipped`)
+        const guarded = !!undo;
+        const before = undo
+          ? { items: undoRows<Item>('items'), columns: undoRows<Column>('columns'), timeRanges: undoRows<TimeRange>('timeRanges') }
+          : { items: diff.items.put.flatMap((it) => (s.items[it.id] ? [s.items[it.id]] : [])), columns: s.columns, timeRanges: s.timeRanges };
+        /** R14-WN1-B3: something of an undo stayed as another tab left it (documents and links: their check is here). */
+        let undoKept = false;
+        if (settings !== s.settings || (undo && Object.keys(diff.settings).length > 0)) {
+          const target = undo ? { ...settings, ...diff.settings } : settings;
+          await step(SETTINGS_RECORDS, () => r.putSettings(target, { before: undo ? { ...s.settings, ...undo.settings } : s.settings, guarded }));
+        }
+        if (diff.columns.put.length) await step(recordsOf('column', idsOf(diff.columns.put)), () => r.putColumns(diff.columns.put, { before: before.columns, guarded }));
+        if (diff.timeRanges.put.length) await step(recordsOf('timeRange', idsOf(diff.timeRanges.put)), () => r.putTimeRanges(diff.timeRanges.put, { before: before.timeRanges, guarded }));
+        if (diff.items.put.length) await step(recordsOf('item', idsOf(diff.items.put)), () => r.putItems(diff.items.put, { before: before.items, guarded }));
+        // R14-WN1-B3: an undo writes or removes a document only while it is stored with the revision the import left (none: only while
+        // none is stored) – a text another tab saved since stays
+        const undoFree = async (id: Id): Promise<boolean> => {
+          const stored = await r.documents.meta(id);
+          const base = undoDocs.get(id);
+          return base ? stored?.updatedAt === base.updatedAt : !stored;
+        };
+        /** R14-WN1-B3: an undo's links as they are stored now, by linkId (the guard of each link it puts or removes). */
+        const storedLinks = async (links: readonly { itemId: Id }[]) =>
+          new Map((await r.documents.linksFor([...new Set(links.map((l) => l.itemId))])).map((l) => [linkId(l.itemId, l.documentId), l] as const));
         // Dokumente liegen nur im Repository: seit dem Lesen lokal gespeichert (Inspector) → nicht überschreiben. Ändert
         // der Abgleich denselben Text, kommt die fremde Fassung mit der lokalen als Konfliktkopie darunter.
         // the stored revision from the index row (r12c/p15b); the text is read only for a conflict copy
@@ -2244,8 +2959,14 @@ export const useAppStore = create<AppState>((set, get) => {
         const removedDocs: Id[] = [];
         for (const doc of diff.documents.put) {
           // one step per document: what it found is taken only once its write went through (a second try reads again)
-          const found: { local: boolean; wrote?: Document } = { local: false };
+          const found: { local: boolean; wrote?: Document; kept?: boolean } = { local: false };
           const done = await step(recordsOf('document', [doc.id]), async () => {
+            if (undo) {
+              found.kept = !(await undoFree(doc.id));
+              found.wrote = found.kept ? undefined : doc;
+              if (found.wrote) await r.documents.put(doc);
+              return;
+            }
             const local = await localSince(doc.id);
             const full = local?.stored ? await r.documents.get(doc.id) : undefined;
             found.local = !!local;
@@ -2261,64 +2982,122 @@ export const useAppStore = create<AppState>((set, get) => {
             }
           });
           if (!done) continue;
+          if (found.kept) undoKept = true;
           if (found.local) deferred.push({ entity: 'document', id: doc.id });
           if (found.wrote) written.push(found.wrote);
           if (found.wrote && found.local) get().showToast(`Dokument „${doc.title}“ auf zwei Geräten geändert – Konfliktkopie darunter`);
         }
+        // the links memory takes after this apply: all of them, an undo's only those it wrote (R14-WN1-B3)
+        let linksPut: readonly ItemDocument[] = diff.itemDocuments.put;
         if (diff.itemDocuments.put.length) {
           const links = diff.itemDocuments.put;
           await step(recordsOf('itemDocument', links.map((l) => linkId(l.itemId, l.documentId))), async () => {
-            for (const link of links) await r.documents.link(link);
+            if (!undo) {
+              for (const link of links) await r.documents.link(link);
+              // R14-WN1-B2: a sync's or an import's links are another device's (or the file's), not this tab's own
+              notOwnLinks(links);
+              return;
+            }
+            // an undo: each link field by field only where it is stored as the import left it (none: only while none is stored)
+            const stored = await storedLinks(links);
+            const wrote: ItemDocument[] = [];
+            for (const link of links) {
+              const key = linkId(link.itemId, link.documentId);
+              const out = rowToStore(stored.get(key), undoLinks.get(key), link, true);
+              if (out.skipped) undoKept = true;
+              if (!out.write) continue;
+              await r.documents.link(out.write);
+              wrote.push(out.write);
+            }
+            linksPut = wrote;
           });
         }
         // a card may point at a target that is gone (a placeholder, never removed silently): no order to keep
-        if (canvasPart) await step(heldOfChangeSet(canvasPart.changeSet).records, () => r.applyChangeSet(canvasPart.changeSet));
+        if (canvasSet) {
+          const cs = canvasSet;
+          await step(heldOfChangeSet(cs).records, () => r.applyChangeSet(cs));
+        }
         const unlinked: { itemId: Id; documentId: Id }[] = [];
         for (const id of diff.itemDocuments.remove) {
           const pair = splitLinkId(id);
           if (pair) unlinked.push({ itemId: pair[0], documentId: pair[1] });
           else skipped.push({ entity: 'itemDocument', id });
         }
+        let linksGone: readonly { itemId: Id; documentId: Id }[] = unlinked;
         if (unlinked.length) {
           await step(recordsOf('itemDocument', unlinked.map((l) => linkId(l.itemId, l.documentId))), async () => {
-            for (const l of unlinked) await r.documents.unlink(l.itemId, l.documentId);
+            // an undo removes a link only while it is stored as the import left it (R14-WN1-B3)
+            const stored = undo ? await storedLinks(unlinked) : undefined;
+            const gone: { itemId: Id; documentId: Id }[] = [];
+            for (const l of unlinked) {
+              const key = linkId(l.itemId, l.documentId);
+              const base = undoLinks.get(key);
+              const row = stored?.get(key);
+              if (row && base && !sameRow(row, base)) {
+                undoKept = true;
+                continue;
+              }
+              await r.documents.unlink(l.itemId, l.documentId);
+              gone.push(l);
+            }
+            linksGone = gone;
           });
         }
         // Dokument samt seinen übrigen Verknüpfungen in EINER Transaktion – keine Verknüpfung zeigt danach ins Leere
         for (const id of diff.documents.remove) {
-          const found = { local: false };
+          const found = { local: false, kept: false };
           const done = await step(recordsOf('document', [id]), async () => {
+            if (undo) {
+              // an undo removes a document only while it is stored with the revision the import left (gone: nothing to do)
+              const stored = await r.documents.meta(id);
+              const base = undoDocs.get(id);
+              found.kept = !!stored && !!base && stored.updatedAt !== base.updatedAt;
+              if (stored && !found.kept) await r.documents.delete(id);
+              return;
+            }
             found.local = !!(await localSince(id));
             if (!found.local) await r.documents.delete(id);
           });
           if (!done) continue;
-          if (found.local) deferred.push({ entity: 'document', id });
+          if (found.kept) undoKept = true;
+          else if (found.local) deferred.push({ entity: 'document', id });
           else removedDocs.push(id);
         }
-        if (diff.items.remove.length) await step(recordsOf('item', diff.items.remove), () => r.deleteItems(diff.items.remove));
-        // media records (r13-s6): metadata only, no order to keep (a link may point at one that has not arrived yet)
+        // R14-WN1-B3: an undo removes an item only while it is stored as the import left it and has no link the import does not know
+        // (B2: nor this tab wrote itself, ownLinksOf); an item memory kept for such a link is read anew afterwards (linkHeld)
+        if (diff.items.remove.length) {
+          await step(recordsOf('item', diff.items.remove), async () =>
+            r.deleteItems(diff.items.remove, undo ? { guard: before.items, links: (await ownLinksOf(diff.items.remove, undoRows<ItemDocument>('itemDocuments'))).own } : undefined),
+          );
+          if (linkHeld.length) refreshOwn?.(recordsOf('item', linkHeld));
+        }
+        // media records (r13-s6): metadata only, no order to keep (a link may point at one that has not arrived yet); R14-WN1-B1:
+        // with memory's rows as bases, B3: an undo guarded with the rows as the import left them
         if (diff.assets.put.length || diff.assets.remove.length) {
-          const media: ChangeSet = { assets: diff.assets.put, deleteAssetIds: diff.assets.remove };
+          const media: ChangeSet = { assets: diff.assets.put, deleteAssetIds: diff.assets.remove, ...(undo ? { guarded: true } : {}) };
+          const assetBases = undo ? undoRows<Asset>('assets') : (memoryBases(media, s).assets ?? []);
+          if (assetBases.length) media.before = { assets: assetBases };
           await step(heldOfChangeSet(media).records, () => r.applyChangeSet(media));
         }
         // r13-u5w1 (data stage v6): labels, sections of a series, day entries and connections in ONE transaction – in the
         // repository; the packages that show them (U11, W2, Z0) keep them in memory and read them from there
-        if (!changeSetIsEmpty(v6)) await step(heldOfChangeSet(v6).records, () => r.applyChangeSet(v6));
+        if (!changeSetIsEmpty(v6Set)) await step(heldOfChangeSet(v6Set).records, () => r.applyChangeSet(v6Set));
         // r13-w2 (W-E9): after every sync the week items follow the rules it brought
         recurrence.internals.scheduleEnsure();
         docs.internals.documentsWritten(written);
         // the links as memory shows them after this apply (a refused step waits as they show, like every other record)
-        docs.internals.linksChanged(diff.itemDocuments.put, unlinked);
+        docs.internals.linksChanged(linksPut, linksGone);
         docs.internals.documentsRemoved(removedDocs);
-        docs.internals.itemsRemoved(diff.items.remove);
+        docs.internals.itemsRemoved(mem.items.remove);
+        if (undoKept) guardSkipCount += 1;
         if (diff.timeRanges.remove.length) {
           await step(recordsOf('timeRange', diff.timeRanges.remove), async () => {
-            for (const id of diff.timeRanges.remove) await r.deleteTimeRange(id);
+            for (const id of diff.timeRanges.remove) await r.deleteTimeRange(id, removeGuard.timeRanges.get(id));
           });
         }
         if (diff.columns.remove.length) {
           await step(recordsOf('column', diff.columns.remove), async () => {
-            for (const id of diff.columns.remove) await r.deleteColumn(id);
+            for (const id of diff.columns.remove) await r.deleteColumn(id, removeGuard.columns.get(id));
           });
         }
         if (waiting.length) {
@@ -2402,6 +3181,12 @@ export const useAppStore = create<AppState>((set, get) => {
       // no toast of its own; „… angelegt“ with its „Rückgängig“ stays (undoMerge.ts). Not a change that carries more than the title.
       const creation = lastCreation;
       const merged = creation && !series && !action.labels?.length && !cardChange && !goalReached ? mergeFirstTitle(creation.entry, creation.itemId, all, at) : undefined;
+      // R14-W1-B1: what a refused write waits with – the records and their rows before this action (items, series, labels), so
+      // „Erneut versuchen“ writes field by field; R14-W1-B2: the series' and labels' bases go into the write's change set as well
+      const seriesBases = basesOf(series?.sections);
+      const labelBases = basesOf(action.labels);
+      const bases = patchBases(all, items, rowBases('label', labelBases, rowBases('recurrence', seriesBases)));
+      const heldOf = (records: HeldRecord[]): HeldWrite => ({ records, bases });
       applyToMemory(all, at);
       if (series?.sections.length) recurrence.internals.commitRows({ recurrences: series.sections.flatMap((e) => (e.after ? [e.after] : [])) });
       if (merged) lastCreation = undefined;
@@ -2413,7 +3198,7 @@ export const useAppStore = create<AppState>((set, get) => {
             await afterSyncRender();
             const t0 = performance.now();
             if (!(await writeWithRetry(() => persistPatches(all, at)))) {
-              holdUnsaved({ records: recordsOf('item', all.map((p) => p.itemId)) });
+              holdUnsaved(heldOf(recordsOf('item', all.map((p) => p.itemId))));
               return false;
             }
             recordDbWrite(performance.now() - t0);
@@ -2439,14 +3224,20 @@ export const useAppStore = create<AppState>((set, get) => {
             rows.length || labelRows.length
               ? () =>
                   getRepository().applyChangeSet(
-                    { itemPatches: all.map((p) => ({ ...p, after: { ...p.after, updatedAt: at } })), ...(rows.length ? { recurrences: rows } : {}), ...(labelRows.length ? { labels: labelRows } : {}) },
+                    {
+                      itemPatches: all.map((p) => ({ ...p, after: { ...p.after, updatedAt: at } })),
+                      ...(rows.length ? { recurrences: rows } : {}),
+                      ...(labelRows.length ? { labels: labelRows } : {}),
+                      // R14-W1-B2 (W1-2): the series' rows field by field onto the stored ones (a label made here is new: whole)
+                      before: { recurrences: seriesBases, labels: labelBases },
+                    },
                     manager ? entry : undefined,
                   )
               : () => persistPatches(all, at, manager ? entry : undefined);
           // r14-gf14 (requirement 4): refused, once more; refused twice, the hint with „Erneut versuchen“ (no undo entry: the
           // retry writes the change as the screen shows it then, which an undo of this entry could no longer take back)
           if (!(await writeWithRetry(persist))) {
-            holdUnsaved({ records: [...recordsOf('item', all.map((p) => p.itemId)), ...recordsOf('recurrence', rows.map((r) => r.id)), ...recordsOf('label', labelRows.map((l) => l.id))] });
+            holdUnsaved(heldOf([...recordsOf('item', all.map((p) => p.itemId)), ...recordsOf('recurrence', rows.map((r) => r.id)), ...recordsOf('label', labelRows.map((l) => l.id))]));
             return false;
           }
           recordDbWrite(performance.now() - t0);
@@ -2526,8 +3317,13 @@ export const useAppStore = create<AppState>((set, get) => {
             await get().loadSeed();
             return;
           }
-          await r.putColumns(defaultColumns(Date.now()));
-          if (meta.timeRanges.length === 0) await r.putTimeRanges(defaultTimeRanges());
+          // R14-W1-B7: in the web in one transaction with the check – a second tab starting on the empty database at the same
+          // time finds the first one's columns and writes none (natively as before: one window)
+          if (r.seedColumns) await r.seedColumns(defaultColumns(Date.now()), meta.timeRanges.length === 0 ? defaultTimeRanges() : []);
+          else {
+            await r.putColumns(defaultColumns(Date.now()));
+            if (meta.timeRanges.length === 0) await r.putTimeRanges(defaultTimeRanges());
+          }
         }
         if ((await r.readFlag(SEEDED_FLAG)) === undefined) await markSeeded(r);
         await reload();
@@ -2710,6 +3506,7 @@ export const useAppStore = create<AppState>((set, get) => {
           // r13-u12: an entry that removed items through existence patches (the bar's deletion) brings them back – visible
           entry.patches.some((p) => !!get().items[p.itemId] || ('id' in p.after && p.after.id === undefined));
         const holds = heldCount;
+        const skips = guardSkipCount;
         try {
           await manager.undo();
         } catch (e) {
@@ -2723,7 +3520,7 @@ export const useAppStore = create<AppState>((set, get) => {
         // r14-ko (KE3): the toast offers the way back where there is one – it does what ↷ does (the iPad upright and the phone have
         // no ↷ in their bar); „Wiederholt: …“ stays without a button
         const back = manager.peekRedo();
-        const text = withConflictNote(historyToast('Rückgängig', entry, switched), docs.internals.takeConflictNote());
+        const text = withSkipNote(withConflictNote(historyToast('Rückgängig', entry, switched), docs.internals.takeConflictNote()), skips);
         get().showToast(text, false, back ? { label: REDO_LABEL, run: () => void get().redo() } : undefined, { redoEntryId: back?.id });
       });
     },
@@ -2746,6 +3543,7 @@ export const useAppStore = create<AppState>((set, get) => {
         const switched = top ? await showView(top.view ?? 'board') : false;
         let entry: UndoEntry | undefined;
         const holds = heldCount;
+        const skips = guardSkipCount;
         try {
           entry = await manager.redo();
         } catch (e) {
@@ -2755,7 +3553,7 @@ export const useAppStore = create<AppState>((set, get) => {
         }
         // r14-sp: as undo – the hint stands in place of the toast
         if (heldCount !== holds) return;
-        if (entry) get().showToast(withConflictNote(historyToast('Wiederholt', entry, switched), docs.internals.takeConflictNote()));
+        if (entry) get().showToast(withSkipNote(withConflictNote(historyToast('Wiederholt', entry, switched), docs.internals.takeConflictNote()), skips));
       });
     },
 
@@ -2894,7 +3692,8 @@ export const useAppStore = create<AppState>((set, get) => {
     showToast(text, canUndo = false, action, opts) {
       toastSeq += 1;
       const undoEntryId = canUndo ? undoManager?.peek()?.id : undefined;
-      set({ toast: { seq: toastSeq, text, canUndo: !!undoEntryId, undoEntryId, ...(action ? { action } : {}), ...(opts?.sticky ? { sticky: true } : {}), ...(action && opts?.redoEntryId ? { redoEntryId: opts.redoEntryId } : {}) } });
+      const clearOf = takeNextToastClear();
+      set({ toast: { seq: toastSeq, text, canUndo: !!undoEntryId, undoEntryId, ...(action ? { action } : {}), ...(opts?.sticky ? { sticky: true } : {}), ...(action && opts?.redoEntryId ? { redoEntryId: opts.redoEntryId } : {}), ...(clearOf ? { clearOf } : {}) } });
     },
 
     dismissToast() {
@@ -2903,6 +3702,21 @@ export const useAppStore = create<AppState>((set, get) => {
       const cur = get().toast;
       if (unsavedWrites.length > 0 && cur && !cur.sticky) showUnsaved();
       else set({ toast: undefined });
+    },
+
+    showStandingHint({ id, text, action }) {
+      if (closedStandingHints.has(id)) return;
+      const cur = get().standingHint;
+      if (cur?.id === id && cur.text === text) return;
+      toastSeq += 1;
+      set({ standingHint: { id, seq: toastSeq, text, action } });
+    },
+
+    endStandingHint(closed) {
+      const cur = get().standingHint;
+      if (!cur) return;
+      if (closed) closedStandingHints.add(cur.id);
+      set({ standingHint: undefined });
     },
 
     refreshToday(now) {
@@ -2932,11 +3746,7 @@ export const useAppStore = create<AppState>((set, get) => {
     },
 
     async updateSettings(patch) {
-      settleLift(); // Ausblenden/Erledigte ändern, was das Board zeigt – Index und Spalte der Vorschau gälten nicht mehr
-      const settings = { ...get().settings, ...patch };
-      set({ settings });
-      // r14-sp: with the net (refused twice: the setting stays, the hint stands; „Erneut versuchen“ writes memory's settings)
-      await saveOrHold(() => getRepository().putSettings(settings), { records: SETTINGS_RECORDS });
+      await saveSettings(patch);
     },
 
     async putColumn(column) {
@@ -2947,9 +3757,11 @@ export const useAppStore = create<AppState>((set, get) => {
       if (cols.length === 0) return;
       settleLift();
       const ids = new Set(cols.map((c) => c.id));
+      const before = get().columns.filter((c) => ids.has(c.id));
       set({ columns: [...get().columns.filter((c) => !ids.has(c.id)), ...cols].sort(byOrder) });
       // r14-sp: with the net – a new or renamed column stays on screen when the database refuses twice, the hint stands
-      await saveOrHold(() => getRepository().putColumns(cols), { records: recordsOf('column', ids) });
+      // r14-w1 (W1-2): a column that was there goes field by field onto the stored row
+      await saveOrHold(() => getRepository().putColumns(cols, { before }), heldRows('column', ids, before));
     },
 
     deleteColumn(id, moveItemsTo) {
@@ -2986,7 +3798,7 @@ export const useAppStore = create<AppState>((set, get) => {
           }
           applyToMemory(patches, at);
           // r14-sp: every write with the net; one refused twice – no undo entry, the hint in place of the toast (as stageAction)
-          let saved = await saveOrHold(() => persistPatches(patches, at), itemRecords(patches.map((p) => p.itemId)));
+          let saved = await saveOrHold(() => persistPatches(patches, at), heldPatches(patches, get().items));
           saved = (await removeColumns([id], at)) && saved;
           if (!saved) return;
           await pushUndo({ id: newId(), at, label: 'Spalte gelöscht, Elemente verschoben', patches, meta: { columns: [column] }, ...actionView('time') });
@@ -3077,8 +3889,9 @@ export const useAppStore = create<AppState>((set, get) => {
         if (changes.length === 0) return { done: false };
         const at = Date.now();
         const afterOf = new Map(changes.map((c) => [c.id, c.after]));
-        const columns = get()
-          .columns.map((c) => {
+        const old = get().columns;
+        const columns = old
+          .map((c) => {
             const order = afterOf.get(c.id);
             return order === undefined ? c : { ...c, order, updatedAt: at };
           })
@@ -3090,7 +3903,8 @@ export const useAppStore = create<AppState>((set, get) => {
         return {
           write: async () => {
             // r14-sp: with the net – refused twice, the new order stays on screen without an undo entry, the hint stands
-            if (!(await saveOrHold(() => getRepository().putColumns(changed), { records: recordsOf('column', changed.map((c) => c.id)) }))) return true;
+            // r14-w1 (W1-2): only the new orders onto the stored rows (a rename in another tab stays)
+            if (!(await saveOrHold(() => getRepository().putColumns(changed, { before: old }), heldRows('column', changed.map((c) => c.id), old)))) return true;
             await pushUndo(entry);
             get().showToast(entry.label, true);
             return true;
@@ -3112,7 +3926,7 @@ export const useAppStore = create<AppState>((set, get) => {
         return {
           write: async () => {
             // r14-sp: with the net (as moveColumn)
-            if (!(await saveOrHold(() => getRepository().putColumns([next]), { records: recordsOf('column', [id]) }))) return true;
+            if (!(await saveOrHold(() => getRepository().putColumns([next], { before: [column] }), heldRows('column', [id], [column])))) return true;
             await pushUndo(entry);
             get().showToast(entry.label, true);
             return true;
@@ -3166,11 +3980,12 @@ export const useAppStore = create<AppState>((set, get) => {
         const entry: UndoEntry = { id: newId(), at, label, patches, columnEdits: [edit], ...actionView('time') };
         const manager = undoManager;
         beginUndo(entry.id);
+        // R14-W1-B1: the cards' bases as memory held them before this change (the write runs later, behind other actions)
+        const moved = heldPatches(patches, items);
         return {
           write: async () => {
             // r14-sp: with the net (as moveColumn); the cards and the undo entry in one transaction (as stageAction)
-            const moved = itemRecords(patches.map((p) => p.itemId));
-            if (!(await saveOrHold(() => getRepository().putColumns([nextColumn]), { records: recordsOf('column', [columnId]) }))) {
+            if (!(await saveOrHold(() => getRepository().putColumns([nextColumn], { before: [column] }), heldRows('column', [columnId], [column])))) {
               // the column waits: its cards wait with it, without the entry (it would undo a column the database never had)
               if (patches.length) holdUnsaved(moved);
               return true;
@@ -3210,7 +4025,8 @@ export const useAppStore = create<AppState>((set, get) => {
         return {
           write: async () => {
             // r14-sp: with the net (as moveColumn)
-            if (!(await saveOrHold(() => getRepository().putTimeRanges(changed), { records: recordsOf('timeRange', ids) }))) return true;
+            // r14-w1 (W1-2): a range that was there goes field by field onto the stored row
+            if (!(await saveOrHold(() => getRepository().putTimeRanges(changed, { before: current }), heldRows('timeRange', ids, current)))) return true;
             await pushUndo(entry);
             if (toast) get().showToast(label, true);
             return true;
@@ -3233,7 +4049,7 @@ export const useAppStore = create<AppState>((set, get) => {
         let saved = true;
         if (patches.length) {
           applyToMemory(patches, at);
-          saved = await saveOrHold(() => persistPatches(patches, at), itemRecords(patches.map((p) => p.itemId)));
+          saved = await saveOrHold(() => persistPatches(patches, at), heldPatches(patches, get().items));
         }
         set({ timeRanges: get().timeRanges.filter((t) => t.id !== id) });
         saved = (await saveOrHold(() => r.deleteTimeRange(id), { records: recordsOf('timeRange', [id]) })) && saved;
@@ -3569,10 +4385,10 @@ export const useAppStore = create<AppState>((set, get) => {
           return { done: undefined };
         }
         // the same documents hang on the copy (a link per document, same order) – the entry's undo takes the item and its links away
-        // together, its redo brings them back (removeCreated/restoreCreated)
+        // together, its redo brings them back (removeCreated/restoreCreated); R14-WN1-B2: the entry names them (also after a reload)
         const links: ItemDocument[] = (get().docLinks.get(id) ?? []).map((l) => ({ itemId: copy.id, documentId: l.documentId, sort: l.sort }));
         const at = copy.createdAt;
-        const entry: UndoEntry = { id: newId(), at, label, patches: [creationPatch(copy), ...rekey], ...actionView() };
+        const entry: UndoEntry = { id: newId(), at, label, patches: [creationPatch(copy), ...rekey], ...(links.length ? { itemDocuments: links } : {}), ...actionView() };
         const manager = undoManager;
         putItemsToMemory([copy]);
         if (rekey.length) applyToMemory(rekey, at);

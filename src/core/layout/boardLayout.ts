@@ -5,6 +5,7 @@ import { overflowColumnWidth } from './boardScroll';
 import { BOARD_METRICS, type BoardMetrics, COLUMN_GAP } from './breakpoints';
 import { DENSITY, cardHeight, type Density } from './density';
 import { kwRowMinHeight } from './kwLabel';
+import { viewWidthBeside } from './viewWidth';
 import { type CellModel, layoutRow, type RowModel, type RowResult } from './relayoutWorklet';
 
 export interface CardMeasure {
@@ -17,11 +18,17 @@ export interface CardMeasure {
 }
 
 export interface BoardLayoutInput {
+  /** The window's width the board lays out in, less its safe sides; the view's width beside the panel follows by viewWidthBeside. */
   viewportWidth: number;
   viewportHeight: number;
+  /** The panel's width in the flow beside the board (0 without). */
   inspectorWidth: number;
   density: Density;
-  settings: { stdColumnWidth: number; maxSubColumns: 2 | 3 };
+  /**
+   * G-E4: `columnFill` – how many times the standard width fitting columns may take (default COLUMN_FILL_FACTOR; 1 = the standard
+   * width caps them, as before G-E4).
+   */
+  settings: { stdColumnWidth: number; maxSubColumns: 2 | 3; columnFill?: number };
   /** r13-u8: `slotMode` 'stages' = the compartments are a project's stages (CellModel.stages). */
   columns: { id: Id; slotMode?: ColumnSlotMode }[];
   /**
@@ -101,20 +108,33 @@ export interface BoardLayout {
   models: RowModel[]; // kompakte Modelle für das Worklet-Relayout
 }
 
+/**
+ * G-E4 (Punkt 11, N371; Gebrauchsprobe
+ * 1.1-WN-GP3): where all columns fit side by side they share the board's whole width, at most this many times the standard width –
+ * no strip left empty at a wide screen. Überholt (Vorschlag, unbestätigt; Robin AS-78 c): the columns stopped at the standard width.
+ */
+export const COLUMN_FILL_FACTOR = 2;
+
+/**
+ * The columns' width in a view `viewWidth` wide – the room beside the panel (viewWidthBeside). r14-gl7 (KP-7): the view's width,
+ * not the window and the panel – the board rebuilt the window from its view width and this took the panel off once more.
+ * G-E4 (1.1-WN-GP3): fitting columns fill the width up to COLUMN_FILL_FACTOR × the standard width; a board that scrolls sideways
+ * keeps the standard width (overflowColumnWidth) as before.
+ */
 export function computeColumnWidth(
-  viewportWidth: number,
-  inspectorWidth: number,
+  viewWidth: number,
   columnCount: number,
   stdColumnWidth: number,
   metrics: BoardMetrics = BOARD_METRICS,
   scrollBarRight = 0,
+  fill: number = COLUMN_FILL_FACTOR,
 ): { columnWidth: number; overflow: boolean } {
   const n = Math.max(1, columnCount);
-  const available = viewportWidth - metrics.kwWidth - inspectorWidth - 2 * metrics.margin;
+  const available = viewWidth - metrics.kwWidth - 2 * metrics.margin;
   const fit = (available - (n - 1) * COLUMN_GAP) / n;
-  const width = Math.floor(Math.min(stdColumnWidth, fit));
+  const width = Math.floor(Math.min(Math.max(1, fill) * stdColumnWidth, fit));
   // r12s/p11 (decision 4 (c)): the board scrolls sideways – whole columns in the visible width, never under the least width
-  if (width < metrics.minColumnWidth) return { columnWidth: overflowColumnWidth(viewportWidth - inspectorWidth - scrollBarRight, stdColumnWidth, metrics), overflow: true };
+  if (width < metrics.minColumnWidth) return { columnWidth: overflowColumnWidth(viewWidth - scrollBarRight, stdColumnWidth, metrics), overflow: true };
   return { columnWidth: width, overflow: false };
 }
 
@@ -217,13 +237,14 @@ export function sameRowShape(a: RowLayout, b: RowLayout): boolean {
 export function computeBoardLayout(input: BoardLayoutInput): BoardLayout {
   const n = input.columns.length;
   const metricsIn = input.metrics ?? BOARD_METRICS;
+  // r14-gl7 (KP-7): the view's width by the one rule (the window and the panel are the scene this input describes)
   const { columnWidth, overflow } = computeColumnWidth(
-    input.viewportWidth,
-    input.inspectorWidth,
+    viewWidthBeside(input.viewportWidth, 0, 0, input.inspectorWidth),
     n,
     input.settings.stdColumnWidth,
     metricsIn,
     input.scrollBarRight ?? 0,
+    input.settings.columnFill,
   );
   const metrics = DENSITY[input.density];
   const models = toRowModels(input);

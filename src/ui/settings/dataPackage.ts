@@ -11,7 +11,7 @@ import { hhmmOf, todayLocal } from '@/core/domain/isoWeek';
 import { ARCHIVE_MAX_BYTES } from '@/core/domain/limits';
 import { buildPackage, packageFileName } from '@/core/exchange/exportPackage';
 import { type ImportSource, readImport } from '@/core/exchange/importPackage';
-import { type ImportMode, importOutcomeText, planImport } from '@/core/exchange/importModes';
+import { importFitNotes, type ImportMode, importOutcomeText, planImport } from '@/core/exchange/importModes';
 import { parseExportBundle } from '@/core/store/repository';
 import { DATA_IMPORT_ACCEPT, MIME, pickFiles, saveBinaryFile } from '@/platform/files';
 import { newId } from '@/platform/ids';
@@ -104,16 +104,29 @@ export const CHOICE_WAITS_TEXT = 'die anderen Geräte bekommen es nach der Wahl 
 /** The line of the summary when undo would not be possible (R13-S5-B2). */
 export const IMPORT_NO_UNDO_TEXT = 'Zu groß zum Rückgängigmachen – Rückgängig und Wiederholen werden geleert. Vorher exportieren.';
 
+/** What the summary says before the import about the kind chosen (`importWarning`). */
+export interface ImportPreview {
+  /** r14-wn2 (R14-WSCH-B3): what of the file does not fit here and where it goes, one line each (importFitNotes). */
+  fit: string[];
+  /** The import would not fit one undo entry or cannot be done; undefined = nothing to warn about. */
+  warning?: string;
+}
+
 /**
- * Before the import, for the summary: a warning when it would not fit one undo entry (R13-S5-B2) or cannot be done (the column
- * limit, R13-S1B-B2) – the same plan as the import, nothing written; undefined = nothing to warn about.
+ * Before the import, for the summary: what does not fit and where it goes (r14-wn2), and a warning when it would not fit one undo
+ * entry (R13-S5-B2) or cannot be done (the column limit, R13-S1B-B2) – the same plan as the import, nothing written.
  */
-export async function importWarning(source: ImportSource, mode: ImportMode): Promise<string | undefined> {
+export async function importWarning(source: ImportSource, mode: ImportMode): Promise<ImportPreview> {
   try {
-    const { changes, undoable } = await useAppStore.getState().previewImport((local) => planImport(local, source, mode, { newId, label: copyLabel, now: Date.now() }));
-    return changes > 0 && !undoable ? IMPORT_NO_UNDO_TEXT : undefined;
+    let fit: string[] = [];
+    const { changes, undoable } = await useAppStore.getState().previewImport((local) => {
+      const plan = planImport(local, source, mode, { newId, label: copyLabel, now: Date.now() });
+      fit = importFitNotes(plan.fit);
+      return plan;
+    });
+    return { fit, warning: changes > 0 && !undoable ? IMPORT_NO_UNDO_TEXT : undefined };
   } catch (e) {
-    return errorMessage(e);
+    return { fit: [], warning: errorMessage(e) };
   }
 }
 

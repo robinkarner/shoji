@@ -5,15 +5,21 @@
 // toast, and its scrim took the click on „Rückgängig“. A window whose actions toast with „Rückgängig“ draws the toast itself while it
 // is open (WindowToast, the Modal's last child above its scrim); the root's host (Toast.tsx) draws nothing meanwhile – one toast,
 // one alert – and keeps its timer.
+// r14-wn3 (Paket WN3 requirement 2, LW-1): without a toast the card shows the store's standing hint („Neue Version da · Jetzt
+// laden“) – any toast goes first and the hint is back when it goes; its action ends it, and a close button (×, 44 × 44, „Hinweis
+// schließen“) after the action closes it for this tab.
 
-import { useLayoutEffect } from 'react';
+import { X } from 'lucide-react-native';
+import { useLayoutEffect, useState } from 'react';
 import { Platform, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { holdToastInWindow } from './toastInset';
 
+import { HINT_CLOSE } from '@/core/domain/delivery';
+import { toastClearOf } from '@/core/layout/toastClear';
 import { Text } from '@/ui/common/AppText';
-import { useAppStore } from '@/ui/state/appStore';
+import { type Toast, useAppStore } from '@/ui/state/appStore';
 import { TOUCH_TARGET_MIN } from '@/ui/state/density';
 import { FONT, LINE, RADIUS, TYPE } from '@/ui/theme/tokens';
 import { useTheme } from '@/ui/theme/useTheme';
@@ -28,21 +34,44 @@ const HOST_PADDING = 16;
  */
 const INVERSE_HOOK = (Platform.OS === 'web' ? { dataSet: { toast: 'inverse' } } : {}) as object;
 
-/** The current toast, `bottom` px above the screen's foot (safe area included by the caller); nothing without a toast. */
+/**
+ * The current toast, `bottom` px above the screen's foot (safe area included by the caller); nothing without a toast. GP3: a toast
+ * with `clearOf` (the card a grip just resized) keeps clear of it (core/layout/toastClear) – measured once (invisible for that one
+ * layout), then beside the card at its height, else above or below it.
+ */
 export function ToastCard({ bottom }: { bottom: number }) {
-  const toast = useAppStore((s) => s.toast);
+  const current = useAppStore((s) => s.toast);
+  const standing = useAppStore((s) => s.standingHint);
   const dismiss = useAppStore((s) => s.dismissToast);
+  const endStanding = useAppStore((s) => s.endStandingHint);
   const undo = useAppStore((s) => s.undo);
   const theme = useTheme();
-  const { width } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
+  const [measured, setMeasured] = useState<{ seq: number; width: number; height: number } | null>(null);
+  // r14-wn3 (LW-1): without a toast the standing hint („Neue Version da · Jetzt laden“) stands here, with a button that closes it
+  const hint = current ? null : (standing ?? null);
+  const toast: Toast | undefined = current ?? (hint ? { seq: hint.seq, text: hint.text, canUndo: false, action: hint.action } : undefined);
   if (!toast) return null;
   const maxWidth = Math.min(520, width - 2 * HOST_PADDING);
+  const clear = toast.clearOf;
+  const size = clear && measured?.seq === toast.seq ? measured : null;
+  const spot = clear && size ? toastClearOf(clear, { width, height }, { width: size.width, height: size.height, bottom }) : null;
+  const place = spot ? (spot.left !== undefined ? { bottom: spot.bottom, alignItems: 'flex-start' as const, paddingLeft: spot.left, paddingRight: 0 } : { bottom: spot.bottom, paddingHorizontal: HOST_PADDING }) : { bottom, paddingHorizontal: HOST_PADDING };
+  const seq = toast.seq;
   return (
-    <View style={[styles.host, { bottom, paddingHorizontal: HOST_PADDING }]}>
+    <View style={[styles.host, place, clear && !size && styles.unmeasured]}>
       <View
         {...INVERSE_HOOK}
         accessibilityRole="alert"
         accessibilityLiveRegion="polite"
+        onLayout={
+          clear
+            ? (e) => {
+                const l = e.nativeEvent.layout;
+                if (l.width > 0) setMeasured((m) => (m?.seq === seq && m.width === l.width && m.height === l.height ? m : { seq, width: l.width, height: l.height }));
+              }
+            : undefined
+        }
         style={[styles.toast, (toast.canUndo || !!toast.action) && styles.toastWithAction, { maxWidth, backgroundColor: theme.c.toastBg, boxShadow: theme.c.shadow2 }]}
       >
         <Text style={[styles.text, { fontFamily: FONT.ui, color: theme.c.toastInk }]}>{toast.text}</Text>
@@ -50,14 +79,20 @@ export function ToastCard({ bottom }: { bottom: number }) {
           <Pressable
             onPress={() => {
               const run = toast.action?.run;
-              dismiss();
+              if (hint) endStanding(false);
+              else dismiss();
               run?.();
             }}
             accessibilityRole="button"
             accessibilityLabel={toast.action.label}
-            style={({ pressed }) => [styles.action, toast.canUndo && styles.actionInner, pressed && styles.actionPressed]}
+            style={({ pressed }) => [styles.action, (toast.canUndo || !!hint) && styles.actionInner, pressed && styles.actionPressed]}
           >
             <Text style={[styles.actionLabel, { fontFamily: FONT.uiSemibold, color: theme.c.toastAction }]}>{toast.action.label}</Text>
+          </Pressable>
+        ) : null}
+        {hint ? (
+          <Pressable onPress={() => endStanding(true)} accessibilityRole="button" accessibilityLabel={HINT_CLOSE} style={({ pressed }) => [styles.action, styles.close, pressed && styles.actionPressed]}>
+            <X size={18} color={theme.c.toastInk} />
           </Pressable>
         ) : null}
         {toast.canUndo ? (
@@ -97,6 +132,8 @@ export function toastBox(windowWidth: number): { width: number; height: number }
 const styles = StyleSheet.create({
   // Leerraum neben dem Toast lässt Berührungen durch (pointerEvents als Stil, die Prop ist in RN veraltet)
   host: { position: 'absolute', left: 0, right: 0, alignItems: 'center', pointerEvents: 'box-none' },
+  // GP3: a toast that keeps clear of a card is measured first – invisible and untouchable for that one layout
+  unmeasured: { opacity: 0, pointerEvents: 'none' },
   // Höhe mindestens 44 px: eine Zeile Text (20) + 2 × 12; die Aktion streckt sich über die ganze Höhe
   toast: { flexDirection: 'row', alignItems: 'stretch', paddingLeft: 16, paddingRight: 16, minHeight: TOUCH_TARGET_MIN, borderRadius: RADIUS.surface },
   // mit Aktion: rechts kein eigener Rand – die Aktion bringt ihren Innenabstand mit und reicht bis an die Kante
@@ -106,6 +143,8 @@ const styles = StyleSheet.create({
   // the first of two actions: it does not reach the toast's edge, and the two share their inner spacing (8 + 8 between the labels)
   actionInner: { paddingRight: 8, borderTopRightRadius: 0, borderBottomRightRadius: 0 },
   actionAfter: { paddingLeft: 8 },
+  // the close button of a standing hint (r14-wn3): a square of the toast's full height at its right edge, the cross centred
+  close: { width: TOUCH_TARGET_MIN, paddingHorizontal: 0 },
   actionPressed: { opacity: 0.6 },
   actionLabel: { fontSize: TYPE.body, lineHeight: LINE.body, letterSpacing: 0.2 },
 });

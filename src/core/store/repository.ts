@@ -38,6 +38,9 @@ import {
   validateTimeRangeSet,
 } from '../domain/validate';
 import { assetErrors } from '../media/assets';
+import type { SyncDataDiff } from '../sync/materialize';
+import type { HeldRecord } from './heldWrites';
+import { type RemoveWrite, type RowWrite, sameValue } from './rowMerge';
 
 /** Key of one link (item, document) to remove. */
 export interface DocumentLinkRef {
@@ -81,6 +84,57 @@ export interface ChangeSet {
   deleteRecurrenceDayIds?: Id[];
   canvasEdges?: CanvasEdge[];
   deleteCanvasEdgeIds?: Id[];
+  /**
+   * r14-w1 (W1-2, MT-1): memory's rows before the change, per table – a written row with its base here goes field by field onto
+   * the stored row (core/store/rowMerge); a row without one is new and put whole (an action's creation, a sync record, an import).
+   * Removals stay removals. The native repository ignores it (one tab, memory is the database's state).
+   */
+  before?: RowBases;
+  /**
+   * r14-w1 (W1-4): an undo or a redo – a written field (item patches: the fields of `after`) only where the stored value is still
+   * the base's (`before`), a new row only where none is stored; what another tab changed since stays.
+   */
+  guarded?: boolean;
+  /**
+   * R14-WN1-B2 (guarded): the links an item removed with a base (`before.items`) may take along besides `deleteDocumentLinks` – the
+   * store names them (the entry's and this tab's own); an item with another stored link (another tab's since) stays with it.
+   */
+  ownLinks?: readonly DocumentLinkRef[];
+}
+
+/** r14-w1: the tables a set may write field by field, with their rows. */
+export interface RowBases {
+  items?: readonly Item[];
+  canvases?: readonly Canvas[];
+  canvasCards?: readonly CanvasCard[];
+  canvasEdges?: readonly CanvasEdge[];
+  labels?: readonly Label[];
+  recurrences?: readonly Recurrence[];
+  recurrenceDays?: readonly RecurrenceDay[];
+  /** R14-WN1-B1, B3: media records (a description edited, an import's undo) – field by field like every other row. */
+  assets?: readonly Asset[];
+}
+
+/**
+ * r14-w1 (W1-1): what a write of the web repository reports once its transaction is through – the records it touched (in the
+ * sync's vocabulary, for the other tabs), `all` after an import or a reset, and `differs`: records whose stored row is not the
+ * row the caller wrote (merged with another tab's fields, skipped by an undo's guard, gone) – the writing tab reads them anew.
+ */
+export interface WriteNote {
+  records: readonly HeldRecord[];
+  all?: boolean;
+  differs?: readonly HeldRecord[];
+  /**
+   * R14-W1-B4: records an undo or a redo (guarded) left partly as another tab changed them – a field it would have written was
+   * changed there since, or the row is gone; the store says so in the undo's toast.
+   */
+  skipped?: readonly HeldRecord[];
+}
+
+/** r14-w1: the stored rows of records (a refresh from another tab): per list the rows found and the ids gone; the settings when asked. */
+export interface StoredRecords {
+  diff: SyncDataDiff;
+  settings?: Settings;
 }
 
 /** Does the set write anything? (an empty set without undo entry opens no transaction) */
@@ -139,6 +193,12 @@ export function normalizeDocument(doc: Document): Document {
 }
 
 export interface Repository {
+  /**
+   * R14-WN1 (W1-4): this repository writes an undo's or a redo's rows guarded (`guarded`, `guard`: a field or a row another tab
+   * changed since stays) – the web one. The native one has one window and writes them whole; the store's memory part of an undo
+   * follows the repository (guarded only here), so memory and database never part.
+   */
+  readonly guardsUndo?: boolean;
   loadMeta(): Promise<{ columns: Column[]; timeRanges: TimeRange[]; settings: Settings }>;
   itemsInWeeks(from: IsoWeek, to: IsoWeek): Promise<Item[]>;
   allItems(): Promise<Item[]>;
@@ -153,13 +213,22 @@ export interface Repository {
    * undo manager moves the entry itself). applyPatches is the case of item patches only.
    */
   applyChangeSet(changeSet: ChangeSet, undo?: UndoEntry): Promise<void>;
-  putItems(items: Item[]): Promise<void>;
-  deleteItems(ids: Id[]): Promise<void>;
-  putColumns(columns: Column[]): Promise<void>;
-  deleteColumn(id: Id): Promise<void>;
-  putTimeRanges(ranges: TimeRange[]): Promise<void>;
-  deleteTimeRange(id: Id): Promise<void>;
-  putSettings(settings: Settings): Promise<void>;
+  /** r14-w1: `write` – field by field on the stored rows (W1-2) or guarded (W1-4); without it whole, as before. */
+  putItems(items: Item[], write?: RowWrite<Item>): Promise<void>;
+  /**
+   * WN1 (RV-W1-2): `write.guard` (undo, redo) – an item goes only while its stored fields are its guard row's; else it stays as
+   * another tab changed it (`skipped`). The same for deleteColumn and deleteTimeRange with `guard`, and for the removals of a
+   * guarded change set with a base in `before`. R14-WN1-B2: with `guard` an item with a stored link not in `write.links` stays too
+   * (its links go along with it), as a guarded set's pinboard with a card or a connection the set does not remove and its item with
+   * a link it does not remove. The native repository has one window and removes as before.
+   */
+  deleteItems(ids: Id[], write?: RemoveWrite<Item>): Promise<void>;
+  putColumns(columns: Column[], write?: RowWrite<Column>): Promise<void>;
+  deleteColumn(id: Id, guard?: Column): Promise<void>;
+  putTimeRanges(ranges: TimeRange[], write?: RowWrite<TimeRange>): Promise<void>;
+  deleteTimeRange(id: Id, guard?: TimeRange): Promise<void>;
+  /** r14-w1: with `write.before` only the keys changed against it, laid on the stored settings (settingsToStore). */
+  putSettings(settings: Settings, write?: SettingsWrite): Promise<void>;
   /** Freie Schlüssel in der settings-Tabelle neben 'settings' (z. B. 'seeded'); kein Teil des Exports. */
   readFlag(key: string): Promise<string | undefined>;
   writeFlag(key: string, value: string): Promise<void>;
@@ -222,6 +291,23 @@ export interface Repository {
     /** Every connection of every pinboard, by id. */
     list(): Promise<CanvasEdge[]>;
   };
+  /**
+   * r14-w1 (W1-1): the stored rows of `records` in one read (a tab refreshes what another tab wrote). Only the web repository has
+   * it – the app has one window.
+   */
+  readRecords?(records: readonly HeldRecord[]): Promise<StoredRecords>;
+  /**
+   * R14-W1-B7: the standard columns – and the time ranges, when none is stored – only while the database holds no column, read and
+   * written in ONE transaction: two tabs starting on an empty database at once never both write them (IndexedDB runs the two
+   * transactions one after the other). False: a column was there already, nothing written. Only the web repository has it – the
+   * app has one window and writes them as before.
+   */
+  seedColumns?(columns: Column[], ranges: TimeRange[]): Promise<boolean>;
+  /**
+   * The undo log. r14-w1 (W1-4): in the web every row carries its tab (createRepository's option `tab`) – a tab reads, takes,
+   * replaces and trims only its own rows; rows without a tab (from before W1) go to the tab that reads the log first, rows of a
+   * closed tab on a second look (claimClosed, WN1). The native repository has one window and one log.
+   */
   undo: {
     push(entry: UndoEntry): Promise<void>;
     pop(): Promise<UndoEntry | undefined>;
@@ -229,6 +315,12 @@ export interface Repository {
     replaceTop(entry: UndoEntry): Promise<void>;
     all(): Promise<UndoEntry[]>;
     trim(max: number): Promise<void>;
+    /**
+     * WN1 (RV-W1-4): takes the rows of the tabs whose lock was free when this tab last read the log (all) and is free still – a tab
+     * starting at the same moment holds its lock by now and keeps its rows. True when rows were taken (the store reads the log
+     * anew). Only the web repository has it; without Web Locks it takes nothing.
+     */
+    claimClosed?(): Promise<boolean>;
   };
   exportJson(): Promise<string>;
   /** Prüft das Bundle vollständig (parseExportBundle), bevor irgendetwas gelöscht wird; ersetzt dann alles in EINER Transaktion. */
@@ -292,6 +384,43 @@ export function mergeSettings(raw: unknown): Settings {
     if (key in source && source[key] !== undefined) target[key] = source[key];
   }
   return settings;
+}
+
+/** r14-w1: how putSettings writes – `before`: memory's settings before the change; `guarded`: an undo or redo (W1-4). */
+export interface SettingsWrite {
+  before?: Partial<Settings>;
+  guarded?: boolean;
+}
+
+/**
+ * r14-w1 (W1-2): the settings row to store – the keys `next` changes against `before`, laid on the stored object (`raw`: its JSON
+ * text or object; keys of a later version stay); guarded (W1-4) only keys whose stored value (defaults filled in) is still
+ * `before`'s. undefined: nothing to write.
+ */
+export function settingsToStore(raw: unknown, before: Partial<Settings>, next: Partial<Settings>, guarded = false): Record<string, unknown> | undefined {
+  let stored: unknown = raw;
+  if (typeof raw === 'string') {
+    try {
+      stored = JSON.parse(raw);
+    } catch {
+      stored = undefined;
+    }
+  }
+  const effective = mergeSettings(raw) as unknown as Record<string, unknown>;
+  // the whole row as before W1 (every known key, defaults filled in) and the keys a later version stored
+  const out: Record<string, unknown> = { ...effective, ...(stored && typeof stored === 'object' && !Array.isArray(stored) ? (stored as Record<string, unknown>) : {}) };
+  const was = before as Record<string, unknown>;
+  const now = next as Record<string, unknown>;
+  let changed = false;
+  for (const k of Object.keys(now)) {
+    if (sameValue(was[k], now[k])) continue;
+    if (guarded && !sameValue(effective[k], was[k])) continue;
+    if (sameValue(effective[k], now[k])) continue;
+    if (now[k] === undefined) delete out[k];
+    else out[k] = now[k];
+    changed = true;
+  }
+  return changed ? out : undefined;
 }
 
 /** Wirft mit deutscher Meldung, wenn das Bundle nicht importierbar ist; liefert sonst ein normalisiertes Bundle. */

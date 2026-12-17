@@ -14,13 +14,16 @@
 // r13-sic1: in the iOS app with the switch „iCloud-Ordner“ on (`icloudFolder`) the folder row is „iCloud-Ordner“ (the folder
 // picker of the Files app) and stands in the place of „iCloud – bald“. R13-SIC1-B4: without HTTP providers (`remote` false, the
 // iOS app of 1.0, R3-E1) only the folder rows stay.
+// Los 1.1-W W2: „Ordner auf diesem Server“ – only in the browser and only where the page's own server offers the sync folder
+// (`serverFolder`, the probe in platform/sync/serverFolder.web.ts): the first row; a tap opens a short explanation with
+// „Verbinden“ (no address, no login).
 
-import { ChevronRight, Cloud, Folder, GitBranch, Server } from 'lucide-react-native';
+import { ChevronRight, Cloud, Folder, GitBranch, HardDrive, Server } from 'lucide-react-native';
 import { type ComponentType, type ReactNode, useState } from 'react';
 import { Platform, Pressable, type PressableStateCallbackType, StyleSheet, View } from 'react-native';
 
 import { APP_FILE, APP_NAME } from '@/core/domain/appName';
-import { checkConnectionInput, type ConnectionInput, type ConnectionSpec, emptyConnectionInput, type FormProvider } from '@/core/sync/connections';
+import { checkConnectionInput, type ConnectionInput, type ConnectionSpec, emptyConnectionInput, type FormProvider, SERVER_FOLDER_LABEL } from '@/core/sync/connections';
 import type { OAuthProviderId } from '@/core/sync/oauth';
 import { signInAvailable } from '@/platform/sync';
 import { Text } from '@/ui/common/AppText';
@@ -35,8 +38,10 @@ import { useEscapeLayer } from './escapeLayers';
 type HoverState = PressableStateCallbackType & { hovered?: boolean };
 type IconComponent = ComponentType<{ size?: number; color?: string; strokeWidth?: number }>;
 
-/** A row of the list: a form provider, an OAuth provider, the folder or iCloud („bald“). */
-export type ProviderKey = FormProvider | OAuthProviderId | 'folder' | 'icloud';
+/** A row of the list: a form provider, an OAuth provider, the folder, iCloud („bald“) or the folder on this server (W2). */
+export type ProviderKey = FormProvider | OAuthProviderId | 'folder' | 'icloud' | 'server';
+/** What a tap on a row with an explanation or a form opens. */
+export type OpenableProvider = FormProvider | OAuthProviderId | 'server';
 
 interface ProviderRowSpec {
   key: ProviderKey;
@@ -62,6 +67,9 @@ export const PROVIDER_ROWS: readonly ProviderRowSpec[] = [
 /** r13-sic1: the folder row in the iOS app (switch „iCloud-Ordner“ on), in the place of „iCloud – bald“. */
 const ICLOUD_FOLDER_ROW: ProviderRowSpec = { key: 'folder', label: 'iCloud-Ordner', hint: 'Ein Ordner in iCloud Drive, auf jedem Gerät derselbe', Icon: Cloud };
 
+/** W2: the sync folder of the page's own server (the Pi), first where it is offered. */
+export const SERVER_FOLDER_ROW: ProviderRowSpec = { key: 'server', label: SERVER_FOLDER_LABEL, hint: 'Ohne Konto, direkt auf dem Server dieser Seite', Icon: HardDrive };
+
 const WEB = Platform.OS === 'web';
 
 export interface ProviderListProps {
@@ -72,9 +80,11 @@ export interface ProviderListProps {
   icloudFolder?: boolean;
   /** R13-SIC1-B4: providers over HTTP (OneDrive, Dropbox, Google Drive, GitHub, WebDAV) here; false in the iOS app of 1.0. */
   remote?: boolean;
+  /** W2: the page's own server offers the sync folder (browser only) – the row „Ordner auf diesem Server“ comes first. */
+  serverFolder?: boolean;
   busy: boolean;
-  /** A form provider or an OAuth provider: its form resp. explanation opens (or closes) under the row. */
-  onOpen: (provider: FormProvider | OAuthProviderId) => void;
+  /** A form provider, an OAuth provider or the folder on this server: its form resp. explanation opens (or closes) under the row. */
+  onOpen: (provider: OpenableProvider) => void;
   /** Called right from the tap (the folder picker needs the gesture). */
   onPickFolder: () => void;
   /** The row whose form or explanation is open. */
@@ -92,18 +102,18 @@ export interface ProviderListProps {
 /** „noch nicht freigeschaltet“ resp. „bald“ next to a row's name. */
 const pillOf = (r: ProviderRowSpec, on: boolean): string | undefined => (r.soon ? 'bald' : r.oauth && !on ? 'noch nicht freigeschaltet' : undefined);
 
-export function ProviderList({ theme, folderAvailable, icloudFolder = false, remote = true, busy, onOpen, onPickFolder, open, form, enabled = signInAvailable, locked = false }: ProviderListProps) {
+export function ProviderList({ theme, folderAvailable, icloudFolder = false, remote = true, serverFolder = false, busy, onOpen, onPickFolder, open, form, enabled = signInAvailable, locked = false }: ProviderListProps) {
   const listed = icloudFolder
     ? [ICLOUD_FOLDER_ROW, ...PROVIDER_ROWS.filter((r) => r.key !== 'folder' && r.key !== 'icloud')]
     : PROVIDER_ROWS.filter((r) => r.key !== 'folder' || folderAvailable);
-  const rows = remote ? listed : listed.filter((r) => r.key === 'folder' || r.key === 'icloud');
+  const rows = remote ? [...(serverFolder && WEB ? [SERVER_FOLDER_ROW] : []), ...listed] : listed.filter((r) => r.key === 'folder' || r.key === 'icloud');
   return (
     <View accessibilityRole="list" accessibilityLabel="Speicherorte">
       {rows.map((r, i) => {
         const on = !locked && (r.oauth ? enabled(r.oauth) : !r.soon);
         const pill = locked ? undefined : pillOf(r, on);
         // a provider that is not switched on still opens its explanation (what works until then)
-        const press = r.soon || busy || locked ? undefined : r.key === 'folder' ? onPickFolder : () => onOpen(r.key as FormProvider | OAuthProviderId);
+        const press = r.soon || busy || locked ? undefined : r.key === 'folder' ? onPickFolder : () => onOpen(r.key as OpenableProvider);
         const isOpen = open === r.key;
         const expandable = r.key !== 'folder' && !r.soon;
         return (
@@ -336,6 +346,37 @@ export function OAuthPanel({ theme, provider, enabled, busy, error, onConnect, o
       <View style={styles.chips}>
         {enabled ? <Chip label={busy ? 'Leitet weiter …' : `Mit ${t.label} verbinden`} theme={theme} onPress={busy ? undefined : onConnect} /> : null}
         <Chip label={enabled ? 'Abbrechen' : 'Schließen'} theme={theme} onPress={onCancel} />
+      </View>
+    </View>
+  );
+}
+
+export interface ServerPanelProps {
+  theme: Theme;
+  busy: boolean;
+  /** Why the check of the folder failed. */
+  error?: string;
+  onConnect: () => void;
+  onCancel: () => void;
+}
+
+/** W2: the explanation under „Ordner auf diesem Server“ with „Verbinden“ – nothing to type. */
+export function ServerPanel({ theme, busy, error, onConnect, onCancel }: ServerPanelProps) {
+  useEscapeLayer(true, onCancel);
+  return (
+    <View testID="sync-server" style={[styles.form, { borderColor: theme.c.border, backgroundColor: theme.c.surface2 }]}>
+      <View style={styles.help}>
+        <Text style={[styles.body, { fontFamily: FONT.ui, color: theme.c.ink }]}>Der Abgleich-Ordner liegt auf dem Server, von dem diese Seite kommt – kein Konto, kein Passwort.</Text>
+        <Text style={[styles.hint, { fontFamily: FONT.ui, color: theme.c.ink2 }]}>{`${APP_NAME} legt dort nur Verschlüsseltes ab. Jedes weitere Gerät öffnet dieselbe Adresse und wählt hier denselben Ordner.`}</Text>
+      </View>
+      {error ? (
+        <Text testID="sync-form-error" accessibilityRole="alert" style={[styles.body, { fontFamily: FONT.ui, color: theme.c.bad }]}>
+          {error}
+        </Text>
+      ) : null}
+      <View style={styles.chips}>
+        <Chip label={busy ? 'Prüft …' : 'Verbinden'} theme={theme} onPress={busy ? undefined : onConnect} />
+        <Chip label="Abbrechen" theme={theme} onPress={onCancel} />
       </View>
     </View>
   );

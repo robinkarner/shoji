@@ -45,7 +45,8 @@ export function UpgradeBackupFailed({ palette, from, to, message, bundle, onOpen
   );
 }
 
-function GateButton({ label, onPress, palette }: { label: string; onPress: () => void; palette: Palette }) {
+/** A button of the gate's messages (also NewerDataBlocked, W3-3): at least 44 px high, surface with a strong border. */
+export function GateButton({ label, onPress, palette }: { label: string; onPress: () => void; palette: Palette }) {
   return (
     <Pressable
       onPress={onPress}

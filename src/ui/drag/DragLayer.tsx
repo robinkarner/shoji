@@ -154,6 +154,9 @@ export function DragLayer() {
     if (ghostItemId) probeGhostReady();
   }, [ghostItemId]);
 
+  // r14-gl7 (KP-1 step 0): the ghost's size apart from its motion – it moves every frame of a drag (Gate A); with the size in the
+  // same style Reanimated sent each frame's transform through the shadow tree's commit (no partial updates)
+  const size = useAnimatedStyle(() => ({ width: ghostW.value, height: ghostH.value }));
   const style = useAnimatedStyle(() => {
     // over a delete zone (P05-B2, ghostHover → 1) the ghost shrinks towards the grip – the point under the pointer stays put:
     // the scale works around the centre, so the box moves by (1 − s)·(grip − centre) – fades a little and rises above the zone
@@ -164,8 +167,6 @@ export function DragLayer() {
     return {
       // ghostOpacity is 1 except while the ghost vanishes into a delete zone (r12s/p05); the clamp guards a spring's rest
       opacity: isDragBusy(phase.value) ? Math.max(0, Math.min(1, ghostOpacity.value)) * fade : 0,
-      width: ghostW.value,
-      height: ghostH.value,
       transform: [
         { translateX: ghostX.value + (1 - s) * (grabX.value - ghostW.value / 2) + k * ghostHoverDx.value },
         { translateY: ghostY.value + (1 - s) * (grabY.value - ghostH.value / 2) + k * ghostHoverDy.value },
@@ -181,7 +182,7 @@ export function DragLayer() {
   const chip = kind === 'chip';
   return (
     <View style={styles.layer}>
-      <Animated.View style={[styles.ghost, style]} {...GHOST_MARK}>
+      <Animated.View style={[styles.ghost, size, style]} {...GHOST_MARK}>
         <Animated.View style={[StyleSheet.absoluteFill, { borderRadius: chip ? RADIUS.block : RADIUS.card, boxShadow: theme.c.shadowLift }, shadowStyle]} />
         {chip ? (
           <GhostChip item={item} colorKey={colorKey} theme={theme} meta={meta} />

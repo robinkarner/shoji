@@ -4,10 +4,11 @@
 // would leave an item without its column or time range, or overlapping time ranges (I7), because a sync changed things since.
 // Pure TypeScript, deterministic.
 
-import type { Column, DatasetEdit, Id, Item, SectionEdit, TimeRange } from '../domain/types';
+import type { Asset, Column, DatasetEdit, Id, Item, SectionEdit, Settings, TimeRange } from '../domain/types';
 import { validateTimeRangeSet } from '../domain/validate';
 import type { SyncDataDiff, TableDiff } from '../sync/materialize';
 import { linkId, RECORD_ENTITIES, type SyncData, SYNC_LIST_OF, type SyncListKey } from '../sync/schema';
+import { byId, guardedMemoryRows, guardedSettingsPatch } from './rowMerge';
 
 /** Every list of the data set (r13-u5w1: from the sync's register SYNC_LIST_OF, so a new table is never forgotten here). */
 const TABLES: readonly SyncListKey[] = RECORD_ENTITIES.map((e) => SYNC_LIST_OF[e]);
@@ -64,6 +65,74 @@ export function datasetEditDiff(edit: DatasetEdit, direction: 'undo' | 'redo'): 
   const lists = {} as Record<Table, TableDiff<unknown>>;
   for (const key of TABLES) lists[key] = table((edit as Record<string, SectionEdit<unknown>[] | undefined>)[key]);
   return { ...lists, settings, changes } as SyncDataDiff;
+}
+
+/**
+ * R14-WN1-B3 (W1-4): the rows as an import's entry left them – the bases of its guarded undo (each row after the import) or redo
+ * (each row before it), per list; a row the entry created or removed on that side has none. `settings`: the keys as it left them.
+ */
+export interface DatasetBases {
+  lists: Partial<Record<SyncListKey, readonly unknown[]>>;
+  settings: Record<string, unknown>;
+}
+
+/** The bases of an import's undo or redo (DatasetBases). */
+export function datasetEditBases(edit: DatasetEdit, direction: 'undo' | 'redo'): DatasetBases {
+  const lists: Partial<Record<SyncListKey, unknown[]>> = {};
+  for (const table of TABLES) {
+    const rows = (edit as Record<string, SectionEdit<unknown>[] | undefined>)[table] ?? [];
+    const left = rows.flatMap((row) => {
+      const source = direction === 'undo' ? row.after : row.before;
+      return source ? [source] : [];
+    });
+    if (left.length) lists[table] = left;
+  }
+  const side = edit.settings ? (direction === 'undo' ? edit.settings.after : edit.settings.before) : {};
+  return { lists, settings: { ...side } };
+}
+
+/** The base rows of one list (DatasetBases), typed. */
+export function basesIn<T>(bases: DatasetBases, list: SyncListKey): readonly T[] {
+  return (bases.lists[list] ?? []) as readonly T[];
+}
+
+/** What memory holds of the lists guardedDiffOnMemory works out (the store's state). */
+export interface DatasetMemory {
+  items: Readonly<Record<Id, Item>>;
+  columns: readonly Column[];
+  timeRanges: readonly TimeRange[];
+  assets: ReadonlyMap<Id, Asset>;
+  settings: Settings;
+}
+
+/**
+ * R14-WN1-B3, RV-W1-6: the part of an import's undo or redo that memory takes – what the guarded write will keep, worked out on
+ * memory's rows: a row put field by field where memory still shows its base, removed only while memory shows it as its base (else
+ * it stays, as another tab changed it), a setting only while memory shows it as the entry left it. Items, columns, time ranges,
+ * media and settings; pinboards and the rows of data stage v6 take theirs in their slices, documents and links after the write.
+ * `skipped`: something stays as memory shows it changed since (the toast says so).
+ */
+export function guardedDiffOnMemory(memory: DatasetMemory, diff: SyncDataDiff, bases: DatasetBases): { diff: SyncDataDiff; skipped: boolean } {
+  let skipped = false;
+  const table = <T extends { id: Id }>(rows: Iterable<T>, d: TableDiff<T>, list: SyncListKey): TableDiff<T> => {
+    const out = guardedMemoryRows(byId([...rows]), d.put, byId(basesIn<T>(bases, list)), d.remove);
+    if (out.skipped) skipped = true;
+    return { put: out.put, remove: out.remove };
+  };
+  const kept = guardedSettingsPatch(memory.settings as unknown as Record<string, unknown>, bases.settings, diff.settings as Record<string, unknown>);
+  if (kept.skipped) skipped = true;
+  const settings = kept.patch;
+  return {
+    diff: {
+      ...diff,
+      items: table(Object.values(memory.items), diff.items, 'items'),
+      columns: table(memory.columns, diff.columns, 'columns'),
+      timeRanges: table(memory.timeRanges, diff.timeRanges, 'timeRanges'),
+      assets: table(memory.assets.values(), diff.assets, 'assets'),
+      settings: settings as SyncDataDiff['settings'],
+    },
+    skipped,
+  };
 }
 
 /**

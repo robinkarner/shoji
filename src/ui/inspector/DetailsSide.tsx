@@ -54,9 +54,12 @@ function sideMark(open: boolean, edge: SideEdge): object {
   return Platform.OS === 'web' ? { dataSet: { side: 'details', sidestate: open ? 'open' : 'closed', sideedge: edge } } : {};
 }
 
-/** Web: the row of a panel on the right carries `data-siderow="right"` (its clip rule, see ensureClipRule). */
+/**
+ * Web: the row carries `data-siderow="right|left"` – a panel on the right its clip rule (see ensureClipRule); 1.1-WN-GP1/GP2: the
+ * board finds the hull beside it through it (Board, glidesFromWhereDrawn).
+ */
 function rowMark(edge: SideEdge): object {
-  return Platform.OS === 'web' && edge === 'right' ? { dataSet: { siderow: 'right' } } : {};
+  return Platform.OS === 'web' ? { dataSet: { siderow: edge } } : {};
 }
 
 /**
@@ -120,11 +123,12 @@ export function DetailsSide({ panel, onClose, renderContent, style, children }: 
   const right = edge === 'right';
   // r14-sl1: the content's width (the wider one while the panel glides narrower) and the switch for the head
   const contentWidth = useWiderWhileGliding(panel.panelWidth);
-  const { stage, toggle, full } = panel;
-  const panelSwitch = useMemo<PanelSwitch | undefined>(() => (toggle ? { stage, toggle, full } : undefined), [stage, toggle, full]);
+  const { stage, toggle, full, wideFull } = panel;
+  const panelSwitch = useMemo<PanelSwitch | undefined>(() => (toggle ? { stage, toggle, full, wideFull } : undefined), [stage, toggle, full, wideFull]);
   // compact „wide“: the hull over the view (absolute) – also while it glides back to the narrow stage; its width one painted frame
-  // after the switch (the content's relayout is painted first, then the glide starts, as at the opening)
-  const over = useLingerWhileGliding(panel.full && panel.placement === 'inflow');
+  // after the switch (the content's relayout is painted first, then the glide starts, as at the opening). GP1: the same while a new
+  // card's title is written (writeOver) – there the spacer stays 0 until the writing ends, then glides to the hull's width
+  const over = useLingerWhileGliding((panel.full || !!panel.writeOver) && panel.placement === 'inflow');
   const overWidth = useValueAfterPaint(!panel.open ? 0 : panel.full ? panel.panelWidth : panel.width);
   const content = (where: SideWhere, id: Id | undefined) =>
     persistent ? (
@@ -144,7 +148,7 @@ export function DetailsSide({ panel, onClose, renderContent, style, children }: 
       </View>
     ) : null;
   // the narrow stage's room in the row while the hull lies over the view (compact „wide“)
-  const spacer = over ? <View style={[styles.spacer, { width: panel.width }, SIDE_SLIDE]} /> : null;
+  const spacer = over ? <View style={[styles.spacer, { width: panel.writeOver || !panel.open ? 0 : panel.width }, SIDE_SLIDE]} /> : null;
   // G5-E5: the part of the view's right edge the overlay covers while it stands open (its slide in and out takes the same commit);
   // r13-gk2: on the left the same for the view's left edge (the pinboard's island with its name)
   const overlayOpen = overlayStandsOpen(panel);
@@ -161,7 +165,7 @@ export function DetailsSide({ panel, onClose, renderContent, style, children }: 
   const resize = panel.resize;
   const panelEdge =
     resize && edgeAt > 0 && !persistent && !isTouchPointer() ? (
-      <PanelEdge edge={edge} at={edgeAt} snaps={resize.snaps} width={panel.panelWidth} onCommit={resize.commit} label="Breite der Leiste" theme={theme} mark="details" />
+      <PanelEdge edge={edge} at={edgeAt} snaps={resize.snaps} width={panel.edgeWidth ?? panel.panelWidth} onCommit={resize.commit} label="Breite der Leiste" theme={theme} mark="details" />
     ) : null;
   return (
     <View style={[styles.row, style]} {...rowMark(edge)} {...tapBeside}>

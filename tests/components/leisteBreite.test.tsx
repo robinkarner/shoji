@@ -253,13 +253,14 @@ describe('the board beside the panel in the app: one layout with the end width, 
         expectOnlyCards(open, [a], 'open');
         // the stage switch „Leiste breiter“: across one layout for the wider panel; upright compact „wide“ lies over the board,
         // which keeps the narrow room – no layout at all
-        const wider = screen.queryAllByLabelText('Leiste breiter');
+        // 1.1-WN-GP1: upright compact the switch is „Vollbild“ / „Vollbild beenden“ (the whole view)
+        const wider = screen.queryAllByLabelText(/^(Leiste breiter|Vollbild)$/);
         expect(wider.length).toBeGreaterThan(0);
         const wide = await step(() => fireEvent.press(wider[0]), (hull) => d.width - (hull >= d.width ? panel : hull), d);
         const wideWant = wide.hull >= d.width ? [] : [expect.objectContaining({ vw: d.width, panel: wide.hull })];
         expect({ step: `${d.name} ${side} wider`, layouts: wide.layouts }).toEqual({ step: `${d.name} ${side} wider`, layouts: wideWant });
         expectOnlyCards(wide, [a], 'wider');
-        const narrower = screen.queryAllByLabelText('Leiste schmaler');
+        const narrower = screen.queryAllByLabelText(/^(Leiste schmaler|Vollbild beenden)$/);
         const narrow = await step(() => fireEvent.press(narrower[0]), yogaOpen, d);
         const narrowWant = wide.hull >= d.width ? [] : [expect.objectContaining({ vw: d.width, panel })];
         expect({ step: `${d.name} ${side} narrower`, layouts: narrow.layouts }).toEqual({ step: `${d.name} ${side} narrower`, layouts: narrowWant });

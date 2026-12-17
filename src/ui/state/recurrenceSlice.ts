@@ -58,6 +58,7 @@ import { newSeriesPlan, type RecurrencePattern } from '@/core/recurrence/templat
 import { toggleDay } from '@/core/recurrence/toggleDay';
 import { isEmptyPlan, leadTest, planAll, type Series, type SeriesPatch, weekPlan } from '@/core/recurrence/weekPlan';
 import type { ChangeSet, Repository } from '@/core/store/repository';
+import { basesOf } from '@/core/store/rowMerge';
 import { newId } from '@/platform/ids';
 import { isDragBusyJs, whenNoDrag } from '@/ui/drag/dragBusy';
 
@@ -700,6 +701,10 @@ export function createRecurrenceSlice(ctx: RecurrenceSliceContext): { state: Rec
     if (dayPuts.length) cs.recurrenceDays = dayPuts;
     if (dayGone.length) cs.deleteRecurrenceDayIds = dayGone;
     if (removal?.cards?.ids.length) Object.assign(cs, removalChangeSet(removal.cards));
+    // r14-w1 (W1-2): changed sections and day entries go field by field onto the stored rows (another tab's fields stay)
+    const sectionBases = basesOf(parts.sections);
+    const dayBases = basesOf(parts.days);
+    if (sectionBases.length || dayBases.length) cs.before = { ...(sectionBases.length ? { recurrences: sectionBases } : {}), ...(dayBases.length ? { recurrenceDays: dayBases } : {}) };
     return {
       write: async () => {
         // r14-sp: refused twice, the series stays on screen and waits for „Erneut versuchen“ – no entry, the hint instead
@@ -768,7 +773,8 @@ export function createRecurrenceSlice(ctx: RecurrenceSliceContext): { state: Rec
         return {
           write: async () => {
             // r14-sp: with the net (no entry here either); refused twice, the week items wait for „Erneut versuchen“
-            await ctx.persist({ items: plan.items, deleteItemIds: plan.deleteItemIds, itemPatches: patches });
+            // r14-w1: guarded – a week item another tab created meanwhile stays (same id), a field it changed since too
+            await ctx.persist({ items: plan.items, deleteItemIds: plan.deleteItemIds, itemPatches: patches, guarded: true });
             return rows;
           },
         };
@@ -800,6 +806,8 @@ export function createRecurrenceSlice(ctx: RecurrenceSliceContext): { state: Rec
         if (patches.length) ctx.itemRows([], [], patches);
         const cs: ChangeSet = { recurrenceDays: [t.entry.after] };
         if (patches.length) cs.itemPatches = patches;
+        // r14-w1 (W1-2): a day entry that was there goes field by field onto the stored row
+        if (t.entry.before) cs.before = { recurrenceDays: [t.entry.before] };
         return {
           write: async () => {
             // r14-sp: with the net (as stageEntry)

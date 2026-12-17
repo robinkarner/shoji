@@ -339,9 +339,15 @@ test.describe('Spaltenname in der Anlege-Leiste', { tag: ['@desktop', '@kalender
       await renameColumn(page, COLUMNS[0], name);
       await gotoReady(page, '/calendar');
       await kalenderModus(page, 'Stunden');
-      await page.mouse.click(700, 520);
       const pick = geistSpalte(page);
-      await expect(pick).toContainText(name.slice(0, 3));
+      // the switch to „Stunden“ settles in its first frames (the hours scroll to the morning); a place chosen in them goes with the
+      // grid it was chosen in (Calendar: another grid or hour height lets go of it) – the click again until the bar stays 250 ms
+      // (the bug hunt after the acceptance of Los 1.1-GL: the click came 30 ms after the switch, the bar went, `lines` read [])
+      await expect(async () => {
+        if ((await page.locator(`${SCENE} [data-createspot]`).count()) === 0) await page.mouse.click(700, 520);
+        await page.waitForTimeout(250);
+        await expect(pick).toContainText(name.slice(0, 3), { timeout: 100 });
+      }).toPass({ timeout: 5000 });
       const text = pick.locator('div[dir]').last();
       await expect.poll(async () => (await text.evaluate(readLineBreaks)).lines, name).toEqual(lines);
       expect((await text.evaluate(readLineBreaks)).hardBreaks, name).toEqual([]);

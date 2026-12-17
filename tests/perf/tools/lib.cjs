@@ -3,7 +3,7 @@
 //
 // - Sessions: Chrome headless (Playwright, channel 'chrome'; PW_CHROMIUM=<path> for a cloud container), one browser
 //   context per session (own IndexedDB), Date anchored at 2026-10-09 10:00 Vienna (KW 41, like tests/web/fixtures.ts);
-//   against the dev server (8082) the bundle is fetched once and the Metro sockets are muted, like freezeDevServer.
+//   against the dev server (8088) the bundle is fetched once and the Metro sockets are muted, like freezeDevServer.
 // - rAF logger and marks (pointerdown/up, key, first move) as in tests/perf/PROTOKOLL.md §6c: missed per gap =
 //   max(0, round(dt / 16.67) − 1), share = missed / (frames + missed). CPU throttling via CDP only inside the window.
 // - Long tasks (PerformanceObserver 'longtask') and long animation frames ('long-animation-frame': duration,
@@ -26,8 +26,8 @@
 //   calendar and pinboard right). Every result file names the resolved sides and their origin (leisteSeite, R13-KL1-B3).
 // - Result files tests/perf/web-chrome-<date>-<paket>[-<label>].json; an existing file is never overwritten (L-21).
 //
-// Ports: 8082 dev server; 8091–8099 production exports of a working state (npm run perf:dist, scripts/serve-dist.mjs);
-// never 8085 (Robin's checked version) – refused here as well.
+// Ports (N368): 8088 dev server; 8091–8099 production exports of a working state (npm run perf:dist, scripts/serve-dist.mjs);
+// never 8082 (Robin's checked version), 8086 (his Werbe-Version) or 8085 (his version before N368) – refused here as well.
 'use strict';
 /* global __dirname -- CommonJS in Node: eslint-config-expo lints .cjs without Node globals */
 
@@ -65,10 +65,10 @@ function env(name, fallback) {
 }
 const envList = (name, fallback) => String(env(name, fallback)).split(',').map((s) => s.trim()).filter(Boolean);
 
-/** Base URL from BASE; refuses Robin's checked version on 8085. */
+/** Base URL from BASE (default the dev server 8088); refuses Robin's versions (8082 since N368, 8086, and 8085 before N368). */
 function baseUrl() {
-  const base = String(env('BASE', 'http://localhost:8082')).replace(/\/$/, '');
-  if (/:8085$/.test(base)) throw new Error('BASE :8085 ist Robins geprüfte Version – nie dagegen messen (Messports 8091–8099).');
+  const base = String(env('BASE', 'http://localhost:8088')).replace(/\/$/, '');
+  if (/:(8082|8085|8086)$/.test(base)) throw new Error(`BASE ${base} ist eine Version von Robin (8082 geprüfte Version, 8086 Werbe-Version, 8085 bis N368) – nie dagegen messen (Messports 8091–8099).`);
   return base;
 }
 /** Production export (measuring port 809x) or dev server. */

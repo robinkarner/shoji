@@ -98,9 +98,13 @@ function Preview({ docId, theme }: { docId: Id | undefined; theme: Theme }) {
       setShown({ id: docId, markdown: peek.markdown });
       return;
     }
-    void s.preloadDocument(docId).then((d) => {
-      if (alive && d) setShown({ id: docId, markdown: d.markdown });
-    });
+    // R14-WN3-B5: a failed read (the database closed by another tab's lift) keeps the preview as it is
+    void s.preloadDocument(docId).then(
+      (d) => {
+        if (alive && d) setShown({ id: docId, markdown: d.markdown });
+      },
+      () => undefined,
+    );
     return () => {
       alive = false;
     };

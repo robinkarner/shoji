@@ -3,12 +3,15 @@
 // (G2 no. 5, W-E9 „nie während eines Ziehens“) – and waits until after the drop. DragProvider sets it from its ghost (the ghost
 // is mounted from the lift until the drop or cancel has landed). No React, no SharedValue: the store reads it at once.
 // r13-g23 (G23-E1): a new day waits for the drop too (appStore startDayClock) – it lays the cards of „Heute“ out anew.
+// WN1 (RV-W1-3): with the dragged card's id – rows another tab wrote are read after DAY_DRAG_WAIT_MS of a drag, all but this card.
 
 let busy = false;
+let dragged: string | undefined;
 const waiters = new Set<() => void>();
 
-/** DragProvider: a ghost is up (true) or gone (false); going idle runs what waited, in order. */
-export function setDragBusy(next: boolean): void {
+/** DragProvider: a ghost is up (true, with its card) or gone (false); going idle runs what waited, in order. */
+export function setDragBusy(next: boolean, itemId?: string): void {
+  dragged = next ? itemId : undefined;
   if (busy === next) return;
   busy = next;
   if (busy) return;
@@ -20,6 +23,11 @@ export function setDragBusy(next: boolean): void {
 
 export function isDragBusyJs(): boolean {
   return busy;
+}
+
+/** The card being dragged (undefined: none, or the ghost did not name it). */
+export function draggedItemJs(): string | undefined {
+  return busy ? dragged : undefined;
 }
 
 /**

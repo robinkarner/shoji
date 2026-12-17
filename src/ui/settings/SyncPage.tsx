@@ -37,13 +37,16 @@
 // action; waiting for another device's files the block offers „Weiter warten“ or „Ohne Gerät <Name> weiter“ after 10 minutes; a
 // second tab says „Abgleich läuft in einem anderen Tab“. Under „Speicherort“ the workspace shortened with the number of items and
 // „Sync-Bericht kopieren“ (core/sync/syncReport.ts, no contents).
+// Los 1.1-W W2: where the page's own server offers the sync folder (useServerFolder, browser only) the list starts with „Ordner
+// auf diesem Server“; its explanation (ServerPanel) connects with serverFolderConnection() through the same connect as a form.
+// That connection has nothing to renew (no login): no „Verbindung erneuern“ for it.
 
 import { useEffect, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 
 import { APP_NAME } from '@/core/domain/appName';
 import { DEMO_SYNC_TEXT } from '@/core/exchange/demoData';
-import type { ConnectionInput, ConnectionSpec, FormProvider, SyncProvider } from '@/core/sync/connections';
+import { type ConnectionInput, type ConnectionSpec, type FormProvider, SERVER_FOLDER_LABEL, serverFolderConnection, type SyncProvider } from '@/core/sync/connections';
 import { folderSilentText } from '@/core/sync/folderSilence';
 import { type OAuthProviderId, oauthReconfirmText } from '@/core/sync/oauth';
 import { type DeviceFile, NEWER_VERSION_TEXT } from '@/core/sync/workspace';
@@ -69,7 +72,8 @@ import { SettingsRow } from './IcsExportRow';
 import { ChoiceBlock, CreateBlock, ForeignBlock, formatWhen, JoinBlock, lastRunHint, ListBlock, RecoveryKeyBlock, syncStyles, TamperedBlock, WaitingBlock } from './SyncBlocks';
 import { syncCloudLines } from './syncCloudLines';
 import { SyncProbe } from './SyncProbe';
-import { ConnectForm, OAuthPanel, ProviderList } from './SyncProviders';
+import { ConnectForm, OAuthPanel, type OpenableProvider, ProviderList, ServerPanel } from './SyncProviders';
+import { useServerFolder } from './useServerFolder';
 
 /** So many entries of „Nicht übernommen“ stand there; the rest as „+ n weitere“. */
 const ISSUES_SHOWN = 5;
@@ -239,8 +243,9 @@ export function SyncPage({ stacked }: SyncPageProps) {
   const [reportCopied, setReportCopied] = useState<boolean | undefined>(undefined);
 
   const [form, setForm] = useState<{ provider: FormProvider; renew?: boolean; initial?: ConnectionInput } | undefined>(undefined);
-  /** r13-s3a: the OAuth provider whose explanation is open. */
-  const [panel, setPanel] = useState<OAuthProviderId | undefined>(undefined);
+  /** r13-s3a: the OAuth provider whose explanation is open; W2: or the folder on this server. */
+  const [panel, setPanel] = useState<OAuthProviderId | 'server' | undefined>(undefined);
+  const serverFolder = useServerFolder();
   const [formError, setFormError] = useState<string | undefined>(undefined);
   /** R13-S3A-B6: why the last „Verbindung erneuern“ ended without a connection – shown while the state's message is the same. */
   const [renewError, setRenewError] = useState<{ message: string; during: string | undefined } | undefined>(undefined);
@@ -265,7 +270,7 @@ export function SyncPage({ stacked }: SyncPageProps) {
 
   const store = useSyncStore.getState();
 
-  const openForm = (provider: FormProvider | OAuthProviderId) => {
+  const openForm = (provider: OpenableProvider) => {
     setFormError(undefined);
     if (provider === 'github' || provider === 'webdav') {
       setPanel(undefined);
@@ -309,7 +314,10 @@ export function SyncPage({ stacked }: SyncPageProps) {
     setBusy(false);
     // the check at the provider failed: nothing changed, the message belongs to the form; otherwise the state shows the rest
     if (r.kind === 'failed' && !useSyncStore.getState().connected) setFormError(r.message);
-    else setForm(undefined);
+    else {
+      setForm(undefined);
+      setPanel(undefined);
+    }
   };
   const disconnect = async (deleteCloud: boolean) => {
     setBusy(true);
@@ -343,7 +351,7 @@ export function SyncPage({ stacked }: SyncPageProps) {
   const syncButton = folderName ? <Chip label={running ? 'Gleicht ab …' : 'Jetzt abgleichen'} theme={theme} onPress={running ? undefined : () => void store.syncNow()} /> : null;
   const isRemote = !!target && target.provider !== 'folder';
   // the form renews GitHub and WebDAV; OAuth providers renew with one sign-in (A7)
-  const renewable = (target?.provider === 'github' || target?.provider === 'webdav') && (problem === 'auth' || problem === 'forbidden');
+  const renewable = (target?.provider === 'github' || target?.provider === 'webdav') && target.providerLabel !== SERVER_FOLDER_LABEL && (problem === 'auth' || problem === 'forbidden');
   const oauthRenewable = (target?.provider === 'onedrive' || target?.provider === 'dropbox' || target?.provider === 'gdrive') && problem === 'auth';
   // R13-S3B-B2: Google's expected hourly request in the browser – calm, not an error
   const reconfirm = oauthRenewable && !!target && error === oauthReconfirmText(target.providerLabel);
@@ -491,13 +499,16 @@ export function SyncPage({ stacked }: SyncPageProps) {
             folderAvailable={folderAvailable}
             icloudFolder={folderSwitch && folderAvailable}
             remote={remoteAvailable}
+            serverFolder={serverFolder}
             busy={busy || running || blocked}
             locked={blocked}
             open={panel ?? (form && !form.renew ? form.provider : undefined)}
             onOpen={openForm}
             onPickFolder={() => void store.pickFolder()}
             form={
-              panel ? (
+              panel === 'server' ? (
+                <ServerPanel key="server" theme={theme} busy={busy} error={formError} onConnect={() => void submit(serverFolderConnection())} onCancel={() => setPanel(undefined)} />
+              ) : panel ? (
                 <OAuthPanel
                   key={panel}
                   theme={theme}

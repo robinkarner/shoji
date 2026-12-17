@@ -5,7 +5,7 @@
 //
 // - rest: the card is not chosen; every pull drags it (mouse from 4 px, touch after the 250-ms hold).
 // - selected („gewählt“, after a click): details open, the title ready with the caret at the end (N024) – every pull still drags,
-//   also over the text; Entf and Rücktaste ask for the deletion (U-E9).
+//   also over the text; Entf asks for the deletion (U-E9, V331), the Rücktaste deletes a character and writes (N421).
 // - writing („schreibt“): only once the user really writes – a character typed or pasted, an arrow, Pos1/Ende or Umschalt key in
 //   the title, a double (word) or triple click (whole title) on the text, a further click without movement exactly on the text of
 //   the open title, or a new or duplicated item whose title opens marked. Then a press exactly on the text belongs to the text
@@ -68,19 +68,27 @@ export interface TitleKey {
   metaKey?: boolean;
   altKey?: boolean;
   repeat?: boolean;
+  /** A key of an input method's composition (marked text, iOS and Android keyboards): always the text's (N421). */
+  isComposing?: boolean;
 }
 
 /**
  * What a key does to a card or block in `state` (U-E9):
- * - `ask`: Entf or Rücktaste – the question „„X“ löschen?“ (rest: the focused card or block; selected: the title is ready, caret
- *   at the end, nothing typed, nothing marked – there it deleted no character);
+ * - `ask`: the question – Entf at rest (the focused card or block) and while selected (the title is ready, caret at
+ *   the end, nothing typed, nothing marked – there it deletes no character; N061 V331), the Rücktaste only at rest;
  * - `swallow`: the same key held down – a held key acts once;
- * - `write`: the key starts writing (U-E8: arrows, Pos1/Ende, Umschalt, Strg/Cmd+A, a character) – the field then does as usual;
- * - `none`: nothing of this rule (writing: Entf and Rücktaste delete characters; Enter, Esc, Tab as always).
+ * - `write`: the key starts writing (U-E8: arrows, Pos1/Ende, Umschalt, Strg/Cmd+A, a character; N421: the Rücktaste in the open
+ *   title, which deletes a character there) – the field then does as usual;
+ * - `none`: nothing of this rule (writing: Entf and Rücktaste delete characters; Enter, Esc, Tab as always; a key of a composition).
  * With Strg, Cmd or Alt Entf and Rücktaste are no deletion of the card (word or line deletion in a field, browser keys).
+ * N421 (Robin, iPad: the screen keyboard's delete key in the open title asked for the element's deletion –
+ *): the Rücktaste never asks from an open title. Until then it asked while the title was only
+ * selected (U-E9, a proposal of the Leitung for iPad and Mac keyboards, never confirmed by Robin).
  */
 export function titleKeyAction(state: TitleState, k: TitleKey): 'ask' | 'swallow' | 'write' | 'none' {
-  if (state === 'writing') return 'none';
+  if (state === 'writing' || k.isComposing) return 'none';
+  // N421: in the open title the Rücktaste is the text's – it deletes a character (held: one after another) and the title writes
+  if (state === 'selected' && k.key === 'Backspace') return 'write';
   const mod = !!(k.ctrlKey || k.metaKey);
   if ((k.key === 'Delete' || k.key === 'Backspace') && !mod && !k.altKey) {
     // Umschalt+Entf (cut under Windows) in an open title is a key of the text, not of the card
@@ -94,9 +102,9 @@ export function titleKeyAction(state: TitleState, k: TitleKey): 'ask' | 'swallow
   return 'none';
 }
 
-/** The second Entf (or Rücktaste) in the question confirms it; a held key acts once (U-E9). */
+/** The second Entf (or Rücktaste) in the question confirms it; a held key acts once (U-E9); a key of a composition never (N421). */
 export function confirmKeyAction(k: TitleKey): 'confirm' | 'swallow' | 'none' {
-  if ((k.key !== 'Delete' && k.key !== 'Backspace') || k.ctrlKey || k.metaKey || k.altKey || k.shiftKey) return 'none';
+  if ((k.key !== 'Delete' && k.key !== 'Backspace') || k.ctrlKey || k.metaKey || k.altKey || k.shiftKey || k.isComposing) return 'none';
   return k.repeat ? 'swallow' : 'confirm';
 }
 

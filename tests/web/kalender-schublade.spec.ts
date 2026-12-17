@@ -441,6 +441,11 @@ test.describe('kalender-schublade – Details über dem Kalender: das Raster rü
     expect(await edge.evaluate((el) => Number(getComputedStyle(el).opacity)), 'the edge line shows').toBeGreaterThan(0.9);
     const strip = await boxOf(edge);
     expect(fri.x, 'Friday right of the edge').toBeGreaterThan(strip.x);
+    // L-78 with r14-gl4 (GPV3; R14-REL10-T): „Details“ moves the block's open title into the details' title – the first Esc belongs
+    // to that field (D18: it ends the draft, the details stay), the second closes them
+    await page.keyboard.press('Escape');
+    await expect(panel, 'the first Esc ends the title, the details stay').toHaveCount(1);
+    await expect(page.locator('[data-overlay="details"] textarea:focus, [data-overlay="details"] input:focus')).toHaveCount(0);
     await page.keyboard.press('Escape');
     await expect(panel).toHaveCount(0);
     await page.waitForTimeout(600);

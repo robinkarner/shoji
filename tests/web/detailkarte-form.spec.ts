@@ -144,12 +144,21 @@ async function open(page: Page, id: string, inTray = false): Promise<Locator> {
   return card(page);
 }
 
-/** The card's height and whether its body scrolls. */
-async function measure(c: Locator): Promise<{ height: number; scrolls: number }> {
-  return c.evaluate((el) => {
+/** The gap between the card body's rows (DetailCard cardStyles.bodyInner, BODY_GAP). */
+const BODY_GAP = 8;
+
+/**
+ * The card's height, whether its body scrolls, and the room of its reading title (its height and the body's gap; 0 without one).
+ * L-78 with r14-gl4 (G-E9, N372; R14-REL10-T): the reading title no longer steps
+ * aside while the element writes it – every card here grew by that room (the series 510 → 541 px, six compartments 487 → 518). The
+ * order's limits were made for the card without it; they hold for the height less this room, the whole card still must not scroll.
+ */
+async function measure(c: Locator): Promise<{ height: number; scrolls: number; title: number }> {
+  return c.evaluate((el, gap) => {
     const body = el.querySelector('[data-cardbody]')?.parentElement?.parentElement as HTMLElement | null;
-    return { height: Math.round(el.getBoundingClientRect().height * 10) / 10, scrolls: body ? body.scrollHeight - body.clientHeight : 0 };
-  });
+    const title = el.querySelector('[data-cardtitle="full"]')?.getBoundingClientRect().height ?? 0;
+    return { height: Math.round(el.getBoundingClientRect().height * 10) / 10, scrolls: body ? body.scrollHeight - body.clientHeight : 0, title: title > 0 ? Math.round((title + gap) * 10) / 10 : 0 };
+  }, BODY_GAP);
 }
 
 /** The card's names and headings in their order (a row's name, the eyebrows). */
@@ -233,7 +242,9 @@ test.describe('Detailkarte wie Leiste und Handy (ME14)', { tag: ['@kalender'] },
       expect(await order(c), `${k.what}: Reihenfolge`).toEqual(k.names);
       const m = await measure(c);
       heights[k.what] = m.height;
-      expect(m.height, `${k.what}: höchstens ${k.max} px`).toBeLessThanOrEqual(k.max + 1);
+      heights[`${k.what} (Titel)`] = m.title;
+      expect(m.title, `${k.what}: the reading title stays (r14-gl4)`).toBeGreaterThan(BODY_GAP);
+      expect(m.height - m.title, `${k.what}: höchstens ${k.max} px ohne den Titel`).toBeLessThanOrEqual(k.max + 1);
       expect(m.scrolls, `${k.what}: die Karte rollt nicht`).toBeLessThan(1);
       // a line over every block after „Spalte“, all in borderStrong
       const ls = await lines(c);

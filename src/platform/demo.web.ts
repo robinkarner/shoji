@@ -1,6 +1,6 @@
 // The demo version in the browser (r13-ad1, AD-E4, AD1 requirement 3): the marker the demo server (scripts/serve-werbung.mjs,
 // port 8086) sets before the app's scripts, and the files of the data set next to index.html (/werbung/kennung.json, daten.json,
-// assets/…). Without the marker the app never asks for /werbung/ – the checked version (8085) and the test build have none; the
+// assets/…). Without the marker the app never asks for /werbung/ – the checked version (8082) and the test build have none; the
 // test build serves public/werbung/ all the same, the spec sets the marker with page.addInitScript. Every request is `no-store`
 // (a new data set after F5 is the new one); the caller ends them all after DEMO_FETCH_MS. A failure is thrown as a German
 // message for the toast, never logged (the test fixture counts console errors). Same base name and exports as demo.ts.

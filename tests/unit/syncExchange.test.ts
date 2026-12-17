@@ -270,6 +270,28 @@ describe('A2 Austausch (R13-S-REST)', () => {
 });
 
 describe('„Zusammenführen“ bei der ersten Wahl (Anforderungen 4 und 5, P-SR1-3)', () => {
+  // Schluss-Nachbesserung Los 1.1-WN (R14-WN2-B3, Querweg erster Abgleich): an own item in a time range that overlaps one of the
+  // folder's goes into that one (r14-wn2) – the toast says so, as the import's toast does
+  it('R14-WN2-B3: ein eigenes Element in einem überschneidenden Zeitbereich kommt mit, und die Meldung nennt es', async () => {
+    const { folder, pc } = await pcFolder(new MemoryTransport());
+    connect(folder);
+    // an own time range (renamed, so the device's list is its own and comes in): 08:00–12:00 overlaps the PC's „Morgens“ 07:00–09:00
+    const vormittag = { ...state().timeRanges.find((t) => t.name === 'Vormittag')!, name: 'Frühdienst' };
+    expect(await state().updateTimeRanges(state().timeRanges.map((t) => (t.id === vormittag.id ? vormittag : t)), 'Zeitbereich umbenannt')).toBe(true);
+    await state().createItem({ title: 'Am Vormittag', columnId: state().columns[0].id, week: '2026-W45', date: '2026-11-04', timeRangeId: vormittag.id });
+    // before: the choice names what does not fit and where it goes
+    const asked = await sync().pickFolder();
+    expect(asked).toMatchObject({ kind: 'choice', choice: { preset: 'merge' } });
+    const lines = asked?.kind === 'choice' ? (asked.choice.mergeFit ?? []) : [];
+    expect(lines).toHaveLength(1);
+    expect(lines[0]).toMatch(/^Zeitbereich „Frühdienst“ 08:00–12:00 überschneidet sich mit „Morgens“ 07:00–09:00: 1 Element kommt in „Morgens“/);
+    const outcome = await sync().resolveChoice('merge');
+    expect(outcome).toMatchObject({ kind: 'synced', moved: 1 });
+    expect(state().toast?.text).toContain('1 in anderem Zeitbereich');
+    const there = (await pc.sync()).data;
+    expect(there.items.find((i) => i.title === 'Am Vormittag')?.timeRangeId).toBe('pc-t1');
+  });
+
   it('Beitritt mit eigenen Daten: „Zusammenführen“ vorgewählt; danach beide Stände auf beiden Geräten, ohne Doppelte, ohne die Standard-Spalten und -Zeitbereiche des beitretenden Geräts; vorher die Sicherung', async () => {
     const { folder, pc } = await pcFolder(new MemoryTransport());
     connect(folder);

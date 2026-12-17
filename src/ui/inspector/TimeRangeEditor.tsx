@@ -45,8 +45,9 @@ const TIME_KEYBOARD: KeyboardTypeOptions = Platform.OS === 'ios' ? 'numbers-and-
 // at the bottom (before: order of creation, byOrderThenId)
 
 /**
- * Entwurf einer Zeile. `base` ist der gespeicherte Bereich, auf den sich der Entwurf bezieht: ändert er sich ohne Eingabe
- * (Undo, Testdaten, Import, eigener Speichervorgang), gilt der Entwurf nicht mehr und die Felder zeigen den gespeicherten Stand.
+ * Entwurf einer Zeile. `base` ist der gespeicherte Bereich, auf den sich der Entwurf bezieht. R14-W1-B6: ändert er sich ohne
+ * Eingabe (ein anderes Fenster, Undo, Testdaten, Import), bleibt Getipptes stehen und nur die unberührten Felder ziehen dem
+ * Speicher nach (draftAgainst); ohne Getipptes zeigen die Felder den gespeicherten Stand.
  */
 interface Draft {
   base: TimeRange;
@@ -58,6 +59,23 @@ interface Draft {
 }
 
 type RangeField = 'name' | 'from' | 'to';
+
+const RANGE_FIELDS: readonly RangeField[] = ['name', 'from', 'to'];
+
+/**
+ * R14-W1-B6 (as the title, W1-3): the draft against the stored range `r` now. Changed meanwhile (another window, an undo, an own
+ * save) the fields typed in keep their text and the untouched ones follow `r`; null when no field holds typed text (the row shows
+ * the stored range). The same draft object while `r` is its base.
+ */
+function draftAgainst(d: Draft | undefined, r: TimeRange): Draft | null {
+  if (!d) return null;
+  if (d.base === r) return d;
+  const typed = RANGE_FIELDS.filter((f) => d.value[f] !== d.base[f]);
+  if (typed.length === 0) return null;
+  const value: TimeRange = { ...r };
+  for (const f of typed) value[f] = d.value[f];
+  return { base: r, value, error: d.error, blocked: d.blocked };
+}
 
 // r13-kb1 (KB1-E1, R13-KD1-B8, AS-34 (a) „Anschieben statt Sperren, die Einstellungsliste zieht nach“): an overlap no longer
 // blocks – the list saves like the calendar's window (fitRangeEdit, one rule): the neighbours it overlaps are fitted, the row
@@ -283,15 +301,16 @@ export function TimeRangeEditor({ stacked, fresh }: { stacked?: boolean; fresh?:
     () =>
       registerOpenDraft(() => {
         for (const id of Object.keys(draftsRef.current)) {
-          const d = draftsRef.current[id];
+          const held = draftsRef.current[id];
           const stored = useAppStore.getState().timeRanges;
           const r = stored.find((t) => t.id === id);
-          if (!d || !r || d.base !== r) continue;
+          const d = r ? draftAgainst(held, r) : null;
+          if (!d || !r) continue;
           const v = verdictOf(r, d.value, stored);
           if (v.kind !== 'ok') continue;
           void useAppStore.getState().updateTimeRanges(v.fit.write, v.fit.label);
           setDrafts((all) => {
-            if (all[id]?.base !== r) return all;
+            if (all[id] !== held) return all; // typed on meanwhile
             const rest = { ...all };
             delete rest[id];
             return rest;
@@ -302,11 +321,8 @@ export function TimeRangeEditor({ stacked, fresh }: { stacked?: boolean; fresh?:
   );
   const sorted = [...ranges].sort(byStart);
 
-  // Entwurf nur, solange er zum gespeicherten Stand gehört (sonst ziehen die Felder dem Speicher nach)
-  const draftOf = (r: TimeRange): Draft | null => {
-    const d = drafts[r.id];
-    return d && d.base === r ? d : null;
-  };
+  // R14-W1-B6: der Entwurf gegen den gespeicherten Stand – Getipptes bleibt, unberührte Felder ziehen dem Speicher nach
+  const draftOf = (r: TimeRange): Draft | null => draftAgainst(drafts[r.id], r);
   const values = sorted.map((r) => draftOf(r)?.value ?? r);
   // KB1-E1: what saving each draft would do, live while typing – the window's rule (fitRangeEdit) on the stored ranges
   const live = sorted.map((r, i) => (draftOf(r) ? verdictOf(r, values[i], ranges) : null));
@@ -327,7 +343,7 @@ export function TimeRangeEditor({ stacked, fresh }: { stacked?: boolean; fresh?:
 
   const edit = (r: TimeRange, field: RangeField, text: string) => {
     setDrafts((all) => {
-      const current = all[r.id] && all[r.id].base === r ? all[r.id] : { base: r, value: r, error: null, blocked: false };
+      const current = draftAgainst(all[r.id], r) ?? { base: r, value: r, error: null, blocked: false };
       // Tippen löst die alte Meldung ab: Überschneidungen zeigt die Live-Prüfung, Format und Reihenfolge das nächste Verlassen
       return { ...all, [r.id]: { ...current, value: { ...current.value, [field]: text }, error: null, blocked: false } };
     });
@@ -346,8 +362,8 @@ export function TimeRangeEditor({ stacked, fresh }: { stacked?: boolean; fresh?:
   /** Blockierte Entwürfe gegen den aktuellen Speicherstand prüfen und speichern, wenn die Überschneidung weg ist. */
   const retryBlocked = () => {
     for (const r of useAppStore.getState().timeRanges) {
-      const d = draftsRef.current[r.id];
-      if (!d || d.base !== r || !d.blocked) continue;
+      const d = draftAgainst(draftsRef.current[r.id], r);
+      if (!d || !d.blocked) continue;
       const v = verdictOf(r, d.value, useAppStore.getState().timeRanges);
       if (v.kind === 'ok') {
         void updateTimeRanges(v.fit.write, v.fit.label);
@@ -360,8 +376,8 @@ export function TimeRangeEditor({ stacked, fresh }: { stacked?: boolean; fresh?:
   const leaveField = (r: TimeRange, field: RangeField) => {
     if (field === 'name') return;
     setDrafts((all) => {
-      const d = all[r.id];
-      if (!d || d.base !== r) return all;
+      const d = draftAgainst(all[r.id], r);
+      if (!d) return all;
       const read = normalizeTimeInput(d.value[field]);
       return read && read !== d.value[field] ? { ...all, [r.id]: { ...d, value: { ...d.value, [field]: read } } } : all;
     });

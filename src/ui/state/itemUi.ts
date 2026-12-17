@@ -60,7 +60,8 @@ interface TitleEditState {
   /**
    * The title being edited is „writing“ (r13-u4, U-E8; core/layout/titlePress): a character was typed or pasted, an arrow, Pos1/Ende
    * or Umschalt key pressed, a double or triple click or a further click hit the text, or the item is new or duplicated (`fresh`).
-   * Without it the title is only „selected“: every pull drags the card, Entf and Rücktaste ask for the deletion (U-E9).
+   * Without it the title is only „selected“: every pull drags the card, Entf asks for the deletion (U-E9), the Rücktaste deletes a
+   * character and writes (N421).
    */
   writingId?: Id;
   /** Starts the inline edit of `id`: selected (caret at the end), or writing for a new item (`fresh`) or with `writing`. */

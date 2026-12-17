@@ -7,12 +7,12 @@
 // r14-mw (Auftrag runde14-1.0.2-teil-c Paket MW requirement 2): the picks of the details' day choice, time switch and range chips
 // (dayPick, timeModePick, rangePick) live here too – one rule for the details and the sheet „Verschieben nach“ (PlaceParts.tsx).
 
+import { clockTimeInRange } from '@/core/domain/clockInRange';
 import { datesWithItems, monthOf, monthRange, type PickValue } from '@/core/domain/datePick';
-import { dragDuration } from '@/core/domain/duration';
 import { weekOrDayPlan } from '@/core/domain/itemActions';
 import { placeAllDay, placeAtTime, placeInTimeRange, placeOnDay, unplace } from '@/core/domain/moveRules';
 import { precisionOf } from '@/core/domain/placement';
-import type { Id, IsoDate, Item } from '@/core/domain/types';
+import type { Id, IsoDate, Item, TimeRange } from '@/core/domain/types';
 
 import { appendKeyIn, useAppStore } from './appStore';
 
@@ -54,14 +54,19 @@ export function timeModeOf(item: Item): TimeMode {
 
 /**
  * The switch „Nur Tag · Zeitbereich · Uhrzeit“ (r13-kd7, KV-10 rows 3 to 5): leaving the clock time keeps its duration, a range
- * takes the first one, a clock time 09:00 with the item's own duration. Needs a day; undefined: nothing changes.
+ * takes the first of `timeRanges`, a clock time starts at the item's range with its own duration – r14-gl3 (G-E12, N372): from
+ * „Vormittag“ 08:00, without a range 09:00 (clockTimeInRange; before always 09:00). Needs a day; undefined: nothing changes.
  */
-export function timeModePick(item: Item, mode: TimeMode, firstRangeId: Id | undefined, defaultDurationMin: number): ItemPick | undefined {
+export function timeModePick(item: Item, mode: TimeMode, timeRanges: readonly TimeRange[], defaultDurationMin: number): ItemPick | undefined {
   if (!item.date) return undefined;
   const p = precisionOf(item);
+  const firstRangeId = timeRanges[0]?.id;
   if (mode === 'none' && p > 1) return { label: 'Zeit entfernt', after: placeAllDay(item, item.date), toast: false };
   if (mode === 'range' && p !== 2 && firstRangeId) return { label: 'Zeitbereich gesetzt', after: placeInTimeRange(item, item.date, firstRangeId), toast: false };
-  if (mode === 'time' && p !== 3) return { label: 'Uhrzeit gesetzt', after: placeAtTime(item, item.date, 9 * 60, dragDuration(item, defaultDurationMin)), toast: false };
+  if (mode === 'time' && p !== 3) {
+    const at = clockTimeInRange(item, timeRanges, defaultDurationMin);
+    return { label: 'Uhrzeit gesetzt', after: placeAtTime(item, item.date, at.startMin, at.durationMin), toast: false };
+  }
   return undefined;
 }
 

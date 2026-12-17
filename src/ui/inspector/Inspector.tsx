@@ -42,7 +42,7 @@
 // scroll by the toolbar that appears above the field while writing): docScroll, END_SPACE.
 
 import { ChevronLeft, ChevronRight, MoreHorizontal, Trash2, X } from 'lucide-react-native';
-import { type ReactNode, type RefObject, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { memo, type ReactNode, type RefObject, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Keyboard, Platform, Pressable, type PressableStateCallbackType, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Text, type TextInput } from '@/ui/common/AppText';
 import { SCROLL_AREA_STABLE, scrollBarLane } from '@/ui/common/scrollArea';
@@ -71,7 +71,7 @@ import { freeTapCompletesDoubleTap } from '@/ui/board/cardTap';
 import { focusItemElement } from '@/ui/board/InlineTitle';
 import { anchorOf } from '@/ui/board/popupFocus';
 import { useCanvasUi } from '@/ui/canvas/canvasUi';
-import { WEB_TRANSITION_MS } from '@/ui/theme/webTransition';
+import { WEB_TRANSITION_MS, whenGlideValuesCommitted } from '@/ui/theme/webTransition';
 import { Checkbox } from '@/ui/common/Checkbox';
 import { typedCharacter } from '@/ui/common/DateButton';
 import { DatePicker } from '@/ui/common/DatePicker';
@@ -172,6 +172,11 @@ interface Drafts extends DraftFields {
 /** The editable fields of an item as a draft takes them over; r13-g24: the note shown (its own, else the series', G24-E1). */
 function draftFieldsOf(item: Item | undefined, seriesNote?: string): DraftFields {
   return { title: item?.title ?? '', note: item ? shownNote(item, seriesNote) : '', start: item?.start ?? '', end: item?.end ?? '' };
+}
+
+/** r14-gl7 (KP-12): two draft bases with the same fields. */
+function sameDraftFields(a: DraftFields, b: DraftFields): boolean {
+  return a.title === b.title && a.note === b.note && a.start === b.start && a.end === b.end;
 }
 
 // r14-mw: the check of a typed clock time lives with the clock fields (PlaceParts.tsx) – one rule for the details and the sheet
@@ -300,15 +305,51 @@ function edgeOf(theme: Theme, fullscreen?: boolean, edge: SideEdge = 'left', ful
  * few Chips and mount at once as well). Head, title, done, category chips, week and day are there from the first frame.
  * Measured before: at CPU ×4 every long task of the opening (67–108 ms) fell into the glide of the board. Per instance: a switch
  * to another item while open loads at once. Native and reduced motion: at once.
+ * r14-gl7 (KP-12): as a transition – the board takes the panel's width one glide after the opening, also as a transition
+ * (useValueAfterGlide, 40 ms before this); an urgent update here broke into that render and the board laid out again after it.
+ * Nachbesserung (R14-GL7-B2, B4): behind that commit, in a task of its own (whenGlideValuesCommitted) – at CPU ×4 the board's render
+ * still ran 40 ms later, the transition joined it and both committed in one long frame (iPad hoch). Behind the commit it breaks into
+ * nothing, so urgent again: as a transition its render was interrupted and began anew (web: Inspector twice in that frame, one pass
+ * thrown away).
  */
 function useSettledAfterGlide(): boolean {
   const [settled, setSettled] = useState(WEB_TRANSITION_MS === 0);
   useEffect(() => {
     if (settled) return;
-    const t = setTimeout(() => setSettled(true), WEB_TRANSITION_MS + 40);
-    return () => clearTimeout(t);
+    let cancel = (): void => undefined;
+    const t = setTimeout(() => {
+      cancel = whenGlideValuesCommitted(() => setSettled(true));
+    }, WEB_TRANSITION_MS + 40);
+    return () => {
+      clearTimeout(t);
+      cancel();
+    };
   }, [settled]);
   return settled;
+}
+
+/**
+ * The shield of an in-flow panel for the first moments (`shield`, see `armed` in InspectorImpl): a transparent area above the
+ * content that takes the second tap of a double tap and completes it for the first-tapped card. r14-gl7 (KP-12): it arms itself –
+ * before, the Inspector held the state and rendered once more with all its children (DocumentEditor) after DOUBLE_TAP_MS, in the
+ * iPad profile in the same frame as the settle.
+ */
+function ArmingShield() {
+  const [armed, setArmed] = useState(false);
+  useEffect(() => {
+    if (armed) return;
+    const t = setTimeout(() => setArmed(true), DOUBLE_TAP_MS);
+    return () => clearTimeout(t);
+  }, [armed]);
+  if (armed) return null;
+  return (
+    <Pressable
+      style={[StyleSheet.absoluteFill, styles.shield]}
+      accessible={false}
+      importantForAccessibility="no-hide-descendants"
+      onPress={(e) => freeTapCompletesDoubleTap(e.nativeEvent.pageX, e.nativeEvent.pageY)}
+    />
+  );
 }
 
 /**
@@ -628,7 +669,7 @@ const HAS_POPUP_DIALOG = (Platform.OS === 'web' ? { 'aria-haspopup': 'dialog' } 
 
 // „Fach“/„Stufe“ (r12fs/fs8, V289c, r13-u8) and „Kategorie“ (r13-u11, r14-kf) stand in one block since r14-kg1: PlaceRows.tsx
 
-export function Inspector({ itemId, onClose, fullscreen, pageWidth, shield, onCardMenu, edge }: InspectorProps) {
+function InspectorImpl({ itemId, onClose, fullscreen, pageWidth, shield, onCardMenu, edge }: InspectorProps) {
   useRenderProbe('Inspector');
   const theme = useTheme();
   const settled = useSettledAfterGlide();
@@ -725,7 +766,10 @@ export function Inspector({ itemId, onClose, fullscreen, pageWidth, shield, onCa
   // Die ersten Augenblicke keine Tipps (zweiter Tipp eines Doppeltipps auf das Kasterl, D12): in der Vollbild-Route fallen sie
   // durch (pointerEvents none); with `shield` (native in-flow, r12s/p08: the panel opens with the first tap and the view jumps
   // under the finger) a transparent shield takes them – and completes a slow double tap for the first-tapped card (cardTap)
-  const [armed, setArmed] = useState(!fullscreen && !shield);
+  // r14-gl7 (KP-12): the shield arms in its own child (ArmingShield); `armed` here only for the route (fullscreen). Both read once,
+  // at the mount, as before.
+  const [shielded] = useState(!fullscreen && !!shield);
+  const [armed, setArmed] = useState(!fullscreen);
   useEffect(() => {
     if (armed) return;
     const t = setTimeout(() => setArmed(true), DOUBLE_TAP_MS);
@@ -831,7 +875,9 @@ export function Inspector({ itemId, onClose, fullscreen, pageWidth, shield, onCa
     setStart(followed.draft.start);
     setEnd(followed.draft.end);
     setDraftFor(item?.id);
-    setDraftBase(followed.base);
+    // r14-gl7 (KP-12): the same base keeps its object – the run after the mount took over what the fields started from and
+    // rendered the details once more for an equal base (an opening: 3 renders instead of 2)
+    setDraftBase((b) => (sameDraftFields(b, followed.base) ? b : followed.base));
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the base follows exactly the fields the drafts follow
   }, [item?.id, item?.title, item?.note, item?.start, item?.end, seriesNote.note, shownSeries]);
 
@@ -1159,14 +1205,7 @@ export function Inspector({ itemId, onClose, fullscreen, pageWidth, shield, onCa
         !armed && fullscreen && styles.unarmed,
       ]}
     >
-      {!armed && !fullscreen ? (
-        <Pressable
-          style={[StyleSheet.absoluteFill, styles.shield]}
-          accessible={false}
-          importantForAccessibility="no-hide-descendants"
-          onPress={(e) => freeTapCompletesDoubleTap(e.nativeEvent.pageX, e.nativeEvent.pageY)}
-        />
-      ) : null}
+      {shielded ? <ArmingShield /> : null}
       <InspectorHead theme={theme} touch={touch} item={item} onClose={close} onCardMenu={onCardMenu} />
       <ScrollView
         ref={setScrollRef}
@@ -1259,6 +1298,12 @@ export function Inspector({ itemId, onClose, fullscreen, pageWidth, shield, onCa
     </View>
   );
 }
+
+/**
+ * r14-gl7 (KP-12): memo – the panel's hull renders its content anew in each of its own commits (the width's glide, the stage, the
+ * route around it); the details render only for their own props, the store and their contexts (before: 6 renders when opening).
+ */
+export const Inspector = memo(InspectorImpl);
 
 const styles = StyleSheet.create({
   panel: { width: INSPECTOR_WIDTH, height: '100%' },

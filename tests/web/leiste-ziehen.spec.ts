@@ -278,18 +278,19 @@ test.describe('leiste-ziehen: zweispaltig ab der Schwelle', { tag: ['@board', '@
     await expect(details(page).locator('[data-detailscolumns="2"]')).toHaveCount(0);
   });
 
-  test('iPad 820 × 1180: „Leiste breiter“ (the whole view) shows two columns at the touch; narrow one column', { tag: '@ipad' }, async ({ page }) => {
+  // 1.1-WN-GP1 (N370): at 820 the switch to the whole view is called „Vollbild“ / „Vollbild beenden“
+  test('iPad 820 × 1180: „Vollbild“ (the whole view) shows two columns at the touch; narrow one column', { tag: '@ipad' }, async ({ page }) => {
     await gotoReady(page, '/');
     await openBoardCard(page);
     await expect(details(page).locator('[data-detailscolumns="2"]')).toHaveCount(0);
-    await details(page).getByRole('button', { name: 'Leiste breiter', exact: true }).tap();
+    await details(page).getByRole('button', { name: 'Vollbild', exact: true }).tap();
     expect(Math.abs((await settledWidth(hull(page))) - 820)).toBeLessThanOrEqual(0.5);
     await expectTwoColumns(page);
     const right = details(page).locator('[data-detailscolumn="right"]');
     await expectTouchZiel(right.getByRole('button', { name: 'kein Tag', exact: true }), 44);
     // r14-dz (E45; L-78): „Wiederholen“ is the form's row name (before: the heading „WIEDERHOLEN“)
     await expectLesbar(right.locator('[data-formrow="Wiederholen"]').getByText('Wiederholen', { exact: true }).first(), { name: 'Wiederholen' });
-    await details(page).getByRole('button', { name: 'Leiste schmaler', exact: true }).tap();
+    await details(page).getByRole('button', { name: 'Vollbild beenden', exact: true }).tap();
     await expect(details(page).locator('[data-detailscolumns="2"]')).toHaveCount(0);
   });
 });

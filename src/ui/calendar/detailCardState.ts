@@ -236,10 +236,14 @@ function inPanelFor(span: CardSpan | undefined, windowWidth: number, windowHeigh
  */
 export function blockWritesInPanelNow(id: Id, x: number, y: number): boolean | undefined {
   const { width: windowWidth, height: windowHeight } = Dimensions.get('window');
+  const el = Platform.OS !== 'web' || typeof document === 'undefined' ? null : document.elementFromPoint(x, y)?.closest('[data-itemid]');
+  const own = el?.getAttribute('data-itemid') === id ? el : null;
+  // R14-GL2-B1: a block whose own day gives its title no field at the touch (DayColumn's mark, titleWritePlace) writes in the open
+  // details' title, covered or not – before, the tap blurred that title, the block opened no field and the first keys went nowhere
+  if (own?.getAttribute('data-titleaway') === '1' && !cardMode() && !phoneLayoutNow()) return true;
   if (inspectorPlacement(windowWidth, windowHeight) !== 'overlay' || cardMode()) return inPanelFor(undefined, windowWidth, windowHeight);
   if (Platform.OS !== 'web') return undefined;
-  const el = typeof document === 'undefined' ? null : document.elementFromPoint(x, y)?.closest('[data-itemid]');
-  const r = el?.getAttribute('data-itemid') === id ? el.getBoundingClientRect() : undefined;
+  const r = own ? own.getBoundingClientRect() : undefined;
   return inPanelFor(r ? { left: r.left, right: r.right } : undefined, windowWidth, windowHeight);
 }
 

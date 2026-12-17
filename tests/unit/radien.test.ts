@@ -32,7 +32,10 @@ function radius(): Record<string, number> {
   return Object.fromEntries([...code(block[1]).matchAll(/\b(\w+):\s*([\d.]+)/g)].map((m) => [m[1], Number(m[2])]));
 }
 
-/** The files of the elements and their places (DURCHSICHT §4.6; new since ed4c5746: Card, CardChoiceEdge, MobileCard, PhotosPage). */
+/**
+ * The files of the elements and their places (DURCHSICHT §4.6; new since ed4c5746: Card, CardChoiceEdge, MobileCard, PhotosPage;
+ * r14-tp3: the day plan's card – its focus face follows the card's corner – and its timeline's capsules, the calendar's blocks).
+ */
 const ELEMENT_FILES = [
   'ui/app/DayPlanPage.tsx',
   'ui/app/PhotosPage.tsx',
@@ -52,11 +55,15 @@ const ELEMENT_FILES = [
   'ui/canvas/CanvasList.tsx',
   'ui/canvas/CanvasSurface.tsx',
   'ui/common/LabelSamples.tsx',
+  'ui/dayplan/DayCard.tsx',
+  'ui/dayplan/DayTimeline.tsx',
   'ui/drag/DragLayer.tsx',
   'ui/library/DocChipDragLayer.tsx',
   'ui/mobile/MobileCard.tsx',
   'ui/mobile/MobilePage.tsx',
 ];
+/** r14-gl3 (G-E17): the files of the view choice's two roles `view` and `viewFace`. */
+const VIEW_FILES = ['ui/app/ViewTabs.tsx', 'ui/app/Topbar.tsx'];
 function walk(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]));
 }
@@ -217,6 +224,27 @@ describe('corners (r14-fm1, form language B, N309)', () => {
     expect({ card: r.card, block: r.block, slot: r.slot, surface: r.surface, control: r.control, part: r.part, fab: r.fab }).toEqual({ card: 8, block: 6, slot: 12, surface: 6, control: 4, part: 2, fab: 8 });
   });
 
+  // r14-gl3 (G-E17, N377): the view choice's own two roles – the hollow 8, a tab with its faces, the phone's switcher and the
+  // topbar's buttons right 6; every other switch stays control 4 with part 2
+  it('the view choice has its own corners: view 8, viewFace 6', () => {
+    const r = radius();
+    expect({ view: r.view, viewFace: r.viewFace }).toEqual({ view: 8, viewFace: 6 });
+  });
+
+  it('view and viewFace only in ViewTabs.tsx and Topbar.tsx; ViewTabs.tsx takes no other role (never card)', () => {
+    const found: string[] = [];
+    for (const rel of SOURCES) {
+      if (rel === 'ui/theme/tokens.ts' || VIEW_FILES.includes(rel)) continue;
+      const hits = code(read(rel)).match(/RADIUS\.(view|viewFace)\b/g);
+      if (hits) found.push(`${rel}: ${hits.join(', ')}`);
+    }
+    expect(found).toEqual([]);
+    const tabs = code(read('ui/app/ViewTabs.tsx')).match(/RADIUS\.\w+/g) ?? [];
+    expect([...new Set(tabs)].sort()).toEqual(['RADIUS.view', 'RADIUS.viewFace']);
+    const bar = code(read('ui/app/Topbar.tsx')).match(/RADIUS\.\w+/g) ?? [];
+    expect([...new Set(bar)]).toEqual(['RADIUS.viewFace']);
+  });
+
   it("CARD_CORNER (the pinboard's hit areas) is RADIUS.card", () => {
     expect(CARD_CORNER).toBe(radius().card);
   });
@@ -232,7 +260,7 @@ describe('corners (r14-fm1, form language B, N309)', () => {
   });
 
   it('the old names chip, panel, barWell and barFace are gone (r14-fm2)', () => {
-    expect(Object.keys(radius()).sort()).toEqual(['block', 'card', 'control', 'fab', 'part', 'slot', 'surface']);
+    expect(Object.keys(radius()).sort()).toEqual(['block', 'card', 'control', 'fab', 'part', 'slot', 'surface', 'view', 'viewFace']);
     const found = SOURCES.filter((rel) => /RADIUS\.(chip|panel|barWell|barFace)\b/.test(code(read(rel))));
     expect(found).toEqual([]);
   });

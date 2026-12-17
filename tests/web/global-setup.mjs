@@ -25,7 +25,7 @@ export default async function globalSetup(config) {
   if (!served) throw new Error(`Testfassung: ${baseURL}/stempel.json antwortet nicht – läuft dort ein anderer Server? Port freigeben oder APP_TEST_PORT=<anderer Port> setzen.`);
   if (served.stempel === expected) return;
   if (served.baum && served.baum !== REPO) {
-    throw new Error(`Testfassung: ${baseURL} liefert den Stand eines anderen Arbeitsbaums (${served.baum}). Eigenen Port wählen: APP_TEST_PORT=${Number(new URL(baseURL).port) + 1} (oder den anderen Server beenden).`);
+    throw new Error(`Testfassung: ${baseURL} liefert den Stand eines anderen Arbeitsbaums (${served.baum}). Eigenen Port wählen: APP_TEST_PORT=8104 (nie 8082 oder 8088) oder den anderen Server beenden.`);
   }
   throw new Error(`Testfassung: ${baseURL} liefert Stempel ${String(served.stempel).slice(0, 12)}, dieser Arbeitsbaum hat ${expected.slice(0, 12)}. Den Server auf dem Port beenden und neu starten.`);
 }

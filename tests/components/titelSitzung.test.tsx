@@ -122,7 +122,7 @@ async function make(title: string): Promise<Item> {
 
 const theCard = () => screen.getByLabelText(/^Details: /, HIDDEN);
 /** The card's reading title (it writes there on a tap). */
-const cardTitle = () => within(theCard()).getByHintText('Titel in der Karte bearbeiten', HIDDEN);
+const cardTitle = () => within(theCard()).getByHintText('Titel hier bearbeiten', HIDDEN);
 /** The open fields of the item's places. */
 const itemFields = () => screen.queryAllByLabelText(ITEM_FIELD, HIDDEN);
 /** Does the block of the item stored as `stored` show `text` (its own text, not a field)? */
@@ -203,6 +203,28 @@ describe('r14-gl4: one draft, every place live (G-E9)', () => {
     await fireEvent(field(), 'keyPress', { nativeEvent: { key: 'Escape' } });
     await settle();
     expect(useTitleSession.getState().session).toBeUndefined();
+    await cleanup();
+  });
+
+  it('R14-GL4-B10: with the caret in the details’ title, its field shows its own keys and the block and card show each one', async () => {
+    const item = await make('Bäcker');
+    await scene(item);
+    await act(async () => useTitleEdit.getState().start(item.id));
+    await settle();
+    // the caret moves to the details' title: its field opens, the item's field goes
+    await fireEvent.press(screen.getByLabelText('Titel ändern: Bäcker', HIDDEN));
+    await settle();
+    expect(itemFields()).toHaveLength(0);
+    const panel = () => screen.getByLabelText(PANEL_FIELD, HIDDEN);
+    for (const t of ['Bäcker B', 'Bäcker Br', 'Bäcker Brot']) {
+      await fireEvent.changeText(panel(), t);
+      expect(panel().props.value).toBe(t);
+      expect(String(cardTitle().props.children)).toBe(t);
+      expect(blockShows('Bäcker', t)).toBe(true);
+    }
+    expect(state().items[item.id].title).toBe('Bäcker');
+    await fireEvent(panel(), 'keyPress', { nativeEvent: { key: 'Escape' } });
+    await settle();
     await cleanup();
   });
 

@@ -1,5 +1,6 @@
 // ↷ in the topbar in the iOS app (r14-ru, E29; N237 to VARIANTEN-2 question 1, N280; jest-expo, iOS):
-// - 820 × 1180 at the touch (the iPad upright): no ↷, only the chosen view with its name (stage 8 since r14-ph, before 6);
+// - 820 × 1180 at the touch (the iPad upright): no ↷, all six views with their names and without symbols (stage 8 since r14-gl3,
+//   N377; before only the chosen view with its name, stage 8 since r14-ph, before 6);
 // - at the smallest width with ↷ below 1024 px (topbarFit touchRedoFrom, 1004 since r14-ph with six views, 1005 since r14-ze,
 //   before 996): ↷ stands, 44 px, the stage the same as without (7 since r14-ph: all six names, the mark alone); one pixel
 //   narrower none;
@@ -80,14 +81,15 @@ afterEach(() => {
 });
 
 describe('↷ in the topbar natively (r14-ru, E29)', () => {
-  // r14-ph (N314): six views, the same look as before under the new number 8
-  it('820 × 1180 (the iPad upright): no ↷, stage 8 – only the chosen view says its name', async () => {
+  // r14-ph (N314): six views. r14-gl3 (G-E17, L-78 with N377 and N365): stage 8 is the new stage – every view says its name,
+  // without its symbol (before: only the chosen one, now stage 9)
+  it('820 × 1180 (the iPad upright): no ↷, stage 8 – every view says its name', async () => {
     expect(topbarStage({ width: 820, touch: true })).toBe(8);
     await showBar(820, 1180);
     expect(redoButton()).toBeNull();
     expect(screen.getAllByRole('tab')).toHaveLength(6);
     expect(screen.getByText('Wochenboard')).toBeTruthy();
-    expect(screen.queryByText('Kalender')).toBeNull();
+    expect(screen.getByText('Kalender')).toBeTruthy();
   });
 
   it('820 × 1180: holding ↶ opens the history, its row redoes, the hold undid nothing', async () => {

@@ -220,7 +220,7 @@ function berichtAus(r, file) {
     startMs: r.stats && r.stats.startTime ? Date.parse(r.stats.startTime) : NaN,
     wallS: r.stats ? r.stats.duration / 1000 : NaN,
     workers: (c.metadata && c.metadata.actualWorkers) || c.workers || null,
-    target: /:8082\b/.test(url) ? 'dev' : url ? 'test' : 'unbekannt',
+    target: /:808[28]\b/.test(url) ? 'dev' : url ? 'test' : 'unbekannt', // the dev server: 8082 until N368, 8088 since
     baum: c.rootDir ? baumVon(c.rootDir) : null,
     faelle: [],
     sumS: 0,

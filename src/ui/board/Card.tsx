@@ -96,6 +96,8 @@ const TAP_MAX_MS = 600_000;
 const PRESS_SCALE = 0.98;
 const PRESS_IN = { duration: 90 };
 const PRESS_OUT = { duration: 140 };
+/** r14-gl7 (KP-10): the card's width stands at its goal (the spring has settled) – a measured title counts only then. */
+const WIDTH_SETTLED_PX = 0.5;
 /** Web: kein Kontextmenü/Lupe beim langen Druck am iPad (Safari), damit Halten zum Heben frei bleibt. */
 const NO_CALLOUT = (Platform.OS === 'web' ? { WebkitTouchCallout: 'none' } : {}) as object;
 
@@ -191,6 +193,8 @@ function CardImpl({ item, week, columnId, since, colShift, colLift, colorKey, co
   const y = useSharedValue(initialY);
   const w = useSharedValue(initialW);
   const h = useSharedValue(initialH);
+  /** r14-gl7 (KP-10): the width the board's layout gives the card (the goal of w's spring) – a measured title belongs to it. */
+  const goalW = useSharedValue(initialW);
   /** r14-ws (E36): the last week step (WeekStepMark seq) this mount took from the board. */
   const stepSeen = useSharedValue(0);
   // 1 = das Ziel liegt in einer anderen Zeile (Wochenwechsel): der Platzhalter bleibt unsichtbar statt in fremde Koordinaten zu federn
@@ -212,6 +216,7 @@ function CardImpl({ item, week, columnId, since, colShift, colLift, colorKey, co
         return;
       }
       away.value = 0;
+      goalW.value = t.w;
       // erste Lage, Startphase und Nachmessung (layoutSnap, Runde 11 D9): sofort an die Stelle, keine Feder
       if (!prev || prev.week !== week || layoutSnap.value === 1) {
         // r14-ws (E36): mounted in its new row by the chosen card's week step – the board drives its glide from where it was drawn
@@ -260,9 +265,11 @@ function CardImpl({ item, week, columnId, since, colShift, colLift, colorKey, co
     [item.id, week],
   );
 
+  // r14-gl7 (KP-1 step 0): the size in a style of its own, apart from the motion – Reanimated updates a view without partial
+  // updates, one layout value in the same style sent every frame of a move (transform alone) through the shadow tree's commit;
+  // the same SharedValues, no new spring
+  const size = useAnimatedStyle(() => ({ width: w.value, height: h.value }));
   const style = useAnimatedStyle(() => ({
-    width: w.value,
-    height: h.value,
     // the returning card's fade (P07-B1) – read already in the first paint, so it never shows at full strength first
     opacity: activeId.value === item.id && away.value ? 0 : fade ? fade.value : 1,
     // above the neighbours while its column is dragged (r12s/p12), else as before (keyboard-lifted: 1). Nachbesserung r14-ws
@@ -429,9 +436,16 @@ function CardImpl({ item, week, columnId, since, colShift, colLift, colorKey, co
   const bodyGesture = useMemo(() => Gesture.Exclusive(pan, tap), [pan, tap]);
 
   // Gemessene Titelzeilen (nativ onTextLayout, Web Textfeld-Höhe) korrigieren die Messung; nur bei Abweichung neu layouten
+  // r14-gl7 (KP-10): the title width a count belongs to – the one the board's layout gave the card (goalW; the start values initial*
+  // do not follow after the mount, memo below); undefined while the width still springs towards it: a count at a width in between
+  // says nothing about the layout (natively every frame of the spring wrapped the text anew and reported)
+  const settledTitleWidth = (): number | undefined => {
+    const goal = goalW.value;
+    return Math.abs(w.value - goal) > WIDTH_SETTLED_PX ? undefined : routineTitleWidth(goal, routineShape);
+  };
   const onTextLayout = (lines: number) => {
-    // Zielbreite aus der SharedValue: die Startwerte (initial*) ändern sich nach dem Montieren nicht mehr mit (memo unten)
-    if (reportMeasuredLines(item.title, routineTitleWidth(w.value, routineShape), lines)) onMeasured();
+    const at = settledTitleWidth();
+    if (at !== undefined && reportMeasuredLines(item.title, at, lines)) onMeasured();
   };
 
   // web touch (r12s/p11, P11-B11, decision 4 (b) „überall seitwärts wischen, wo kein Kasterl gezogen wird“): while the board scrolls
@@ -474,11 +488,14 @@ function CardImpl({ item, week, columnId, since, colShift, colLift, colorKey, co
   // the text the field shows (R13-K1-B1: the board counts it where it has more lines than the title the save writes)
   const onContentLines = useCallback(
     (title: string, lines: number) => {
-      const changed = reportMeasuredLines(title, routineTitleWidth(w.value, routineShape), lines);
+      // r14-gl7 (KP-10): as onTextLayout – the layout's width, nothing while the width springs
+      const goal = goalW.value;
+      if (Math.abs(w.value - goal) > WIDTH_SETTLED_PX) return false;
+      const changed = reportMeasuredLines(title, routineTitleWidth(goal, routineShape), lines);
       if (changed) onMeasured();
       return changed;
     },
-    [w, routineShape, onMeasured],
+    [w, goalW, routineShape, onMeasured],
   );
 
   // r13-si1 (SI-E1): the title as the board measured it at this card's title width (soft hyphens only in a word that does not fit
@@ -538,7 +555,7 @@ function CardImpl({ item, week, columnId, since, colShift, colLift, colorKey, co
 
   return (
     // gehoben über den Nachbarn der Zeile – sonst verdecken sie den Lift-Schatten
-    <Animated.View ref={wrapRef} style={[styles.wrap, NO_CALLOUT, style]}>
+    <Animated.View ref={wrapRef} style={[styles.wrap, NO_CALLOUT, size, style]}>
       {/* RNGH writes the touch-action into the view only when its handlers start: later values via bodyRef (no key, P11-B14) */}
       <GestureDetector gesture={bodyGesture} touchAction={bodyTouch} userSelect="none" enableContextMenu={false}>
         {/* r14-gf13: natively the body keeps the open details overlay (keepOpen, the web's data-itemid on the Pressable below) */}

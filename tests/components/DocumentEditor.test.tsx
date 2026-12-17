@@ -24,9 +24,12 @@ import { AppState, type AppStateStatus, TextInput } from 'react-native';
 import { isoWeekOf } from '@/core/domain/isoWeek';
 import type { Id } from '@/core/domain/types';
 import { linkId } from '@/core/sync/schema';
+import { setPerfEnabled } from '@/dev/perfProbe';
+import { probeWindowStart, probeWindowStop } from '@/dev/renderProbe';
 import { type DocMode, DocumentEditor, type DocumentEditorProps, sizeLabel, TOO_LARGE_TOAST } from '@/ui/markdown/DocumentEditor';
 import { readAreaMeasure } from '@/ui/markdown/tapToWrite';
 import { getRepository, setRepositoryForTests, useAppStore, writesSettled } from '@/ui/state/appStore';
+import { openDraftCount, saveOpenDrafts } from '@/ui/state/openDrafts';
 
 // the web repository (Dexie on fake-indexeddb): under jest-expo the platform suffix would pick the native adapter
 const { createRepository } = jest.requireActual<typeof import('@/core/store/createRepository')>('../../src/core/store/createRepository.ts');
@@ -40,6 +43,17 @@ jest.mock('react-native-enriched-markdown', () => {
 // r13-u14: the styled field on (default) or off (the plain field the blocks above read by its `value`)
 const mockStyled = { on: false };
 jest.mock('@/ui/markdown/styledField', () => ({ styledFieldOn: () => mockStyled.on, STYLED_FIELD_KEY: 'boardy.schreiben', STYLED_FIELD_ON: 'gestaltet', STYLED_FIELD_OFF: 'textfeld' }));
+// R14-GL7-B4: the width the writing field was rendered at (its toolbar's rows are balanced at it); otherwise the real field
+const mockFieldWidth = { last: -1 };
+jest.mock('@/ui/markdown/MarkdownField', () => {
+  const actual = jest.requireActual<typeof import('@/ui/markdown/MarkdownField')>('@/ui/markdown/MarkdownField');
+  const React = jest.requireActual<typeof import('react')>('react');
+  const Field = React.forwardRef(function RecordedField(props: { width: number }, ref) {
+    mockFieldWidth.last = props.width;
+    return React.createElement(actual.MarkdownField, { ...props, ref } as never);
+  });
+  return { ...actual, MarkdownField: Field };
+});
 
 let n = 0;
 const state = () => useAppStore.getState();
@@ -182,6 +196,43 @@ describe('DocumentEditor – autosave', () => {
     } finally {
       AppState.addEventListener = original;
     }
+  });
+
+  // r14-wn3 Nachbesserung (R14-WN3-B1): the field is an open draft – another tab lifting the database (saveBeforeLift), the last
+  // sync run and a version switch call saveOpenDrafts; before, a visible tab lost the last 500 ms without a word
+  it('an open draft: saveOpenDrafts writes the pending text at once, the field stays open, the timer writes nothing more', async () => {
+    const a = await doc('Alt A');
+    const drafts = openDraftCount();
+    const { unmount } = await render(editor({ documentId: a }));
+    expect(openDraftCount()).toBe(drafts + 1);
+    await fireEvent.changeText(await screen.findByDisplayValue('Alt A'), 'Neu A');
+    await act(async () => {
+      saveOpenDrafts();
+    });
+    await settle();
+    expect(await stored(a)).toBe('Neu A');
+    expect(screen.getByDisplayValue('Neu A')).toBeTruthy();
+    await act(async () => {
+      await state().saveDocumentText(a, 'danach', state().docIndex.get(a)?.updatedAt);
+    });
+    await advance(2000);
+    await settle();
+    expect(await stored(a)).toBe('danach');
+    await unmount();
+    expect(openDraftCount()).toBe(drafts);
+  });
+
+  it('an open draft without a document yet: saveOpenDrafts creates it with the typed text at once', async () => {
+    const owner = await item('D');
+    await render(editor({ documentId: undefined, createFor: owner }));
+    await fireEvent.changeText(await screen.findByLabelText('Dokument'), 'Milch Brot Butter');
+    await act(async () => {
+      saveOpenDrafts();
+    });
+    await settle();
+    const links = state().docLinks.get(owner) ?? [];
+    expect(links).toHaveLength(1);
+    expect(await stored(links[0].documentId)).toBe('Milch Brot Butter');
   });
 
   it('an item without a document: the first save creates one and hangs it on the item; a second instance writes into the same', async () => {
@@ -724,6 +775,36 @@ describe('DocumentEditor – one field in the details (r13-g10, G10-E1 to E4)', 
     // r14-fm1 (N309): the read card's corner is a control's, 4 (before 8)
     expect(style.borderRadius).toBe(4);
     expect(style.paddingHorizontal).toBe(14);
+  });
+
+  // r14-gl7 Nachbesserung (R14-GL7-B4): the details' editor waits for `ready` (the panel stands open); its width laid out before
+  // rendered it once more while the panel glided open (web: DocumentEditor 4 per opening, limit 3)
+  it('before ready a layout of its width renders nothing; ready takes the width with the load; once ready a new width renders', async () => {
+    const id = await doc('Eins');
+    const layout = (width: number) => ({ nativeEvent: { layout: { x: 0, y: 0, width, height: 120 } } });
+    setPerfEnabled(true);
+    try {
+      await render(<DocumentEditor documentId={id} variant="panel" oneField ready={false} />);
+      probeWindowStart('b4-before');
+      await fireEvent(screen.root!, 'layout', layout(320));
+      const before = probeWindowStop().DocumentEditor ?? 0;
+      probeWindowStart('b4-ready');
+      await screen.rerender(<DocumentEditor documentId={id} variant="panel" oneField ready />);
+      expect(await screen.findByText('Eins')).toBeTruthy();
+      const ready = probeWindowStop().DocumentEditor ?? 0;
+      // the width arrived: the writing field (asked for by the host) stands at it
+      await screen.rerender(<DocumentEditor documentId={id} variant="panel" oneField ready writeRequest={1} />);
+      await advance(50);
+      expect(await screen.findByLabelText('Dokument')).toBeTruthy();
+      const width = mockFieldWidth.last;
+      probeWindowStart('b4-after');
+      await fireEvent(screen.root!, 'layout', layout(300));
+      const after = probeWindowStop().DocumentEditor ?? 0;
+      console.log(`[R14-GL7-B4] vor ready ${before}, ready ${ready}, danach neue Breite ${after}, Breite ${width}`);
+      expect({ before, readyAtMost2: ready <= 2, width, after }).toEqual({ before: 0, readyAtMost2: true, width: 320, after: 1 });
+    } finally {
+      setPerfEnabled(false);
+    }
   });
 });
 

@@ -312,6 +312,49 @@ async function rowEdge(page: Page, hand: Hand): Promise<void> {
  * KW 41 at the top (the fixture clock), its first row is 52 weeks back – 2025-W41 since r14-gf15 (Auftrag GF15 requirement 4,
  * Systemanalyse N3; before: 2026-W01); „Aktuelle KW“ leads back from there.
  */
+/**
+ * R14-GLN-B1 (bug hunt after the acceptance of Los 1.1-GL): at scroll 0 the board loads a year more above (r14-hw); since r14-gl5 the new
+ * weeks render in a transition, and the growth's layout comes later – under load 0.5–0.8 s. „Aktuelle KW“ pressed meanwhile aimed at
+ * another week's row of the transition's layout, and the growth's publish added the rows above to the glide's target: the board stood
+ * at KW 37, the button stayed. The CPU slowed down (×6) makes that time reliable; the device log tells that the press came in it.
+ */
+async function currentWeekWhileGrowing(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    (window as unknown as Record<string, unknown>).__APP_DEVICE_LOG__ = true;
+  });
+  await gotoReady(page, '/');
+  const log = () => page.evaluate(() => (window as unknown as { __appDeviceLog?: () => string }).__appDeviceLog?.() ?? '');
+  // the start position first (the start anchor would set the board back)
+  const head = await boxOf(page.locator(`${SCENE} [data-colhead]`).first());
+  await expect.poll(async () => Math.round((await boxOf(page.locator(`${SCENE} [data-boardweek="${W41}"]`))).y - (head.y + head.height)), 'KW 41 at the top').toBe(0);
+  const cdp = await page.context().newCDPSession(page);
+  try {
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 6 });
+    // all the way up until the growth has begun (its layout not yet published) – again while the start's settling set the board back
+    // (under a parallel run's load it still ran); then the press
+    const up = (scene: string) => {
+      const text = (window as unknown as { __appDeviceLog?: () => string }).__appDeviceLog?.() ?? '';
+      if (/ grow /.test(text)) return true;
+      const el = [...document.querySelector(scene)!.querySelectorAll<HTMLElement>('div')].find((e) => /(auto|scroll)/.test(getComputedStyle(e).overflowY) && e.scrollHeight > e.clientHeight + 10)!;
+      if (el.scrollTop > 0) el.scrollTop = 0;
+      return false;
+    };
+    await expect.poll(() => page.evaluate(up, SCENE), { timeout: 20_000, intervals: [20] }).toBe(true);
+    await currentWeekButton(page).click();
+  } finally {
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+    await cdp.detach();
+  }
+  await expect(currentWeekButton(page)).toHaveCount(0, { timeout: 5000 });
+  const kw41 = await boxOf(page.locator(`${SCENE} [data-boardweek="${W41}"]`));
+  expect(Math.abs(kw41.y - (head.y + head.height)), 'KW 41 right under the heads').toBeLessThan(2);
+  // the press came while the growth waited for its layout: the growth's publish set the week (handedWeek), it kept no row
+  const text = await log();
+  const press = text.indexOf('cause=scrollToWeek ');
+  expect(press, 'the press is in the log').toBeGreaterThan(text.indexOf(' grow '));
+  expect(text.slice(press), `the growth's publish after the press (log: ${text.split('\n').slice(-12).join(' | ')})`).toMatch(/cause=handedWeek/);
+}
+
 async function pastToYearStart(page: Page, touch: boolean): Promise<void> {
   await gotoReady(page, '/');
   const row = (week: string) => page.locator(`${SCENE} [data-boardweek="${week}"]`);
@@ -355,6 +398,9 @@ test.describe('r12fs/fs2 · Ziehen am Board: ein „Löschen“, das Band „All
 
   test('Vergangenheit (V294, r14-gf15): Start mit KW 41 oben; ganz oben steht 2025-W41; „Aktuelle KW“ führt zurück', async ({ page }) => {
     await pastToYearStart(page, false);
+  });
+  test('„Aktuelle KW“, während das Board oben ein Jahr nachlädt (R14-GLN-B1): KW 41 steht oben, der Knopf geht', async ({ page }) => {
+    await currentWeekWhileGrowing(page);
   });
 
   test('kein React-Render je Drag-Frame mit Fächern: über Fächer, das Band „Allgemein“, „Löschen“ und zurück bleiben Fächer, Band, Zellen, Felder, Kasterl, Zeilen, Board und Geist still; der Drop rendert (Gegenfall)', async ({ page }) => {

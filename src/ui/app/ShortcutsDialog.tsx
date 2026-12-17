@@ -77,7 +77,8 @@ export const SHORTCUT_GROUPS: { title: string; rows: { keys: string[]; text: str
       { keys: ['W'], text: 'Eine Stufe weiter (Projekt-Spalten)' },
       // r13-u6 (U-E10): task or appointment (an appointment is never done: D does nothing there)
       { keys: ['K'], text: 'Aufgabe oder Termin' },
-      // r13-u4 (U-E9): Entf and Rücktaste ask like the bin; the second Entf confirms; in the written title they delete letters
+      // r13-u4 (U-E9): Entf asks like the bin (the Rücktaste too on a focused card); the second Entf confirms; in the open title the
+      // Rücktaste deletes letters (N421), in the written title both do
       { keys: ['Entf'], text: 'Löschen (mit Rückfrage)' },
       // r13-u13 (U13 requirement 4): where it comes back – the menu „Ansicht“ in the top bar (r14-gf17, K15: its way)
       { keys: ['H'], text: `Spalte ausblenden (wieder einblenden: ${VIEW_MENU_WAY})` },

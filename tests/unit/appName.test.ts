@@ -38,7 +38,7 @@ interface Kept {
 }
 
 export const KEPT: readonly Kept[] = [
-  // (1) stored names in the browser (DMG-12, R6-E3): Robin's real data on 8085 hang on them – renamed, the app would open empty; a
+  // (1) stored names in the browser (DMG-12, R6-E3): Robin's real data on 8082 hang on them – renamed, the app would open empty; a
   // move is a package of its own. Since r13-rb1 (N191) the native names, the formats and the volatile names are neutral (no group)
   { group: 1, pattern: /^boardy$/, files: ['src/core/store/db.ts'], reason: 'IndexedDB of the stock (DB_NAME)' },
   { group: 1, pattern: /^boardy-backups$/, files: ['src/platform/backups/types.ts'], reason: 'IndexedDB of the backups' },

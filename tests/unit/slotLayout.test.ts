@@ -221,7 +221,8 @@ function inputOf(m: Model, footer = CELL_FOOTER_ADD): BoardLayoutInput {
     viewportHeight: 1080,
     inspectorWidth: 0,
     density: 'comfortable',
-    settings: { stdColumnWidth: 480, maxSubColumns: 2 },
+    // G-E4: the fixture's columns at the standard width (columnFill 1; they fill the board since 1.1-WN)
+    settings: { stdColumnWidth: 480, maxSubColumns: 2, columnFill: 1 },
     columns: [{ id: 'c1' }, { id: 'c2' }, { id: 'c3' }],
     cellFooter: footer,
     slotMinHeights: SLOT_MIN,
@@ -510,7 +511,7 @@ describe('r12fs/fs2 (W2): the order at the foot of a cell with compartments – 
     viewportHeight: 1080,
     inspectorWidth: 0,
     density: 'comfortable',
-    settings: { stdColumnWidth: 480, maxSubColumns: 2 },
+    settings: { stdColumnWidth: 480, maxSubColumns: 2, columnFill: 1 },
     columns: [{ id: 'c1' }],
     cellFooter: footer,
     slotMinHeights: { c1: [SLOT_MIN_H, SLOT_MIN_H, SLOT_MIN_H] },

@@ -53,10 +53,15 @@ describe('the head (TP-E12)', () => {
     expect(dayHeadTitle('2027-01-04', true)).toBe('Mo, 4. Jänner');
   });
 
-  it('the progress line: „0 von 4 erledigt · 3 h 05 geplant“, with done time „… geschafft“; an empty day „Nichts geplant“', () => {
-    expect(progressLine({ done: 0, total: 4, plannedMin: 185, doneMin: 0 })).toEqual({ count: '0 von 4', rest: ' erledigt · 3 h 05 geplant' });
-    expect(progressLine({ done: 1, total: 4, plannedMin: 185, doneMin: 60 })).toEqual({ count: '1 von 4', rest: ' erledigt · 1 h von 3 h 05 geschafft' });
-    expect(progressLine({ done: 2, total: 3, plannedMin: 0, doneMin: 0 })).toEqual({ count: '2 von 3', rest: ' erledigt' });
+  // Nachbesserung r14-tp3 (R14-TP3-G5, B3): the line names what it counts (tasks; the ranges count appointments too), a day with
+  // appointments only is „Keine Aufgaben“, never „Nichts geplant“
+  it('the progress line: „0 von 4 Aufgaben erledigt · 3 h 05 geplant“, with done time „… geschafft“; appointments only „Keine Aufgaben“; an empty day „Nichts geplant“', () => {
+    expect(progressLine({ done: 0, total: 4, plannedMin: 185, doneMin: 0 })).toEqual({ count: '0 von 4', rest: ' Aufgaben erledigt · 3 h 05 geplant' });
+    expect(progressLine({ done: 1, total: 4, plannedMin: 185, doneMin: 60 })).toEqual({ count: '1 von 4', rest: ' Aufgaben erledigt · 1 h von 3 h 05 geschafft' });
+    expect(progressLine({ done: 2, total: 3, plannedMin: 0, doneMin: 0 })).toEqual({ count: '2 von 3', rest: ' Aufgaben erledigt' });
+    expect(progressLine({ done: 0, total: 1, plannedMin: 30, doneMin: 0, events: 2 })).toEqual({ count: '0 von 1', rest: ' Aufgabe erledigt · 30 min geplant' });
+    expect(progressLine({ done: 0, total: 0, plannedMin: 0, doneMin: 0, events: 2 })).toEqual({ count: '', rest: 'Keine Aufgaben' });
+    expect(progressLine({ done: 0, total: 0, plannedMin: 0, doneMin: 0, events: 0 })).toEqual({ count: '', rest: 'Nichts geplant' });
     expect(progressLine({ done: 0, total: 0, plannedMin: 0, doneMin: 0 })).toEqual({ count: '', rest: 'Nichts geplant' });
     expect([progressShare({ done: 1, total: 4 }), progressShare({ done: 0, total: 0 }), progressShare({ done: 3, total: 3 })]).toEqual([0.25, 0, 1]);
   });
@@ -69,7 +74,7 @@ describe('the head (TP-E12)', () => {
       item({ date: WED, durationMin: 45, doneAt: 1 }),
     ];
     const parts = partsOf(items, TUE, MON, { routineDays: [routine({ date: TUE, done: true })] });
-    expect(progressOf(parts)).toMatchObject({ done: 2, total: 3 });
+    expect(progressOf(parts)).toMatchObject({ done: 2, total: 3, events: 1 });
     expect(doneCountOf(parts)).toBe(2);
     // „Erledigte anzeigen“ off: the lists lose the done ones, the count stays
     expect(doneCountOf(partsOf(items, TUE, MON, { showDone: false }))).toBe(1);

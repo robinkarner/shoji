@@ -60,9 +60,12 @@ const MetaLine = memo(function MetaLine({ docId, theme }: { docId: Id; theme: Th
     void useAppStore
       .getState()
       .preloadDocument(docId)
-      .then((d) => {
-        if (alive && d) setWords({ rev: d.updatedAt, n: wordCount(plainTextOf(d.markdown)) });
-      });
+      .then(
+        (d) => {
+          if (alive && d) setWords({ rev: d.updatedAt, n: wordCount(plainTextOf(d.markdown)) });
+        },
+        () => undefined, // R14-WN3-B5: a failed read (the database closed by another tab's lift) keeps the count
+      );
     return () => {
       alive = false;
     };

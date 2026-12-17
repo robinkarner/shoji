@@ -2,10 +2,11 @@
 // Ein Eintrag wird erst angewandt und dann aus dem Log genommen — scheitert das Anwenden, bleibt er stehen.
 
 import { type ColumnFields, type DatasetEdit, type Id, type Item, type ItemDocument, type Patch, type SectionEdit, type Settings, type TimeRange, UNDO_SECTION_KEYS, type UndoEntry, type UndoSections, VIEW_KEYS, type ViewKey } from '../domain/types';
-import type { ChangeSet, Repository } from './repository';
-import { UNDO_MAX } from './repository';
+import type { ChangeSet, Repository, RowBases } from './repository';
+import { changeSetIsEmpty, UNDO_MAX } from './repository';
 
-type ApplyPatches = (patches: Patch[]) => Promise<void> | void;
+/** `entry`: the entry the patches belong to (R14-WN1-B2: the links it names go with the items an undo of its creation removes). */
+type ApplyPatches = (patches: Patch[], entry?: UndoEntry) => Promise<void> | void;
 
 /** Direction an undo entry is applied in: undo writes the state before the action, redo the state after it. */
 export type UndoDirection = 'undo' | 'redo';
@@ -24,14 +25,23 @@ export interface UndoHooks {
   deleteMeta?: (meta: NonNullable<UndoEntry['meta']>) => Promise<void> | void;
   /** Undo einer Element-Löschung: Schnappschuss zurückschreiben. */
   restoreItems?: (items: Item[], links: ItemDocument[]) => Promise<void> | void;
-  /** Redo einer Element-Löschung. */
-  deleteItems?: (ids: Id[]) => Promise<void> | void;
-  /** Zeitbereiche auf einen Stand setzen (Undo/Redo einer Bearbeitung); value null = entfernen. */
-  setTimeRanges?: (ranges: { id: Id; value: TimeRange | null }[]) => Promise<void> | void;
+  /**
+   * Redo einer Element-Löschung. WN1 (RV-W1-2): `rows` – the items as the deletion took them (the guard of the removal); `links`
+   * (R14-WN1-B2) – their links as it took them: an item with another link (another tab's since) stays.
+   */
+  deleteItems?: (ids: Id[], rows?: readonly Item[], links?: readonly ItemDocument[]) => Promise<void> | void;
+  /**
+   * Zeitbereiche auf einen Stand setzen (Undo/Redo einer Bearbeitung); value null = entfernen. r14-w1 (W1-4): `from` – the state the
+   * entry left (null: none), the guard of the field-wise write.
+   */
+  setTimeRanges?: (ranges: { id: Id; value: TimeRange | null; from: TimeRange | null }[]) => Promise<void> | void;
   /** Einstellungsfelder von `from` auf `to` bringen (Undo/Redo einer Einstellungsänderung, kind 'settings'). */
   setSettings?: (to: Partial<Settings>, from: Partial<Settings>) => Promise<void> | void;
-  /** Set fields of columns (undo/redo of a move or a recolour, r12s/p12); a column that no longer exists is skipped. */
-  setColumnFields?: (edits: { id: Id; fields: ColumnFields }[]) => Promise<void> | void;
+  /**
+   * Set fields of columns (undo/redo of a move or a recolour, r12s/p12); a column that no longer exists is skipped. r14-w1 (W1-4):
+   * `from` – the fields as the entry left them (the guard of the field-wise write).
+   */
+  setColumnFields?: (edits: { id: Id; fields: ColumnFields; from: ColumnFields }[]) => Promise<void> | void;
 }
 
 export function invertPatches(patches: Patch[]): Patch[] {
@@ -156,18 +166,25 @@ export function withoutPlainSections<E extends UndoSections>(entry: E): E {
   return out;
 }
 
-/** The rows of the plain sections in one direction, as one change set (written in the transaction of the rest of the entry). */
+/**
+ * The rows of the plain sections in one direction, as one change set (written in the transaction of the rest of the entry). r14-w1
+ * (W1-4): guarded, each row with the state the entry left as its base – a field another tab changed since keeps that tab's value.
+ * WN1 (RV-W1-2): a removal too – a row goes only while it is stored as the entry left it.
+ */
 export function plainSectionChangeSet(entry: UndoSections, direction: UndoDirection): ChangeSet {
   const cs: ChangeSet = {};
   const side = <T>(rows: readonly SectionEdit<T>[] | undefined) => {
     const put: T[] = [];
     const remove: Id[] = [];
+    const base: T[] = [];
     for (const row of rows ?? []) {
       const target = direction === 'undo' ? row.before : row.after;
+      const source = direction === 'undo' ? row.after : row.before;
       if (target) put.push(target);
       else remove.push(row.id);
+      if (source) base.push(source);
     }
-    return { put, remove };
+    return { put, remove, base };
   };
   const recurrences = side(entry.recurrences);
   const days = side(entry.recurrenceDays);
@@ -181,7 +198,24 @@ export function plainSectionChangeSet(entry: UndoSections, direction: UndoDirect
   if (labels.remove.length) cs.deleteLabelIds = labels.remove;
   if (edges.put.length) cs.canvasEdges = edges.put;
   if (edges.remove.length) cs.deleteCanvasEdgeIds = edges.remove;
+  if (changeSetIsEmpty(cs)) return cs;
+  cs.guarded = true;
+  const before: RowBases = {};
+  if (recurrences.base.length) before.recurrences = recurrences.base;
+  if (days.base.length) before.recurrenceDays = days.base;
+  if (labels.base.length) before.labels = labels.base;
+  if (edges.base.length) before.canvasEdges = edges.base;
+  if (Object.keys(before).length) cs.before = before;
   return cs;
+}
+
+/** r14-w1: two change sets of one entry's transaction as one – their rows and their bases (the tables differ). */
+export function joinChangeSets(a: ChangeSet, b: ChangeSet): ChangeSet {
+  const out: ChangeSet = { ...a, ...b };
+  if (a.before || b.before) out.before = { ...a.before, ...b.before };
+  if (a.guarded || b.guarded) out.guarded = true;
+  if (a.ownLinks || b.ownLinks) out.ownLinks = [...(a.ownLinks ?? []), ...(b.ownLinks ?? [])];
+  return out;
 }
 
 /** Does the entry carry one of the C-E12 sections (documents, links, canvases, cards, recurrences)? */
@@ -200,17 +234,17 @@ export async function applySectionsVia(hooks: UndoHooks, entry: UndoEntry, direc
   if (direction === 'undo') {
     if (entry.meta) await hooks.restoreMeta?.(entry.meta);
     if (entry.kind === 'delete') await hooks.restoreItems?.(entry.items ?? [], entry.itemDocuments ?? []);
-    if (entry.rangeEdits) await hooks.setTimeRanges?.(entry.rangeEdits.map((e) => ({ id: e.after.id, value: e.before })));
+    if (entry.rangeEdits) await hooks.setTimeRanges?.(entry.rangeEdits.map((e) => ({ id: e.after.id, value: e.before, from: e.after })));
     if (entry.settings) await hooks.setSettings?.(entry.settings.before, entry.settings.after);
-    if (entry.columnEdits) await hooks.setColumnFields?.(entry.columnEdits.map((e) => ({ id: e.id, fields: e.before })));
-    await hooks.applyPatches(invertPatches(entry.patches));
+    if (entry.columnEdits) await hooks.setColumnFields?.(entry.columnEdits.map((e) => ({ id: e.id, fields: e.before, from: e.after })));
+    await hooks.applyPatches(invertPatches(entry.patches), entry);
     return;
   }
-  await hooks.applyPatches(entry.patches);
-  if (entry.rangeEdits) await hooks.setTimeRanges?.(entry.rangeEdits.map((e) => ({ id: e.after.id, value: e.after })));
+  await hooks.applyPatches(entry.patches, entry);
+  if (entry.rangeEdits) await hooks.setTimeRanges?.(entry.rangeEdits.map((e) => ({ id: e.after.id, value: e.after, from: e.before })));
   if (entry.settings) await hooks.setSettings?.(entry.settings.after, entry.settings.before);
-  if (entry.columnEdits) await hooks.setColumnFields?.(entry.columnEdits.map((e) => ({ id: e.id, fields: e.after })));
-  if (entry.kind === 'delete') await hooks.deleteItems?.((entry.items ?? []).map((i) => i.id));
+  if (entry.columnEdits) await hooks.setColumnFields?.(entry.columnEdits.map((e) => ({ id: e.id, fields: e.after, from: e.before })));
+  if (entry.kind === 'delete') await hooks.deleteItems?.((entry.items ?? []).map((i) => i.id), entry.items ?? [], entry.itemDocuments ?? []);
   if (entry.meta) await hooks.deleteMeta?.(entry.meta);
 }
 

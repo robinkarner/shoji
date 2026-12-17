@@ -202,8 +202,8 @@ async function s11NoNetChange(page: Page, touch: boolean): Promise<void> {
   const h0 = await drawn(page, NOTE);
   const w0 = (await stored(page, NOTE))!.width;
   expect(h0, 'twelve lines make the note high').toBeGreaterThan(200);
-  // past the least way (mouse 3 px, touch 8 px) and back to the start
-  const d = touch ? 12 : 6;
+  // past the least way (mouse 5 px, touch 8 px) and back to the start
+  const d = touch ? 12 : 8;
   await pressAlong(page, centre(await boxOf(pill(page, NOTE, 'width'))), [{ x: d / 2, y: 0 }, { x: d, y: 0 }, { x: d / 2, y: 0 }, { x: 0, y: 0 }], touch);
   await page.waitForTimeout(1000);
   expect(await drawn(page, NOTE), 'the drawn height as before').toBeCloseTo(h0, 0);
@@ -218,9 +218,11 @@ async function s12Jiggle(page: Page, touch: boolean): Promise<void> {
   await openAt100(page);
   await choose(page, NOTE, touch);
   const w0 = (await stored(page, NOTE))!.width;
-  // a press with 2 px of jiggle on each pill changes nothing
+  // a press with a jiggle on each pill changes nothing – with the mouse the Gebrauchsprobe's (2,1), (3,−1), (1,2) and a (4,4) that
+  // crosses the least way on the diagonal before it comes back (GP4, GP-21: Windows counts up to 4 px as a click)
+  const jiggle = touch ? [{ x: 0, y: 2 }, { x: 2, y: 2 }] : [{ x: 2, y: 1 }, { x: 3, y: -1 }, { x: 4, y: 4 }, { x: 1, y: 2 }];
   for (const which of ['height', 'width'] as const) {
-    await pressAlong(page, centre(await boxOf(pill(page, NOTE, which))), [{ x: 0, y: 2 }, { x: 2, y: 2 }], touch);
+    await pressAlong(page, centre(await boxOf(pill(page, NOTE, which))), jiggle, touch);
     await page.waitForTimeout(500);
     const s = (await stored(page, NOTE))!;
     expect([s.width, s.height], `${which}: no size stored`).toEqual([w0, undefined]);
@@ -416,6 +418,51 @@ async function b9UndoAfterPullWhileWriting(page: Page): Promise<void> {
   expect((await stored(page, NOTE))?.width).toBe(w0);
 }
 
+/**
+ * GP3 (Gebrauchsprobe 1.1-GL, GP-19, iPad quer): a note pulled long down to the toast's height – the toast „Kartengröße geändert ·
+ * Rückgängig“ keeps clear of the card (beside it or above it, core/layout/toastClear), so a tap on the card's lower part writes in
+ * it and undoes nothing; the text typed then stays. Before, the toast lay over the card's foot, the tap hit „Rückgängig“ and the
+ * size went back, the typed text went nowhere.
+ */
+async function gp3ToastClearOfPulledNote(page: Page): Promise<void> {
+  await openAt100(page);
+  const v = page.viewportSize()!;
+  // the note in the middle across, as in the probe (x 590 … 832 at 1180): under the toast's usual place, centred above the foot
+  const n = await boxOf(card(page, NOTE));
+  await openCanvasAt(page, { x: Math.round(n.x + n.width / 2 - v.width / 2), y: 0, zoom: 1 }, 6);
+  await choose(page, NOTE, true);
+  const c0 = await boxOf(card(page, NOTE));
+  expect(Math.abs(c0.x + c0.width / 2 - v.width / 2), 'the note in the middle across').toBeLessThanOrEqual(2);
+  // the foot down to 75 px above the window's bottom (just above the tools' island): through the toast's usual place (82 px above
+  // the bottom, 47 high), as in the probe (the card's foot at 752 of 820)
+  const pull = v.height - 75 - (c0.y + c0.height);
+  await pressAlong(page, centre(await boxOf(pill(page, NOTE, 'height'))), [1, 2, 3, 4, 5, 6, 7, 8].map((i) => ({ x: 0, y: (pull * i) / 8 })), true);
+  await expect.poll(async () => (await stored(page, NOTE))?.height, { message: 'the pull set the height' }).toBeGreaterThan(c0.height + pull / 2);
+  const fixed = (await stored(page, NOTE))!.height!;
+  const undo = page.getByRole('button', { name: 'Rückgängig', exact: true });
+  await expect(undo, 'the size toast with its undo').toBeVisible();
+  // the toast stands (opacity 1 once measured and placed) – then neither it nor its button may overlap the card
+  await expect.poll(() => undo.evaluate((el) => Number(getComputedStyle(el.closest('[data-toast]')?.parentElement ?? el).opacity))).toBe(1);
+  const c = await boxOf(card(page, NOTE));
+  const t = await boxOf(page.locator('[data-toast="inverse"]').first());
+  // the replay holds: the toast's usual place (centred, 82 px above the foot) would lie over the card's foot
+  const usual = { x: (v.width - t.width) / 2, y: v.height - 82 - t.height, width: t.width, height: t.height };
+  expect(usual.x < c.x + c.width && c.x < usual.x + usual.width && usual.y < c.y + c.height && c.y < usual.y + usual.height, 'at its usual place the toast would cover the card').toBe(true);
+  const meets = t.x < c.x + c.width && c.x < t.x + t.width && t.y < c.y + c.height && c.y < t.y + t.height;
+  expect(meets, `the toast (${Math.round(t.x)},${Math.round(t.y)} ${Math.round(t.width)}×${Math.round(t.height)}) keeps clear of the card (${Math.round(c.x)},${Math.round(c.y)} ${Math.round(c.width)}×${Math.round(c.height)})`).toBe(false);
+  expect(t.y + t.height, 'the toast whole in the window').toBeLessThanOrEqual(v.height);
+  // a tap on the card's lower part (where the toast lay before) writes in it, nothing is undone
+  await page.waitForTimeout(600);
+  await fingerTap(page, { x: c.x + c.width / 2, y: c.y + c.height - 30 });
+  await expect(field(page)).toBeFocused();
+  await expect.poll(async () => (await editing(page))?.id).toBe(NOTE);
+  expect((await stored(page, NOTE))?.height, 'the size stays (no undo)').toBe(fixed);
+  await expect(page.getByRole('toolbar', { name: 'Kopfzeile' }).getByRole('button', { name: 'Wiederholen', exact: true }), 'nothing undone: nothing to redo').toBeDisabled();
+  await page.keyboard.press('Control+End');
+  await page.keyboard.insertText(' GP3');
+  await expect.poll(() => fieldText(page), { message: 'the typed text lands in the note' }).toMatch(/ GP3$/);
+}
+
 // ------------------------------------------------------------------------------------------------------------ the projects
 
 const CASES: [string, (page: Page, touch: boolean) => Promise<void>][] = [
@@ -493,4 +540,5 @@ test.describe('Pinnwand Kartengröße (r14-gl6), Touch 1180 × 820', { tag: ['@i
   for (const [title, run] of CASES) test(title, ({ page }) => run(page, true));
   test(S13, ({ page }) => s13Cancel(page));
   s15(true);
+  test('GP3 (GP-19): the size toast keeps clear of a note pulled long, a tap on its foot writes in it and undoes nothing', ({ page }) => gp3ToastClearOfPulledNote(page));
 });

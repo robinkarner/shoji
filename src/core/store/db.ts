@@ -14,6 +14,7 @@ import { Dexie, type EntityTable, type Transaction } from 'dexie';
 import { DEFAULT_DOCUMENT_KIND, metaOf } from '../domain/documents';
 import type { Asset, AssetRef, Canvas, CanvasCard, CanvasEdge, Column, Document, DocumentMeta, Item, ItemDocument, Label, Recurrence, RecurrenceDay, TimeRange } from '../domain/types';
 import { documentAssetRefs } from '../media/assets';
+import { isNewerData } from './newerData';
 
 export interface SettingsRow {
   key: string;
@@ -26,6 +27,11 @@ export interface UndoRow {
   at: number;
   label: string;
   patches: string;
+  /**
+   * r14-w1 (W1-4): the tab that wrote the row – a plain field, no index, no new version (Dexie stores what a row carries). Rows from
+   * before W1 have none; the first tab that reads the log takes them (createRepository scanUndo).
+   */
+  tab?: string;
 }
 
 /** One Dexie schema version: the stores it declares (changed or new tables only, as Dexie's `version(n).stores`). */
@@ -222,6 +228,82 @@ export function createDb(name: string): AppDb {
 /** Only for tests: a database that declares the schema list only up to `version` (an older app). */
 export function createDbAtVersion(name: string, version: number): AppDb {
   return new AppDb(name, DB_SCHEMAS.filter((s) => s.version <= version));
+}
+
+/**
+ * W3-3 (newerData.ts): the native version of the installed database, read before Dexie opens it and without changing anything –
+ * undefined when there is none or IndexedDB fails. Opened without a version number, so no other tab gets a versionchange; when no
+ * database exists, the creating step is aborted (nothing is created, Dexie creates it right after as always).
+ */
+export function readNativeVersion(name = DB_NAME): Promise<number | undefined> {
+  const idb = (globalThis as { indexedDB?: IDBFactory }).indexedDB;
+  if (!idb) return Promise.resolve(undefined);
+  return new Promise((resolve) => {
+    let req: IDBOpenDBRequest;
+    try {
+      req = idb.open(name);
+    } catch {
+      resolve(undefined);
+      return;
+    }
+    req.onupgradeneeded = () => req.transaction?.abort();
+    req.onsuccess = () => {
+      const version = req.result.version;
+      req.result.close();
+      resolve(version);
+    };
+    req.onerror = (e) => {
+      e.preventDefault();
+      resolve(undefined);
+    };
+  });
+}
+
+/**
+ * How long a tab whose database another tab lifts may still save (open drafts, queued writes, writes waiting for „Erneut
+ * versuchen“) before it closes; the other tab waits meanwhile – IndexedDB holds the lift until this connection is closed, so the
+ * bound protects nothing but the lifting tab from a hanging write. r14-wn3 (RV-W34-3): 20 s instead of 2 s – a long write chain
+ * (a sync apply, an import, a write in its retry pause) lands; what still does not is named as „Nicht gespeichert“ (DbGate).
+ */
+export const VERSIONCHANGE_SAVE_MS = 20_000;
+
+export interface VersionChangeWatch {
+  /** Saves what the tab still holds into the not yet lifted database (bounded by VERSIONCHANGE_SAVE_MS). */
+  beforeClose(): Promise<void>;
+  /**
+   * The database is closed for good (no automatic reopening): show the message. `timedOut`: the save did not end within the bound
+   * (what was still queued fails now and waits as „Nicht gespeichert“).
+   */
+  onClosed(outcome: { timedOut: boolean }): void;
+}
+
+/**
+ * W3-3: another tab lifts the database to a later data stage (or deletes it). Dexie's default closes and reopens at the next
+ * access – the old code would then run on the lifted data (W0-2). Here the tab saves what it holds (bounded by `saveMs`, tests
+ * pass a short one), closes for good and reports it. A versionchange within the same stage (a schema repair, newerData.ts) keeps
+ * Dexie's default. Returns the unsubscribe.
+ */
+export function watchVersionChange(db: AppDb, codeVersion: number, watch: VersionChangeWatch, saveMs = VERSIONCHANGE_SAVE_MS): () => void {
+  const handler = (ev: IDBVersionChangeEvent) => {
+    const next = ev.newVersion;
+    if (next !== null && next > 0 && !isNewerData(next, codeVersion)) return undefined;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const saved = watch.beforeClose().then(
+      () => false,
+      () => false,
+    );
+    const bound = new Promise<boolean>((resolve) => {
+      timer = setTimeout(() => resolve(true), saveMs);
+    });
+    void Promise.race([saved, bound]).then((timedOut) => {
+      clearTimeout(timer);
+      db.close({ disableAutoOpen: true });
+      watch.onClosed({ timedOut });
+    });
+    return false; // Dexie's default (close, reopen later) must not run
+  };
+  db.on('versionchange', handler);
+  return () => db.on('versionchange').unsubscribe(handler);
 }
 
 /** Every table of the installed database as raw rows, read without upgrading it (Dexie dynamic mode), and its version. */

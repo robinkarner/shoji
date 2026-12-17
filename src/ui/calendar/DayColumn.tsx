@@ -91,6 +91,7 @@ import { CreateSpotPreview } from './CreateSpotPreview';
 import { hostTitleInCard, type MeasurableView, registerCardAnchor, titleHostsNow, useRoutineCard } from './detailCardState';
 import { DockOver, HoverWash, SnapGhost, TargetMarks } from './DropMarks';
 import { EditLift } from './EditLift';
+import { useNowMinute } from './nowMinute';
 import { setOpenSection, setOpenSectionHeight, useOpenSections } from './openSections';
 import { isRoutineDay, toggleRoutineDayFromView } from './routineDays';
 import { SectionLoad } from './SectionLoad';
@@ -709,6 +710,15 @@ function Block({ item, column, theme, drag, onSelect, style, pxPerMin = 1, compa
   // r14-gl4 (G-E9): titleWritePlace only says where the caret goes first; a click into the card's title moved the item's title
   // session there – the card's head writes, the block shows the draft
   const ruled = inDay && hosts ? titleWritePlace({ inDay, widestWord: widestPiece(item.title, 'chip'), card: hosts.card }) : 'block';
+  // R14-GL2-B1 (web, touch): this block's own day gives its title no field (titleWritePlace would not say 'block') – a tap writes in
+  // the open details' title; blockTap reads the mark before the tap can blur that title (blockWritesInPanelNow)
+  const awayAtTouch = useMemo(
+    () =>
+      Platform.OS === 'web' && touch && !!room && blockW !== undefined
+        ? titleWritePlace({ inDay: sheetInDay({ width: blockW, textWidth: textW, minText: SHEET_TEXT_MIN_TOUCH, floor: SHEET_TEXT_MIN_TOUCH, roomLeft: room.day.left, roomRight: room.day.right, checkReserve: freeable ? BLOCK_CHECKBOX_RESERVE : 0 }), widestWord: widestPiece(item.title, 'chip'), card: false }) !== 'block'
+        : false,
+    [touch, room, blockW, textW, freeable, item.title],
+  );
   const sessionAt = useTitleSession((s) => (s.session?.itemId === itemId ? s.session.place : undefined));
   const place = editing && sessionAt === 'card' ? 'card' : ruled;
   const onPage = !!hosts?.page;
@@ -1008,7 +1018,7 @@ function Block({ item, column, theme, drag, onSelect, style, pxPerMin = 1, compa
           accessibilityRole="button"
           accessibilityLabel={`${item.title}${routine ? (routine.counts ? ', Routine' : ', Wiederholung') : ''}${repeats ? ', Wiederholung' : ''}${event ? ', Termin' : ''}${label ? `, Kategorie ${label.name}` : ''}${timeText ? `, ${timeText}` : ''}${estimateSpoken(item)}${meta ? `, ${meta}` : ''}${column ? `, ${column.name}` : ''}${noted ? `, ${NOTE_SIGN_SPOKEN}` : ''}`}
           accessibilityState={event ? { selected: !!selected } : { selected: !!selected, checked: done }}
-          {...webDataSet(item.id, !!selected, hoverShown, { shade: String(shade), ...(endClear > 0 ? { endclear: String(endClear) } : {}), ...(routine ? { routineday: `${routine.seriesId}|${routine.key}`, daystate: routine.state } : sortPack ? { traychip: sortPack, ...(keyLifted ? { traylifted: 'true' } : {}) } : {}), ...grabMark(drag.mode === 'mouse' && !sheetOpen) })}
+          {...webDataSet(item.id, !!selected, hoverShown, { shade: String(shade), ...(endClear > 0 ? { endclear: String(endClear) } : {}), ...(awayAtTouch ? { titleaway: '1' } : {}), ...(routine ? { routineday: `${routine.seriesId}|${routine.key}`, daystate: routine.state } : sortPack ? { traychip: sortPack, ...(keyLifted ? { traylifted: 'true' } : {}) } : {}), ...grabMark(drag.mode === 'mouse' && !sheetOpen) })}
           // r14-gf13: natively the block keeps the open details overlay (keepOpen; the web's data-itemid)
           {...KEEP_OPEN_TOUCH}
           {...webEditing}
@@ -1369,7 +1379,8 @@ interface BodyProps {
   theme: Theme;
   drag: CalendarDragController;
   onSelect: (id: Id) => void;
-  nowMin: number;
+  /** This day shows the now line (today); its minute comes from the clock (nowMinute.ts, R14-GL7-B1). */
+  nowLine: boolean;
   defaultDuration: number;
   /** Klick auf freie Fläche: neues Element an dieser Stelle (Stunden: Rasterminute, Zeitbereich: der Bereich und die Höhe). */
   onCreate: (spot: NewItemSpot, y?: number, seen?: SpotSpan) => void;
@@ -1424,7 +1435,44 @@ function CreatePreview({ dayIndex, drag, theme, colorKey, inset, width }: { dayI
   );
 }
 
-function Body({ date, dayIndex, dayCount, width, height, items, columnOf, timeRanges, sections, timeRangesEnabled, hourHeight, theme, drag, onSelect, nowMin, defaultDuration, onCreate, createColorKey, docCounts, labels, measureEpoch }: BodyProps) {
+/**
+ * Top of the now line in a day's body (Plan §6.4), null where it has none: in hours by the minute; with bands in proportion inside
+ * its section or gap, by the map of the bands' places (r13-kd1, KV-08: each band has its own scale); none before the first and after
+ * the last range.
+ */
+function nowLineTop(nowMin: number, timeRangesEnabled: boolean, sections: TimeRangeLayout, pxPerMin: number): number | null {
+  if (nowMin < 0) return null;
+  if (!timeRangesEnabled) return nowMin * pxPerMin;
+  const sc = sections.scale;
+  if (sc.from.length === 0) return null;
+  const inside = nowMin >= sc.from[0] && nowMin < sc.to[sc.to.length - 1];
+  const y = inside ? minuteToY(nowMin, sc.from, sc.to, sc.top, sc.height) : null;
+  return y === null ? null : y + 4;
+}
+
+interface NowMarkProps {
+  /** The day shows the line (today). */
+  on: boolean;
+  timeRangesEnabled: boolean;
+  sections: TimeRangeLayout;
+  pxPerMin: number;
+  theme: Theme;
+}
+
+/** r14-gl7 Nachbesserung (R14-GL7-B1): the now line (under the elements) – it reads the clock's minute itself (nowMinute.ts). */
+const NowLine = memo(function NowLine({ on, timeRangesEnabled, sections, pxPerMin, theme }: NowMarkProps) {
+  useRenderProbe('NowLine');
+  const top = nowLineTop(useNowMinute(on), timeRangesEnabled, sections, pxPerMin);
+  return top === null ? null : <View style={[styles.nowLine, { top, backgroundColor: theme.c.now }]} {...NOW_LINE_MARK} />;
+});
+
+/** Its dot at the left edge (over the elements), the same minute. */
+const NowDot = memo(function NowDot({ on, timeRangesEnabled, sections, pxPerMin, theme }: NowMarkProps) {
+  const top = nowLineTop(useNowMinute(on), timeRangesEnabled, sections, pxPerMin);
+  return top === null ? null : <View style={[styles.nowDot, { top: top - 3, backgroundColor: theme.c.now }]} {...NOW_DOT_MARK} />;
+});
+
+function Body({ date, dayIndex, dayCount, width, height, items, columnOf, timeRanges, sections, timeRangesEnabled, hourHeight, theme, drag, onSelect, nowLine, defaultDuration, onCreate, createColorKey, docCounts, labels, measureEpoch }: BodyProps) {
   useRenderProbe('DayColumn');
   const pxPerMin = hourHeight / 60;
   // R13-KD6B-B4: the section open over the bands lives in a store – the lists' plan makes it a pack and the drag's hit area
@@ -1486,19 +1534,10 @@ function Body({ date, dayIndex, dayCount, width, height, items, columnOf, timeRa
   );
   const rangeBusy: SpotRect[] = [];
   const hostRef = useRef<View>(null);
-  // Jetzt-Linie im Band-Modus: anteilig im Abschnitt bzw. in der Lücke (Plan §6.4), über die Abbildung der Bandlage
-  // (r13-kd1, KV-08: jedes Band hat seinen eigenen Maßstab); vor dem ersten und nach dem letzten Bereich keine
   // r14-bf (P04, KE16): the line lies under the elements in both modes – through a title it read as struck out, as done –, its dot at
-  // the left edge stays over them
-  let nowTop: number | null = null;
-  if (nowMin >= 0 && !timeRangesEnabled) nowTop = nowMin * pxPerMin;
-  else if (nowMin >= 0 && sections.scale.from.length > 0) {
-    const sc = sections.scale;
-    const inside = nowMin >= sc.from[0] && nowMin < sc.to[sc.to.length - 1];
-    const y = inside ? minuteToY(nowMin, sc.from, sc.to, sc.top, sc.height) : null;
-    nowTop = y === null ? null : y + 4;
-  }
-  const nowDot = nowTop === null ? null : <View style={[styles.nowDot, { top: nowTop - 3, backgroundColor: theme.c.now }]} {...NOW_DOT_MARK} />;
+  // the left edge stays over them. r14-gl7 Nachbesserung (R14-GL7-B1): line and dot read the clock's minute themselves (NowLine,
+  // NowDot) – a tick renders them, not this day
+  const nowDot = <NowDot on={nowLine} timeRangesEnabled={timeRangesEnabled} sections={sections} pxPerMin={pxPerMin} theme={theme} />;
 
   return (
     // R13-KD3-B3: the day of an edited block lets its sheet out over the days beside it (at the touch it may reach out sideways)
@@ -1516,7 +1555,7 @@ function Body({ date, dayIndex, dayCount, width, height, items, columnOf, timeRa
       ) : (
         createLayer
       )}
-      {nowTop === null ? null : <View style={[styles.nowLine, { top: nowTop, backgroundColor: theme.c.now }]} {...NOW_LINE_MARK} />}
+      <NowLine on={nowLine} timeRangesEnabled={timeRangesEnabled} sections={sections} pxPerMin={pxPerMin} theme={theme} />
       {timeRangesEnabled ? (
         <>
           {/* Zeitbänder (Plan §6.4): Band-Fläche, Linien und Namen zeichnet der Kalender über alle Tage hinweg;

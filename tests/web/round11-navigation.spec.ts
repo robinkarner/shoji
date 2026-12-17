@@ -229,7 +229,13 @@ test.describe('Tastatur: Esc-Ebenen, Menüs, Wiederholen (D18)', { tag: ['@deskt
     await expect(avatar(page)).toBeFocused();
     // Tastenkürzel-Dialog: Strg+Y steht dabei, Esc schließt nur ihn, der Fokus kehrt zum Avatar zurück
     await page.keyboard.press('Enter');
-    await page.getByRole('menuitem', { name: 'Tastenkürzel' }).press('Enter');
+    // Keys only, as a person does: the menu puts the focus on its first row one frame after it opens (useMenuKeyboard). A
+    // locator.press on „Tastenkürzel“ could focus that row before this frame, and the frame then moved the focus to
+    // „Einstellungen“ under the Enter (full suite under load: the settings page opened, no dialog).
+    await expect(page.getByRole('menuitem', { name: 'Einstellungen' })).toBeFocused();
+    await page.keyboard.press('ArrowDown');
+    await expect(page.getByRole('menuitem', { name: 'Tastenkürzel' })).toBeFocused();
+    await page.keyboard.press('Enter');
     const dialog = page.getByRole('dialog', { name: 'Tastenkürzel' });
     await expect(dialog).toBeVisible();
     await expect(dialog.getByText('Y', { exact: true })).toBeVisible();

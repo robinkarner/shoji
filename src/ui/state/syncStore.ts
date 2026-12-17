@@ -144,6 +144,7 @@ import { isRecurring } from '@/core/recurrence/ids';
 import { weekItemsToKeep } from '@/core/recurrence/syncKeep';
 import { demoBlocksSync } from '@/core/exchange/demoData';
 import { firstSyncPreset, hasOwnData, mergeOwnIntoFolder } from '@/core/exchange/ownData';
+import { importFitNotes } from '@/core/exchange/importModes';
 import { hhmmOf, todayLocal } from '@/core/domain/isoWeek';
 import type { BackupEvent } from '@/core/store/backups';
 import { assetStore } from '@/platform/assets';
@@ -220,8 +221,11 @@ export const SYNC_FLAGS = {
 export { AUTO_MIN_INTERVAL_MS };
 /** So viele Einträge der Liste „Nicht übernommen“ werden gemerkt; die Gesamtzahl steht daneben. */
 const MAX_STORED_ISSUES = 20;
-/** Höchstens so lange wartet ein Abgleich auf das Ende einer Geste — ein hängengebliebener Halt blockiert den Sync nicht. */
-const APPLY_HOLD_MAX_MS = 60_000;
+/**
+ * Höchstens so lange wartet ein Abgleich auf das Ende einer Geste — ein hängengebliebener Halt blockiert den Sync nicht. Exported for
+ * the test of the cap (R14-WN1-B6).
+ */
+export const APPLY_HOLD_MAX_MS = 60_000;
 /** So oft beginnt ein Folgeabgleich neu, wenn sich der Bestand während des Laufs geändert hat; danach wendet er trotzdem an. */
 const MAX_STALE_RETRIES = 2;
 /** Ab so vielen Löschungen — und mehr als der Hälfte der lokalen Datensätze — fragt der Abgleich, statt anzuwenden. */
@@ -268,6 +272,8 @@ export interface FirstSyncChoice {
   preset: FirstSyncMode;
   /** P-SR1-5: the name of the workspace this device was bound to before – the items here (`local.items`) are its. */
   previous?: string;
+  /** R14-WN2-B3: what „Zusammenführen“ would not take as it is and where it goes (importFitNotes); missing when everything fits. */
+  mergeFit?: string[];
 }
 
 interface SyncDeviceInfo {
@@ -389,8 +395,12 @@ export type WorkspacePrompt =
   | { kind: 'create'; gone?: boolean };
 
 
+/**
+ * `moved`, `leftOut` (R14-WN2-B3): a first sync's „Zusammenführen“ – own items that went into another time range of the folder, own
+ * records that did not fit (the toast names both).
+ */
 export type SyncOutcome =
-  | { kind: 'synced'; changes: number; appended: number; issues: number; readOnly?: boolean; recovered?: number }
+  | { kind: 'synced'; changes: number; appended: number; issues: number; readOnly?: boolean; recovered?: number; moved?: number; leftOut?: number }
   | { kind: 'choice'; choice: FirstSyncChoice }
   | { kind: 'workspace'; prompt: 'join' | 'foreign' | 'tampered' | 'create' }
   | { kind: 'skipped'; reason: SyncSkipReason }
@@ -1016,6 +1026,9 @@ function syncToastText(outcome: Extract<SyncOutcome, { kind: 'synced' }>, auto: 
   if (parts.length === 0) parts.push('alles aktuell');
   if (outcome.issues > 0) parts.push(`${outcome.issues} nicht übernommen`);
   if (recovered) parts.push(recovered);
+  // R14-WN2-B3: a first sync's „Zusammenführen“, as the import's toast
+  if (outcome.moved) parts.push(`${outcome.moved} in anderem Zeitbereich`);
+  if (outcome.leftOut) parts.push(`${outcome.leftOut} ausgelassen`);
   return `Abgeglichen · ${parts.join(' · ')}`;
 }
 
@@ -1121,7 +1134,32 @@ export function holdSyncApply(): () => void {
   };
 }
 
+/** WN1 (RV-W1-3): the hold a keyboard lift takes – from the first sync that meets the lift until the lift ends. */
+let liftHold: (() => void) | undefined;
+
+/**
+ * A keyboard lift holds the sync like a drag (DragContext): its preview stands only in memory, an apply in its middle ended it. Taken
+ * here, when a sync is about to read or apply – not with every lift – and given back when the lift ends; a hold dropped after
+ * APPLY_HOLD_MAX_MS is not taken again in the same lift (the sync then applies and ends the lift, as after a stuck drag).
+ */
+function holdWhileLifted(): void {
+  if (liftHold || !useAppStore.getState().keyboardLift) return;
+  const release = holdSyncApply();
+  const off = useAppStore.subscribe((s) => {
+    if (s.keyboardLift) return;
+    off();
+    liftHold = undefined;
+    release();
+  });
+  liftHold = () => {
+    off();
+    liftHold = undefined;
+    release();
+  };
+}
+
 function applyIdle(): Promise<void> {
+  holdWhileLifted();
   if (holds === 0) return Promise.resolve();
   return new Promise((resolve) => {
     const timer = setTimeout(dropHolds, APPLY_HOLD_MAX_MS);
@@ -2131,7 +2169,23 @@ export const useSyncStore = create<SyncStoreState>((set, get) => {
     if (!choice) {
       const devices = probe.devices.filter((d) => d.deviceId !== deviceId).length;
       const preset = firstSyncPreset({ previousWorkspace: previous.name !== undefined, ownData: hasOwnData(before), massRemoval: reason === 'mass-removal', pendingChanges: pending });
-      const choiceOf: FirstSyncChoice = { reason, folder: countsOf(probe.data), local: countsOf(before), devices, preset, ...(previous.name ? { previous: previous.name } : {}) };
+      // R14-WN2-B3: „Zusammenführen“ says before what of this device's state does not fit next to the folder's and where it goes
+      // (a trial run of the merge below; nothing is written – too many columns say so only when chosen)
+      let mergeFit: string[] = [];
+      try {
+        mergeFit = importFitNotes(mergeOwnIntoFolder(probe.data, before, { newId, label: mergeCopyLabel, now: clock() }).fit);
+      } catch {
+        // the real run names the reason
+      }
+      const choiceOf: FirstSyncChoice = {
+        reason,
+        folder: countsOf(probe.data),
+        local: countsOf(before),
+        devices,
+        preset,
+        ...(previous.name ? { previous: previous.name } : {}),
+        ...(mergeFit.length ? { mergeFit } : {}),
+      };
       return { kind: 'choice', choice: choiceOf };
     }
     // „hochladen“ gewählt: Der Ordner-Stand wird zu diesem — mit einer HLC über allem Gesehenen gewinnt jede Op. Leerer Ordner:
@@ -2140,7 +2194,8 @@ export const useSyncStore = create<SyncStoreState>((set, get) => {
     // r13-sr1 (P-SR1-3) „Zusammenführen“: the folder's state is the base, this device's own comes in over the import's merge
     // (mergeOwnIntoFolder; too many columns throw here, before anything is written) – the result is the state of every device,
     // written like „hochladen“ over the folder's state (its records win only where the merge chose them).
-    const goal = choice === 'merge' ? mergeOwnIntoFolder(probe.data, before, { newId, label: mergeCopyLabel, now: clock() }).data : before;
+    const merged = choice === 'merge' ? mergeOwnIntoFolder(probe.data, before, { newId, label: mergeCopyLabel, now: clock() }) : undefined;
+    const goal = merged ? merged.data : before;
     const fresh = tickHlc(unpackHlc(probe.hlc) ?? last, clock());
     const upload = choice === 'upload' || choice === 'merge' ? diffToOps(probe.data, goal, packHlc(fresh), deviceId) : [];
     // a text uploaded over the folder's text has seen it (r13-s1b: no conflict copy, the chosen state wins)
@@ -2160,6 +2215,11 @@ export const useSyncStore = create<SyncStoreState>((set, get) => {
     }
     // P-SR1-5: the first sync with the new workspace is done – the earlier one is no longer „before“
     if (previous.raw && done !== 'rebuilt' && done.kind === 'synced') await local.writeFlag(SYNC_FLAGS.previousWorkspace, '');
+    // R14-WN2-B3: „Zusammenführen“ says, like the import's toast, how many own items went into another time range and what of this
+    // device's data was left out (mergeOwnIntoFolder)
+    if (merged && done !== 'rebuilt' && done.kind === 'synced' && (merged.stats.moved || merged.stats.skipped)) {
+      return { ...done, ...(merged.stats.moved ? { moved: merged.stats.moved } : {}), ...(merged.stats.skipped ? { leftOut: merged.stats.skipped } : {}) };
+    }
     return done;
   };
 
@@ -3386,6 +3446,7 @@ export function resetSyncForTests(next: Partial<SyncDeps> = {}): void {
   choiceEpoch = undefined;
   installChecked = undefined;
   sessionKeys.clear();
+  liftHold?.();
   dropHolds();
   useSyncStore.setState({ ...INITIAL });
 }

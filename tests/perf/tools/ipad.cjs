@@ -37,6 +37,9 @@
 // - tasten: from the tap on a card's title until a title field has the caret (card or panel), and per key typed in the title (in the
 //   card and in the panel; four letters and four backspaces, the title ends as it was) the time from the keydown to the end of the
 //   frame that shows it (schreiben.cjs).
+// - abhaken (r14-gl7, M8 of the core study; needs RENDERS=1): a tap on a card's checkbox checks it off – how many week rows render
+//   (WeekRow, with CellBackground, SlotFrame, Card) against the rows mounted; the Gegenfall moves a card one week on („Woche vor“ in
+//   its open panel): its old and its new row change. Each action is undone before the next run (the checkbox again, „Woche zurück“).
 //
 // Measuring ports only (8091–8099, `npm run perf:dist`, lib.cjs isExport – the standard data come by loadSeedProd); never 8082 (Robin's
 // web version since N368), 8085, 8086. DATEN=beispiel starts the demo server (scripts/serve-werbung.mjs) on the export of BASE's port
@@ -92,7 +95,8 @@ const PROFILES = {
 };
 for (const p of PROFILE_KEYS) if (!PROFILES[p]) throw new Error(`PROFILE: unbekannt ${p} (quer, hoch, pc1440, pc2560)`);
 for (const d of DATEN) if (d !== 'std' && d !== 'beispiel') throw new Error(`DATEN: unbekannt ${d} (std, beispiel)`);
-for (const s of SZENARIEN) if (!['leiste', 'uebersicht', 'ziehen', 'tasten'].includes(s)) throw new Error(`SZENARIEN: unbekannt ${s} (leiste, uebersicht, ziehen, tasten)`);
+for (const s of SZENARIEN) if (!['leiste', 'uebersicht', 'ziehen', 'tasten', 'abhaken'].includes(s)) throw new Error(`SZENARIEN: unbekannt ${s} (leiste, uebersicht, ziehen, tasten, abhaken)`);
+if (SZENARIEN.includes('abhaken') && !RENDERS) throw new Error('abhaken zählt Renders: nur mit RENDERS=1');
 
 const t0Run = Date.now();
 const fehler = [];
@@ -1077,6 +1081,154 @@ async function scenarioTasten(browser, profile, daten, cpus) {
   return { zusammen, einzel: results, fehler: S.errors.slice(0, 10) };
 }
 
+// ── abhaken (r14-gl7, M8) ──
+
+/**
+ * Cards wholly in view left of a future panel with a checkbox hit at its centre (`data-checkfor`; it lies over the card, not inside
+ * its element), and whether it is checked.
+ */
+async function checkTargets(page) {
+  return page.evaluate(() => {
+    const out = [];
+    const sc = document.querySelector('[data-tabscene="active"]');
+    for (const el of sc.querySelectorAll('[data-itemid][data-inline="1"]')) {
+      const r = el.getBoundingClientRect();
+      if (r.top < 130 || r.bottom > innerHeight - 60 || r.width < 60 || r.left < 0 || r.right > innerWidth - 460) continue;
+      const id = el.getAttribute('data-itemid');
+      const box = sc.querySelector(`[data-checkfor="${CSS.escape(id)}"]`);
+      if (!box) continue;
+      const b = box.getBoundingClientRect();
+      const p = { x: b.left + b.width / 2, y: b.top + b.height / 2 };
+      const hit = document.elementFromPoint(p.x, p.y);
+      if (!hit || !box.contains(hit)) continue;
+      out.push({ id, p, checked: box.getAttribute('aria-checked') === 'true' });
+    }
+    return out;
+  });
+}
+
+/** The card's checkbox state (null: not in the DOM), its week row and the week rows mounted in the active scene. */
+async function checkState(page, id) {
+  return page.evaluate((i) => {
+    const sc = document.querySelector('[data-tabscene="active"]');
+    const box = sc.querySelector(`[data-checkfor="${CSS.escape(i)}"]`);
+    const el = sc.querySelector(`[data-itemid="${CSS.escape(i)}"][data-inline="1"]`);
+    const row = el ? el.closest('[data-boardweek]') : null;
+    const weeks = new Set([...sc.querySelectorAll('[data-boardweek]')].map((e) => e.getAttribute('data-boardweek')));
+    return { checked: box ? box.getAttribute('aria-checked') === 'true' : null, week: row ? row.getAttribute('data-boardweek') : null, zeilen: weeks.size };
+  }, id);
+}
+
+/** Centre of a button of the details panel by its name. */
+async function panelButton(page, name) {
+  return page.evaluate((n) => {
+    const panel = document.querySelector('[data-tabscene="active"] [data-panel="details"]');
+    const b = panel && [...panel.querySelectorAll('[role="button"],button')].find((x) => x.getAttribute('aria-label') === n);
+    if (!b) return null;
+    const r = b.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  }, name);
+}
+
+/** One counted action: the render window around `p`'s press, renders per probe name, the frame numbers. */
+async function countedPress(S, ff, cpu, label, p) {
+  await L.renderWindowStart(S.page, label);
+  const m = await L.measure(S, () => press(S, ff, p), { cpu, landMs: 800 });
+  const renders = (await L.renderWindowStop(S.page)) || {};
+  const r = renders.renders ?? renders;
+  const lt = m.longTasks || [];
+  return { weekRow: r.WeekRow ?? 0, cellBackground: r.CellBackground ?? 0, slotFrame: r.SlotFrame ?? 0, card: r.Card ?? 0, board: r.Board ?? 0, renders: r, ausgelassenProzent: m.missedPct, laengstesBildMs: m.max, longTaskSummeMs: lt.reduce((x, e) => x + e.durMs, 0), fehler: m.triggerError || undefined };
+}
+
+async function scenarioAbhaken(browser, profile, daten, cpus) {
+  const { S, ff } = await openSession(browser, profile, daten);
+  const { page } = S;
+  const results = [];
+  const used = new Set();
+  let startTop = null;
+  for (const cpu of cpus) {
+    for (let run = 0; run <= RUNS; run++) {
+      checkLimit();
+      // each run from the board's left edge at the offset it opened with (the open panel may have scrolled it to its card)
+      await boardToLeft(page);
+      startTop = await page.evaluate((top) => {
+        const c = document.querySelector('[data-tabscene="active"] [data-itemid][data-inline="1"]');
+        for (let el = c; el; el = el.parentElement) {
+          if (!(/(auto|scroll)/.test(getComputedStyle(el).overflowY) && el.scrollHeight > el.clientHeight + 10)) continue;
+          if (top === null) return el.scrollTop;
+          el.scrollTop = top;
+          return top;
+        }
+        return top;
+      }, startTop);
+      await page.waitForTimeout(500);
+      const all = await checkTargets(page);
+      const targets = all.filter((x) => !x.checked);
+      const t = targets.find((x) => !used.has(x.id)) || targets[0];
+      if (!t) throw new Error(`abhaken: kein offenes Kasterl mit Haken ganz im Bild (${all.length} mit Haken, alle abgehakt)`);
+      used.add(t.id);
+      const vorher = await checkState(page, t.id);
+      const ab = await countedPress(S, ff, cpu, 'abhaken', t.p);
+      await page.waitForTimeout(300);
+      const nach = await checkState(page, t.id);
+      // undone: the checkbox again where the card still shows, else Strg+Z
+      const again = (await checkTargets(page)).find((x) => x.id === t.id);
+      if (again) await press(S, ff, again.p);
+      else await page.keyboard.press('Control+z').catch(() => undefined);
+      await page.waitForTimeout(600);
+      // Gegenfall: the card's panel open, „Woche vor“ – its old and its new week row change
+      let woche = null;
+      const pt = await titlePoint(page, t.id);
+      if (pt) {
+        await press(S, ff, pt);
+        await page.waitForTimeout(900);
+        const vor = await panelButton(page, 'Woche vor');
+        if (vor) {
+          const w0 = await checkState(page, t.id);
+          woche = await countedPress(S, ff, cpu, 'woche', vor);
+          await page.waitForTimeout(300);
+          const w1 = await checkState(page, t.id);
+          woche = { ...woche, wocheVon: w0.week, wocheNach: w1.week, zeilenVorher: w0.zeilen, zeilenNachher: w1.zeilen };
+          const back = await panelButton(page, 'Woche zurück');
+          if (back) await press(S, ff, back);
+          await page.waitForTimeout(500);
+        }
+        const x = await closeButton(page);
+        if (x) await press(S, ff, x);
+        await page.waitForTimeout(700);
+        await esc(page);
+      }
+      if (run === 0) {
+        L.log(`  ×${cpu} Aufwärmlauf verworfen`);
+        continue;
+      }
+      const r = { cpu, run, id: t.id, zeilen: vorher.zeilen, abgehakt: !vorher.checked && nach.checked === true, abhaken: ab, woche };
+      results.push(r);
+      L.log(`  abhaken ×${cpu} Lauf ${run}: Zeilen ${vorher.zeilen}, abgehakt ${r.abgehakt}, WeekRow ${ab.weekRow} (CellBackground ${ab.cellBackground}, Card ${ab.card}) | Woche vor ${woche ? `${woche.wocheVon} → ${woche.wocheNach}: WeekRow ${woche.weekRow}` : '–'}`);
+    }
+  }
+  await S.context.close();
+  const zusammen = {};
+  for (const cpu of cpus) {
+    const list = results.filter((r) => r.cpu === cpu);
+    const pick = (f) => list.map(f).filter((v) => typeof v === 'number');
+    const st = (vals) => (vals.length ? { median: L.round(L.stat(vals).median, 1), min: Math.min(...vals), max: Math.max(...vals) } : null);
+    zusammen[`x${cpu}`] = {
+      zeilen: st(pick((r) => r.zeilen)),
+      abgehakt: `${list.filter((r) => r.abgehakt).length}/${list.length}`,
+      abhakenWeekRow: st(pick((r) => r.abhaken.weekRow)),
+      abhakenCellBackground: st(pick((r) => r.abhaken.cellBackground)),
+      abhakenSlotFrame: st(pick((r) => r.abhaken.slotFrame)),
+      abhakenCard: st(pick((r) => r.abhaken.card)),
+      abhakenAusgelassenProzent: st(pick((r) => r.abhaken.ausgelassenProzent)),
+      abhakenLaengstesBildMs: st(pick((r) => r.abhaken.laengstesBildMs)),
+      wocheWeekRow: st(pick((r) => (r.woche ? r.woche.weekRow : undefined))),
+      wocheVerschoben: `${list.filter((r) => r.woche && r.woche.wocheVon && r.woche.wocheNach && r.woche.wocheVon !== r.woche.wocheNach).length}/${list.length}`,
+    };
+  }
+  return { zusammen, einzel: results, fehler: S.errors.slice(0, 10) };
+}
+
 // ── run ──
 
 let partial = null;
@@ -1182,7 +1334,9 @@ async function main() {
                   ? await scenarioUebersicht(browser, profile, daten, cpus)
                   : scenario === 'ziehen'
                     ? await scenarioZiehen(browser, profile, daten, cpus)
-                    : await scenarioTasten(browser, profile, daten, cpus);
+                    : scenario === 'abhaken'
+                      ? await scenarioAbhaken(browser, profile, daten, cpus)
+                      : await scenarioTasten(browser, profile, daten, cpus);
             result.konfigurationen[key] = conf;
             if (scenario === 'leiste') for (const cpu of cpus) result.abnahme[`${key}|x${cpu}`] = leisteVerdicts(conf, profile, cpu);
           } catch (e) {

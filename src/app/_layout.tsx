@@ -11,6 +11,7 @@ import { PerfHud } from '@/dev/PerfHud';
 import { onLeave } from '@/platform/lifecycle';
 import { saveOpenDrafts } from '@/ui/state/openDrafts';
 import { DbGate } from '@/ui/common/DbGate';
+import { HomeScreenTop } from '@/ui/app/HomeScreenTop';
 import { useDropGuard } from '@/ui/common/dropGuard';
 import { useGhostClickShield } from '@/ui/common/ghostClickShield';
 import { useSecondTapGuard } from '@/ui/common/secondTapGuard';
@@ -30,6 +31,7 @@ import { DocumentDialogsHost } from '@/ui/library/DocumentDialogs';
 import { CanvasCardMenuHost } from '@/ui/canvas/CanvasCardMenu';
 import { DragProvider } from '@/ui/drag/DragContext';
 import { StoreBoot } from '@/ui/app/StoreBoot';
+import { useDeliveryUpdates } from '@/ui/app/deliveryUpdates';
 import { useSyncAutoRun } from '@/ui/settings/SyncSection';
 import { useAppFonts } from '@/ui/theme/fonts';
 import { SystemTheme } from '@/ui/theme/SystemTheme';
@@ -118,6 +120,8 @@ function Themed() {
   useEffect(() => onLeave(saveOpenDrafts), []);
   // sync (§8.2, r13-s2): a run at the start, on the way back into the foreground and shortly after a change – once at the root
   useSyncAutoRun();
+  // Los 1.1-W W3 (web): service worker and the hint „Neue Version da“ of a delivered version (natively nothing)
+  useDeliveryUpdates();
   useFocusRingStyle(theme.c.accent, theme.c.toastAction, theme.c.accentLine, theme.c.ink);
   // r13-gk1 (N187 R9): the wanted scroll areas draw thin bars in the border's tone (web)
   useScrollAreaStyle(theme.c.borderStrong);
@@ -167,18 +171,22 @@ export default function RootLayout() {
   // Im Web nicht blockieren (Fallback-Schrift, dann swap); nativ warten, damit Maße stimmen.
   if (!fontsLoaded && Platform.OS !== 'web') return <View style={{ flex: 1, backgroundColor: bootPalette.bg }} />;
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
-      <DbGate>
-        <StoreBoot>
-          <DragProvider>
-            {/* Hell/Dunkel im Hintergrund nachzeichnen (D3): erst hier, nach dem Laden der Einstellungen – sonst begänne die
-                App in der Systemdarstellung und wechselte gleich darauf */}
-            <ThemeProvider>
-              <Themed />
-            </ThemeProvider>
-          </DragProvider>
-        </StoreBoot>
-      </DbGate>
-    </GestureHandlerRootView>
+    // N422: in a web app on Apple's home screen every reader of the top inset gets the reserve below the status bar (natively
+    // and in a browser tab a pass-through)
+    <HomeScreenTop>
+      <GestureHandlerRootView style={{ flex: 1 }}>
+        <DbGate>
+          <StoreBoot>
+            <DragProvider>
+              {/* Hell/Dunkel im Hintergrund nachzeichnen (D3): erst hier, nach dem Laden der Einstellungen – sonst begänne die
+                  App in der Systemdarstellung und wechselte gleich darauf */}
+              <ThemeProvider>
+                <Themed />
+              </ThemeProvider>
+            </DragProvider>
+          </StoreBoot>
+        </DbGate>
+      </GestureHandlerRootView>
+    </HomeScreenTop>
   );
 }

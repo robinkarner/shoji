@@ -23,6 +23,7 @@
     "src/ui/common/Segmented.tsx",
     "src/ui/app/MoveSheet.tsx",
     "src/core/layout/moveSheet.ts",
+    "src/core/layout/toastClear.ts",
     "src/ui/inspector/PlaceParts.tsx",
     "src/ui/common/usePhoneLayout.ts",
     "src/ui/common/Eyebrow.tsx",
@@ -43,6 +44,8 @@
     "src/core/store/db*",
     "src/core/store/nativeGate.ts",
     "src/core/store/repository.ts",
+    "src/core/store/rowMerge.ts",
+    "src/platform/tabChannel*",
     "src/core/store/schema.ts",
     "src/core/store/seed.ts",
     "src/core/store/seedRobin.ts",
@@ -92,6 +95,8 @@
         "src/core/layout/routineCard.ts",
         "src/core/physics/**",
         "src/core/layout/board*",
+        "src/core/layout/writeOver.ts",
+        "src/core/layout/viewWidth.ts",
         "src/core/layout/wheelSnap.ts",
         "src/dev/wheelSnapSwitch.ts",
         "src/ui/state/wheelSnapPref.ts",
@@ -117,6 +122,7 @@
         "src/core/layout/titleEdit.ts",
         "src/core/layout/titlePress.ts",
         "src/core/layout/titleDraft.ts",
+        "src/core/layout/titleSession.ts",
         "src/core/layout/titleLayer.ts",
         "src/ui/common/titleLayer*",
         "src/ui/common/titleFieldInput.ts",
@@ -179,6 +185,7 @@
         "src/core/layout/jumpPicker.ts",
         "src/core/calendar/**",
         "src/core/layout/calendar*",
+        "src/core/layout/viewWidth.ts",
         "src/core/domain/calendarCreate.ts",
         "src/core/domain/calendarJump.ts",
         "src/core/layout/hourZoom.ts",
@@ -196,6 +203,7 @@
         "src/ui/common/struckText.ts",
         "src/core/layout/titlePress.ts",
         "src/core/layout/titleDraft.ts",
+        "src/core/layout/titleSession.ts",
         "src/core/layout/titleLayer.ts",
         "src/ui/common/titleLayer*",
         "src/ui/common/titleFieldInput.ts",
@@ -229,6 +237,7 @@
         "src/ui/state/recurrenceAsk.ts",
         "src/ui/state/recurrenceCommands.ts",
         "src/ui/state/itemPicks.ts",
+        "src/core/domain/clockInRange.ts",
         "src/core/domain/duration.ts",
         "src/core/layout/rangeLoad.ts",
         "src/ui/common/DurationSign.tsx",
@@ -278,6 +287,7 @@
         "src/core/layout/titleEdit.ts",
         "src/core/layout/titlePress.ts",
         "src/core/layout/titleDraft.ts",
+        "src/core/layout/titleSession.ts",
         "src/core/layout/titleLayer.ts",
         "src/ui/common/titleLayer*",
         "src/ui/common/struckText.ts",
@@ -316,6 +326,7 @@
         "src/ui/state/panelSidePref.ts",
         "tests/web/leisteSeite.ts",
         "src/ui/state/itemPicks.ts",
+        "src/core/domain/clockInRange.ts",
         "src/ui/common/ChipField.tsx",
         "src/ui/state/openDrafts.ts",
         "src/ui/state/panelWidthPref.ts",
@@ -457,9 +468,11 @@
       ]
     },
     "@kopfzeile": {
-      "titel": "Kopfzeile: Marke, sechs Ansichten, Menü „Ansicht“, Verlauf, Hell/Dunkel, „Aktuelle KW“, Tastenkürzel-Dialog",
+      "titel": "Kopfzeile: Marke, sechs Ansichten, Menü „Ansicht“, Verlauf, Hell/Dunkel, „Aktuelle KW“, Tastenkürzel-Dialog, Abstand oben der Web-App auf dem Home-Bildschirm (N422)",
       "pfade": [
         "src/ui/app/Topbar*",
+        "src/ui/app/HomeScreenTop*",
+        "src/core/layout/homeScreenTop.ts",
         "src/ui/app/ViewTabs.tsx",
         "src/core/domain/menuText.ts",
         "src/core/domain/viewNames.ts",
@@ -521,7 +534,8 @@
         "src/ui/app/ViewShell.tsx",
         "src/ui/common/secondTapAction.ts",
         "src/core/domain/errorReport.ts",
-        "src/ui/app/ErrorPage.tsx"
+        "src/ui/app/ErrorPage.tsx",
+        "tests/web/laderandProtokoll.ts"
       ]
     },
     "@tagesplan": {
@@ -529,7 +543,8 @@
       "pfade": [
         "src/core/dayplan/**",
         "src/ui/dayplan/**",
-        "src/app/(tabs)/tagesplan.tsx"
+        "src/app/(tabs)/tagesplan.tsx",
+        "src/core/layout/viewWidth.ts"
       ]
     },
     "@einstellungen": {
@@ -545,11 +560,15 @@
         "src/ui/state/syncStore.ts",
         "src/ui/state/demoLoad.ts",
         "scripts/serve-werbung.mjs",
+        "scripts/pi-server.mjs",
+        "scripts/webdav-ordner.mjs",
+        "src/platform/sync/serverFolder*.ts",
         "src/core/sync/**",
         "src/core/domain/plural.ts",
         "src/core/exchange/**",
         "src/core/store/datasetEdit.ts",
         "src/core/store/importMerge.ts",
+        "src/core/domain/rangeOverlap.ts",
         "src/core/calendar/ics*.ts",
         "src/ui/app/SyncBadge.tsx",
         "src/core/domain/textBytes.ts",
@@ -573,7 +592,28 @@
         "src/ui/state/backupService.ts",
         "src/dev/backupSwitch.ts",
         "src/ui/common/UpgradeBackupFailed.tsx",
-        "src/ui/common/upgradeNotice.ts"
+        "src/ui/common/upgradeNotice.ts",
+        "src/core/store/newerData.ts",
+        "src/core/store/unsavedNames.ts",
+        "src/ui/state/liftSave.ts",
+        "src/ui/common/NewerDataBlocked.tsx"
+      ]
+    },
+    "@auslieferung": {
+      "titel": "Ausgelieferte Web-Version: Service Worker, ohne Verbindung starten, neue Version erkennen und laden (ab r14-w3)",
+      "pfade": [
+        "public/sw.js",
+        "scripts/auslieferung.mjs",
+        "scripts/build-stable.mjs",
+        "scripts/pi-ausliefern.*",
+        "scripts/pi-server.mjs",
+        "scripts/ohne-sw.mjs",
+        "src/core/domain/delivery.ts",
+        "src/platform/delivery*",
+        "src/ui/app/deliveryUpdates.ts",
+        "src/platform/buildInfo*",
+        "src/ui/state/openDrafts.ts",
+        "tests/web/auslieferung.ts"
       ]
     },
     "@pinnwand": {
@@ -582,6 +622,7 @@
         "src/ui/canvas/**",
         "src/core/domain/menuText.ts",
         "src/core/layout/titleDraft.ts",
+        "src/core/layout/titleSession.ts",
         "src/core/layout/titleLayer.ts",
         "src/ui/common/titleLayer*",
         "src/ui/common/struckText.ts",

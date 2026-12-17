@@ -20,6 +20,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { metroCacheFor } from './metro-manifest.mjs';
 import { assertPortFree, createStaticServer } from './serve-static.mjs';
 
 export const REPO = resolve(fileURLToPath(new URL('..', import.meta.url)));
@@ -29,12 +30,12 @@ const LOCK = join(BASE_DIR, '.sperre');
 export const TEST_PORT = 8087;
 const TOOL = 'export-test';
 /** Raise when the export command or the stamp rules change: every older build is then stale. */
-const STAMP_VERSION = 1;
+const STAMP_VERSION = 2; // 2: --clear after a change to app.json (metro-manifest.mjs); builds of 1 may carry an old manifest
 const EXPORT_ARGS = ['expo', 'export', '-p', 'web', '--dev', '--no-minify'];
 /** Inputs of the web bundle, relative to the repo (scripts/patches: copies of package files metro.config.js bundles instead). */
 const INPUTS = ['src', 'assets', 'public', 'drizzle', 'scripts/patches', 'app.json', 'babel.config.js', 'metro.config.js', 'tsconfig.json', 'package.json', 'package-lock.json'];
-// Ports that belong to someone else: dev server, Robin's checked version, measuring builds.
-const FOREIGN_PORT = (p) => p === 8082 || p === 8085 || (p >= 8091 && p <= 8099);
+// Ports that belong to someone else (N368): Robin's checked version (8082), the dev server (8088), measuring builds.
+const FOREIGN_PORT = (p) => p === 8082 || p === 8088 || (p >= 8091 && p <= 8099);
 
 const MAX_BUFFER = 512 * 1024 * 1024;
 // stderr ignored: line-ending notices ("LF will be replaced by CRLF") are no errors; a failing git still throws
@@ -168,11 +169,13 @@ export function ensureTestExport({ force = false, log = console.log } = {}) {
     rmSync(building, { recursive: true, force: true });
     log(`Testfassung: baue ${stamp.kurz} (${stamp.commit.slice(0, 7)}, ${stamp.geaendert.length ? `${stamp.geaendert.length} geänderte Eingaben` : 'Eingaben wie HEAD'}) …`);
     const t0 = Date.now();
-    const res = spawnSync(`npx ${EXPORT_ARGS.join(' ')} --output-dir "${building}"`, { cwd: REPO, stdio: 'inherit', shell: true });
+    const metro = metroCacheFor(REPO); // --clear once after a change to app.json (metro-manifest.mjs)
+    const res = spawnSync(`npx ${EXPORT_ARGS.join(' ')}${metro.flag} --output-dir "${building}"`, { cwd: REPO, stdio: 'inherit', shell: true });
     if (res.status !== 0 || !existsSync(join(building, 'index.html'))) {
       rmSync(building, { recursive: true, force: true });
       throw new Error(`Testfassung: Export fehlgeschlagen (Code ${res.status}) – die bisherige Fassung bleibt aktiv.`);
     }
+    metro.remember();
     const seconds = Math.round((Date.now() - t0) / 100) / 10;
     const datum = new Date().toLocaleString('sv-SE', { timeZone: 'Europe/Vienna' }).slice(0, 19);
     const stand = { werkzeug: TOOL, ordner: stamp.kurz, ...stamp, datum, exportSekunden: seconds, befehl: `npx ${EXPORT_ARGS.join(' ')}` };
@@ -212,7 +215,7 @@ async function main(argv) {
     }
   }
   if (serve !== null && FOREIGN_PORT(serve)) {
-    console.error(`Port ${serve} abgelehnt: 8082 Dev-Server, 8085 geprüfte Version, 8091–8099 Messfassungen.`);
+    console.error(`Port ${serve} abgelehnt: 8082 geprüfte Version, 8088 Dev-Server, 8091–8099 Messfassungen.`);
     process.exit(1);
   }
   if (serve !== null) {

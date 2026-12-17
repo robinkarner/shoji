@@ -755,7 +755,7 @@ function CardTitle({ item, theme, done }: { item: Item; theme: Theme; done: bool
       }
       onPress={Platform.OS === 'web' ? undefined : (e) => write(caretAtPress(e, title, readWidth.current, CARD_TITLE_FACE))}
       accessibilityRole={Platform.OS === 'web' ? undefined : 'button'}
-      accessibilityHint="Titel in der Karte bearbeiten"
+      accessibilityHint="Titel hier bearbeiten"
       style={[cardStyles.title, TEXT_CURSOR, { fontFamily: FONT.uiMedium, color: done ? theme.c.ink2 : theme.c.ink }, done ? struckStyle(title) : null]}
       {...(Platform.OS === 'web' ? { dataSet: { cardtitle: 'full' } } : null)}
     >

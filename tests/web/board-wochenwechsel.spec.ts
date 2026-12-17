@@ -18,6 +18,7 @@ import { writeFileSync } from 'node:fs';
 import type { CDPSession, Locator, Page } from '@playwright/test';
 
 import { CLICK_HOLD_MS, expect, gotoReady, isTimingRun, onScreen, test, timedMouse, TIMING_TWINS } from './fixtures';
+import { boardBesidePanel } from './leisteSeite';
 
 const SCENE = '[data-tabscene="active"]';
 /** Room above and below a card the board keeps at the edge (core/layout/weekStep REVEAL_TOP, REVEAL_BOTTOM). */
@@ -109,6 +110,10 @@ async function choose(page: Page, id: string): Promise<void> {
   // a click opens the title for writing (r12s/p10): leave it, the choice stays (Esc without a field would end the choice)
   if (await page.evaluate(() => ['TEXTAREA', 'INPUT'].includes(document.activeElement?.tagName ?? ''))) await page.keyboard.press('Escape');
   await expect(nextWeek(page)).toBeVisible();
+  // R14-REL10-T (since r14-gl1, „Weg b“): beside the details (Tablet 1024) the board takes its new width only once the panel
+  // stands – its columns glide narrower up to 0.5 s after the choice and the rows above are measured anew (scrollTop jumped by
+  // 390–582 px, the card itself stayed). Wait for the board beside its panel first, as the GL1 specs do
+  await boardBesidePanel(page);
   await settle(page, id);
 }
 

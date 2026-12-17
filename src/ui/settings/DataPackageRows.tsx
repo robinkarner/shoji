@@ -5,7 +5,8 @@
 // and asks a second time („löscht auf allen verbundenen Geräten“, r13-s1b); Esc goes one step
 // back, then closes, and the focus returns to „Importieren …“. The import is ONE undo step; its toast offers „Rückgängig“.
 // r13-k3 (Paket K3 on 23b requirement 3): before the import an event backup of the current state („Vor Import“ in the list of
-// backups); if it fails, the block says why and offers „Ohne Sicherung importieren“.
+// backups); if it fails, the block says why and offers „Ohne Sicherung importieren“. r14-wn2 (R14-WSCH-B3): for „Zusammenführen“
+// and „Als Kopie“ the block names every time range of the file that does not fit here and where its items go (importFitNotes).
 
 import { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, findNodeHandle, Platform, StyleSheet, View } from 'react-native';
@@ -30,7 +31,7 @@ import { useSyncStore } from '@/ui/state/syncStore';
 import { FONT, LINE, RADIUS, TYPE } from '@/ui/theme/tokens';
 import { useTheme } from '@/ui/theme/useTheme';
 
-import { exportPackage, importAfterBackup, importWarning, pickImportSource } from './dataPackage';
+import { exportPackage, importAfterBackup, type ImportPreview, importWarning, pickImportSource } from './dataPackage';
 
 const SAVE_LABEL = SAVE_ACTION_LABEL[fileSaveMode];
 
@@ -104,22 +105,26 @@ export function DataPackageRows({ stacked }: { stacked: boolean }) {
   };
   useEscapeLayer(pending !== null, back);
   // R13-S5-B2, R13-S1B-B2: before the import the summary says when it cannot be undone or cannot be done (same plan, nothing
-  // written); worked out again for every kind chosen
-  const [checked, setChecked] = useState<{ source: ImportSource; mode: ImportMode; text?: string } | undefined>(undefined);
+  // written); r14-wn2 (R14-WSCH-B3): and what of the file does not fit here and where it goes; worked out again for every kind
+  const [checked, setChecked] = useState<{ source: ImportSource; mode: ImportMode; preview: ImportPreview } | undefined>(undefined);
   const pendingSource = pending?.source;
   const pendingMode = pending?.mode;
   useEffect(() => {
     if (!pendingSource || !pendingMode) return;
     let alive = true;
-    void importWarning(pendingSource, pendingMode).then((text) => {
-      if (alive) setChecked({ source: pendingSource, mode: pendingMode, text });
+    void importWarning(pendingSource, pendingMode).then((preview) => {
+      if (alive) setChecked({ source: pendingSource, mode: pendingMode, preview });
     });
     return () => {
       alive = false;
     };
   }, [pendingSource, pendingMode]);
-  // only the answer for the file and kind shown now (a late one for another kind is never shown)
-  const warning = checked && checked.source === pendingSource && checked.mode === pendingMode ? checked.text : undefined;
+  // only answers for the file shown now (a late one for another kind never replaces a newer one: `alive` above). R14-WN2-B2: while
+  // the answer for a newly chosen kind is worked out, the last one for the same file stays – its lines are replaced in one step
+  // instead of vanishing for a moment (the buttons below would jump up and down again)
+  const preview = checked && checked.source === pendingSource ? checked.preview : undefined;
+  // the warning only for the kind it was worked out for: never a stale „cannot be undone“ under another kind
+  const warning = checked?.mode === pendingMode ? preview?.warning : undefined;
   // the block replaces the pressed chip: focus and announcement move to it (WCAG 4.1.3); afterwards back to „Importieren …“
   useEffect(() => {
     if (pending) focusNode(blockRef.current);
@@ -223,6 +228,12 @@ export function DataPackageRows({ stacked }: { stacked: boolean }) {
                   <Text style={[styles.note, { fontFamily: FONT.ui, color: theme.c.muted }]}>{modeHint(pending.mode, synced)}</Text>
                 </>
               )}
+              {/* r14-wn2: what does not fit and where it goes – in ink like the warning, before the person decides */}
+              {preview?.fit.map((line) => (
+                <Text key={line} testID="import-fit" style={[styles.note, { fontFamily: FONT.ui, color: theme.c.ink }]}>
+                  {line}
+                </Text>
+              ))}
               {/* the warning belongs to the kind chosen: below its line, in ink so it is not read past */}
               {warning ? (
                 <Text testID="import-warning" style={[styles.note, { fontFamily: FONT.uiMedium, color: theme.c.ink }]}>

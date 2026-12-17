@@ -241,36 +241,42 @@ describe('InlineTitle: one tap edits (r12s/p10)', () => {
     expect(useTitleEdit.getState().editingId).toBe(b.id);
   });
 
-  // r13-u4 (U-E8, U-E9): selected until the user writes; natively the Rücktaste asks then and its deletion comes back
-  it('selected: the Rücktaste asks for the deletion and the deleted letter comes back; typing writes, then it deletes letters', async () => {
+  // r13-u4 (U-E8): selected until the user writes. N421 (Robin, iPad: the keyboard's delete key in the open title asked for the
+  // element's deletion – „Das ist Bullshit“): the Rücktaste is the text's in the open title – it deletes a letter and writes
+  it('selected: the Rücktaste deletes a letter and the title writes – no question (N421); typing writes too', async () => {
     const item = addItem('Konzert');
     useTitleEdit.getState().start(item.id);
     await render(<Fields item={item} fields={[{ key: 'a', scene: 'board' }]} />);
     const input = screen.getByLabelText(LABEL);
     await fireEvent(input, 'focus');
     expect(useTitleEdit.getState().writingId).toBeUndefined();
-    // onKeyPress comes before onChangeText (React Native): the key asks, the change it brings is taken back
+    // onKeyPress comes before onChangeText (React Native): the key writes, the change it brings stays
     await fireEvent(input, 'keyPress', { nativeEvent: { key: 'Backspace' } });
-    expect(useItemDeleteAsk.getState().ask).toMatchObject({ itemId: item.id, byKey: true });
+    expect(useItemDeleteAsk.getState().ask).toBeUndefined();
+    expect(useTitleEdit.getState().writingId).toBe(item.id);
     await fireEvent.changeText(input, 'Konzer');
     await act(async () => {
       jest.runOnlyPendingTimers();
     });
-    expect(screen.getByLabelText(LABEL).props.value).toBe('Konzert');
-    expect(useTitleEdit.getState().writingId).toBeUndefined();
-    useItemDeleteAsk.setState({ ask: undefined });
-    // a character typed: writing – the Rücktaste is the text's from now on
-    await fireEvent(input, 'keyPress', { nativeEvent: { key: 'x' } });
-    await fireEvent.changeText(input, 'Konzertx');
-    expect(useTitleEdit.getState().writingId).toBe(item.id);
+    expect(screen.getByLabelText(LABEL).props.value).toBe('Konzer');
+    // down to the empty title and once more: never a question
+    for (const next of ['Konze', 'Konz', 'Kon', 'Ko', 'K', '']) {
+      await fireEvent(input, 'keyPress', { nativeEvent: { key: 'Backspace' } });
+      await fireEvent.changeText(input, next);
+    }
     await fireEvent(input, 'keyPress', { nativeEvent: { key: 'Backspace' } });
-    await fireEvent.changeText(input, 'Konzert');
     expect(useItemDeleteAsk.getState().ask).toBeUndefined();
-    expect(screen.getByLabelText(LABEL).props.value).toBe('Konzert');
+    expect(screen.getByLabelText(LABEL).props.value).toBe('');
+    // a character typed: writing goes on
+    await fireEvent(input, 'keyPress', { nativeEvent: { key: 'x' } });
+    await fireEvent.changeText(input, 'x');
+    expect(useTitleEdit.getState().writingId).toBe(item.id);
+    expect(screen.getByLabelText(LABEL).props.value).toBe('x');
   });
 
-  // R13-U4-B3: natively the question stands at the card or block – the host measures its window rectangle (TitleZoneTarget.anchor)
-  it('natively the Rücktaste’s question is anchored at the host’s rectangle', async () => {
+  // R13-U4-B3: natively the question stands at the card or block – the host measures its window rectangle (TitleZoneTarget.anchor).
+  // N421: only Entf asks from the open title (V331); the Rücktaste deletes a letter there
+  it('natively the Entf question is anchored at the host’s rectangle', async () => {
     const item = addItem('Zahnarzt');
     useTitleEdit.getState().start(item.id);
     const zone: TitleZoneTarget = {
@@ -285,7 +291,7 @@ describe('InlineTitle: one tap edits (r12s/p10)', () => {
     );
     const input = screen.getByLabelText(LABEL);
     await fireEvent(input, 'focus');
-    await fireEvent(input, 'keyPress', { nativeEvent: { key: 'Backspace' } });
+    await fireEvent(input, 'keyPress', { nativeEvent: { key: 'Delete' } });
     expect(useItemDeleteAsk.getState().ask).toMatchObject({ itemId: item.id, byKey: true, anchor: { x: 40, y: 300, width: 218, height: 52 } });
   });
 

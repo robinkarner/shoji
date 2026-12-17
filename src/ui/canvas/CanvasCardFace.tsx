@@ -125,9 +125,13 @@ export function useCardText(docId: Id | undefined, enabled: boolean): string | u
       // eslint-disable-next-line react-hooks/set-state-in-effect -- the preload store holds the text: shown in this commit
       setShown({ id: docId, md: peek.markdown });
     } else {
-      void s.preloadDocument(docId).then((d) => {
-        if (alive && d) setShown({ id: docId, md: d.markdown });
-      });
+      // R14-WN3-B5: a failed read (the database closed by another tab's lift) keeps the face as it is
+      void s.preloadDocument(docId).then(
+        (d) => {
+          if (alive && d) setShown({ id: docId, md: d.markdown });
+        },
+        () => undefined,
+      );
     }
     return () => {
       alive = false;

@@ -1,6 +1,6 @@
 // Shared static web server with SPA fallback (Auftrag runde12-tempo, Anf. 2): the one place for MIME types, path guard, SPA
 // fallback and cache headers. Node built-ins only. Used by the test build (export-test.mjs, port 8087), the measuring build
-// (serve-dist.mjs, 8091–8099) and the checked version (serve-stable.mjs, 8085).
+// (serve-dist.mjs, 8091–8099) and the checked version (serve-stable.mjs, 8082).
 //
 //   node scripts/serve-static.mjs --dir <folder> --port <n> [--hmr-stub]    serve one folder (for a quick look at any export)
 //
@@ -17,6 +17,13 @@
 // (and on /message, the dev-command socket, which would only log an error) per RFC 6455 and keeps the connection open
 // without ever sending data: incoming frames are dropped, a ping gets its pong, a close is answered and the socket ended.
 // Off by default; the measuring build (production bundle, no HMR client) and the checked version never use it.
+//
+// A version without a service worker of its own (Los 1.1-W W4, Prüfung 1 of W3 R14-W3-B3): every web export since W3 carries
+// /sw.js (public/). When the folder served has none – a build from before W3 such as 1.0.10, after `npm run pi:ausliefern --
+// --zurueck` on the Pi or an older build on 8082 – the server answers /sw.js with RETIRE_WORKER instead of 404. A 404 would leave
+// a later version's worker in the browser, and it would keep showing that version from its cache without a word. The browser
+// checks /sw.js on the next load, installs this worker, and it removes the version caches, signs off and reloads the open pages:
+// at the latest after one reload the page is the version on the server. A browser without a worker never asks for /sw.js.
 
 import { Buffer } from 'node:buffer';
 import { createHash } from 'node:crypto';
@@ -48,8 +55,33 @@ export const MIME = {
   '.webmanifest': 'application/manifest+json',
 };
 
+/**
+ * The worker served for a missing /sw.js (head comment): takes over at once, deletes the caches of the versions' worker (public/sw.js
+ * CACHE_PREFIX and MAP_CACHE – nothing else lives in this origin's Cache Storage; the data are in IndexedDB and stay), signs off and
+ * reloads every open page of the origin, which then comes from the server – only when it really deleted a version cache, so a page
+ * that registers /sw.js again finds nothing to delete and is not reloaded once more (R14-W4-B2: no endless loop).
+ */
+export const RETIRE_WORKER = `// Shoji: this version has no service worker; the one of a later version is retired (scripts/serve-static.mjs).
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    (async () => {
+      await self.clients.claim().catch(() => undefined);
+      const names = await caches.keys();
+      const gone = await Promise.all(names.filter((n) => n.startsWith('app-version-') || n === 'app-zuordnung').map((n) => caches.delete(n).then((done) => done && n.startsWith('app-version-'))));
+      await self.registration.unregister();
+      // only a page that came from a version cache needs the reload; without one it is the server's already (no reload loop)
+      if (!gone.includes(true)) return;
+      const pages = await self.clients.matchAll({ type: 'window' });
+      await Promise.all(pages.map((page) => page.navigate(page.url).catch(() => undefined)));
+    })(),
+  );
+});
+`;
+const RETIRE_PATH = '/sw.js';
+
 /** Files that describe the served state; never cached, so a new build shows on the next load. */
-const UNCACHED = new Set(['index.html', 'stand.json', 'stempel.json']);
+const UNCACHED = new Set(['index.html', 'stand.json', 'stempel.json', 'sw.js']);
 
 /** Path from the URL, never outside `root`; null for a path that escapes it or cannot be decoded. */
 export function fileFor(root, urlPath) {
@@ -214,6 +246,10 @@ export function createStaticServer({ rootFor, missingText = 'Kein Export gefunde
       return;
     }
     if (!isFile(file)) {
+      if ((req.url ?? '/').split(/[?#]/)[0] === RETIRE_PATH) {
+        res.writeHead(200, { 'Content-Type': MIME['.js'], 'Cache-Control': 'no-cache' }).end(RETIRE_WORKER);
+        return;
+      }
       if (extname(file)) {
         res.writeHead(404).end();
         return;
@@ -248,8 +284,8 @@ export function assertPortFree(port) {
   });
 }
 
-// Ports that belong to someone else: dev server (8082) and Robin's checked version (8085).
-const FOREIGN_PORTS = new Set([8082, 8085]);
+// Ports that belong to someone else: dev server (8088) and Robin's checked version (8082).
+const FOREIGN_PORTS = new Set([8088, 8082]);
 
 function main(argv) {
   let dir = null;
@@ -266,7 +302,7 @@ function main(argv) {
     }
   }
   if (!dir || !Number.isInteger(port) || FOREIGN_PORTS.has(port)) {
-    console.error('Aufruf: node scripts/serve-static.mjs --dir <ordner> --port <n> [--hmr-stub] (nie 8082 = Dev-Server, nie 8085 = geprüfte Version)');
+    console.error('Aufruf: node scripts/serve-static.mjs --dir <ordner> --port <n> [--hmr-stub] (nie 8088 = Dev-Server, nie 8082 = geprüfte Version)');
     process.exit(1);
   }
   const root = resolve(dir);

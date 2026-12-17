@@ -35,7 +35,7 @@ export const FLOOR_GB = 3;
  */
 export const DEMAND_PER_RUN_GB = 1.3;
 /**
- * Against Metro (dev server 8082) one bundler serves every run. Measured in r12c2/p15-tempo (anlauf, 94 cases): 4 runs all
+ * Against Metro (dev server, 8088 since N368) one bundler serves every run. Measured in r12c2/p15-tempo (anlauf, 94 cases): 4 runs all
  * green and 21 % faster than 2 (146 s instead of 185 s), but the median case 5.7 s instead of 3.3 s – Metro is the bottleneck,
  * more runs bring little. Before: at most 2 (Leitung, 2026-10-09, never measured).
  */

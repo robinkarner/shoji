@@ -86,6 +86,15 @@ export function metaParts(
   return { day, join, ...weekday };
 }
 
+/**
+ * r14-tp3 (TP-E13, „Kein Text doppelt“): the meta line's pieces in the day plan – its head names the day and its timeline the clock
+ * time and the range at their place, so the card shows none of them; only „seit Mo“ (an open task of an earlier day in „Heute ohne
+ * Uhrzeit“) stays, with its start where it has one. The spoken name keeps everything (metaLabel).
+ */
+export function dayPlanMetaParts(item: Pick<Item, 'date' | 'timeRangeId' | 'start' | 'end'>, timeRanges: readonly TimeRange[], since?: Weekday, today?: IsoDate): MetaParts | undefined {
+  return since === undefined ? undefined : metaParts(item, timeRanges, false, since, false, today);
+}
+
 /** The pieces as one text: „Di 14:00–15:30“, „heute · 09:00“, „Do · Abend“, „morgen“, „seit Mo 09:00“. */
 export function metaPartsText(p: MetaParts): string {
   if (p.start) return `${p.day}${p.join}${p.start}${p.end ? `–${p.end}` : ''}`;

@@ -8,6 +8,7 @@
 // Überholt durch N187 (L-78): der Reiter mit den Seitenaktionen, dessen Innenabstand V128 maß (r12c/p15, r13-kz1) – V128 gilt jetzt
 // für die Spur der Ansichten. r14-kz (E39 nach N287, N289 „C“; L-78): die Spur ist eine Mulde mit
 // Radius 4 (vorher 11 = 8 + 3), die gewählte Ansicht eine Karte mit Radius 2 ohne Rand; die 3 px und der Innenabstand bleiben.
+// r14-gl3 (G-E17; L-78 mit N377): die Mulde hat Radius 8 (`RADIUS.view`), die Reiter 6 (vorher 4 und 2).
 
 import type { Page } from '@playwright/test';
 
@@ -22,7 +23,7 @@ interface Gaps {
   left: number;
   right: number;
   radius: string;
-  /** The chosen tab's symbol from its left edge, and its text from its right edge (the padding, SPEZ §2.2). */
+  /** The chosen tab's symbol (its name where it has none, r14-gl3) from its left edge, and its text from its right edge (SPEZ §2.2). */
   contentLeft: number;
   contentRight: number | null;
 }
@@ -37,15 +38,16 @@ async function trackGaps(page: Page): Promise<Gaps> {
       const last = tabs[tabs.length - 1].getBoundingClientRect();
       const chosen = tabs.find((x) => x.getAttribute('aria-selected') === 'true')!;
       const c = chosen.getBoundingClientRect();
-      const svg = chosen.querySelector('svg')!.getBoundingClientRect();
       const text = [...chosen.querySelectorAll('[dir="auto"]')].map((e) => e.getBoundingClientRect()).find((r) => r.width > 0);
+      // r14-gl3 (G-E17): stage 8 draws no symbol – then the name starts at the padding
+      const start = chosen.querySelector('svg')?.getBoundingClientRect() ?? text!;
       return {
         top: first.top - t.top,
         bottom: t.bottom - first.bottom,
         left: first.left - t.left,
         right: t.right - last.right,
         radius: getComputedStyle(track).borderTopLeftRadius,
-        contentLeft: svg.left - c.left,
+        contentLeft: start.left - c.left,
         contentRight: text ? c.right - text.right : null,
       };
     });
@@ -69,7 +71,7 @@ for (const scheme of ['light', 'dark'] as const) {
           const g = await trackGaps(page);
           const note = `${c.width} px ${url}: ${JSON.stringify(g)}`;
           for (const side of ['top', 'bottom', 'left', 'right'] as const) expect(Math.abs(g[side] - NAV_TRACK_PAD), `${side} (${note})`).toBeLessThanOrEqual(0.5);
-          expect(g.radius, note).toBe('4px');
+          expect(g.radius, note).toBe('8px');
           // what is drawn at rest inside the chosen tab: the symbol at the tab's padding (14 px, dense 12, tight 10 since r14-ph,
           // N314), the name ends at the padding on the right
           const look = TOPBAR_STAGES[topbarStage({ width: c.width, touch: c.touch })];

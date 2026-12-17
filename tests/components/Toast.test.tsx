@@ -13,12 +13,15 @@ import { getToastWindows } from '@/ui/common/toastInset';
 import { makeTheme } from './helpers';
 
 const mockTheme = makeTheme('lite');
+type Hint = { id: string; seq: number; text: string; action: { label: string; run: () => void } };
 const mock = {
   pathname: '/',
   state: {
     settings: { density: 'comfortable', theme: 'lite' },
     toast: { text: 'Element gelöscht', canUndo: true } as { text: string; canUndo: boolean } | null,
+    standingHint: undefined as Hint | undefined,
     dismissToast: jest.fn(),
+    endStandingHint: jest.fn(),
     undo: jest.fn(async () => {}),
   },
 };
@@ -109,6 +112,56 @@ describe('ToastHost', () => {
     await render(<ToastHost />);
     expect(screen.queryByRole('button', { name: 'Rückgängig' })).not.toBeOnTheScreen();
     expect(StyleSheet.flatten(toastBox('Export abgebrochen').props.style as ViewStyle).paddingRight).toBe(16);
+  });
+});
+
+// r14-wn3 (Paket WN3 requirement 2, LW-1, R14-WSCH-B1): „Neue Version da · Jetzt laden“ stands until it is used or closed – a toast
+// only covers it for its time; its close button is a 44 × 44 square at the toast's right edge
+describe('Stehender Hinweis (r14-wn3): bleibt, bis er genutzt oder geschlossen wird', () => {
+  const run = jest.fn();
+  beforeEach(() => {
+    mock.pathname = '/settings';
+    mock.state.toast = null;
+    mock.state.standingHint = { id: 'neue-version:b2b2b2b', seq: 9, text: 'Neue Version da', action: { label: 'Jetzt laden', run } };
+    mock.state.dismissToast.mockClear();
+    mock.state.endStandingHint.mockClear();
+    run.mockClear();
+  });
+  afterEach(() => {
+    mock.state.standingHint = undefined;
+    mock.state.toast = { text: 'Element gelöscht', canUndo: true };
+  });
+
+  it('ohne Toast steht der Hinweis mit „Jetzt laden“ und „Hinweis schließen“, beide mindestens 44 × 44', async () => {
+    await render(<ToastHost />);
+    expect(screen.getByText('Neue Version da')).toBeOnTheScreen();
+    for (const name of ['Jetzt laden', 'Hinweis schließen']) {
+      expect(StyleSheet.flatten(screen.getByRole('button', { name }).props.style as ViewStyle)).toMatchObject({ minHeight: 44, minWidth: 44 });
+    }
+    expect(StyleSheet.flatten(screen.getByRole('button', { name: 'Hinweis schließen' }).props.style as ViewStyle).width).toBe(44);
+    expect(screen.queryByRole('button', { name: 'Rückgängig' })).not.toBeOnTheScreen();
+  });
+
+  it('ein Toast deckt ihn nur für seine Zeit: steht der Toast, ist der Hinweis weg; geht er, steht der Hinweis wieder', async () => {
+    const view = await render(<ToastHost />);
+    mock.state.toast = { text: 'Titel geändert', canUndo: true };
+    await view.rerender(<ToastHost />);
+    expect(screen.getByText('Titel geändert')).toBeOnTheScreen();
+    expect(screen.queryByText('Neue Version da')).not.toBeOnTheScreen();
+    mock.state.toast = null;
+    await view.rerender(<ToastHost />);
+    expect(screen.getByText('Neue Version da')).toBeOnTheScreen();
+  });
+
+  it('„Jetzt laden“ beendet ihn (nicht geschlossen) und lädt; „Hinweis schließen“ schließt ihn – nie über dismissToast', async () => {
+    const user = userEvent.setup();
+    await render(<ToastHost />);
+    await user.press(screen.getByRole('button', { name: 'Jetzt laden' }));
+    expect(mock.state.endStandingHint).toHaveBeenLastCalledWith(false);
+    expect(run).toHaveBeenCalledTimes(1);
+    await user.press(screen.getByRole('button', { name: 'Hinweis schließen' }));
+    expect(mock.state.endStandingHint).toHaveBeenLastCalledWith(true);
+    expect(mock.state.dismissToast).not.toHaveBeenCalled();
   });
 });
 

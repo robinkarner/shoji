@@ -209,12 +209,17 @@ async function rowHalves(page: Page, touch: boolean): Promise<void> {
   }
   // the KW column names the row
   await expect(page.locator(`${SCENE} [data-slotsrowlabel]`)).toBeVisible();
-  // nothing moved under the row (it lies over the board, W24)
+  // L-78 with r14-gl3 Teil E (DS-1; before: „nothing moved under the row, it lies over the board“, W24): the board moves down by
+  // the row's height so the first week is no longer covered – every card straight down by exactly that much, none sideways
   const after = await cards();
+  const room = (await boxOf(page.locator(`${SCENE} [data-headroom]`))).height;
+  expect(room, 'the room as high as the row').toBeCloseTo(touch ? 44 : 32, 0);
   expect(Object.keys(before).length, 'cards in view').toBeGreaterThan(4);
+  const bottom = page.viewportSize()!.height;
   for (const [id, b] of Object.entries(before)) {
+    if (b[1] + room >= bottom - 1) continue; // pushed below the window's bottom edge
     expect(after[id], id).toBeTruthy();
-    expect(Math.abs(after[id][0] - b[0]) + Math.abs(after[id][1] - b[1]), `${id} moved`).toBeLessThanOrEqual(1);
+    expect(Math.abs(after[id][0] - b[0]) + Math.abs(after[id][1] - b[1] - room), `${id} moved other than down by the row`).toBeLessThanOrEqual(1);
   }
   await shot(page, page.locator(`${SCENE} [data-slotsrow]`), `zeile-${touch ? 'touch' : 'maus'}-${page.viewportSize()!.width}`, 0);
 }

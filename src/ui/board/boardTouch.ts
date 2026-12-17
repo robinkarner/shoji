@@ -54,7 +54,10 @@ export function ensureSidewaysTouchRule(): void {
 export type TouchAction = NonNullable<ComponentProps<typeof GestureDetector>['touchAction']>;
 export const PAN_BOTH = 'pan-x pan-y' as TouchAction;
 
-/** The touch-action of the board's free surface (cells, table): both axes while it scrolls sideways (PAN_BOTH), else vertical only. */
-export function freeSurfaceTouch(sideways: boolean): TouchAction {
-  return sideways ? PAN_BOTH : 'pan-y';
-}
+/**
+ * r14-gl7 (KP-4): the touch-action of the board's free surface (cells, table, the KW pane) – in the web vertical, and both axes by the
+ * board's rule while it scrolls sideways (the surface carries SIDEWAYS_TOUCH_DATA, as the card since r14-gl1); natively none. Before,
+ * the value followed the sideways state and keyed the cells' and tables' gesture detectors: opening the panel at the iPad (the board
+ * starts to scroll sideways) mounted every cell anew.
+ */
+export const FREE_SURFACE_TOUCH: TouchAction | undefined = Platform.OS === 'web' ? 'pan-y' : undefined;

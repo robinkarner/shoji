@@ -154,9 +154,19 @@ export function panelStageToggled(shown: PanelStage): PanelStage {
   return shown === 'wide' ? 'narrow' : 'wide';
 }
 
-/** The switch's name and symbol (requirement 3): „Leiste breiter“ (UnfoldHorizontal) at narrow, „Leiste schmaler“ at wide. */
-export function panelToggleLabel(shown: PanelStage): string {
+/**
+ * The switch's name and symbol (requirement 3): „Leiste breiter“ (UnfoldHorizontal) at narrow, „Leiste schmaler“ at wide.
+ * 1.1-WN-GP1 (Gebrauchsprobe GP-03, N370): where the class's wide stage fills the whole view
+ * (compact, E17 c – the iPad upright) the switch says so: „Vollbild“ (Maximize2) and back „Vollbild beenden“ (Minimize2).
+ */
+export function panelToggleLabel(shown: PanelStage, wideFull = false): string {
+  if (wideFull) return shown === 'wide' ? 'Vollbild beenden' : 'Vollbild';
   return shown === 'wide' ? 'Leiste schmaler' : 'Leiste breiter';
+}
+
+/** 1.1-WN-GP1: the class's wide stage fills the whole view (compact, E17 c). */
+export function wideStageFills(cls: PanelClass | undefined): boolean {
+  return !!cls && PANEL_STAGE_WIDTHS[cls].wide === 'full';
 }
 
 /** The tray's switch (requirement 4): the same symbols, named after the tray – two switches on one screen never share a name. */

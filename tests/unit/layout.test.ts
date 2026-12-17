@@ -9,33 +9,85 @@ import {
   toRowModels,
   type CardMeasure,
 } from '../../src/core/layout/boardLayout';
-import { DETAILS_ROUTE_BELOW, inspectorPlacement, modeFor, INSPECTOR_INFLOW_MIN } from '../../src/core/layout/breakpoints';
+import { BOARD_METRICS, boardMetricsFor, DETAILS_ROUTE_BELOW, inspectorPlacement, modeFor, INSPECTOR_INFLOW_MIN } from '../../src/core/layout/breakpoints';
 import { packOverlaps } from '../../src/core/layout/calendarPacking';
 import { layoutCell, subColumnCount } from '../../src/core/layout/cellColumns';
 import { cardHeight, DENSITY, type Density } from '../../src/core/layout/density';
 import { boardGeometry } from '../../src/core/layout/geometry';
 import { layoutRow, moveItemInRows } from '../../src/core/layout/relayoutWorklet';
 import { layoutTimeRanges } from '../../src/core/layout/timeRangeLayout';
+import { viewWidthBeside } from '../../src/core/layout/viewWidth';
 import { visibleRows } from '../../src/core/layout/visibleRows';
 
+// r14-gl7 (KP-7): computeColumnWidth takes the view's width beside the panel (viewWidthBeside) – the same cases, the panel taken off
+// by the rule before (1920 − 320 = 1600, 1024 − 320 = 704)
 describe('Spaltenbreite', () => {
   it('1920 px, 5 Spalten: 350 ohne Panel, 286 mit Panel', () => {
-    expect(computeColumnWidth(1920, 0, 5, 480).columnWidth).toBe(350);
-    expect(computeColumnWidth(1920, 320, 5, 480).columnWidth).toBe(286);
+    expect(computeColumnWidth(1920, 5, 480).columnWidth).toBe(350);
+    expect(computeColumnWidth(viewWidthBeside(1920, 0, 0, 320), 5, 480).columnWidth).toBe(286);
   });
   it('1920 px, 4 Spalten: 441 / 361', () => {
-    expect(computeColumnWidth(1920, 0, 4, 480).columnWidth).toBe(441);
-    expect(computeColumnWidth(1920, 320, 4, 480).columnWidth).toBe(361);
+    expect(computeColumnWidth(1920, 4, 480).columnWidth).toBe(441);
+    expect(computeColumnWidth(viewWidthBeside(1920, 0, 0, 320), 4, 480).columnWidth).toBe(361);
   });
-  it('stdColumnWidth 400 kappt bei 4 Spalten', () => {
-    expect(computeColumnWidth(1920, 0, 4, 400).columnWidth).toBe(400);
+  // G-E4 (1.1-WN-GP3, N371): fitting columns fill the board up to twice the standard width – before, 400 capped at 1920 with
+  // 4 columns (400); the expectation changes with Robin's word, not to make it pass
+  it('G-E4: passende Spalten füllen die Breite, höchstens doppelte Standardbreite (Tabelle der Abnahme)', () => {
+    expect(computeColumnWidth(2560, 4, 480).columnWidth).toBe(601);
+    expect(computeColumnWidth(2560, 5, 480).columnWidth).toBe(478);
+    expect(computeColumnWidth(1920, 3, 480).columnWidth).toBe(592);
+    expect(computeColumnWidth(1920, 4, 480).columnWidth).toBe(441);
+    expect(computeColumnWidth(1440, 4, 480).columnWidth).toBe(321);
+    expect(computeColumnWidth(2560, 1, 480).columnWidth).toBe(960);
+    expect(computeColumnWidth(1920, 4, 400).columnWidth).toBe(441);
+    expect(computeColumnWidth(2560, 2, 320).columnWidth).toBe(640);
+    expect(computeColumnWidth(2560, 3, 640).columnWidth).toBe(805);
+    expect(computeColumnWidth(2560, 2, 640).columnWidth).toBe(1214);
+    for (const [w, n] of [
+      [2560, 4],
+      [1920, 3],
+    ] as const)
+      expect(computeColumnWidth(w, n, 480).overflow).toBe(false);
+  });
+  it('G-E4: die letzte Spalte endet am rechten Rand (Rest aus dem Abrunden unter der Spaltenzahl)', () => {
+    for (const [w, n] of [
+      [2560, 3],
+      [2560, 4],
+      [2560, 5],
+      [1920, 3],
+      [1920, 4],
+      [1920, 5],
+    ] as const) {
+      const { columnWidth } = computeColumnWidth(w, n, 480);
+      const lastRight = cellLeft(n - 1, columnWidth) + columnWidth;
+      const inner = w - BOARD_METRICS.margin;
+      expect(inner - lastRight, `${w} × ${n}`).toBeGreaterThanOrEqual(0);
+      expect(inner - lastRight, `${w} × ${n}`).toBeLessThan(n);
+    }
+  });
+  it('G-E4: iPad quer und hoch mit und ohne Leiste wie vorher (die Spalten erreichen die Standardbreite dort nie)', () => {
+    for (const [w, touch] of [
+      [1180, true],
+      [820, true],
+      [viewWidthBeside(1180, 0, 0, 384), true],
+      [viewWidthBeside(820, 0, 0, 384), true],
+    ] as const) {
+      const m = boardMetricsFor(w, touch);
+      for (const n of [3, 4, 5]) {
+        const now = computeColumnWidth(w, n, 480, m);
+        const available = w - m.kwWidth - 2 * m.margin;
+        const fit = Math.floor((available - (n - 1) * 12) / n);
+        expect(fit, `${w} × ${n}`).toBeLessThanOrEqual(480);
+        if (!now.overflow) expect(now.columnWidth, `${w} × ${n}`).toBe(fit);
+      }
+    }
   });
   it('meldet Überlauf und gibt dann ganzen Spalten die sichtbare Breite (r12s/p11, Entscheidung 4 (c); vorher: Klemme auf 168)', () => {
     // 1024 minus 320 px Details: drei ganze Spalten zu 188 px statt fünf zu 168 px – das Board scrollt seitwärts
-    const r = computeColumnWidth(1024, 320, 5, 480);
+    const r = computeColumnWidth(viewWidthBeside(1024, 0, 0, 320), 5, 480);
     expect(r.columnWidth).toBe(188);
     expect(r.overflow).toBe(true);
-    expect(computeColumnWidth(1024, 0, 5, 480)).toEqual({ columnWidth: 171, overflow: false });
+    expect(computeColumnWidth(1024, 5, 480)).toEqual({ columnWidth: 171, overflow: false });
   });
 });
 
@@ -95,7 +147,8 @@ describe('computeBoardLayout', () => {
     viewportHeight: 1080,
     inspectorWidth: 0 as const,
     density: 'comfortable' as const,
-    settings: { stdColumnWidth: 480, maxSubColumns: 2 as const },
+    // G-E4: the cases are about the layout at the standard width – columnFill 1 keeps the columns at 480 (they fill since 1.1-WN)
+    settings: { stdColumnWidth: 480, maxSubColumns: 2 as const, columnFill: 1 },
     columns,
     weeks: [
       { week: '2026-W41', cells: { c1: measures(3, 'a'), c2: measures(0, 'b') } },

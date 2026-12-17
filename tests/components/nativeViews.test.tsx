@@ -812,14 +812,16 @@ describe('r14-sl1: the board’s panel in stages at the iPad (iOS)', () => {
     const styleOfHull = () => StyleSheet.flatten(hulls()[0]?.props.style as ViewStyle) as ViewStyle;
     expect(styleOfHull().width).toBe(384);
     expect(styleOfHull().position).not.toBe('absolute');
-    await act(async () => fireEvent.press(screen.getByLabelText('Leiste breiter')));
+    // 1.1-WN-GP1 (N370): here „wide“ is the whole view – the switch is called „Vollbild“ / „Vollbild beenden“
+    expect(screen.queryAllByLabelText('Leiste breiter')).toHaveLength(0);
+    await act(async () => fireEvent.press(screen.getByLabelText('Vollbild')));
     await settle(400);
     expect(styleOfHull()).toMatchObject({ position: 'absolute', width: 820, top: 0, bottom: 0 });
     // the spacer: the narrow stage's room in the row beside the board
     const spacers = root().queryAll((i) => typeof i.type === 'string' && (StyleSheet.flatten(i.props.style as ViewStyle) as ViewStyle | undefined)?.width === 384 && (StyleSheet.flatten(i.props.style as ViewStyle) as ViewStyle).height === '100%');
     expect(spacers.length).toBeGreaterThan(0);
     // the switch leads back (the X closes as well – the panel's own Schließen)
-    await act(async () => fireEvent.press(screen.getByLabelText('Leiste schmaler')));
+    await act(async () => fireEvent.press(screen.getByLabelText('Vollbild beenden')));
     await settle(400);
     expect(styleOfHull().width).toBe(384);
     expect(styleOfHull().position).not.toBe('absolute');
@@ -854,7 +856,7 @@ describe('r14-sl1: the board’s panel in stages at the iPad (iOS)', () => {
     const edges = () => root().queryAll((i) => i.type === PanelEdge);
     expect(twoColumns()).toHaveLength(0);
     expect(edges()).toHaveLength(0);
-    await act(async () => fireEvent.press(screen.getByLabelText('Leiste breiter')));
+    await act(async () => fireEvent.press(screen.getByLabelText('Vollbild')));
     await settle(400);
     const rows = twoColumns();
     expect(rows).toHaveLength(1);
@@ -866,7 +868,7 @@ describe('r14-sl1: the board’s panel in stages at the iPad (iOS)', () => {
     expect(right && holds(right, 'TAG') && holds(right, 'Dauer') && holds(right, 'Wiederholen') && !holds(right, 'AKTIONEN')).toBe(true);
     expect(left && holds(left, 'DOKUMENTE') && !holds(left, 'WOCHE')).toBe(true);
     expect(edges()).toHaveLength(0);
-    await act(async () => fireEvent.press(screen.getByLabelText('Leiste schmaler')));
+    await act(async () => fireEvent.press(screen.getByLabelText('Vollbild beenden')));
     await settle(400);
     expect(twoColumns()).toHaveLength(0);
     await act(async () => useAppStore.getState().select(undefined));

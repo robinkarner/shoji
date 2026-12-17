@@ -246,21 +246,26 @@ test.describe('Bedienmuster Board, Maus 1440 (BM-01 bis BM-08)', { tag: ['@deskt
     expect(await f.evaluate((el) => (el as HTMLTextAreaElement).selectionEnd - (el as HTMLTextAreaElement).selectionStart)).toBeGreaterThan(3);
   });
 
-  // r13-u4 (U-E9, N061 V331): Entf and Rücktaste ask in the ready title; writing they delete letters
-  test('Entf fragt (BM-13): im bereiten Titel fragt die Rücktaste, Esc lässt ihn bereit; nach einer Pfeiltaste löscht sie einen Buchstaben', async ({ page }) => {
+  // r13-u4 (U-E9, N061 V331): Entf asks in the ready title; writing it deletes letters. N421 (Robin): the Rücktaste is the
+  // text's in the open title – it deletes a letter, never asks
+  test('Entf fragt (BM-13): im bereiten Titel fragt Entf, Esc lässt ihn bereit; die Rücktaste löscht einen Buchstaben (N421)', async ({ page }) => {
     const c = await boardCard(page);
     await page.mouse.click(c.at.x, c.at.y);
     const f = card(page, c.id).locator('textarea');
     await expect(f).toBeFocused();
-    await page.keyboard.press('Backspace');
+    await page.keyboard.press('Delete');
     await expect(page.locator('[data-confirm="item"]')).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.locator('[data-confirm="item"]')).toHaveCount(0);
     await expect(f).toBeFocused();
+    expect(await f.inputValue()).toBe(c.title);
+    await page.keyboard.press('Backspace');
+    await expect(page.locator('[data-confirm="item"]')).toHaveCount(0);
+    expect(await f.inputValue()).toBe(c.title.slice(0, -1));
     await page.keyboard.press('ArrowLeft');
     await page.keyboard.press('Backspace');
     await expect(page.locator('[data-confirm="item"]')).toHaveCount(0);
-    expect(await f.inputValue()).toBe(c.title.slice(0, -2) + c.title.slice(-1));
+    expect(await f.inputValue()).toBe(c.title.slice(0, -3) + c.title.slice(-2, -1));
   });
 
   // r13-u12 (U-E14, N073 Frage 17): Strg-Klick chooses several, the details show one item only; Esc lets the choice go

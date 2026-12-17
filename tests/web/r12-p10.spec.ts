@@ -13,7 +13,7 @@
 import type { Locator, Page } from '@playwright/test';
 
 import { boxOf, expect, gotoReady, installRenderCounter, onScreen, type Point, readRenderCount, startRenderCount, test } from './fixtures';
-import { boardPanelRight } from './leisteSeite';
+import { boardBesidePanel, boardPanelRight } from './leisteSeite';
 
 const SCENE = '[data-tabscene="active"]';
 
@@ -640,7 +640,9 @@ test.describe('r12s/p10 one tap selects and edits, touch 1024 (details beside th
     await page.keyboard.press('Escape');
     await expect(page).not.toHaveURL(/item=/);
     await expect(hull(page)).toHaveAttribute('data-sidestate', 'closed');
-    await page.waitForTimeout(400);
+    // 1.1-WN-GP2: the board lays out for the closed panel while the hull glides and ends with it – under load later than a fixed
+    // 400 ms; its places are read once heads and lanes stand (before, the tap could hit where b stood a frame earlier)
+    await boardBesidePanel(page);
     // Enter saves and hands the focus to the card as well: Delete deletes it
     const bNow = (await cardsInView(page, { top: 150, bottom: 110 })).find((k) => k.id === b.id) ?? b;
     await finger(page, freeSurfaceOf(bNow));

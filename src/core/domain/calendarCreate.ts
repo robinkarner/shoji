@@ -16,6 +16,7 @@
 //   never moves earlier and nothing reaches past midnight (newItemAt keeps the full duration and moves the start: 22:59–23:59).
 // Pure TypeScript, deterministic.
 
+import { isoWeekday, WEEKDAYS_LONG } from './isoWeek';
 import { freshTitle, type KindChoice, storedKind } from './itemKind';
 import { newItemAt, type NewItemSpot } from './moveRules';
 import { effectiveSlotId, slotCreateFields } from './slots';
@@ -130,4 +131,31 @@ export function createPlaceText(spot: NewItemSpot, snapMinutes: number, defaultD
   if (spot.kind === 'time' || spot.kind === 'span') return newItemAt(spot, snapMinutes, defaultDurationMin).start ?? 'Uhrzeit';
   if (spot.kind === 'range') return rangeName ?? 'Zeitbereich';
   return 'Ganztägig';
+}
+
+// ── r14-gl3 part A (G-E3; N369): the words in the ring ──
+// The ring says what a press on the bar makes – „Neuer Eintrag“ (an exception of E31, reason N369: the ring
+// names no kind, the bar beside it offers both), in the hour grid with the snapped start small behind it („Neuer Eintrag · 13:45“).
+// The place's name is no longer written in the ring (in „Zeitbereiche“ and „TAG“ the ring stands in its range or row anyway; the
+// bar's name keeps it, „Neu: Abend“); the assistive name says all three: „Neuer Eintrag, Abend, Dienstag“. A new element's title
+// stays its kind's (freshTitle). Überholt durch N369: the place's name in the ring, semibold in ink (r14-al2, E51).
+
+/** What the ring says (a new element's title stays „Neue Aufgabe“ / „Neuer Termin“). */
+export const NEW_ENTRY_TEXT = 'Neuer Eintrag';
+/** Between the words and the clock time in the hour grid. */
+const RING_TIME_JOIN = ' · ';
+
+/** The ring's words: „Neuer Eintrag“, in the hour grid with the snapped start (`place`, createPlaceText) as `time`. */
+export function createRingText(spot: NewItemSpot, place: string): { text: string; time: string | undefined } {
+  return { text: NEW_ENTRY_TEXT, time: spot.kind === 'time' || spot.kind === 'span' ? place : undefined };
+}
+
+/** The ring's words as one line (what it measures and wraps): „Neuer Eintrag · 13:45“, else „Neuer Eintrag“. */
+export function createRingWords(ring: { text: string; time: string | undefined }): string {
+  return ring.time === undefined ? ring.text : `${ring.text}${RING_TIME_JOIN}${ring.time}`;
+}
+
+/** The ring's assistive name: „Neuer Eintrag, <place>, <weekday>“ („Neuer Eintrag, Abend, Dienstag“). */
+export function createRingSpeech(place: string, date: IsoDate): string {
+  return `${NEW_ENTRY_TEXT}, ${place}, ${WEEKDAYS_LONG[isoWeekday(date) - 1]}`;
 }

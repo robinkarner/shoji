@@ -10,6 +10,9 @@
 //   an answer (R13-S2-B3): after that a failure is the network or the server, reported as 'offline'.
 // - An address with user or password in it („https://anna:geheim@host/“) is refused (R13-S2-B2): the secret belongs in its own
 //   field, never in the address the page shows.
+// - Los 1.1-W W2 („Ordner auf diesem Server“): the address may be a path of the page's own server („/sync/“, fetch resolves it
+//   against the page) – the same origin needs no CORS, so a failed request there is offline, never 'cors'. Without user and
+//   password no Authorization header goes out. `label` names the store in its messages (default WEBDAV_LABEL).
 
 import { base64Encode } from './bytes';
 import { drain, encodePath, FileStoreError, type FileStore, type HttpPort, type HttpResponse, joinPath, type ReadResult, type RemoteEntry, retryAfterMs, storeError } from './fileStore';
@@ -24,6 +27,13 @@ export interface WebDavConfig {
   password: string;
   /** Sync folder below the address ('' = the address itself). */
   dir: string;
+  /** Name of the store in its messages (W2: the folder on this server); default WEBDAV_LABEL. */
+  label?: string;
+}
+
+/** An address that is a path of the page's own server („/sync/“): same origin, resolved by fetch against the page. */
+export function isSameOriginPath(url: string): boolean {
+  return url.startsWith('/') && !url.startsWith('//');
 }
 
 export interface WebDavStore extends FileStore {
@@ -141,9 +151,11 @@ const PROPFIND_BODY =
   '<?xml version="1.0" encoding="utf-8"?><d:propfind xmlns:d="DAV:"><d:prop><d:getetag/><d:getcontentlength/><d:resourcetype/></d:prop></d:propfind>';
 
 export function webdavStore(cfg: WebDavConfig, http: HttpPort): WebDavStore {
-  const label = WEBDAV_LABEL;
-  const base = parseWebDavUrl(cfg.url) ?? cfg.url;
-  const auth = `Basic ${base64Encode(utf8Encode(`${cfg.user}:${cfg.password}`))}`;
+  const label = cfg.label ?? WEBDAV_LABEL;
+  const sameOrigin = isSameOriginPath(cfg.url);
+  const base = sameOrigin ? (cfg.url.endsWith('/') ? cfg.url : `${cfg.url}/`) : (parseWebDavUrl(cfg.url) ?? cfg.url);
+  // W2: no login (the folder on this server) → no Authorization header at all
+  const login: Record<string, string> = cfg.user || cfg.password ? { Authorization: `Basic ${base64Encode(utf8Encode(`${cfg.user}:${cfg.password}`))}` } : {};
   const urlOf = (path: string, folder = false) => {
     const p = encodePath(joinPath(cfg.dir, path));
     return p ? `${base}${p}${folder ? '/' : ''}` : base;
@@ -153,13 +165,13 @@ export function webdavStore(cfg: WebDavConfig, http: HttpPort): WebDavStore {
   let answered = false;
   const send = async (url: string, method: string, headers: Record<string, string> = {}, body?: string): Promise<HttpResponse> => {
     try {
-      const res = await http.fetch(url, { method, headers: { Authorization: auth, ...headers }, ...(body === undefined ? {} : { body }), cache: 'no-store' });
+      const res = await http.fetch(url, { method, headers: { ...login, ...headers }, ...(body === undefined ? {} : { body }), cache: 'no-store' });
       answered = true;
       return res;
     } catch {
       // in a browser that is online a blocked request is CORS (the browser hides the answer) – unless this server has answered
-      // before: then the server or the network is gone for now; otherwise the network
-      throw storeError(http.browser && !answered && (http.isOnline?.() ?? true) ? 'cors' : 'offline', label);
+      // before, or it is the page's own server (W2: no CORS there): then the server or the network is gone for now
+      throw storeError(http.browser && !answered && !sameOrigin && (http.isOnline?.() ?? true) ? 'cors' : 'offline', label);
     }
   };
 

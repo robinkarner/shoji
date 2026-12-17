@@ -132,8 +132,13 @@ async function allDayPoint(page: Page, day: string): Promise<Point> {
   throw new Error(`keine freie Ganztägig-Zelle am ${day}`);
 }
 
-/** The place's text in the ring (r14-ak, E62: the ring names the place, the bar holds the kinds; r13-si1: words with soft hyphens). */
+/** The text in the ring (r14-ak, E62: the ring names the place, the bar holds the kinds; r13-si1: words with soft hyphens). */
 const previewText = (page: Page, text: string) => byShownText(geistRing(page), text);
+/**
+ * r14-gl3 part A (G-E3; L-78 with N369, an exception of E31): the ring says „Neuer Eintrag“ – the place's name („Nachmittagsschicht“,
+ * „Ganztägig“) stays in the bar's name „Neu: …“. The cases below read these words as they read the place's before.
+ */
+const RING_WORDS = 'Neuer Eintrag';
 /** The preview shows `text` (soft hyphens allowed). */
 const previewShows = (text: string) => shownTextPattern(text, false);
 
@@ -160,8 +165,9 @@ test.describe('Lesbarkeit iPad hoch (Touch 820): Blatt, Vorschau, Zeit-Menü', {
   test('R13-KD4-B2: the ghost in a time range names the range whole at the iPad upright; its kinds are touch targets', async ({ page }) => {
     await scene(page, 820, 1180);
     await tap(page, await sectionPoint(page, 'Mi 7', 'Nachmittagsschicht'));
-    await expect(geistRing(page)).toContainText(previewShows('Nachmittagsschicht'));
-    await expectLesbar(previewText(page, 'Nachmittagsschicht'), { name: 'Ort im Zeitbereich', ausnahme: PREVIEW_IN_DAY });
+    await expect(geistRing(page)).toContainText(previewShows(RING_WORDS));
+    await expect(preview(page)).toHaveAttribute('aria-label', 'Neu: Nachmittagsschicht');
+    await expectLesbar(previewText(page, RING_WORDS), { name: 'Ort im Zeitbereich', ausnahme: PREVIEW_IN_DAY });
     await expectTouchZiel(geistArt(page, 'task'), 44, { name: '„Aufgabe“ im Zeitbereich' });
     await expectTouchZiel(geistArt(page, 'event'), 44, { name: '„Termin“ im Zeitbereich' });
   });
@@ -171,8 +177,8 @@ test.describe('Lesbarkeit iPad hoch (Touch 820): Blatt, Vorschau, Zeit-Menü', {
   test('R13-T4-X1: the range name in the preview at the iPad upright is not cut inside a word', async ({ page }) => {
     await scene(page, 820, 1180);
     await tap(page, await sectionPoint(page, 'Mi 7', 'Nachmittagsschicht'));
-    await expect(geistRing(page)).toContainText(previewShows('Nachmittagsschicht'));
-    await expectLesbar(previewText(page, 'Nachmittagsschicht'), { name: 'Ort im Zeitbereich', ausnahme: PREVIEW_IN_DAY, timeout: 1000 });
+    await expect(geistRing(page)).toContainText(previewShows(RING_WORDS));
+    await expectLesbar(previewText(page, RING_WORDS), { name: 'Ort im Zeitbereich', ausnahme: PREVIEW_IN_DAY, timeout: 1000 });
   });
 
   // r14-ak (E62, L-78 with N283; before: the compact form with the symbols alone): the ring in the row names the place, the bar at it
@@ -181,7 +187,7 @@ test.describe('Lesbarkeit iPad hoch (Touch 820): Blatt, Vorschau, Zeit-Menü', {
     await scene(page, 820, 1180);
     await tap(page, await allDayPoint(page, 'Di 6'));
     await expect(preview(page)).toHaveAttribute('aria-label', 'Neu: Ganztägig');
-    await expectLesbar(previewText(page, 'Ganztägig'), { name: 'Ort in „Ganztägig“' });
+    await expectLesbar(previewText(page, RING_WORDS), { name: 'Ort in „Ganztägig“' });
     await expectLesbar(geistArt(page, 'task').getByText('Aufgabe'), { name: '„Aufgabe“ in „Ganztägig“' });
     await expectTouchZiel(geistArt(page, 'task'), 44, { name: '„Aufgabe“ in „Ganztägig“' });
     await expectTouchZiel(geistArt(page, 'event'), 44, { name: '„Termin“ in „Ganztägig“' });
@@ -253,8 +259,8 @@ test.describe('Lesbarkeit Handy (Touch 390): Blatt und Vorschau', { tag: ['@mobi
     await dayView(page);
     // r14-al2 (E51; L-78 with N283): the ghost – the place in words, its kinds the touch targets
     await tap(page, await sectionPoint(page, 'Fr 9', 'Nachmittagsschicht'));
-    await expect(geistRing(page)).toContainText(previewShows('Nachmittagsschicht'));
-    await expectLesbar(previewText(page, 'Nachmittagsschicht'), { name: 'Ort im Zeitbereich (Handy)' });
+    await expect(geistRing(page)).toContainText(previewShows(RING_WORDS));
+    await expectLesbar(previewText(page, RING_WORDS), { name: 'Ort im Zeitbereich (Handy)' });
     await expectTouchZiel(geistArt(page, 'task'), 44, { name: '„Aufgabe“ im Zeitbereich (Handy)' });
     await page.keyboard.press('Escape');
     await expect(preview(page)).toHaveCount(0);
@@ -262,7 +268,7 @@ test.describe('Lesbarkeit Handy (Touch 390): Blatt und Vorschau', { tag: ['@mobi
     await tap(page, await allDayPoint(page, 'Fr 9'));
     // r14-ak (E62): the ring in the all-day row names the place, the bar at it holds both words and the column
     await expect(preview(page)).toHaveAttribute('aria-label', 'Neu: Ganztägig');
-    await expectLesbar(previewText(page, 'Ganztägig'), { name: 'Ort in „Ganztägig“ (Handy)' });
+    await expectLesbar(previewText(page, RING_WORDS), { name: 'Ort in „Ganztägig“ (Handy)' });
     await expectTouchZiel(geistArt(page, 'event'), 44, { name: '„Termin“ in „Ganztägig“ (Handy)' });
     await expectLesbar(geistArt(page, 'event').getByText('Termin'), { name: '„Termin“ in „Ganztägig“ (Handy)' });
   });

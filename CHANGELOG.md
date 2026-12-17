@@ -7,6 +7,20 @@ Was in jeder ausgelieferten Version neu ist, neueste oben. Die Versionsnummer fo
 - Tagesplan: ein Tag als Zeitstrahl über alle Bereiche.
 - Ein neuer Markdown-Editor.
 
+## 1.0.11 · Dezember 2026
+
+Zwischenversion nur fürs Web. Die gespeicherten Daten bleiben, wie sie sind.
+
+- **Tagesplan (erste Fassung):** der Tag als Zeitstrahl mit Zeitbereichen, Terminen und Aufgaben, freier Zeit dazwischen und einer Linie für jetzt. Die Bedienung kann sich noch ändern; der Vorrat neben dem Tag kommt mit der nächsten Version.
+- **Schreiben am iPad:** Die Rücktaste der Bildschirmtastatur löscht beim Schreiben eines Titels nur ein Zeichen und fragt nie mehr, ob der Eintrag gelöscht werden soll.
+- **Web-App auf dem Home-Bildschirm:** Am iPad und iPhone beginnt die Kopfzeile unter dem Streifen, den das System oben verwischt; sie ist wieder scharf.
+- **Eigener Server:** App und Abgleich laufen auf Wunsch von einem eigenen kleinen Server unter einer Adresse, die App startet auch ohne Verbindung und meldet „Neue Version da · Jetzt laden“.
+- **Zwei Fenster:** Zwei Fenster oder Tabs halten sich gegenseitig aktuell, auch beim Abgleich, ohne dass etwas verloren geht.
+- **Import:** „Zusammenführen“ und „Als Kopie“ lassen nichts mehr still aus und sagen vorher, was passiert.
+- **Kleines:** Anlege-Ring, Uhrzeit im Bereich, Kopf beim Bearbeiten einer Spalte, Ansichtswahl; das Abhaken im Board ist schneller.
+
+Noch nicht dabei: ruhigeres Öffnen und Schließen der Leiste am iPad, eine aufgeräumte Ablage im Kalender, die Pinnwand mit dem Finger und der neue Editor.
+
 ## 1.0.10 · Dezember 2026
 
 Zwischenversion mit Fehlerbehebungen, vor allem beim Ziehen, Anlegen und Schreiben. Die gespeicherten Daten bleiben, wie sie sind.

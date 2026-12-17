@@ -27,7 +27,7 @@ import { TEXT_SESSION_IDLE_MS, type TextSessionClock, textSessionEntry, textSess
 import type { CategoryColorKey, Document, DocumentKind, DocumentMeta, DocumentSnapshot, Id, Item, ItemDocument, Millis, Patch, SectionEdit, UndoEntry } from '@/core/domain/types';
 import { TITLE_MAX, validateDocument } from '@/core/domain/validate';
 import type { ChangeSet, DocumentLinkRef, Repository } from '@/core/store/repository';
-import { invertPatches, type UndoDirection } from '@/core/store/undo';
+import { invertPatches, joinChangeSets, type UndoDirection } from '@/core/store/undo';
 import { heldTextRead } from '@/dev/textReadSwitch';
 import { newId } from '@/platform/ids';
 
@@ -179,6 +179,15 @@ export interface SectionPart {
   commit: () => void;
 }
 
+/**
+ * R14-WN1-B2 (W1-4): the links an undo's or a redo's removal of items takes along (`own`: the entry's and those this tab wrote
+ * itself) and the items with any other stored link (`held`: another tab's or another device's – they stay with it).
+ */
+export interface RemovalLinks {
+  own: DocumentLinkRef[];
+  held: ReadonlySet<Id>;
+}
+
 /** What the slice needs of the app store (its internals, appStore.ts). */
 export interface DocumentSliceContext {
   get: () => DocumentState & { items: Record<Id, Item>; showToast(text: string, canUndo?: boolean): void };
@@ -200,13 +209,23 @@ export interface DocumentSliceContext {
   pushEntry: (entry: UndoEntry) => Promise<void>;
   actionView: () => Pick<UndoEntry, 'view'>;
   conflictLabel: (at: Millis) => string;
-  /** Item field patches into memory (undo/redo of an entry with sections and patches). */
+  /**
+   * Item field patches into memory (undo/redo of an entry with sections and patches). WN1 (RV-W1-6): only the fields memory still
+   * shows as the entry left them, as the guarded write keeps them.
+   */
   applyItemPatchesToMemory: (patches: Patch[], at: Millis) => void;
   /**
    * Items an entry with sections creates or removes (r12c/p17c: „Als Aufgabe anlegen …“ – its existence patch) into memory after
-   * the transaction: put the created ones, drop the removed ones (and their selection). The links follow in the slice itself.
+   * the transaction: put the created ones, drop the removed ones (and their selection). The links follow in the slice itself. WN1
+   * (RV-W1-2): `guard` – the removed items as the entry left them; one memory shows otherwise (another tab changed it) stays, as
+   * one in `held` (R14-WN1-B2: with a stored link that is not its own, ownLinksOf).
    */
-  itemsExistenceToMemory?: (created: readonly Item[], removed: readonly Id[]) => void;
+  itemsExistenceToMemory?: (created: readonly Item[], removed: readonly Id[], guard?: readonly Item[], held?: ReadonlySet<Id>) => void;
+  /**
+   * R14-WN1-B2: the links of these items an undo's or a redo's removal may take along – `entry`'s and those this tab wrote itself
+   * – and the items with any other stored link (they stay); read before the write. Without it: `entry`, none held.
+   */
+  ownLinksOf?: (items: readonly Id[], entry: readonly DocumentLinkRef[]) => Promise<RemovalLinks>;
   /** r12c/p17a: the pinboard cards of these documents – deleting a document takes them along in the same entry. */
   cardsOfDocuments?: (ids: readonly Id[]) => CardRemoval | undefined;
 }
@@ -625,7 +644,9 @@ export function createDocumentSlice(ctx: DocumentSliceContext): { state: Documen
     async applySections(entry, direction, extra) {
       const r = ctx.repo();
       const at = Date.now();
-      const cs: ChangeSet = {};
+      // r14-w1 (W1-4): an undo or redo writes items field by field only where the other tab left them (documents keep their own
+      // revision check below)
+      const cs: ChangeSet = { guarded: true };
       const puts: Document[] = [];
       const removes: Id[] = [];
       let conflict = false;
@@ -654,7 +675,10 @@ export function createDocumentSlice(ctx: DocumentSliceContext): { state: Documen
       const patches = direction === 'undo' ? invertPatches(entry.patches) : entry.patches;
       const isExistence = (p: Patch) => 'id' in p.after;
       const created = patches.filter((p) => isExistence(p) && p.after.id === p.itemId).map((p) => applyPatch({} as Item, p.after));
-      const gone = patches.filter((p) => isExistence(p) && p.after.id !== p.itemId).map((p) => p.itemId);
+      const goneRows = patches.filter((p) => isExistence(p) && p.after.id !== p.itemId);
+      const gone = goneRows.map((p) => p.itemId);
+      // WN1 (RV-W1-2): an item goes only while it is stored as the entry left it (the existence patch's `before`: the whole item)
+      const goneGuard = goneRows.map((p) => applyPatch({} as Item, p.before));
       const fields = patches.filter((p) => !isExistence(p));
       if ((created.length || gone.length) && !ctx.itemsExistenceToMemory) throw new Error('Undo-Eintrag mit Abschnitten und Existenz-Patches braucht itemsExistenceToMemory');
       // links: only between an item and a document that exist after this entry (no link into the void)
@@ -675,16 +699,29 @@ export function createDocumentSlice(ctx: DocumentSliceContext): { state: Documen
       if (linkRemoves.length) cs.deleteDocumentLinks = linkRemoves;
       if (fields.length) cs.itemPatches = fields.map((p) => ({ ...p, after: { ...p.after, updatedAt: at } }));
       if (created.length) cs.items = created;
-      if (gone.length) cs.deleteItemIds = gone;
+      // R14-WN1-B2: the links that go with this entry's removed items – its own, those of documents it removes and this tab's; an
+      // item with another (another tab's or device's) stays, in the database and in memory
+      let held: ReadonlySet<Id> = new Set();
+      if (gone.length) {
+        const named = [...linkRemoves, ...gone.flatMap((itemId) => removes.map((documentId) => ({ itemId, documentId })))];
+        const links = ctx.ownLinksOf ? await ctx.ownLinksOf(gone, named) : { own: named, held };
+        held = links.held;
+        cs.deleteItemIds = gone;
+        cs.before = { ...cs.before, items: goneGuard };
+        cs.ownLinks = links.own;
+      }
       // an open session of a document this entry changes ends first (its entry would otherwise land above this undo)
       if (session && (puts.some((d) => d.id === session!.docId) || removes.includes(session.docId))) close(session);
-      await r.applyChangeSet(extra ? { ...extra.changeSet, ...cs } : cs);
+      await r.applyChangeSet(extra ? joinChangeSets(extra.changeSet, cs) : cs);
       // memory after the one transaction (a failing write leaves memory and the entry as they were); open editors follow the
       // new revision (requirement 4 (a)); items first, so the links below find them
       if (created.length || gone.length) {
-        ctx.itemsExistenceToMemory?.(created, gone);
-        if (gone.length) {
-          const next = withoutItemLinks(get().docLinks, gone);
+        const shown = new Set(gone.filter((id) => !!get().items[id]));
+        ctx.itemsExistenceToMemory?.(created, gone, goneGuard, held);
+        // the links of an item that left memory (one memory shows changed by another tab stays, with its links)
+        const left = gone.filter((id) => shown.has(id) && !get().items[id]);
+        if (left.length) {
+          const next = withoutItemLinks(get().docLinks, left);
           if (next !== get().docLinks) set(linksState(next));
         }
       }

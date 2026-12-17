@@ -19,6 +19,7 @@ import { DURATION_CHOICES } from '../domain/duration';
 import { BREAKPOINT_DESKTOP, boardMetricsFor, type BoardMetrics, COLUMN_GAP, columnsThatFit, type PanelSideView } from './breakpoints';
 import { AXIS_EDGE_PX, DAY_COLUMN_MIN, sidebarWidthFor, trayDrawerWidth, TRAY_WIDE_WIDTH } from './calendarSidebar';
 import { type PanelClass, PANEL_FULL_PAD, PANEL_STAGE_WIDTHS, type PanelWidthValue } from './panelWidth';
+import { viewWidthBeside } from './viewWidth';
 
 /** The edge's zone: 8 px at the panel's inner edge (requirement 1). */
 export const PANEL_EDGE_ZONE = 8;
@@ -60,7 +61,8 @@ export function boardFugeWidth(windowWidth: number, n: number, touch: boolean, l
  * the board showed 5.
  */
 export function columnsBeside(windowWidth: number, panelWidth: number, columnCount: number, touch: boolean, lane = 0): number {
-  const board = windowWidth - panelWidth;
+  // r14-gl7 Nachbesserung (R14-GL7-B5): the board's width by the one rule of every view beside its panel (the window as given)
+  const board = viewWidthBeside(windowWidth, 0, 0, panelWidth);
   const all = Math.max(1, columnCount);
   const m = boardMetricsFor(board, touch);
   if (columnsThatFit(board, m) >= all) return all;

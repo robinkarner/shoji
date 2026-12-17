@@ -231,7 +231,7 @@ describe('routineCard (W2 requirement 5): one height for layout, card and ghost'
   });
 
   it('the board layout gives a counting card without points its meta line by the rule (no date, no documents)', () => {
-    const base = { viewportWidth: 1440, viewportHeight: 900, inspectorWidth: 0, density: 'compact' as const, settings: { stdColumnWidth: 260, maxSubColumns: 2 as const }, columns: [{ id: 'c1' }] };
+    const base = { viewportWidth: 1440, viewportHeight: 900, inspectorWidth: 0, density: 'compact' as const, settings: { stdColumnWidth: 260, maxSubColumns: 2 as const, columnFill: 1 }, columns: [{ id: 'c1' }] };
     const shape = routineShape({ points: false, current: true, counts: true, pattern: 'jede Woche' });
     const layout = computeBoardLayout({ ...base, weeks: [{ week: W44, cells: { c1: [{ id: 'a', titleLines: 1, hasMeta: routineMetaLine(shape), extra: routineExtraHeight(shape.rows, 'compact') }] } }] });
     expect(layout.rows[0].cells[0].slots[0].height).toBe(cardHeight(1, true, 'compact'));
@@ -265,7 +265,8 @@ describe('routineCard (W2 requirement 5): one height for layout, card and ghost'
   });
 
   it('the board layout gives a routine card its rows: the landing places below it move by them', () => {
-    const base = { viewportWidth: 1440, viewportHeight: 900, inspectorWidth: 0, density: 'comfortable' as const, settings: { stdColumnWidth: 260, maxSubColumns: 2 as const }, columns: [{ id: 'c1' }] };
+    // G-E4: one column of the standard width (columnFill 1 – it fills the board since 1.1-WN, two cards would stand side by side)
+    const base = { viewportWidth: 1440, viewportHeight: 900, inspectorWidth: 0, density: 'comfortable' as const, settings: { stdColumnWidth: 260, maxSubColumns: 2 as const, columnFill: 1 }, columns: [{ id: 'c1' }] };
     const extra = routineExtraHeight(2, 'comfortable');
     const plain = computeBoardLayout({ ...base, weeks: [{ week: W44, cells: { c1: [{ id: 'a', titleLines: 2, hasMeta: false }, { id: 'b', titleLines: 1, hasMeta: false }] } }] });
     const routine = computeBoardLayout({ ...base, weeks: [{ week: W44, cells: { c1: [{ id: 'a', titleLines: 2, hasMeta: false, extra }, { id: 'b', titleLines: 1, hasMeta: false }] } }] });

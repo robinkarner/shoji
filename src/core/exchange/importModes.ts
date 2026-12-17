@@ -9,6 +9,9 @@
 // (R13-S1B-B2); a setting of the file whose value fails the sync schema's check is left out and named (R13-S5-B4); an empty
 // recovery column nobody changed does not come in with the file (R13-S1B-H1 b). r13-sr1: „Zusammenführen“ leaves out the file's
 // unchanged default columns and time ranges that have a counterpart here (defaultLists.ts withoutUnchangedDefaults, rule 'import').
+// r14-wn2 (R14-WSCH-B3): nothing is left out silently – a time range of the file that does not fit next to the ones here gives its
+// items to the range it overlaps (importMerge.ts), and the plan says before the import what does not fit and where it goes
+// (`ImportFit`, `importFitNotes`); the toast after it counts the items placed in another range.
 
 import { DEFAULT_CANVAS_ID, canvasCardId, canvasEdgeId } from '../canvas/cardRules';
 import { isIdleRecoveryColumn, MAX_COLUMNS } from '../domain/columns';
@@ -53,6 +56,100 @@ export type ImportMode = 'merge' | 'replace' | 'copy';
 export interface ImportStats extends ImportMergeStats {
   /** Records of this device the import removed („Ersetzen“). */
   removed: number;
+  /** r14-wn2: items of the file that come in, but in another time range than in the file (absent: none). */
+  moved?: number;
+}
+
+type RangeFace = Pick<TimeRange, 'name' | 'from' | 'to'>;
+
+/** r14-wn2: a time range of the file that does not fit next to the ones here – what lies in it goes to `to`. */
+export interface RangeMove {
+  from: RangeFace;
+  /** The range here that takes its items; absent: none at that time of day – they keep their day without a range. */
+  to?: RangeFace;
+  /** Items of the file that come in and lie in `to` now. */
+  items: number;
+}
+
+/** r14-wn2 (Auftrag runde14-1.1-web-nacharbeit WN2 requirement 1): what of the file does not fit here, and where it goes. */
+export interface ImportFit {
+  moves: RangeMove[];
+  /** Titles of the file's items that are invalid here and stay out (in the file's order). */
+  leftOutItems: string[];
+  /** Other records of the file that stay out: links, pinboard cards, sections, connections without their counterpart here. */
+  leftOutOther: number;
+}
+
+const NO_FIT: ImportFit = { moves: [], leftOutItems: [], leftOutOther: 0 };
+
+const face = (t: TimeRange): RangeFace => ({ name: t.name, from: t.from, to: t.to });
+const sameFace = (a: RangeFace, b: RangeFace | undefined) => !!b && a.name === b.name && a.from === b.from && a.to === b.to;
+
+/**
+ * What of `file` (the records as the merge sees them, before its default lists are left out) does not fit next to `local`, read
+ * from the result: every item of the file the import takes (new here, or younger than this device's) that lies in another time
+ * range in `result` than in the file – grouped by the file's range, a range with the same name and from–to here does not count
+ * (it is the same range) – and every such item missing from `result`. `skipped`: the merge's count of records left out.
+ */
+export function importFitOf(local: ExportBundle, file: ExportBundle, result: ExportBundle, skipped: number): ImportFit {
+  const mine = new Map(local.items.map((i) => [i.id, i] as const));
+  const got = new Map(result.items.map((i) => [i.id, i] as const));
+  const fileRanges = new Map(file.timeRanges.map((t) => [t.id, t] as const));
+  const hereRanges = new Map([...local.timeRanges, ...result.timeRanges].map((t) => [t.id, t] as const));
+  const moves = new Map<Id, RangeMove>();
+  const leftOutItems: string[] = [];
+  for (const it of file.items) {
+    const own = mine.get(it.id);
+    if (own && !(it.updatedAt > own.updatedAt)) continue; // this device's version stays – nothing of the file to place
+    const now = got.get(it.id);
+    if (!now || now.updatedAt !== it.updatedAt) {
+      leftOutItems.push(it.title);
+      continue;
+    }
+    if (it.timeRangeId === undefined || it.timeRangeId === now.timeRangeId) continue;
+    const from = fileRanges.get(it.timeRangeId);
+    const to = now.timeRangeId === undefined ? undefined : hereRanges.get(now.timeRangeId);
+    if (!from || sameFace(face(from), to)) continue;
+    const move = moves.get(it.timeRangeId) ?? { from: face(from), ...(to ? { to: face(to) } : {}), items: 0 };
+    move.items++;
+    moves.set(it.timeRangeId, move);
+  }
+  return { moves: [...moves.values()].sort((a, b) => (a.from.from < b.from.from ? -1 : a.from.from > b.from.from ? 1 : 0)), leftOutItems, leftOutOther: Math.max(0, skipped - leftOutItems.length) };
+}
+
+/**
+ * „Als Kopie“ maps a time range of the file onto the one here with the same from–to (copyBundle); one with another name is a move
+ * the person should see before (r14-wn2) – with the count of the file's items in it.
+ */
+function copyRangeMoves(incoming: ExportBundle, local: ExportBundle): RangeMove[] {
+  const moves: RangeMove[] = [];
+  for (const t of incoming.timeRanges) {
+    const here = local.timeRanges.find((x) => x.from === t.from && x.to === t.to);
+    if (!here || here.name === t.name) continue;
+    const items = incoming.items.filter((i) => i.timeRangeId === t.id).length;
+    if (items > 0) moves.push({ from: face(t), to: face(here), items });
+  }
+  return moves;
+}
+
+const span = (t: RangeFace) => `${t.from}–${t.to}`;
+
+/** The titles named in a note: the first three, then „…“. */
+function titles(list: readonly string[]): string {
+  const shown = list.slice(0, 3).map((t) => `„${t}“`);
+  return list.length > 3 ? `${shown.join(', ')} …` : shown.join(', ');
+}
+
+/** r14-wn2: the lines of the summary before the import – what does not fit and where it goes (empty: everything fits). */
+export function importFitNotes(fit: ImportFit): string[] {
+  const notes = fit.moves.map((m) =>
+    m.to
+      ? `Zeitbereich „${m.from.name}“ ${span(m.from)} überschneidet sich mit „${m.to.name}“ ${span(m.to)}: ${plural(m.items, 'Element kommt', 'Elemente kommen')} in „${m.to.name}“`
+      : `Zeitbereich „${m.from.name}“ ${span(m.from)} passt nicht: ${plural(m.items, 'Element bleibt', 'Elemente bleiben')} an ${m.items === 1 ? 'seinem' : 'ihrem'} Tag ohne Zeitbereich`,
+  );
+  if (fit.leftOutItems.length) notes.push(`${plural(fit.leftOutItems.length, 'Element ist', 'Elemente sind')} hier ungültig und ${fit.leftOutItems.length === 1 ? 'bleibt' : 'bleiben'} weg: ${titles(fit.leftOutItems)}`);
+  if (fit.leftOutOther) notes.push(`${plural(fit.leftOutOther, 'weiterer Eintrag', 'weitere Einträge')} ohne Gegenstück hier (Verknüpfung, Pinnwand-Karte, Abschnitt) ${fit.leftOutOther === 1 ? 'bleibt' : 'bleiben'} weg`);
+  return notes;
 }
 
 export interface ImportDeps {
@@ -303,13 +400,14 @@ function withoutIdleRecoveryColumn(bundle: ExportBundle): ExportBundle {
 }
 
 /**
- * The data set after importing `source` in `mode` (Markdown: its documents added, the mode does not apply). Throws with a German
- * message when „Zusammenführen“ or „Als Kopie“ would leave more than MAX_COLUMNS columns – nothing is changed then.
+ * The data set after importing `source` in `mode` (Markdown: its documents added, the mode does not apply) and what of the file
+ * does not fit (`fit`, r14-wn2; empty for „Ersetzen“ and Markdown). Throws with a German message when „Zusammenführen“ or „Als
+ * Kopie“ would leave more than MAX_COLUMNS columns – nothing is changed then.
  */
-export function planImport(local: ExportBundle, source: ImportSource, mode: ImportMode, deps: ImportDeps): { bundle: ExportBundle; stats: ImportStats } {
+export function planImport(local: ExportBundle, source: ImportSource, mode: ImportMode, deps: ImportDeps): { bundle: ExportBundle; stats: ImportStats; fit: ImportFit } {
   if (source.kind === 'markdown') {
     const documents: Document[] = source.plan.documents.map((d) => ({ id: deps.newId(), title: d.title, markdown: d.markdown, kind: 'document', createdAt: deps.now, updatedAt: deps.now }));
-    return { bundle: { ...local, documents: [...local.documents, ...documents] }, stats: { added: documents.length, updated: 0, copies: 0, skipped: 0, removed: 0 } };
+    return { bundle: { ...local, documents: [...local.documents, ...documents] }, stats: { added: documents.length, updated: 0, copies: 0, skipped: 0, removed: 0 }, fit: NO_FIT };
   }
   const incoming = withoutIdleRecoveryColumn(source.bundle);
   if (mode === 'replace') {
@@ -317,18 +415,22 @@ export function planImport(local: ExportBundle, source: ImportSource, mode: Impo
     const ownDefault = local.canvases.find((c) => c.id === DEFAULT_CANVAS_ID);
     const canvases = ownDefault && !incoming.canvases.some((c) => c.id === DEFAULT_CANVAS_ID) ? [ownDefault, ...incoming.canvases] : incoming.canvases;
     const bundle: ExportBundle = { ...incoming, canvases, settings: { ...local.settings, ...validSyncedSettingsOf(incoming.settings) } };
-    return { bundle, stats: replaceStats(local, bundle) };
+    return { bundle, stats: replaceStats(local, bundle), fit: NO_FIT };
   }
   // r13-sr1 (requirement 2, R13-SR1-B1): „Zusammenführen“ does not take over a file's unchanged default column or time range that
   // has a counterpart here (same name; same or overlapping from–to) – another device's export, the old iPad app: it would come in
-  // a second time under another id, and an item in a default time range would be left out as overlapping; its items move into the
-  // counterpart instead. Without a counterpart it comes in as before (a default deleted here comes back from an own backup).
-  const merged = mergeImportBundle(local, mode === 'copy' ? copyBundle(incoming, local, deps.newId) : withoutUnchangedDefaults(incoming, local, 'import'), deps.label);
+  // a second time under another id; its items move into the counterpart instead. Without a counterpart it comes in as before (a
+  // default deleted here comes back from an own backup). Any other range that overlaps one here gives its items to it in the merge.
+  const file = mode === 'copy' ? copyBundle(incoming, local, deps.newId) : incoming;
+  const merged = mergeImportBundle(local, mode === 'copy' ? file : withoutUnchangedDefaults(incoming, local, 'import'), deps.label);
   // the columns of both together: never more than the board allows (a device already beyond it – a recovery column as the
   // ninth – may stay there, but the import adds none)
   const count = merged.bundle.columns.length;
   if (count > MAX_COLUMNS && count > local.columns.length) throw new Error(tooManyColumnsText(count));
-  return { bundle: merged.bundle, stats: { ...merged.stats, removed: 0 } };
+  const found = importFitOf(local, file, merged.bundle, merged.stats.skipped);
+  const fit = mode === 'copy' ? { ...found, moves: [...copyRangeMoves(incoming, local), ...found.moves] } : found;
+  const moved = fit.moves.reduce((n, m) => n + m.items, 0);
+  return { bundle: merged.bundle, stats: { ...merged.stats, removed: 0, ...(moved ? { moved } : {}) }, fit };
 }
 
 const countsOf = (b: ExportBundle) =>
@@ -374,6 +476,8 @@ export function importOutcomeText(stats: ImportStats): string {
   if (stats.updated) parts.push(`${stats.updated} aktualisiert`);
   if (stats.removed) parts.push(`${stats.removed} entfernt`);
   if (stats.copies) parts.push(plural(stats.copies, 'Konfliktkopie', 'Konfliktkopien'));
+  // r14-wn2: the items the summary named before, now in another time range
+  if (stats.moved) parts.push(`${stats.moved} in anderem Zeitbereich`);
   if (stats.skipped) parts.push(`${stats.skipped} ausgelassen`);
   return `Import · ${parts.join(' · ')}`;
 }

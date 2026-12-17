@@ -277,8 +277,10 @@ describe('r14-gl6 (G-E16, PW-8): the bands while a card is written at the touch,
     expect(onCardControls(120, 95, r, 1, { ...c, writing: true })).toBe(true);
   });
 
-  it('GRIP_LEAST: a pull starts after 3 px with the mouse, 8 px at the touch; the reset double tap takes up to 10 px', () => {
-    expect([GRIP_LEAST.mouse, GRIP_LEAST.touch, GRIP_LEAST.resetSlop]).toEqual([3, 8, 10]);
+  it('GRIP_LEAST: a pull starts after 5 px with the mouse (beyond the 4 px of a click, GP4), 8 px at the touch; the reset double tap takes up to 10 px', () => {
+    expect([GRIP_LEAST.mouse, GRIP_LEAST.touch, GRIP_LEAST.resetSlop]).toEqual([5, 8, 10]);
+    // the jiggle of the Gebrauchsprobe (2,1), (3,−1), (1,2) and Windows' click slop of 4 px on one axis never reach the mouse's least way
+    for (const [dx, dy] of [[2, 1], [3, -1], [1, 2], [4, 0], [0, 4], [3, 3]]) expect(Math.hypot(dx, dy)).toBeLessThan(GRIP_LEAST.mouse);
   });
 
   it('toolbarClamp (Teil L, PW-13; Nachbesserung): at least 6 px below the area’s top, its right end 6 px before the area’s right edge', () => {
@@ -337,5 +339,18 @@ describe('r14-gl6 (G-E16, PW-8): the bands while a card is written at the touch,
     expect(sizeChanged(240, 100, 252, 100)).toBe(true);
     expect(sizeChanged(240, 100, 240, 102)).toBe(true);
     expect(sizeChanged(240, 100, 240, 98)).toBe(true);
+  });
+
+  it('sizeChanged with the least way (GP4, GP-21): a release less than it away on both axes is a click, not a pull', () => {
+    // the mouse at 100 %: a jiggle of (4, 4) crossed the 5 px on the diagonal, the release 2 px below the press – nothing written
+    expect(sizeChanged(240, 48, 240, 50, GRIP_LEAST.mouse)).toBe(false);
+    expect(sizeChanged(240, 48, 240, 52, GRIP_LEAST.mouse)).toBe(false);
+    // 5 px and more is a pull
+    expect(sizeChanged(240, 48, 240, 53, GRIP_LEAST.mouse)).toBe(true);
+    // at 200 % the same 4 screen px are 2 world px: still a click
+    expect(sizeChanged(240, 48, 240, 50, GRIP_LEAST.mouse / 2)).toBe(false);
+    // the width: a pull of 16 world px to the next grid widths writes, 4 does not
+    expect(sizeChanged(240, 48, 256, 48, GRIP_LEAST.mouse)).toBe(true);
+    expect(sizeChanged(240, 48, 244, 48, GRIP_LEAST.mouse)).toBe(false);
   });
 });

@@ -32,6 +32,15 @@
 // both modes again – the Sammelrunde's threshold per mode (R14-ZE-B1, 790 with „Fertig“) let ↷ come with the columns edit mode at
 // 790–1003 and pushed ↶ 46 px left (SPEZ N187 A5/A6: a mode moves no tool, only „Fertig“ comes and goes). Nachbesserung (R14-PH-B2): „Fertig“
 // without its check (60 instead of 84 px) – the columns edit mode keeps stage 1 from 1434 px, so at 1440 no tab moves.
+// r14-gl3 (G-E17 „Namen“; N377, mock-up of the branch varianten/n373-menue; N365 for the iPad upright): a new stage 8
+// right after stage 7 – all six names in the tight look, the mark alone, after the brand, without the symbols (`icons: false`,
+// every other stage keeps them). Eleven stages now; the old 8, 9, 10 are 9, 10, 11. Its tabs are padding + name (no symbol, no
+// gap): the group 550 px. Thresholds (FIT_RESERVE included): at the touch 820 – the iPad upright 820 fits exactly, 834 with 14 px
+// to spare, 810 not (stage 9 with the chosen name) –, with ↷ 866, with „Fertig“ 892, with both 938; with a mouse 882 (882–1019;
+// 878–881 stage 9, below stage 10). 1180 at the touch (stage 3), 1024 (stage 7) and a mouse from 1440 (stage 1) stay as they were.
+// The columns edit mode takes the best stage with „Fertig“ as before (at 1440 no tab moves, R13-GK3-B2) – that is stage 8 at the
+// touch from 892 to 1075 and with a mouse from 954 to 1091 (before: only the chosen name there). ↷ at the touch below 1024
+// follows E29 unchanged: touchRedoFrom stays 1004 (stage 7 needs it with ↷; reckoned before and after, Nachweis r14-gl3).
 // Überholt durch N187 (r13-gk3): die Stufen der Kopfzeile aus den Reitern aller vier Ansichten (`sharedStep`, `fitWithChrome`,
 // fs6), der Reiter der Seite mit Insets und Überhang (`tabInset`, `segmentTabInsets`, `topbarGeometry`, r13-kz1/r13-u13), die
 // Breiten der Reiter-Aktionen (`tabWidths`, `choiceWidth`) und ihre Beschreibungen (`TabActionSpec`, core/layout/topbarTabs).
@@ -66,7 +75,7 @@ export const TAB_H = { mouse: 36, touch: 44 } as const;
 /** A tab's symbol (stroke 2) and the gap between two tabs. */
 export const TAB_ICON = 18;
 export const TAB_GAP = 4;
-/** The track behind the views (K1): `viewWell`, 3 px inside, radius RADIUS.control (r14-kz); no line, no shadow. */
+/** The track behind the views (K1): `viewWell`, 3 px inside, radius RADIUS.view (r14-gl3; before RADIUS.control, r14-kz). */
 export const NAV_TRACK_PAD = 3;
 /**
  * A written-out tab: padding, gap to the symbol, Inter 500 (chosen 600) – „full“ 15/20, „dense“ 14/20, „tight“ 14/20 with padding
@@ -130,15 +139,18 @@ export function tabLabelWidth(label: string, size: TabSize): number {
   return Math.ceil(viewNameWidth(label, TAB_METRICS[size].font));
 }
 
-/** Width of one tab: written out (padding, symbol, gap, label) or a square symbol button. */
-export function tabWidth(label: string | undefined, size: TabSize, touch: boolean): number {
+/**
+ * Width of one tab: written out (padding, symbol, gap, label; without the symbol – `icons` false, r14-gl3 – padding and label) or
+ * a square symbol button.
+ */
+export function tabWidth(label: string | undefined, size: TabSize, touch: boolean, icons = true): number {
   if (label === undefined) return TAB_H[touch ? 'touch' : 'mouse'];
   const m = TAB_METRICS[size];
-  return 2 * m.padX + TAB_ICON + m.iconGap + tabLabelWidth(label, size);
+  return 2 * m.padX + (icons ? TAB_ICON + m.iconGap : 0) + tabLabelWidth(label, size);
 }
 
-/** One of the ten stages (SPEZ §2.4; r14-ph: 3 and 7 new). */
-export type TopbarStage = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
+/** One of the eleven stages (SPEZ §2.4; r14-ph: 3 and 7 new; r14-gl3: 8 new). */
+export type TopbarStage = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11;
 
 export interface StageLook {
   /** Which tabs show their name: all, only the chosen one, none. */
@@ -149,28 +161,32 @@ export interface StageLook {
   brand: 'full' | 'mark';
   /** Where the views stand: centred in the bar, 24 px after the brand, or centred where it fits and else after the brand. */
   anchor: 'center' | 'left' | 'either';
+  /** The tabs draw their symbol (r14-gl3: every stage but 8, which says all six names without them). */
+  icons: boolean;
 }
 
 /** The stages from the richest to the plainest; the first that fits wins (SPEZ §2.4). */
 export const TOPBAR_STAGES: Readonly<Record<TopbarStage, StageLook>> = {
-  1: { labels: 'all', size: 'full', brand: 'full', anchor: 'center' },
-  2: { labels: 'all', size: 'dense', brand: 'full', anchor: 'center' },
+  1: { labels: 'all', size: 'full', brand: 'full', anchor: 'center', icons: true },
+  2: { labels: 'all', size: 'dense', brand: 'full', anchor: 'center', icons: true },
   // r14-ph (ME20): after the dense centred stage – 1180 at the touch keeps all six names in the middle
-  3: { labels: 'all', size: 'tight', brand: 'full', anchor: 'center' },
-  4: { labels: 'all', size: 'full', brand: 'full', anchor: 'left' },
-  5: { labels: 'all', size: 'dense', brand: 'full', anchor: 'left' },
-  6: { labels: 'all', size: 'dense', brand: 'mark', anchor: 'left' },
+  3: { labels: 'all', size: 'tight', brand: 'full', anchor: 'center', icons: true },
+  4: { labels: 'all', size: 'full', brand: 'full', anchor: 'left', icons: true },
+  5: { labels: 'all', size: 'dense', brand: 'full', anchor: 'left', icons: true },
+  6: { labels: 'all', size: 'dense', brand: 'mark', anchor: 'left', icons: true },
   // r14-ph (ME20): after the dense one with the mark – 1024 px keeps all six names (mouse 1020, touch 1004)
-  7: { labels: 'all', size: 'tight', brand: 'mark', anchor: 'left' },
-  8: { labels: 'chosen', size: 'full', brand: 'full', anchor: 'center' },
-  9: { labels: 'chosen', size: 'full', brand: 'mark', anchor: 'left' },
-  10: { labels: 'none', size: 'full', brand: 'mark', anchor: 'either' },
+  7: { labels: 'all', size: 'tight', brand: 'mark', anchor: 'left', icons: true },
+  // r14-gl3 (G-E17, N377; N365): all six names without their symbols – the iPad upright (820, 834) says every view's name
+  8: { labels: 'all', size: 'tight', brand: 'mark', anchor: 'left', icons: false },
+  9: { labels: 'chosen', size: 'full', brand: 'full', anchor: 'center', icons: true },
+  10: { labels: 'chosen', size: 'full', brand: 'mark', anchor: 'left', icons: true },
+  11: { labels: 'none', size: 'full', brand: 'mark', anchor: 'either', icons: true },
 };
 
-export const STAGE_ORDER: readonly TopbarStage[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+export const STAGE_ORDER: readonly TopbarStage[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 
 /** The plainest stage (symbols only): it always fits. */
-export const LAST_STAGE: TopbarStage = 10;
+export const LAST_STAGE: TopbarStage = 11;
 
 /** Does the tab of `view` show its name in this stage (`chosen` = the view shown)? */
 export function tabShowsName(look: StageLook, view: ViewKey, chosen: ViewKey): boolean {
@@ -183,7 +199,7 @@ export function tabShowsName(look: StageLook, view: ViewKey, chosen: ViewKey): b
  */
 export function navWidth(look: StageLook, touch: boolean, chosen?: ViewKey): number {
   const frame = TAB_GAP * (VIEW_KEYS.length - 1) + 2 * NAV_TRACK_PAD;
-  const named = (k: ViewKey) => tabWidth(VIEW_NAMES[k], look.size, touch);
+  const named = (k: ViewKey) => tabWidth(VIEW_NAMES[k], look.size, touch, look.icons);
   const bare = tabWidth(undefined, look.size, touch);
   if (look.labels === 'all') return frame + VIEW_KEYS.reduce((s, k) => s + named(k), 0);
   if (look.labels === 'none') return frame + VIEW_KEYS.length * bare;
@@ -341,7 +357,7 @@ let redoFromMemo: number | undefined;
  * The smallest touch width from which ↷ stands in the bar below 1024 px (E29): from there up to 1023 the stage of a fresh start –
  * without and with „Fertig“ – fits with ↷ in every whole pixel. One threshold for both modes, so that entering or leaving a mode
  * never makes ↷ come or go (SPEZ N187 A5/A6: only „Fertig“ comes and goes, no tool moves). Below it ↷ stays away even where it would
- * fit on its own (768–793 in stage 9; 790–1003 in the columns edit mode): more width never takes it. Reckoned once from the measures
+ * fit on its own (768–793 in stage 10; since r14-gl3 866–957 in stage 8): more width never takes it. Reckoned once from the measures
  * (no number written in); 1024 = nowhere below 1024 (then holding ↶ offers it, as on the phone). Today 1004 (stage 7 needs it).
  * Nacharbeit Los 1.1-M: überholt the threshold per mode of the Sammelrunde (R14-ZE-B1) – ↷ came with „Fertig“ at the iPad upright
  * and ↶ jumped 46 px left (r12-fs-kopfzeile.spec.ts at 820).
@@ -401,7 +417,7 @@ export interface NavPlacement {
 
 /**
  * The group's place (SPEZ §2.4, A4): centred (|middle − width/2| ≤ 1 after rounding to a whole pixel) or 24 px after the brand.
- * Stage 8 (only the chosen one with its name; before r14-ph stage 6) stands centred for the view shown, like the mock-up
+ * Stage 9 (only the chosen one with its name; before r14-ph stage 6, before r14-gl3 stage 8) stands centred for the view shown, like the mock-up
  * k-820-ipad.png (R13-GK3-B1, R13-GK3-G1; decision of the lead after N197) – the stage fits centred
  * with the widest case, so every view's own group fits there too. Überholt: that stage placed like the widest case and anchored at
  * that left edge (A6, SPEZ §2.4 text) – it stood up to 30 px left of the middle. The last stage

@@ -30,6 +30,7 @@ import {
 import type { Id, Item, Label, LabelIcon, Millis, Patch, SectionEdit, UndoEntry } from '@/core/domain/types';
 import { validateLabel } from '@/core/domain/validate';
 import type { ChangeSet, Repository } from '@/core/store/repository';
+import { basesOf } from '@/core/store/rowMerge';
 import { newId } from '@/platform/ids';
 
 export interface LabelState {
@@ -134,6 +135,9 @@ export function createLabelSlice(ctx: LabelSliceContext): { state: LabelState; a
     if (puts.length) cs.labels = puts;
     if (gone.length) cs.deleteLabelIds = gone;
     if (fieldPatches.length) cs.itemPatches = fieldPatches;
+    // r14-w1 (W1-2): a changed category goes field by field onto the stored row (another tab's fields stay)
+    const bases = basesOf(edits);
+    if (bases.length) cs.before = { labels: bases };
     internals.commitRows(cs);
     if (fieldPatches.length) ctx.applyItemPatches(fieldPatches);
     return {

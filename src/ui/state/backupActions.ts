@@ -27,7 +27,7 @@ import type { BackupEvent } from '@/core/store/backups';
 import { todayLocal } from '@/core/domain/isoWeek';
 import { parseExportBundle } from '@/core/store/repository';
 import type { ImportSource } from '@/core/exchange/importPackage';
-import { type ImportMode, planImport } from '@/core/exchange/importModes';
+import { type ImportMode, type ImportStats, planImport } from '@/core/exchange/importModes';
 import type { DailyBackupMode } from '@/dev/backupSwitch';
 import type { BackupStore } from '@/platform/backups/types';
 
@@ -81,7 +81,8 @@ export interface BackupStatus {
   runs: BackupRunStatus[];
 }
 
-export type RestoreOutcome = { kind: 'replaced' } | { kind: 'imported'; changes: number; undoable: boolean; upload?: Awaited<ReturnType<typeof importWithSync>>['upload'] };
+/** `stats` (R14-WN2-B3): what the restore's import counted – the toast names items in another time range and those left out. */
+export type RestoreOutcome = { kind: 'replaced' } | { kind: 'imported'; changes: number; undoable: boolean; stats?: ImportStats; upload?: Awaited<ReturnType<typeof importWithSync>>['upload'] };
 
 /** A backup read, put together and checked for restoring – before the question; `bound`: a sync target or a workspace binding. */
 export interface PreparedRestore {
@@ -268,7 +269,7 @@ export function createBackupActions(deps: BackupDeps): BackupActions {
       const { result, upload } = await importWithSync(importMode, () =>
         useAppStore.getState().applyImport((local) => planImport(local, source, importMode, { newId: deps.newId, label: () => 'Sicherung', now: now() }), label),
       );
-      return { kind: 'imported', changes: result.changes, undoable: result.undoable, upload };
+      return { kind: 'imported', changes: result.changes, undoable: result.undoable, stats: result.stats, upload };
     } finally {
       release();
       changed();

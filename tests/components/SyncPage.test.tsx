@@ -19,7 +19,7 @@ import { SyncBadge } from '@/ui/app/SyncBadge';
 import { closeTopEscapeLayer, escapeLayerCount } from '@/ui/settings/escapeLayers';
 import { deviceLine, ICLOUD_FOLDER_HINT, SyncPage } from '@/ui/settings/SyncPage';
 import { SyncSection } from '@/ui/settings/SyncSection';
-import { OAuthPanel } from '@/ui/settings/SyncProviders';
+import { OAuthPanel, ProviderList } from '@/ui/settings/SyncProviders';
 
 import { drawn, makeTheme } from './helpers';
 
@@ -280,6 +280,31 @@ describe('SyncPage', () => {
     state.choice = undefined;
   });
 
+  it('R14-WN2-B3: „Zusammenführen“ names before what does not fit and where it goes – under the preselected way and in its confirmation, not for „übernehmen“', async () => {
+    const counts = (items: number) => ({ columns: 2, timeRanges: 1, items, documents: 0, canvases: 1, canvasCards: 0 });
+    const state = mockSync.state as unknown as { choice: unknown };
+    const line = 'Zeitbereich „Frühdienst“ 08:00–12:00 überschneidet sich mit „Morgens“ 07:00–09:00: 1 Element kommt in „Morgens“';
+    state.choice = { reason: 'first', folder: counts(12), local: counts(3), devices: 1, preset: 'merge', mergeFit: [line] };
+    connected();
+    let view = await render(<SyncPage stacked={false} />);
+    expect(screen.getByText(line)).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Zusammenführen (vorgewählt)' }));
+    expect(screen.getByRole('button', { name: 'Ja, zusammenführen' })).toBeOnTheScreen();
+    expect(screen.getByText(line)).toBeOnTheScreen();
+    await view.unmount();
+    // „übernehmen“ preselected: the line only once „Zusammenführen“ is chosen, never in the confirmation of „übernehmen“
+    state.choice = { reason: 'first', folder: counts(12), local: counts(3), devices: 1, preset: 'adopt', mergeFit: [line] };
+    view = await render(<SyncPage stacked={false} />);
+    expect(screen.queryByText(line)).toBeNull();
+    await fireEvent.press(screen.getByRole('button', { name: 'Stand aus dem Ordner übernehmen (vorgewählt)' }));
+    expect(screen.queryByText(line)).toBeNull();
+    await act(async () => void closeTopEscapeLayer());
+    await fireEvent.press(screen.getByRole('button', { name: 'Zusammenführen' }));
+    expect(screen.getByText(line)).toBeOnTheScreen();
+    await view.unmount();
+    state.choice = undefined;
+  });
+
   it('R13-SR1-B4: while the backup and the run of a chosen way go on, the choice locks its buttons like the import and the restore – a second tap starts nothing, Esc waits', async () => {
     const counts = (items: number) => ({ columns: 2, timeRanges: 1, items, documents: 0, canvases: 1, canvasCards: 0 });
     const state = mockSync.state as unknown as { choice: unknown };
@@ -387,6 +412,18 @@ describe('SyncPage', () => {
     expect(screen.getByTestId('sync-icloud-unavailable')).toHaveTextContent(MISSING);
     expect(screen.queryByText('Speicherort verbinden')).toBeNull();
     expect(screen.queryByRole('button', { name: 'iCloud-Ordner' })).toBeNull();
+  });
+
+  it('Los 1.1-W W2: „Ordner auf diesem Server“ never in the app – the probe says no there, and the list leaves the row out even when told yes', async () => {
+    await render(<SyncPage stacked={false} />);
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(screen.getByRole('button', { name: 'GitHub' })).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Ordner auf diesem Server' })).toBeNull();
+    const view = await render(<ProviderList theme={mockTheme} folderAvailable={false} serverFolder busy={false} onOpen={() => undefined} onPickFolder={() => undefined} />);
+    expect(view.getByRole('button', { name: 'GitHub' })).toBeOnTheScreen();
+    expect(view.queryByRole('button', { name: 'Ordner auf diesem Server' })).toBeNull();
   });
 
   it('r13-sip: the probe stands under the switch only with it on (iOS app); off and on the web there is none', async () => {

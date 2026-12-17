@@ -37,7 +37,7 @@
 // the HUD has its own per-frame callback – glide numbers of such a run are not compared with runs without HUD (P15M-H3).
 // Default RENDERS=hook: the React DevTools hook (names on the dev server only).
 //
-// Parameters (environment): BASE (http://localhost:8082 | :8091 export via npm run perf:dist), RUNS (5, plus one warm-up
+// Parameters (environment): BASE (http://localhost:8088 | :8091 export via npm run perf:dist), RUNS (5, plus one warm-up
 // per session in SCENARIO=gleiten), CPUS (1 | 1,4), VIEWS (board,calendar; also calendar-hours), SEED (address query;
 // default the standard seed), LABEL, PAKET (p15-mess), OUT (explicit result file; must not exist), RENDERS (hook | fenster).
 // r13-g5: BREITE (window width of SCENARIO=gleiten, default 1440; below 1328 the overlay's glide, series `ov`), and per frame the
@@ -604,12 +604,45 @@ function coldWatchInit() {
 /** Cold start up to the first drawn card: one fresh context per run (see the head of this file). */
 async function coldStartScenario(browser, result) {
   const COLD_MAX_MS = 30000;
+  // r14-wn3: CPUS throttles the cold page (CDP) – the iPad's ×4 as in the other scenarios; one summary per step (jeCpu)
+  for (const cpu of CPUS) await coldStartRuns(browser, result, cpu, COLD_MAX_MS);
+  const summary = (runs) => {
+    const ok = runs.filter((r) => r.messbar);
+    return {
+      laeufe: runs.length,
+      messbar: ok.length,
+      ergebnis: ok.length === 0 ? 'nicht messbar' : ok.length < runs.length ? 'teilweise messbar' : 'messbar',
+      kasterlGezeichnetMs: L.stat(ok.map((r) => r.kasterlGezeichnetMs)),
+      erstesKasterlMs: L.stat(ok.map((r) => r.erstesKasterlMs)),
+      naechsterFrameMs: L.stat(ok.map((r) => r.naechsterFrameMs)),
+      ersterFrameMs: L.stat(ok.map((r) => r.ersterFrameMs)),
+      fcpMs: L.stat(ok.map((r) => r.fcpMs)),
+      domContentLoadedMs: L.stat(ok.map((r) => r.domContentLoadedMs)),
+      longTasksJeLauf: ok.map((r) => r.longTasks.length),
+      laengsteLongTaskMs: L.stat(ok.map((r) => Math.max(0, ...r.longTasks.map((t) => t.durMs)))),
+      // r13-si1: syllable patterns (only in exports that have them)
+      trennmusterMs: L.stat(ok.map((r) => r.trennmusterMs).filter((v) => v != null)),
+      trennmusterVorBild: ok.filter((r) => r.trennmusterVorBild === true).length,
+      // r14-wn3: how many cold pages came through a service worker (serve-dist --mit-sw)
+      swGesteuert: ok.filter((r) => r.swGesteuert === true).length,
+    };
+  };
+  result.zusammenfassung = summary(result.runs.filter((r) => r.cpu === CPUS[0]));
+  if (CPUS.length > 1) result.jeCpu = Object.fromEntries(CPUS.map((cpu) => [cpu, summary(result.runs.filter((r) => r.cpu === cpu))]));
+}
+
+async function coldStartRuns(browser, result, cpu, COLD_MAX_MS) {
   for (let run = 0; run < RUNS; run++) {
     const S = await L.newSession(browser, L.FFS.desktop);
     const { context, page } = S;
     let entry;
     try {
       const { items } = await openView(S, 'board', { hud: false });
+      // r14-wn3: a delivered export (serve-dist --mit-sw) registers its service worker – the cold start then is the worker's,
+      // once it is active (bounded; without a worker nothing waits); swGesteuert below says which way the cold page came
+      await page
+        .evaluate(() => (navigator.serviceWorker ? Promise.race([navigator.serviceWorker.getRegistration().then((r) => r && navigator.serviceWorker.ready), new Promise((ok) => setTimeout(ok, 20000))]) : null))
+        .catch(() => null);
       await page.close();
       await context.addInitScript(coldWatchInit);
       const cold = await context.newPage();
@@ -617,6 +650,7 @@ async function coldStartScenario(browser, result) {
       cold.on('pageerror', (e) => errors.push(`pageerror: ${e.message.slice(0, 300)}`));
       const cdp = await context.newCDPSession(cold);
       await cdp.send('Network.clearBrowserCache');
+      if (cpu > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate: cpu });
       await cold.goto(`${BASE}/`, { waitUntil: 'commit', timeout: 60000 });
       const drawn = await cold.waitForFunction(() => window.__cold && window.__cold.nextFrameAt !== null, null, { timeout: COLD_MAX_MS }).then(
         () => true,
@@ -645,11 +679,13 @@ async function coldStartScenario(browser, result) {
           // r13-si1: the syllable patterns (their own bundle `de-1996-….js`): when they were there – before the card frame, the first
           // height already holds the soft hyphens; after it, a title with an overlong word is laid out once more without springs
           patterns: (performance.getEntriesByType('resource').find((e) => /\/de-1996-[^/]*\.js/.test(e.name)) || {}).responseEnd ?? null,
+          sw: !!(navigator.serviceWorker && navigator.serviceWorker.controller),
         };
       });
       const r0 = (n) => (typeof n === 'number' && n > 0 ? L.round(n, 0) : null);
       entry = {
         run,
+        cpu,
         items,
         messbar: drawn,
         grund: drawn ? null : `kein Kasterl im Bild nach ${COLD_MAX_MS / 1000} s`,
@@ -671,33 +707,17 @@ async function coldStartScenario(browser, result) {
         // r13-si1: syllable patterns loaded (response end of their bundle) and whether before the card frame
         trennmusterMs: r0(data.patterns),
         trennmusterVorBild: data.patterns == null || data.drawnAt == null ? null : data.patterns <= data.drawnAt,
+        swGesteuert: data.sw,
         longTasks: data.longTasks,
         errors: [...S.errors, ...errors].slice(0, 3),
       };
     } catch (e) {
-      entry = { run, messbar: false, grund: String(e).slice(0, 300), errors: S.errors.slice(0, 3) };
+      entry = { run, cpu, messbar: false, grund: String(e).slice(0, 300), errors: S.errors.slice(0, 3) };
     }
     result.runs.push(entry);
-    L.log(`kaltstart #${run}: ${entry.messbar ? `Kasterl gezeichnet ${entry.kasterlGezeichnetMs} ms (${entry.kasterlGezeichnetQuelle}; Frame-Beginn ${entry.erstesKasterlMs}, nächster Frame ${entry.naechsterFrameMs}) · erster Frame ${entry.ersterFrameMs} ms · FCP ${entry.fcpMs} ms · DOMContentLoaded ${entry.domContentLoadedMs} ms · Long Tasks ${entry.longTasks.length}${entry.trennmusterMs != null ? ` · Trennmuster ${entry.trennmusterMs} ms (${entry.trennmusterVorBild ? 'vor' : 'nach'} dem Bild)` : ''}` : `nicht messbar (${entry.grund})`}`);
+    L.log(`kaltstart ×${cpu} #${run}${entry.swGesteuert ? ' (Service Worker)' : ''}: ${entry.messbar ? `Kasterl gezeichnet ${entry.kasterlGezeichnetMs} ms (${entry.kasterlGezeichnetQuelle}; Frame-Beginn ${entry.erstesKasterlMs}, nächster Frame ${entry.naechsterFrameMs}) · erster Frame ${entry.ersterFrameMs} ms · FCP ${entry.fcpMs} ms · DOMContentLoaded ${entry.domContentLoadedMs} ms · Long Tasks ${entry.longTasks.length}${entry.trennmusterMs != null ? ` · Trennmuster ${entry.trennmusterMs} ms (${entry.trennmusterVorBild ? 'vor' : 'nach'} dem Bild)` : ''}` : `nicht messbar (${entry.grund})`}`);
     await context.close();
   }
-  const ok = result.runs.filter((r) => r.messbar);
-  result.zusammenfassung = {
-    laeufe: result.runs.length,
-    messbar: ok.length,
-    ergebnis: ok.length === 0 ? 'nicht messbar' : ok.length < result.runs.length ? 'teilweise messbar' : 'messbar',
-    kasterlGezeichnetMs: L.stat(ok.map((r) => r.kasterlGezeichnetMs)),
-    erstesKasterlMs: L.stat(ok.map((r) => r.erstesKasterlMs)),
-    naechsterFrameMs: L.stat(ok.map((r) => r.naechsterFrameMs)),
-    ersterFrameMs: L.stat(ok.map((r) => r.ersterFrameMs)),
-    fcpMs: L.stat(ok.map((r) => r.fcpMs)),
-    domContentLoadedMs: L.stat(ok.map((r) => r.domContentLoadedMs)),
-    longTasksJeLauf: ok.map((r) => r.longTasks.length),
-    laengsteLongTaskMs: L.stat(ok.map((r) => Math.max(0, ...r.longTasks.map((t) => t.durMs)))),
-    // r13-si1: syllable patterns (only in exports that have them)
-    trennmusterMs: L.stat(ok.map((r) => r.trennmusterMs).filter((v) => v != null)),
-    trennmusterVorBild: ok.filter((r) => r.trennmusterVorBild === true).length,
-  };
 }
 
 const METHODE = {
@@ -706,7 +726,7 @@ const METHODE = {
   dokument:
     'Kaltes Dokument (r12-p08 „Element mit Dokument“, r12c/p15-test Anf. 4): je Lauf ein frischer Browser-Kontext, Klick auf ein Kasterl mit Dokument; je Frame „Lesen“ gewählt, Zahl der Textblöcke der Lesekarte, Gerüst noch da, Oberkante der Hinweiszeile. Abnahme: kein leerer Lese-Frame, höchstens eine Lageänderung der Hinweiszeile. Seit r12fs/fs9 dazu „erster Text“ (pointerdown bis zum ersten Frame mit Text, mit dem Gleiten) und die Bibliothek: je Lauf ein frischer Kontext, „Editor & Dateien“ über den Reiter, Klick auf „Jahresziele“ (Parser kalt) und „Packliste Wandern“ (warm); je Frame Lesekarte sichtbar (kein Vorfahr mit opacity 0 oder visibility hidden), Höhe, Zahl der Textblöcke; leere Karte = sichtbar ohne Textblock. Chrome headless, 1440 × 900, Uhr KW 41, keine Drosselung.',
   kaltstart:
-    'Kaltstart (r12fs/fs1-hell Anf. 0): je Lauf ein frischer Browser-Kontext; Testdaten über die Adresse (sonst kein Kasterl), danach HTTP-Cache geleert (CDP Network.clearBrowserCache) und eine neue Seite auf das Wochenboard. Gemessen ab Navigationsbeginn (performance.timeOrigin) bis zum ersten Frame (rAF), in dem ein Kasterl mit Größe im Bild steht. Kopfzahl „Kasterl gezeichnet“ (ab FS1-HELL-B1): Ende des Long Animation Frame, der diesen Frame enthält, sonst Beginn des nächsten Frames; daneben Frame-Beginn (rAF-Stempel, wie in der ersten Vorher-Datei), Ende des eigenen Rückrufs, erster Frame (performance.now()); dazu Antwortende, DOMContentLoaded, load, First Contentful Paint und Long Tasks bis dahin. Kein Kasterl nach 30 s: Lauf „nicht messbar“. Chrome headless, 1440 × 900, Uhr KW 41, keine Drosselung, kein HUD.',
+    'Kaltstart (r12fs/fs1-hell Anf. 0): je Lauf ein frischer Browser-Kontext; Testdaten über die Adresse (sonst kein Kasterl), danach HTTP-Cache geleert (CDP Network.clearBrowserCache) und eine neue Seite auf das Wochenboard. Gemessen ab Navigationsbeginn (performance.timeOrigin) bis zum ersten Frame (rAF), in dem ein Kasterl mit Größe im Bild steht. Kopfzahl „Kasterl gezeichnet“ (ab FS1-HELL-B1): Ende des Long Animation Frame, der diesen Frame enthält, sonst Beginn des nächsten Frames; daneben Frame-Beginn (rAF-Stempel, wie in der ersten Vorher-Datei), Ende des eigenen Rückrufs, erster Frame (performance.now()); dazu Antwortende, DOMContentLoaded, load, First Contentful Paint und Long Tasks bis dahin. Kein Kasterl nach 30 s: Lauf „nicht messbar“. Chrome headless, 1440 × 900, Uhr KW 41, keine Drosselung, kein HUD. r14-wn3: CPUS=1,4 drosselt die kalte Seite per CDP (Zusammenfassung je Stufe in jeCpu); an einem Export mit Service Worker (serve-dist --mit-sw) wartet der erste Aufruf, bis der Worker aktiv ist, und swGesteuert zählt die kalten Seiten, die über ihn kamen.',
 };
 
 (async () => {

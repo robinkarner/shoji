@@ -38,7 +38,7 @@ import type { Id, ViewKey } from '@/core/domain/types';
 import { flowMoved } from '@/dev/deviceLog';
 import { isPanelSideView, libraryWidthFor, type PanelSideView, type SideEdge, sideEdge, type SideMode, sidePlacement } from '@/core/layout/breakpoints';
 import { type PanelSnap, panelSnaps, panelValueOf } from '@/core/layout/panelSnap';
-import { panelClassFor, panelMaxFor, type PanelStage, panelStageToggled, type PanelWidth, panelWidthAt } from '@/core/layout/panelWidth';
+import { panelClassFor, panelMaxFor, type PanelStage, panelStageToggled, type PanelWidth, panelWidthAt, wideStageFills } from '@/core/layout/panelWidth';
 import { isTouchPointer } from '@/ui/common/IconButton';
 import { scrollBarLane } from '@/ui/common/scrollArea';
 import { selectVisibleColumns, useAppStore } from '@/ui/state/appStore';
@@ -76,10 +76,22 @@ export interface SidePanel {
   full: boolean;
   /** r14-sl1: the stage the switch shows (narrow at the library). */
   stage: PanelStage;
+  /** 1.1-WN-GP1: the class's wide stage fills the whole view (compact) – the switch is „Vollbild“ there. */
+  wideFull?: boolean;
   /** r14-sl1: the switch narrow ↔ wide (stored per device, view and class); absent at the library and on the phone. */
   toggle?: () => void;
   /** r14-sz: the edge's snap points and the store of a snapped width; absent at the library and on the phone. */
   resize?: PanelResize;
+  /**
+   * GP1 (writeOver.ts): in the flow the hull lies over the view while a new card's title is written – the view keeps its width (the
+   * board route sets it; DetailsSide's spacer stays 0 until the writing ends).
+   */
+  writeOver?: boolean;
+  /**
+   * 1.1-WN-GP1: the panel's own width while the board route holds the hull (and `width`, `panelWidth`) at the width the board is laid
+   * out for (index.tsx useHullBesideBoard) – the edge shows and steps from it, a second key press never from the held one.
+   */
+  edgeWidth?: number;
 }
 
 /** r14-sz: what the dragged edge needs (PanelEdge). */
@@ -204,6 +216,7 @@ export function useSidePanel({ windowWidth, windowHeight, view, mode = 'selectio
     panelWidth: persistent ? libraryWidthFor(windowWidth) : shown.width,
     full: shown.full,
     stage: shown.stage,
+    wideFull: !persistent && wideStageFills(cls),
     toggle: widthView && cls && placement !== 'route' ? toggle : undefined,
     resize,
   };

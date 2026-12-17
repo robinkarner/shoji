@@ -372,9 +372,10 @@ export function DragProvider({ children }: { children: ReactNode }) {
   // Kein Abgleich schreibt mitten in einen Drag (Plan §4.2: kein Board-Render je Drag-Frame): solange ein Ghost steht,
   // hält der Sync das Anwenden zurück; die Freigabe kommt mit dem Aufräumen (Cleanup des Effekts).
   useEffect(() => (ghostItemId ? holdSyncApply() : undefined), [ghostItemId]);
-  // r13-w2: neither does the creation of routine week items (ensureRecurringWeeks waits for the drop, dragBusy.ts)
+  // r13-w2: neither does the creation of routine week items (ensureRecurringWeeks waits for the drop, dragBusy.ts); WN1: with
+  // the card – rows another tab wrote come after DAY_DRAG_WAIT_MS of a drag, all but this one
   useEffect(() => {
-    setDragBusy(!!ghostItemId);
+    setDragBusy(!!ghostItemId, ghostItemId);
   }, [ghostItemId]);
   // r14-ks (E22): with the mouse the closed hand on the whole page while an element is dragged (grabCursor.ts)
   useEffect(() => {

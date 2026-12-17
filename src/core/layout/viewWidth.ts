@@ -8,9 +8,13 @@
 /** A measured width that differs from the rule by more than this (px) counts instead of the rule. */
 export const VIEW_WIDTH_TOLERANCE = 1;
 
-/** The room of a view beside its panel: the window less the safe sides and the panel's width in the flow, never below 0. */
+/**
+ * The room of a view beside its panel: the window less the safe sides and the panel's width in the flow, never below 1. r14-gl7
+ * (KP-7): the one rule of the board, the calendar's route and the day plan (before, each had its own; the calendar and the day plan
+ * kept 1 px as their least, the board 0 – now 1 for all: a view of 0 px divides by its width).
+ */
 export function viewWidthBeside(windowWidth: number, insetLeft: number, insetRight: number, panelWidth: number): number {
-  return Math.max(0, windowWidth - insetLeft - insetRight - panelWidth);
+  return Math.max(1, windowWidth - insetLeft - insetRight - panelWidth);
 }
 
 /**

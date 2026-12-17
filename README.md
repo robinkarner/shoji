@@ -71,7 +71,7 @@ Dann läuft Shoji unter `http://localhost:8090`, mit Beispieldaten für die aktu
 
 ## Ausblick
 
-Shoji ist ein eigenes Projekt, an dem ich weiterbaue, wenn ich Lust habe. Hier liegt Version 1.0.10; jede neue Version kommt hierher und gleichzeitig auf die Seite im Browser. Als Nächstes kommt 1.1 mit zwei großen Stücken:
+Shoji ist ein eigenes Projekt, an dem ich weiterbaue, wenn ich Lust habe. Hier liegt Version 1.0.11; jede neue Version kommt hierher und gleichzeitig auf die Seite im Browser. Als Nächstes kommt 1.1 mit zwei großen Stücken:
 
 - **Tagesplan:** ein Tag als Zeitstrahl über alle Bereiche
 - **Neuer Markdown-Editor**, näher an einer Textverarbeitung

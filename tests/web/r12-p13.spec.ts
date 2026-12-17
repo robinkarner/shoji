@@ -610,12 +610,14 @@ async function cardsInView(page: Page): Promise<Record<string, Box>> {
   }, SCENE);
 }
 
-function expectSameCards(a: Record<string, Box>, b: Record<string, Box>, label: string): void {
+/** Every card of `a` again in `b`, moved by exactly `dy` straight down (cards pushed below `bottom` are left out). */
+function expectSameCards(a: Record<string, Box>, b: Record<string, Box>, label: string, dy = 0, bottom = Infinity): void {
   const ids = Object.keys(a);
   expect(ids.length, `${label}: cards in view`).toBeGreaterThan(4);
   for (const id of ids) {
+    if (a[id].y + dy >= bottom - 1) continue;
     expect(b[id], `${label}: ${id}`).toBeTruthy();
-    expect(Math.abs(b[id].x - a[id].x) + Math.abs(b[id].y - a[id].y), `${label}: ${id} moved`).toBeLessThanOrEqual(1);
+    expect(Math.abs(b[id].x - a[id].x) + Math.abs(b[id].y - a[id].y - dy), `${label}: ${id} moved`).toBeLessThanOrEqual(1);
   }
 }
 
@@ -667,8 +669,9 @@ test.describe('r12fs/fs4 · Fächer im Spaltenkopf, Maus 1440', { tag: ['@deskto
     await expect(page.locator(`${SCENE} [data-boardweek]`).getByRole('button', { name: /^(Fächer|Kategorien) von/ })).toHaveCount(0);
     // r14-al1 (R14-AL1-B3, L-78 with N283): a cell's button is named with its column and week – „Aufgabe in Sport, KW 41 anlegen“
     await expect(page.locator(`${SCENE} [data-boardweek="${W41}"]`).getByRole('button', { name: /^Aufgabe in .+, KW \d+ anlegen$/ })).toHaveCount(SEED_COLUMNS.length);
-    // nothing moved: the row lies over the board's top (W24)
-    expectSameCards(before, await cardsInView(page), 'in the mode');
+    // L-78 with r14-gl3 Teil E (DS-1; before: „nothing moved: the row lies over the board's top“, W24): the board moves down by
+    // the row's 32 px so the first week is no longer covered – each card straight down by exactly that much
+    expectSameCards(before, await cardsInView(page), 'in the mode', 32, page.viewportSize()!.height);
     // fixed at the top while the board scrolls
     const sportId = ids.get('Sport')!;
     const atRest = await boxOf(page.locator(`${SCENE} [data-headslots="${sportId}"]`));

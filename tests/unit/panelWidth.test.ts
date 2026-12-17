@@ -31,6 +31,7 @@ import {
   panelWidthFromFlag,
   trayStageOf,
   trayToggleLabel,
+  wideStageFills,
 } from '../../src/core/layout/panelWidth';
 import { selectionPlacement } from '../../src/core/layout/breakpoints';
 import { trayPlace } from '../../src/core/layout/calendarSidebar';
@@ -221,6 +222,16 @@ describe('the switch (requirement 3): narrow ↔ wide, a dragged width back to n
     expect(trayStageOf('wide')).toBe('wide');
     expect(trayStageOf(300)).toBe('narrow');
     expect(trayStageOf(384)).toBe('wide');
+  });
+
+  it('1.1-WN-GP1 (N370): where „wide“ fills the whole view (compact, the iPad upright) the switch is „Vollbild“ / „Vollbild beenden“', () => {
+    expect(wideStageFills(panelClassFor(820, 1180))).toBe(true);
+    expect(wideStageFills(panelClassFor(1180, 820))).toBe(false);
+    expect(wideStageFills(panelClassFor(1920, 1080))).toBe(false);
+    expect(wideStageFills(panelClassFor(390, 844))).toBe(false);
+    expect(panelToggleLabel('narrow', true)).toBe('Vollbild');
+    expect(panelToggleLabel('wide', true)).toBe('Vollbild beenden');
+    expect(panelToggleLabel('narrow', false)).toBe('Leiste breiter');
   });
 });
 

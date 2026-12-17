@@ -10,6 +10,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { crashProbe } from '@/dev/crashSwitch';
 import { RouteErrorPage } from '@/ui/app/ErrorPage';
+import { HomeScreenTopBand } from '@/ui/app/HomeScreenTop';
 import { Text } from '@/ui/common/AppText';
 import { IconButton } from '@/ui/common/IconButton';
 import { SCROLL_AREA } from '@/ui/common/scrollArea';
@@ -32,6 +33,8 @@ export default function SyncScreen() {
   useScreenEscape();
   return (
     <View style={{ flex: 1, backgroundColor: theme.c.bg, paddingTop: insets.top }}>
+      {/* N422: in a web app on Apple's home screen the band above the head takes its tone (as ViewShell does with its bar) */}
+      <HomeScreenTopBand height={insets.top} color={theme.c.surface2} />
       <View style={[styles.head, { borderBottomColor: theme.c.border, backgroundColor: theme.c.surface2, paddingLeft: 16 + insets.left, paddingRight: 8 + insets.right }]}>
         <Text accessibilityRole="header" style={[styles.title, { fontFamily: FONT.display, color: theme.c.ink }]}>
           Sync & Geräte

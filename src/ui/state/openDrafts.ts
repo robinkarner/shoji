@@ -1,7 +1,8 @@
 // Register of the open drafts (r14-gf14, Auftrag runde14-1.0.1 Paket GF14 requirement 1, Systemanalyse Z-2): every field that
 // keeps what was typed until it is left registers here how to save it NOW without ending the edit – the title in the card or block
 // (InlineTitle, the pattern commitInlineTitle), title, short note and Von/Bis in the details (Inspector) and the calendar's detail
-// card note, the column's name (ColumnHeader) and the time ranges (TimeRangeEditor). When the app leaves the foreground (onPause,
+// card note, the column's name (ColumnHeader), the time ranges (TimeRangeEditor) and, since r14-wn3 (R14-WN3-B1), the document
+// editor's pending autosave (DocumentEditor; details, library, pinboard cards). When the app leaves the foreground (onPause,
 // src/platform/lifecycle.ts) or the browser hides or closes the tab (pagehide), saveOpenDrafts saves them all, before the last
 // sync run takes the data (syncOnLeave). UIKit keeps the focus of a field when the app goes into the background; when iOS ends
 // the app later, what was typed was lost (before: saved only on blur, Enter or unmount). The field stays open – coming back,

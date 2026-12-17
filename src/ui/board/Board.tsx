@@ -94,6 +94,7 @@ import type { Column, Id, IsoWeek, Item } from '@/core/domain/types';
 import { type BoardLayout, type CardMeasure, computeBoardLayout, computeColumnWidth } from '@/core/layout/boardLayout';
 import { boardTitleWidth, routineExtraHeight, routineMetaLine, routineShapeOf } from '@/core/layout/routineCard';
 import { boardMetricsFor, columnsThatFit, selectionPlacement } from '@/core/layout/breakpoints';
+import { cardClearOfPanel } from '@/core/layout/writeOver';
 import { topbarHeight } from '@/core/layout/topbarFit';
 import { columnReorderOffsets, columnsReordered, fullIndexForShownMove, type ShownColumns } from '@/core/layout/columnReorder';
 import { cardNoteExtra, cardNoteFace } from '@/core/layout/cardNote';
@@ -140,19 +141,20 @@ import { useViewSceneActive, ViewKeyContext } from '@/ui/app/viewScene';
 import { type DocDropSnapshot, type DocDropSurface, listenScroll, useDocDropSurface } from '@/ui/library/docDropSurface';
 import { useCardNotesOn } from '@/ui/state/cardNotesPref';
 import { panelWidthNow } from '@/ui/inspector/useSidePanel';
+import { useWriteOver } from '@/ui/inspector/writeOver';
 import { selectionEdgeNow, usePanelSidePref } from '@/ui/state/panelSidePref';
 import { selectNotedSeries, showsNote } from '@/ui/state/seriesNotes';
 import { useDensity } from '@/ui/state/density';
 import { wheelSnapAllowed } from '@/ui/state/wheelSnapPref';
 import { type Theme, useTheme } from '@/ui/theme/useTheme';
-import { glidesFromWhereDrawn, WEB_TRANSITION_MS, webTransition } from '@/ui/theme/webTransition';
+import { glidesFromWhereDrawn, heldGlideDuration, heldGlideStart, WEB_TRANSITION_MS, webTransition, whenHeldGlidesStart } from '@/ui/theme/webTransition';
 
 import { chosenArea, clearArea, useAreaDismiss, useChosenArea, useMouseAddReveal, useSelectionClearsArea, watchScreenReader } from './addFieldReveal';
 import { boardRootMark, ensureSidewaysTouchRule } from './boardTouch';
 import { consumeDismissTap, detailsAsRoute, handleLongTap } from './cardTap';
 import { COLUMN_HEADER_H, ColumnHeader } from './ColumnHeader';
 import { type ColumnMotion, type ColumnMotionValues, columnDragBusy, createColumnMotion } from './columnMotion';
-import { type CardMotion, chosenCardMotion, flushMappers, paintCardFrames, paintCardStart, useRowGlide, weekStepTiming } from './layoutMotion';
+import { type CardMotion, chosenCardMotion, flushMappers, LAYOUT_GLIDE_MIN, paintCardFrames, paintCardStart, useRowGlide, weekStepTiming } from './layoutMotion';
 import { BoardBottom } from './SelectionBar';
 import { addTextWidths, CURRENT_KW_FOCUS_TARGET, SLOT_LABEL_FONT, SLOT_LABEL_PAD, SLOT_MIN_H_TOUCH, slotNameBoxWidth, WEEK_JOINT_PX, WeekRow } from './WeekRow';
 import { useWeekList } from './useWeekList';
@@ -202,6 +204,8 @@ interface BarLaneProps {
   visible: ReadonlySet<IsoWeek>;
   currentWeek: IsoWeek;
   theme: Theme;
+  /** r14-gl3 (DS-1): the compartments row's room below the heads – the rows and their lane begin that much lower. */
+  headRoom: SharedValue<number>;
 }
 
 /**
@@ -214,9 +218,9 @@ interface BarLaneProps {
  * layout or window. Where bars float (touch) the content covers it. r14-wt (E37): the joint as the row's – 2 px in weekLine for every
  * week. r14-bf (P70): each piece glides as its row does (BarLaneRow; überholt).
  */
-function BarLane({ rows, visible, currentWeek, theme }: BarLaneProps) {
+function BarLane({ rows, visible, currentWeek, theme, headRoom }: BarLaneProps) {
   const { scrollY } = useDragShared();
-  const move = useAnimatedStyle(() => ({ transform: [{ translateY: -scrollY.value }] }));
+  const move = useAnimatedStyle(() => ({ transform: [{ translateY: headRoom.value - scrollY.value }] }));
   return (
     <View style={[styles.barLane, { top: SCROLL_INSET_TOP, width: SCROLL_BAR_PX }]} {...BAR_LANE_MARK}>
       <Animated.View style={move}>
@@ -238,9 +242,11 @@ function BarLane({ rows, visible, currentWeek, theme }: BarLaneProps) {
 const BarLaneRow = memo(function BarLaneRow({ week, top, height, tone, joint }: { week: IsoWeek; top: number; height: number; tone: string; joint: string }) {
   const glide = useRowGlide(week, top, height, false);
   const [rowTop, rowHeight, rowShift] = [glide.top, glide.height, glide.shift];
-  const style = useAnimatedStyle(() => ({ top: rowTop.value, height: rowHeight.value, transform: [{ translateY: rowShift.value }] }));
+  // r14-gl7 (KP-1 step 0): place and height apart from the shift (no partial updates in Reanimated)
+  const box = useAnimatedStyle(() => ({ top: rowTop.value, height: rowHeight.value }));
+  const style = useAnimatedStyle(() => ({ transform: [{ translateY: rowShift.value }] }));
   return (
-    <Animated.View style={[styles.barLaneRow, { backgroundColor: tone }, style]}>
+    <Animated.View style={[styles.barLaneRow, { backgroundColor: tone }, box, style]}>
       <View style={[styles.barLaneJoint, { backgroundColor: joint }]} />
     </Animated.View>
   );
@@ -292,8 +298,10 @@ function ensureFreezeRule(): void {
 function LaneStrip({ left, width, theme, totalHeight, motion }: { left: number; width: number; theme: Theme; totalHeight: SharedValue<number>; motion: ColumnMotionValues }) {
   // single SharedValues only (rule 3): the matrix height and this column's offset
   const { shift } = motion;
-  const style = useAnimatedStyle(() => ({ height: totalHeight.value, transform: [{ translateX: shift.value }] }));
-  return <Animated.View style={[styles.lane, { left, width, backgroundColor: theme.c.lane, borderColor: theme.c.laneEdge }, LANE_SLIDE, style]} {...LANE_MARK} />;
+  // r14-gl7 (KP-1 step 0): the height apart from the column's shift
+  const tall = useAnimatedStyle(() => ({ height: totalHeight.value }));
+  const style = useAnimatedStyle(() => ({ transform: [{ translateX: shift.value }] }));
+  return <Animated.View style={[styles.lane, { left, width, backgroundColor: theme.c.lane, borderColor: theme.c.laneEdge }, LANE_SLIDE, tall, style]} {...LANE_MARK} />;
 }
 
 /**
@@ -313,6 +321,11 @@ export interface BoardProps {
   inspectorWidth: number;
   /** URL-synchrone Auswahl der Route (Plan §6.5: Klick schreibt ?item=); ohne sie nur der Store. */
   onSelect?: (id?: Id) => void;
+  /**
+   * 1.1-WN-GP1: the panel width the committed layout is for – told in the layout effect of that commit (the route holds a new
+   * stage's hull until then and gives it in the same frame, index.tsx).
+   */
+  onLaidOut?: (panelWidth: number) => void;
 }
 
 // Lage eines Kasterls im Scroll-Inhalt und kleinster Scroll, der es samt Rand (REVEAL_TOP, REVEAL_BOTTOM) ins Bild holt: seit r14-ws
@@ -618,7 +631,7 @@ function clipOnlySelector(): (s: AppState) => ReadonlySet<Id> {
   };
 }
 
-export function Board({ inspectorWidth, onSelect }: BoardProps) {
+export function Board({ inspectorWidth, onSelect, onLaidOut }: BoardProps) {
   useRenderProbe('Board');
   const theme = useTheme();
   const density = useDensity();
@@ -671,7 +684,8 @@ export function Board({ inspectorWidth, onSelect }: BoardProps) {
   // Erstes Rendern schon mit dem Fenstermaß (Schätzung: Fenster minus Inspector, Höhe minus Kopfzeile), damit das Board ab dem
   // ersten Frame Zeilen zeigt – onLayout liefert danach das genaue Maß. Vorher blieb es bis zum ersten onLayout leer.
   const win = useWindowDimensions();
-  const [viewport, setViewport] = useState(() => ({ width: Math.max(0, win.width - inspectorWidth), height: Math.max(0, win.height - TOPBAR_ESTIMATE(isTouchPointer())) }));
+  // r14-gl7 Nachbesserung (R14-GL7-B5): the width by the one rule (viewWidthBeside; the estimate without the safe sides, as before)
+  const [viewport, setViewport] = useState(() => ({ width: viewWidthBeside(win.width, 0, 0, inspectorWidth), height: Math.max(0, win.height - TOPBAR_ESTIMATE(isTouchPointer())) }));
   /** The size last handed to setViewport (onLayout decides against it, no updater: see there). */
   const viewportSet = useRef(viewport);
   const [measureTick, setMeasureTick] = useState(0);
@@ -689,6 +703,9 @@ export function Board({ inspectorWidth, onSelect }: BoardProps) {
   const viewportHRef = useRef(viewport.height);
   /** Visible height of the scroll area below the column heads – the corner's "Aktuelle KW" rule reads it on the UI thread. */
   const scrollAreaH = useSharedValue(Math.max(0, viewport.height - COLUMN_HEADER_H));
+  // r14-gl3 part E (DS-1): web – the room the compartments row takes below the heads in „Spalten bearbeiten“ (ColumnHeader writes
+  // it); the rows begin that much lower in the window (the drag's container, the bar's lane, a document's drop)
+  const headRoom = useSharedValue(0);
   // null = noch kein Fenster aus dem Scroll gemeldet: dann gilt der Start-Anker (aktuelle Woche), nie die ersten Zeilen.
   // r14-gl5 (requirement 9, GPV5): the window's first and last week, not their indices – the UI thread reports indices of the
   // geometry it read, and a layout with weeks added above (the growth at the load edge) gave the old indices to rows 52 weeks
@@ -735,8 +752,8 @@ export function Board({ inspectorWidth, onSelect }: BoardProps) {
   const dragMode = useMemo(() => detectDragMode(), []);
   const touch = dragMode !== 'mouse';
 
-  // Das Board misst nur seine eigene Breite (ohne den in-flow Inspector); die Layout-Formeln (Plan §5.4) rechnen
-  // mit der Fensterbreite minus inspectorWidth – also die Fensterbreite rekonstruieren, sonst wird doppelt abgezogen.
+  // Das Board misst nur seine eigene Breite (ohne den in-flow Inspector). r14-gl7 (KP-7): the columns' width comes from that width
+  // itself (computeColumnWidth); the layout's input describes the scene – the window less the safe sides and the panel (windowWidth).
   // Web: Breite aus Fenster minus Leiste (Zielmaß) statt aus der Messung – die Detail-Leiste wächst per Übergang, gemessen
   // käme jede Zwischenbreite als eigenes Relayout. So rechnet das Board einmal, die Kasterl federn, Lanes und Köpfe gleiten.
   // r14-gl1 (G-E7, N367): the same rule in the app – the
@@ -760,7 +777,8 @@ export function Board({ inspectorWidth, onSelect }: BoardProps) {
   // blocked the transition's frames: a head jumped 148 → 481 px in one frame); r14-gl1 (G-E8, Weg b): the hull takes its width in the
   // first frame, index.tsx hands the board the new width once the hull stands (useValueAfterGlide) – the board runs under the hull
   // until then. Natively the board lays out in the same commit as the panel (G-E7: one layout with the end width, no frame with the
-  // panel over the columns).
+  // panel over the columns). Überholt durch 1.1-WN-GP1/GP2 (N370, N367): index.tsx hands the width on at once as a transition
+  // (useValueAsTransition) – the columns end their glide with the hull's (opening, closing) or start with it (a new stage).
   const deferredTarget = useDeferredValue(targetWidth);
   const deferredInspectorWeb = useDeferredValue(inspectorWidth);
   const boardWidth = Platform.OS === 'web' ? deferredTarget : targetWidth;
@@ -799,7 +817,8 @@ export function Board({ inspectorWidth, onSelect }: BoardProps) {
 
   const layout = useMemo(() => {
     if (boardWidth === 0) return null;
-    const { columnWidth: colW } = computeColumnWidth(windowWidth, deferredInspector, columns.length, settings.stdColumnWidth, metrics, barRight);
+    // r14-gl7 (KP-7): the view's width itself (before: the window rebuilt from it, and the panel taken off once more)
+    const { columnWidth: colW } = computeColumnWidth(boardWidth, columns.length, settings.stdColumnWidth, metrics, barRight);
     // r12s/p13: least height of each frame – an empty one as tall as „+ Element“ (at the touch 38 px), more when its name needs it
     const slotMinHeights: Record<Id, number[]> = {};
     for (const c of columns) {
@@ -994,8 +1013,10 @@ export function Board({ inspectorWidth, onSelect }: BoardProps) {
     const { layout: shown, side: sideNow } = docSurface.current;
     if (!node || !shown) return null;
     const r = node.getBoundingClientRect();
-    // the rows begin below the head strip inside the scroll area; the client box ends at the scroll bars (P11-B7)
-    const view = { x: r.left + node.clientLeft, y: r.top + node.clientTop + SCROLL_INSET_TOP, w: node.clientWidth, h: Math.max(0, node.clientHeight - SCROLL_INSET_TOP) };
+    // the rows begin below the head strip inside the scroll area (and below the compartments row's room in the mode, r14-gl3); the
+    // client box ends at the scroll bars (P11-B7)
+    const inset = SCROLL_INSET_TOP + headRoom.value;
+    const view = { x: r.left + node.clientLeft, y: r.top + node.clientTop + inset, w: node.clientWidth, h: Math.max(0, node.clientHeight - inset) };
     return {
       board: { view, rows: cardRows(shown), side: sideNow },
       scrolls: [{ x: node.scrollLeft, y: node.scrollTop }],
@@ -1010,21 +1031,33 @@ export function Board({ inspectorWidth, onSelect }: BoardProps) {
         },
       },
     };
-  }, []);
+  }, [headRoom]);
   useLayoutEffect(() => {
     if (!scrollBack) return;
     const node = (controller.scrollRef.current as unknown as { getScrollableNode?: () => HTMLElement | null } | null)?.getScrollableNode?.();
     if (!node) return;
     let raf = 0;
-    const t0 = scrollBack.start;
+    // 1.1-WN-GP1 (N370): after a new board width the columns' glides are held to the frame after the commit's long one – the
+    // offset starts with them, in their time (heldGlideStart); else timed from this commit as before
+    let t0: number | null = null;
+    let ms = WEB_TRANSITION_MS;
     const step = (now: number) => {
       // a newer layout came meanwhile: it takes over from where the offset stands
       if (layoutSideNow.current !== scrollBack.forSide) {
         setScrollBack(null);
         return;
       }
-      node.scrollLeft = scrollBackAt(scrollBack.from, scrollBack.to, now - t0, WEB_TRANSITION_MS);
-      if (now - t0 >= WEB_TRANSITION_MS) {
+      if (t0 === null) {
+        const joined = heldGlideStart(now);
+        if (joined === null) {
+          raf = requestAnimationFrame(step);
+          return;
+        }
+        t0 = joined.held ? joined.at : scrollBack.start;
+        ms = joined.ms;
+      }
+      node.scrollLeft = scrollBackAt(scrollBack.from, scrollBack.to, now - t0, ms);
+      if (now - t0 >= ms) {
         setScrollBack(null);
         return;
       }
@@ -1229,7 +1262,14 @@ export function Board({ inspectorWidth, onSelect }: BoardProps) {
    * commit (Reanimated mappers, gesture handlers: ≈ 50 ms on the dev server for 60 cards) – started before it, the first frame
    * after that long task carried a third of the way (a jump). The cards are invisible meanwhile, the geometry unchanged.
    */
-  const pendingPublish = useRef<{ layout: BoardLayout; prev: BoardLayout | null; filterToggled: boolean; start: boolean; acted: boolean } | null>(null);
+  const pendingPublish = useRef<{ layout: BoardLayout; prev: BoardLayout | null; filterToggled: boolean; start: boolean; acted: boolean; fades?: boolean; atGlide?: boolean } | null>(null);
+  /**
+   * 1.1-WN-GP1 (N370): the board width of the layout last published – a layout for a new width
+   * (web, glides on) is published in the frame the columns' and the panel's held glides start in (webTransition
+   * whenHeldGlidesStart): the cards started their springs in the commit, a long frame ahead of the columns and the reveal's scroll,
+   * and the chosen card ran past the board's edge and back (GP-03, iPad across).
+   */
+  const publishedBoardWidth = useRef<number | undefined>(undefined);
   /**
    * r14-wo (R14-WO-B1): a week a view switch handed the board while its layout could not put it on top yet – the switch widened the
    * rows in the same step (enterView), the layout of that commit brings its row and the publish below sets it on top.
@@ -1285,7 +1325,11 @@ export function Board({ inspectorWidth, onSelect }: BoardProps) {
     // settling scrolled the board back to it after the switch had set the new one)
     const handed = handedWeek.current;
     const handedTop = handed === undefined ? undefined : weekTopIn(layout, handed);
-    if (handedTop !== undefined) handedWeek.current = undefined;
+    if (handedTop !== undefined) {
+      handedWeek.current = undefined;
+      // R14-GLN-B1: the layout that brings a growth's new first row sets the handed week on top – the kept row's place is not wanted
+      if (keptRow.current && layout.rows[0]?.week === keptRow.current.from) keptRow.current = undefined;
+    }
     // r14-hw (SA-N3): rows added above the rows in view – the first row in view keeps its place on the screen (its offset), in one
     // step with the new geometry (the reading anchor reads a change at the very top, scroll 0, as „below the top edge“)
     const keep = handedTop === undefined ? keptRow.current : undefined;
@@ -1308,8 +1352,12 @@ export function Board({ inspectorWidth, onSelect }: BoardProps) {
     // r14-ws (E36): the chosen card's week step this render worked out (stepNow) against the layout still shown – published at once
     // (never held: the card glides from where it is drawn, nothing of it waits for a fade)
     if (!snap && stepNow && stepNow.prev === publishedLayout.current && d.phase.value === PHASE_IDLE) return publishWeekStep(layout, stepNow);
-    if (!snap && waitingFades.current.length > 0 && prev && prev !== layout && d.phase.value === PHASE_IDLE) {
-      pendingPublish.current = { layout, prev, filterToggled, start, acted };
+    const widthBefore = publishedBoardWidth.current;
+    publishedBoardWidth.current = boardWidth;
+    const atGlide = Platform.OS === 'web' && WEB_TRANSITION_MS > 0 && widthBefore !== undefined && widthBefore !== boardWidth;
+    const fades = waitingFades.current.length > 0;
+    if (!snap && (fades || atGlide) && prev && prev !== layout && d.phase.value === PHASE_IDLE) {
+      pendingPublish.current = { layout, prev, filterToggled, start, acted, fades, atGlide };
       return;
     }
     return publishAnchored(layout, prev, snap, filterToggled, start, false, acted, handed !== undefined && handedTop !== undefined ? { week: handed, top: handedTop } : keepPlace);
@@ -1318,15 +1366,28 @@ export function Board({ inspectorWidth, onSelect }: BoardProps) {
   // r14-gl1 Nachbesserung (R14-GL1-B3; G-E8 Weg b): web – the commit of a layout for a new board width (the panel, the window) is
   // drawn in one long frame; the glides of the heads, lanes and cells start after it, from where they are drawn, not half done
   // in the frame after it (webTransition glidesFromWhereDrawn). The cards spring from their drawn places anyway.
+  // 1.1-WN-GP1/GP2 (N370, N367, N046): the panel's hull in the same row – opening and closing it glides from the tap on and the
+  // columns end with it; a new stage while open (both widths > 0) comes in this very commit (index.tsx holds it for this layout) and
+  // its glide starts with the columns' – one movement, nothing runs back.
   const laidOutWidth = useRef<number | null>(null);
+  const laidOutPanel = useRef(deferredInspector);
   useLayoutEffect(() => {
     if (!layout) return;
     const before = laidOutWidth.current;
+    const panelBefore = laidOutPanel.current;
     laidOutWidth.current = boardWidth;
+    laidOutPanel.current = deferredInspector;
     if (before === null || before === boardWidth) return;
-    return glidesFromWhereDrawn(rootRef.current as unknown as Element | null, '[data-itemid]');
+    const root = rootRef.current as unknown as (Element & { closest?: (s: string) => Element | null }) | null;
+    const hull = Platform.OS === 'web' ? (root?.closest?.('[data-siderow]')?.querySelector(':scope > [data-side="details"]') ?? null) : null;
+    return glidesFromWhereDrawn(root, '[data-itemid]', { hull, together: panelBefore > 0 && deferredInspector > 0 });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the width comes with its layout
   }, [layout]);
+  // 1.1-WN-GP1: the panel width this commit's layout is for – after the glides above are set up (the route's hull follows in the same
+  // frame, a synchronous render after this commit)
+  useLayoutEffect(() => {
+    onLaidOut?.(deferredInspector);
+  }, [deferredInspector, onLaidOut]);
   // r12s/p12: the commit of a dropped column's new order – right after the publish above (same commit, same mapper pass): every
   // offset back to 0, so the columns stand by layout where they stood by offset. Any other pure reorder: each column starts at
   // the offset that puts it where it stood and springs to 0 (the reflow spring, like the cards). In both cases the glides of
@@ -1425,17 +1486,33 @@ export function Board({ inspectorWidth, onSelect }: BoardProps) {
   // Published in the next frame callback, not in this task: a frame whose callbacks wait for a long task keeps its early start
   // time – a spring started in the task took that stale time as its last frame, and its next frame jumped by the whole task
   // (measured: 80 of 226 px in one frame). In a frame callback the spring starts at the frame and steps by one frame.
+  // 1.1-WN-GP1: a layout for a new board width in the frame the held glides start in (whenHeldGlidesStart; without held glides the
+  // next frame callback, as before)
   useEffect(() => {
     const p = pendingPublish.current;
     if (!p || p.layout !== layout) return;
     let undo: (() => void) | undefined;
-    const raf = requestAnimationFrame(() => {
+    // published in the held glides' frame: the cards glide in their curve and time (layoutMove), not with the spring
+    const publish = (glideStart?: number): void => {
       if (pendingPublish.current !== p) return;
       pendingPublish.current = null;
-      undo = publishAnchored(p.layout, p.prev, false, p.filterToggled, p.start, true, p.acted);
-    });
+      // with the held glides: every animation of this publish starts at their start time (Reanimated's valueSetter reads
+      // __frameTimestamp, see startTogether) – started at the publish's own `now`, later in that frame, the cards lagged them
+      const g = globalThis as { __frameTimestamp?: number };
+      const own = glideStart !== undefined && g.__frameTimestamp === undefined;
+      if (own) g.__frameTimestamp = glideStart;
+      undo = publishAnchored(p.layout, p.prev, false, p.filterToggled, p.start, p.fades ?? true, p.acted, undefined, glideStart !== undefined ? heldGlideDuration() : undefined);
+      if (own)
+        queueMicrotask(() => {
+          g.__frameTimestamp = undefined;
+        });
+    };
+    let raf = 0;
+    const cancelHeld = p.atGlide ? whenHeldGlidesStart((t) => publish(t)) : undefined;
+    if (!cancelHeld) raf = requestAnimationFrame(() => publish());
     return () => {
       cancelAnimationFrame(raf);
+      cancelHeld?.();
       undo?.();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1450,7 +1527,8 @@ export function Board({ inspectorWidth, onSelect }: BoardProps) {
   /**
    * Anchor, publish and scroll as one step (r12s/p07): the rows learn the scroll correction with the geometry, the scroll is set
    * right after – both land in the same frame. Only for a new layout while idle; a held-back layout published after a drag
-   * (flushTick) keeps the scroll. `glide`: cards appear – their fade starts when their place is free (P07-B9/B11).
+   * (flushTick) keeps the scroll. `glide`: cards appear – their fade starts when their place is free (P07-B9/B11). `glideMs`
+   * (1.1-WN-GP1): a new board width's layout in the held glides' frame – everything moves in their curve and time (layoutMove).
    */
   function publishAnchored(
     next: BoardLayout,
@@ -1461,6 +1539,7 @@ export function Board({ inspectorWidth, onSelect }: BoardProps) {
     glide: boolean,
     acted = false,
     place?: { week: IsoWeek; top: number; keep?: boolean },
+    glideMs?: number,
   ): (() => void) | undefined {
     const y = d.scrollY.value;
     // r14-wo (R14-WO-B1): a handed week whose row this layout brings stands on top – no reading anchor
@@ -1477,7 +1556,7 @@ export function Board({ inspectorWidth, onSelect }: BoardProps) {
     }
     const shown = publishedLayout.current;
     const together = startTogether();
-    publishGeometry(next, snap, target === undefined ? 0 : target - y);
+    publishGeometry(next, snap, target === undefined ? 0 : target - y, glideMs !== undefined ? Math.max(LAYOUT_GLIDE_MIN, Math.round(glideMs)) : false);
     publishedLayout.current = next;
     driveFades(glide && shown ? fadeDelay(shown, next, target ?? y) : null);
     together();
@@ -1674,7 +1753,8 @@ export function Board({ inspectorWidth, onSelect }: BoardProps) {
     return Math.abs(target - y) < 1 ? undefined : target;
   }
 
-  function publishGeometry(layout: BoardLayout, snap: boolean, scrollCorr: number, step = false) {
+  /** `step`: true = the chosen card's week step; a number (1.1-WN-GP1) = a new board width's glide of that many ms. */
+  function publishGeometry(layout: BoardLayout, snap: boolean, scrollCorr: number, step: boolean | number = false) {
     const g = boardGeometry(layout);
     const rowGeom: Record<string, RowGeom> = {};
     const targets: Record<string, { x: number; y: number; w: number; h: number; week: string }> = {};
@@ -1687,7 +1767,8 @@ export function Board({ inspectorWidth, onSelect }: BoardProps) {
     // vor den Zielen: die Reaktionen von Kasterl und Zeilen lesen den Wert, wenn sie die neuen Ziele übernehmen
     d.layoutSnap.value = snap ? 1 : 0;
     // r14-ws (E36): the chosen card's week step – everything moves in the step's curve and time (layoutMotion layoutMove)
-    d.layoutStep.value = step ? 1 : 0;
+    // 1.1-WN-GP1: a new board width in the held glides' frame – the glide's ms (layoutMove: from LAYOUT_GLIDE_MIN on)
+    d.layoutStep.value = typeof step === 'number' ? step : step ? 1 : 0;
     // r13-kh1: with the rest height the layout used – the drag's relayout raises the places of plain cells alike
     d.layoutParams.value = { columnWidth: layout.columnWidth, maxSubColumns: settings.maxSubColumns, rowMinHeight: DENSITY[density].rowMinHeight, cardGap: DENSITY[density].cardGap, cellFooter, restH };
     d.cellX.value = layout.cellX;
@@ -1724,7 +1805,7 @@ export function Board({ inspectorWidth, onSelect }: BoardProps) {
   // Released over a delete zone (r12s/p05): the same store action as Entf and the menu – toast „Element gelöscht“ with undo
   const deleteItem = useAppStore((s) => s.deleteItem);
   const onDeleteDrop = useCallback((id: Id) => deleteItem(id), [deleteItem]);
-  const controller = useBoardDrag(onDrop, onLongTap, onDeleteDrop, SCROLL_INSET_TOP);
+  const controller = useBoardDrag(onDrop, onLongTap, onDeleteDrop, SCROLL_INSET_TOP, STICKY ? headRoom : undefined);
   // r14-gl5 (requirement 7, KP-6 settle guard): when the user last scrolled the board's own scroll area (wheel, touch, a press on its
   // bar) and which way (+1 towards later weeks, −1 towards earlier, 0 unknown: a tap, a press) – the web's settling after a publish
   // leaves a place the user moved to (publishAnchored)
@@ -2278,12 +2359,18 @@ export function Board({ inspectorWidth, onSelect }: BoardProps) {
 
   const scrollToWeek = useCallback(
     (week: IsoWeek) => {
-      const l = layoutRef.current;
-      const idx = weeks.indexOf(week);
-      if (!l || idx < 0) return;
+      // R14-GLN-B1: while a growth above waits for its layout (keptRow) the new weeks render in a transition (r14-gl5), whose render
+      // already wrote layoutRef while this callback still knew the committed weeks – the target was another week's row in the new
+      // layout, and the growth's publish added the rows above to it („Aktuelle KW“ landed four weeks short). Then the layout on
+      // screen is the one to scroll in, and the growth's publish sets the week on top (handedWeek) instead of keeping the first row.
+      const growing = keptRow.current !== undefined;
+      const l = growing ? (publishedLayout.current ?? layoutRef.current) : layoutRef.current;
+      const row = l?.rows.find((r) => r.week === week);
+      if (!l || !row) return;
+      if (growing) handedWeek.current = week;
       // r13-g13: held at the largest offset – a week near the end stops where the board does, and expectedY is where it stops
       // (the corner's align button reckons with the same end: maxScrollY)
-      const top = Math.min(l.rows[idx]?.top ?? 0, maxScrollY(l.totalHeight, scrollEndReserveRef.current, d.scrollBars.value.bottom, scrollAreaH.value));
+      const top = Math.min(row.top, maxScrollY(l.totalHeight, scrollEndReserveRef.current, d.scrollBars.value.bottom, scrollAreaH.value));
       expectedY.value = top;
       // far away (r12s/p06, "Aktuelle KW" after 20 weeks): jump to one screen before the target, then glide that last screen –
       // a smooth scroll over the whole way mounts row after row on its way (measured ×1 over 20 weeks: 6.1–6.5 % missed frames
@@ -2294,8 +2381,8 @@ export function Board({ inspectorWidth, onSelect }: BoardProps) {
       if (vh > 0 && Math.abs(dist) > 2 * vh) scrollBoard(undefined, Math.max(0, top - Math.sign(dist) * vh), false, 'scrollToWeek-jump');
       scrollBoard(undefined, top, true, 'scrollToWeek');
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- d and the SharedValues are stable
-    [weeks, expectedY, scrollBoard],
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- d, the refs and the SharedValues are stable
+    [expectedY, scrollBoard],
   );
 
   /**
@@ -2333,14 +2420,27 @@ export function Board({ inspectorWidth, onSelect }: BoardProps) {
     stopStepGlide();
     cancelAnimationFrame(boardGlide.current);
     const from = { x: node.scrollLeft, y: node.scrollTop };
-    const t0 = performance.now();
+    // 1.1-WN-GP1 (N370): after a new board width the scroll starts in the frame the columns' and the panel's glides start in
+    // (heldGlideStart) – one movement; before, it started a frame or two apart and the chosen card moved one way, then back
+    let t0: number | null = null;
+    let ms = WEB_TRANSITION_MS;
     const step = (now: number) => {
+      if (t0 === null) {
+        // with the held glides: their start and their time (shorter when they end with a panel already gliding)
+        const joined = heldGlideStart(now);
+        if (joined === null) {
+          boardGlide.current = requestAnimationFrame(step);
+          return;
+        }
+        t0 = joined.at;
+        ms = joined.ms;
+      }
       const t = now - t0;
-      node.scrollLeft = scrollBackAt(from.x, x, t, WEB_TRANSITION_MS);
-      if (y !== undefined) node.scrollTop = scrollBackAt(from.y, y, t, WEB_TRANSITION_MS);
+      node.scrollLeft = scrollBackAt(from.x, x, t, ms);
+      if (y !== undefined) node.scrollTop = scrollBackAt(from.y, y, t, ms);
       // Nachbesserung r14-sl1: a few frames past the glide while the browser still clamps the offset (the details start their glide
       // one painted frame after the commit, the board's box reaches its width that much later)
-      if (t < WEB_TRANSITION_MS || (t < WEB_TRANSITION_MS + GLIDE_TAIL_MS && Math.abs(node.scrollLeft - x) > 0.5)) boardGlide.current = requestAnimationFrame(step);
+      if (t < ms || (t < ms + GLIDE_TAIL_MS && Math.abs(node.scrollLeft - x) > 0.5)) boardGlide.current = requestAnimationFrame(step);
     };
     boardGlide.current = requestAnimationFrame(step);
   }, [stopStepGlide]);
@@ -2414,9 +2514,14 @@ export function Board({ inspectorWidth, onSelect }: BoardProps) {
       const node = scrollNode.current;
       const pastEnd = STICKY && sidewaysOnly && x !== undefined && !!node && x > node.scrollWidth - node.clientWidth + 0.5;
       // beside the overlay the board glides itself (web): the browser's smooth scroll stops at once – the caret reveal of the key
-      // that opened the details, and of every key typed while it runs, cancels it (measured: the offset stayed where it was)
-      if (x !== undefined && STICKY && ((besideEnd !== undefined && !instant) || pastEnd)) glideBoard(x, y);
-      else scrollBoard(x, y, !instant, 'revealCard');
+      // that opened the details, and of every key typed while it runs, cancels it (measured: the offset stayed where it was).
+      // R14-GL4-B6: so does a reveal only sideways – the browser's smooth scroll animates both axes and held the vertical one at its
+      // start: a wheel step right after a selection (the card revealed beside the opening details) was swallowed; the glide writes
+      // only scrollLeft, the wheel scrolls on
+      if (x !== undefined && STICKY && ((besideEnd !== undefined && !instant) || pastEnd || (y === undefined && !instant))) {
+        logDevice('board', 'scrollTo', { cause: 'revealGlide', x, y, from: d.scrollY.value, animated: true });
+        glideBoard(x, y);
+      } else scrollBoard(x, y, !instant, 'revealCard');
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps -- d und die SharedValues sind stabil
     [scrollBoard, overlayEndNow, glideBoard, writeCover],
@@ -2503,6 +2608,29 @@ export function Board({ inspectorWidth, onSelect }: BoardProps) {
   // (titleFieldHere: the calendar's and the pinboard's fields write the same draft). TS1-E3a: under an overlay at the right the card
   // is revealed beside it, with the room after the last column that this needs (web).
   const typedOpen = useRef<Id | undefined>(undefined);
+  const boardScrollX = d.scrollX;
+  /**
+   * GP1: whether the card `id` stays clear of the details about to open in the flow at the board's edge (core/layout/writeOver) –
+   * its place in the window now: the web from its element, natively from the layout and the sideways scroll (the board then fills
+   * the window beside the safe area).
+   */
+  const writeOverClear = useCallback(
+    (id: Id): boolean => {
+      const { width: w, height: h } = Dimensions.get('window');
+      if (selectionPlacement('board', w, h) !== 'inflow') return false;
+      let card: { left: number; width: number } | undefined;
+      if (Platform.OS === 'web') {
+        const r = scrollNode.current?.querySelector?.(`[data-itemid="${id}"]`)?.getBoundingClientRect();
+        card = r ? { left: r.left, width: r.width } : undefined;
+      } else {
+        const l = layoutRef.current;
+        const box = l ? slotBoxOf(l, id) : undefined;
+        card = box ? { left: box.left - boardScrollX.value, width: box.width } : undefined;
+      }
+      return !!card && cardClearOfPanel(card, selectionEdgeNow(boardScene ?? 'board'), panelWidthNow('board'), w);
+    },
+    [boardScene, boardScrollX],
+  );
   useEffect(
     () =>
       useTitleSession.subscribe((draft) => {
@@ -2525,10 +2653,30 @@ export function Board({ inspectorWidth, onSelect }: BoardProps) {
           const more = STICKY && box ? revealRoom(box.left + box.width, sideRef.current, Math.min(viewW, end), viewW) : 0;
           if (more > 0) setOverlayRoom(overlayRoomRef.current + more);
         }
+        // GP1 (Gebrauchsprobe 1.1-GL, GP-01): details about to open in the flow lie over the board while this title is written, where
+        // the card stays clear of them – nothing under the caret moves (ui/inspector/writeOver); the same commit as the selection.
+        // Details open already (another card's) keep the board beside them: it has made room before, nothing moves either way
+        if (s.selectedItemId === undefined && writeOverClear(id)) useWriteOver.getState().hold(id);
         selectItem(id);
       }),
-    [boardScene, selectItem, overlayEndNow],
+    [boardScene, selectItem, overlayEndNow, writeOverClear],
   );
+  // GP1: the writing over the board ends with the title's session (Enter, Esc, the field left) or the details' close
+  useEffect(() => {
+    const end = () => {
+      const held = useWriteOver.getState().id;
+      if (held !== undefined && useTitleSession.getState().session?.itemId !== held) useWriteOver.getState().release();
+    };
+    const offSession = useTitleSession.subscribe(end);
+    const offSelection = useAppStore.subscribe((s, prev) => {
+      if (s.selectedItemId !== prev.selectedItemId && s.selectedItemId !== useWriteOver.getState().id) useWriteOver.getState().release();
+    });
+    return () => {
+      offSession();
+      offSelection();
+      useWriteOver.getState().release();
+    };
+  }, []);
   /**
    * The board's own selection changed (SelectionKeeper, after its reveal): another card or none – the room goes with the details, and
    * a glide beside the overlay still running stops (the scroll-back of P11-B6 takes the offset from where it stands).
@@ -2739,6 +2887,7 @@ export function Board({ inspectorWidth, onSelect }: BoardProps) {
       scrollRefX={controller.scrollRefX}
       side={side}
       viewW={viewW}
+      headRoom={STICKY ? headRoom : undefined}
     />
   ) : null;
 
@@ -2802,7 +2951,7 @@ export function Board({ inspectorWidth, onSelect }: BoardProps) {
       {touch ? <FabSceneCloser onHide={closeFab} /> : null}
       {layout ? (
         <>
-          {STICKY ? <BarLane rows={layout.rows} visible={visible} currentWeek={currentWeek} theme={theme} /> : header}
+          {STICKY ? <BarLane rows={layout.rows} visible={visible} currentWeek={currentWeek} theme={theme} headRoom={headRoom} /> : header}
           <NativeScrollWrap gesture={controller.scrollNative}>
             <Animated.ScrollView
               ref={controller.scrollRef}
@@ -2817,7 +2966,7 @@ export function Board({ inspectorWidth, onSelect }: BoardProps) {
               // button inside (the shown „+ Aufgabe“ of a second new item, the preview); a press beside the buttons still ends the
               // title (released on the scroll view, and cardTap's consumeDismissTap/endEditForTap)
               keyboardShouldPersistTaps="handled"
-              style={[styles.scroll, { backgroundColor: theme.c.ground }, scrollAreaStyle(side)]}
+              style={[styles.scroll, { backgroundColor: theme.c.ground }, scrollAreaStyle(side), NO_SCROLL_ANCHOR]}
               contentContainerStyle={[{ minHeight: layout.totalHeight + SCROLL_INSET_TOP, backgroundColor: theme.c.ground }, STICKY && side ? { width: side.contentWidth } : null, STICKY ? CLIP_X : null]}
             >
               {/* web: the heads as the scroll area's sticky top strip (r12s/p11) */}
@@ -2914,6 +3063,13 @@ export function Board({ inspectorWidth, onSelect }: BoardProps) {
  * the scroll range. `clip`, not `hidden`: it makes no scroll container, so the sticky heads and KW cells keep their scroll area.
  */
 const CLIP_X = (STICKY ? { overflowX: 'clip' } : {}) as object;
+/**
+ * r14-gl3 part E (DS-1): web – no scroll anchoring in the board's scroll area. The room of the compartments row („Spalten
+ * bearbeiten“) is the one change in the flow above the rows (they are placed absolutely, their moves by `top` and transform
+ * suppress anchoring anyway); Chrome would answer it by scrolling the same amount on, so the row stayed under the grown head.
+ * The rows move down by the room instead – as in a browser without scroll anchoring (Safari, nicht verifiziert).
+ */
+const NO_SCROLL_ANCHOR = (STICKY ? { overflowAnchor: 'none' } : {}) as object;
 /** Web mark of the rows' body (r12s/p11): the frozen width for the focus scroll margins (ensureScrollMarginRule), 0 without. */
 const bodyMark = (frozenLeft: number): object => (STICKY ? { dataSet: { boardbody: String(Math.round(frozenLeft)) } } : {});
 /**

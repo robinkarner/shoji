@@ -80,7 +80,7 @@ describe('dayParts', () => {
     const parts = partsOf([done, open, appt], WED, TUE, { showDone: false });
     expect(ids(parts.timed)).toEqual([appt.id]);
     expect(ids(parts.ranged)).toEqual([open.id]);
-    expect(progressOf(parts)).toEqual({ done: 1, total: 2, plannedMin: 90, doneMin: 60 });
+    expect(progressOf(parts)).toEqual({ done: 1, total: 2, plannedMin: 90, doneMin: 60, events: 1 });
   });
 
   it('„Aus dieser Woche“: open items of the week without a day, by column, key and id; „x times a week“ routines stay', () => {
@@ -120,7 +120,7 @@ describe('dayParts', () => {
     ];
     const r = routine({ date: WED, start: '07:00', end: '07:30', done: true });
     const today = progressOf(partsOf(list, WED, WED, { routineDays: [r] }));
-    expect(today).toEqual({ done: 2, total: 4, plannedMin: 90 + 45 + 20 + 30, doneMin: 120 });
+    expect(today).toEqual({ done: 2, total: 4, plannedMin: 90 + 45 + 20 + 30, doneMin: 120, events: 1 });
     const allDone = progressOf(partsOf([item({ date: WED, doneAt: 1 })], WED, TUE));
     expect(allDone.done).toBe(allDone.total);
   });

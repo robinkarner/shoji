@@ -5,7 +5,7 @@
 // DetailsSide hands the panel's stage and switch down (PanelSwitchContext) – a panel content outside a side panel (the item's page,
 // the library's editor) finds none and shows nothing. The width the content lays out for comes the same way (PanelContentWidth).
 
-import { FoldHorizontal, UnfoldHorizontal } from 'lucide-react-native';
+import { FoldHorizontal, Maximize2, Minimize2, UnfoldHorizontal } from 'lucide-react-native';
 import { createContext, useContext } from 'react';
 
 import { type PanelStage, panelToggleLabel } from '@/core/layout/panelWidth';
@@ -18,6 +18,8 @@ export interface PanelSwitch {
   toggle: () => void;
   /** r14-bf (P35): the panel fills the view (compact „wide“) – no edge line towards a view that is not there. */
   full?: boolean;
+  /** 1.1-WN-GP1: the wide stage fills the view (compact) – the switch is „Vollbild“ / „Vollbild beenden“. */
+  wideFull?: boolean;
 }
 
 /** The side panel this content stands in fills the whole view. */
@@ -47,11 +49,13 @@ const markOf = (stage: PanelStage): Record<string, string> => ({ panelwidth: sta
 export function PanelWidthToggle({ theme, size, surface }: { theme: Theme; size?: number; surface?: 'chrome' | 'surface' }) {
   const panelSwitch = useContext(PanelSwitchContext);
   if (!panelSwitch) return null;
-  const { stage, toggle } = panelSwitch;
-  const label = panelToggleLabel(stage);
+  const { stage, toggle, wideFull } = panelSwitch;
+  const label = panelToggleLabel(stage, wideFull);
+  // 1.1-WN-GP1: where „wide“ is the whole view the full-screen symbols (Maximize2 / Minimize2), else the fold symbols
+  const Symbol = wideFull ? (stage === 'wide' ? Minimize2 : Maximize2) : stage === 'wide' ? FoldHorizontal : UnfoldHorizontal;
   return (
     <IconButton onPress={toggle} label={label} title={label} theme={theme} size={size} surface={surface} webData={markOf(stage)}>
-      {(c) => (stage === 'wide' ? <FoldHorizontal size={TOGGLE_ICON} color={c} /> : <UnfoldHorizontal size={TOGGLE_ICON} color={c} />)}
+      {(c) => <Symbol size={TOGGLE_ICON} color={c} />}
     </IconButton>
   );
 }

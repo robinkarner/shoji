@@ -90,6 +90,20 @@ export function previousWorkspaceText(name: string, items: number): string {
   return `${head} – ${items === 1 ? 'das Element hier stammt' : `die ${items} Elemente hier stammen`} von dort.`;
 }
 
+/** R14-WN2-B3: before „Zusammenführen“ what of this device's state does not fit next to the folder's and where it goes. */
+function MergeFitLines({ theme, lines }: { theme: Theme; lines: readonly string[] | undefined }) {
+  if (!lines?.length) return null;
+  return (
+    <>
+      {lines.map((line) => (
+        <Text key={line} testID="sync-merge-fit" style={[syncStyles.hint, { fontFamily: FONT.ui, color: theme.c.ink2 }]}>
+          {line}
+        </Text>
+      ))}
+    </>
+  );
+}
+
 /** The line under the chips: which way is preselected and what it does. */
 export function presetText(choice: FirstSyncChoice): string {
   const way = CHOICE_WAYS.find((w) => w.mode === choice.preset) ?? CHOICE_WAYS[1];
@@ -170,15 +184,19 @@ export function ChoiceBlock({
             <Chip label="Abbrechen" theme={theme} onPress={onCancel} />
           </View>
           <Text style={[syncStyles.hint, { fontFamily: FONT.ui, color: theme.c.ink2 }]}>{presetText(choice)}</Text>
+          {choice.preset === 'merge' ? <MergeFitLines theme={theme} lines={choice.mergeFit} /> : null}
         </>
       ) : (
-        <View style={syncStyles.chips}>
-          <Text style={[syncStyles.confirm, { fontFamily: FONT.uiMedium, color: theme.c.ink }]}>
-            {confirm === 'upload' ? choiceWayHint(confirm) : `${choiceWayHint(confirm)} Vorher sichert ${APP_NAME} den Stand dieses Geräts.`}
-          </Text>
-          <Chip label={way(confirm).yes} theme={theme} tone={confirm === 'merge' ? 'default' : 'danger'} disabled={busy} onPress={() => void resolve(confirm)} />
-          <Chip label="Zurück" theme={theme} disabled={busy} onPress={back} />
-        </View>
+        <>
+          <View style={syncStyles.chips}>
+            <Text style={[syncStyles.confirm, { fontFamily: FONT.uiMedium, color: theme.c.ink }]}>
+              {confirm === 'upload' ? choiceWayHint(confirm) : `${choiceWayHint(confirm)} Vorher sichert ${APP_NAME} den Stand dieses Geräts.`}
+            </Text>
+            <Chip label={way(confirm).yes} theme={theme} tone={confirm === 'merge' ? 'default' : 'danger'} disabled={busy} onPress={() => void resolve(confirm)} />
+            <Chip label="Zurück" theme={theme} disabled={busy} onPress={back} />
+          </View>
+          {confirm === 'merge' ? <MergeFitLines theme={theme} lines={choice.mergeFit} /> : null}
+        </>
       )}
     </View>
   );

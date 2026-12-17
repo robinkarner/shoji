@@ -2,6 +2,8 @@
 // hört zu. Eigene Datei ohne Router, damit auch das Board (Touch, CreateFab) ihn setzen kann, ohne expo-router zu laden
 // (tests/components/BoardNative.test.tsx rendert das Board ohne Router).
 
+import type { ToastClear } from '@/core/layout/toastClear';
+
 let bottomInset: number | null = null;
 const listeners = new Set<() => void>();
 
@@ -25,6 +27,23 @@ export function getToastBottomInset(): number | null {
 export function subscribeToastBottomInset(listener: () => void): () => void {
   listeners.add(listener);
   return () => listeners.delete(listener);
+}
+
+// GP3 (Gebrauchsprobe 1.1-GL): what the NEXT toast keeps clear of (core/layout/toastClear) – set right before an action whose toast
+// must not cover what it changed (the pinboard's resize: the card), taken by the store's showToast into that toast (`clearOf`)
+// and cleared by the caller once the action has answered (an action that wrote nothing shows no toast)
+let nextClear: ToastClear | null = null;
+
+/** The next toast keeps clear of `clear` (null: forget it). */
+export function setNextToastClear(clear: ToastClear | null): void {
+  nextClear = clear;
+}
+
+/** The rectangle for the toast shown now, once (appStore showToast). */
+export function takeNextToastClear(): ToastClear | null {
+  const c = nextClear;
+  nextClear = null;
+  return c;
 }
 
 // R13-U11-B2: open windows that draw the toast themselves (ToastCard.tsx WindowToast) – the root's host draws nothing meanwhile

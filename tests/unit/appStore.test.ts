@@ -20,7 +20,7 @@ import { SEEDED_FLAG } from '../../src/core/store/repository';
 import type { SyncDataDiff } from '../../src/core/sync/materialize';
 import { linkId } from '../../src/core/sync/schema';
 import { coldStartReport, onDbWrite, resetPerfMarks } from '../../src/dev/perfMarks';
-import { datasetMark, DEVICE_SYNC_FLAGS, getRepository, LAST_COLUMN_HINT, setRepositoryForTests, useAppStore } from '../../src/ui/state/appStore';
+import { datasetMark, DEVICE_SYNC_FLAGS, getRepository, LAST_COLUMN_HINT, PARTLY_ELSEWHERE_NOTE, setRepositoryForTests, useAppStore } from '../../src/ui/state/appStore';
 import { useTitleEdit } from '../../src/ui/state/itemUi';
 import { SYNC_FLAGS } from '../../src/ui/state/syncStore';
 
@@ -864,10 +864,12 @@ describe('appStore: Undo/Redo nach einem Abgleich (Ziel gegen aktuelle Spalten u
     expect((await getRepository().allItems()).find((i) => i.id === x.id)?.columnId).toBe(c1.id);
     expect((await getRepository().undo.all()).map((e) => e.label)).toEqual(['Aufgabe angelegt']);
     expect(state().canRedo).toBe(false);
-    // der nächste Schritt ist der davor
+    // der nächste Schritt ist der davor – WN1 (RV-W1-2, W1-4): das Element steht nicht mehr, wie das Anlegen es hinterließ (der
+    // verworfene Schritt ließ es in c1), also bleibt es stehen, und der Hinweis sagt es (vorher: gelöscht samt der Änderung)
     await state().undo();
-    expect(state().items[x.id]).toBeUndefined();
-    expect(state().toast?.text).toBe('Rückgängig: Aufgabe angelegt');
+    expect(state().items[x.id]?.columnId).toBe(c1.id);
+    expect((await getRepository().allItems()).find((i) => i.id === x.id)?.columnId).toBe(c1.id);
+    expect(state().toast?.text).toBe(`Rückgängig: Aufgabe angelegt · ${PARTLY_ELSEWHERE_NOTE}`);
   });
 
   it('Redo auf eine vom Abgleich entfernte Spalte: ebenso abgewiesen und verworfen', async () => {

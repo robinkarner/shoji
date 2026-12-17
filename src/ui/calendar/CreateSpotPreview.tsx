@@ -22,7 +22,7 @@ import { type RefObject, useCallback, useEffect, useLayoutEffect, useMemo, useRe
 import { Dimensions, type LayoutChangeEvent, Platform, Pressable, type PressableStateCallbackType, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { CREATE_KINDS } from '@/core/domain/calendarCreate';
+import { CREATE_KINDS, createRingSpeech, createRingText, createRingWords } from '@/core/domain/calendarCreate';
 import type { KindChoice } from '@/core/domain/itemKind';
 import { minutesOf } from '@/core/domain/isoWeek';
 import { newItemAt } from '@/core/domain/moveRules';
@@ -44,9 +44,10 @@ import {
   spotBarSize,
   spotLineHeight,
   type SpotRect,
-  spotRing,
+  spotRingFirst,
   type SpotRing,
   type SpotRingInput,
+  spotRingWordings,
   type SpotSide,
   spotWords,
 } from '@/core/layout/createSpot';
@@ -191,10 +192,17 @@ function SpotRingView({ date, place, width, pxPerMin = 0, sections, inset = 0, h
   const theme = useTheme();
   const { spot, y, seen, place: placeText } = useCreateSpot();
   const settings = useAppStore((s) => s.settings);
-  const words = useMemo(() => spotWords(placeText, 'semibold'), [placeText]);
-  // a long range name breaks at its syllables (soft hyphens, r13-si1); the assistive name keeps the plain text (SI-E3)
+  // r14-gl3 part A (G-E3, N369; an exception of E31): „Neuer Eintrag“ in ink2, regular, in the hour grid with the snapped
+  // start small behind it; the place stays in the bar's name, the assistive name says „Neuer Eintrag, Abend, Dienstag“
+  // (calendarCreate createRingText). Überholt: the place's name semibold in ink (r14-al2, E51)
+  const ringText = useMemo(() => createRingText(spot ?? { kind: 'allDay', date }, placeText), [spot, date, placeText]);
+  // what the ring may say, the first that stands in it (spotRingFirst): R14-GL3-G1 – in the hour grid „Neuer Eintrag · 13:45“ in one
+  // line, else „Neuer Eintrag“ over „13:45“ without the dot, else the time alone (spotRingWordings, one rule at every width)
+  const wordings = useMemo(() => spotRingWordings(ringText.text, ringText.time, createRingWords(ringText), 'regular'), [ringText]);
+  const places = useMemo(() => wordings.map((w) => w.choice), [wordings]);
+  // a word too long for a narrow day breaks at its syllables (soft hyphens, r13-si1); the assistive name keeps the plain text (SI-E3)
   const textRef = useRef<Text>(null);
-  const shownPlace = useShownText(placeText, 'chip', textRef);
+  const shownPlace = useShownText(ringText.text, 'chip', textRef);
   if (!spot || spot.date !== date) return null;
   // the area the ring stays in and where it would stand: the all-day cell and the press's range (the press in the middle of the
   // place's line), the hour grid (the snapped start, as high as the default duration)
@@ -216,7 +224,8 @@ function SpotRingView({ date, place, width, pxPerMin = 0, sections, inset = 0, h
     const end = n.end ? minutesOf(n.end) * pxPerMin : start;
     where = { anchor: start, at: start, area: { top: 0, bottom: height ?? 0 }, slot: end - start };
   }
-  const ring = spotRing({ width, place: words, busy: items, ...where });
+  const { ring, place: said } = spotRingFirst({ width, busy: items, ...where }, places);
+  const wording = wordings[said]?.wording;
   const { edges } = ring;
   return (
     <>
@@ -234,10 +243,18 @@ function SpotRingView({ date, place, width, pxPerMin = 0, sections, inset = 0, h
             ref={textRef}
             onLayout={shownPlace.onLayout}
             numberOfLines={ring.placeLines}
-            accessibilityLabel={placeText}
-            style={[styles.place, ring.placeSmall ? styles.placeSmall : null, { top: ring.placeTop - SPOT_RING, color: theme.c.ink, fontFamily: FONT.uiSemibold }]}
+            accessibilityLabel={createRingSpeech(placeText, date)}
+            style={[styles.place, ring.placeSmall ? styles.placeSmall : null, { top: ring.placeTop - SPOT_RING, color: theme.c.ink2, fontFamily: FONT.ui }]}
           >
-            {shownPlace.shown}
+            {wording === 'time' ? (
+              ringText.time
+            ) : (
+              <>
+                {shownPlace.shown}
+                {wording === 'oneLine' ? <Text style={styles.placeTime}>{` · ${ringText.time}`}</Text> : null}
+                {wording === 'twoLines' ? <Text style={styles.placeTime}>{`\n${ringText.time}`}</Text> : null}
+              </>
+            )}
           </Text>
         ) : null}
       </View>
@@ -496,6 +513,8 @@ const styles = StyleSheet.create({
   fill: { position: 'absolute', left: 0, right: 0 },
   place: { position: 'absolute', left: SPOT_PAD, right: SPOT_PAD, fontSize: TYPE.chip, lineHeight: SPOT_LINE, pointerEvents: 'none' },
   placeSmall: { fontSize: SPOT_SMALL.font, lineHeight: SPOT_SMALL.line },
+  // r14-gl3 (G-E3): the clock time behind „Neuer Eintrag“, a size smaller
+  placeTime: { fontSize: SPOT_SMALL.font },
   layer: { position: 'absolute', top: 0, right: 0, bottom: 0, zIndex: 19, pointerEvents: 'box-none' },
   // the bar „Aufgabe | Termin | Spalte“ lies free beside the place (since AK): a control
   bar: { position: 'absolute', borderWidth: SPOT_EDGE, borderRadius: RADIUS.control, overflow: 'hidden' },

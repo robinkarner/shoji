@@ -307,7 +307,13 @@ test.describe('Kalender Maus: der erste Klick wählt die Fläche, der zweite leg
     await expect(geist(page)).toHaveCount(1);
     await page.waitForTimeout(300);
     expect(await created(page, before), 'der erste Klick legt nichts an').toHaveLength(0);
-    await expect(geistRing(page)).toContainText('Vormittag');
+    // r14-gl3 part A (G-E3, L-78 with N369, an exception of E31): the ring says „Neuer Eintrag“ – regular, no drawn cursor –,
+    // the assistive name with the place and the day; the place stays in the bar's name
+    await expect(geistRing(page)).toContainText('Neuer Eintrag');
+    await expect(geistRing(page)).not.toContainText('Vormittag');
+    const words = geistRing(page).getByText('Neuer Eintrag', { exact: true });
+    await expect(words).toHaveAttribute('aria-label', 'Neuer Eintrag, Vormittag, Dienstag');
+    expect(await words.evaluate((el) => getComputedStyle(el).fontWeight), 'normales Gewicht').toBe('400');
     await expect(geist(page), 'die Leiste ist die Gruppe mit dem Ort im Namen').toHaveAttribute('aria-label', 'Neu: Vormittag');
     // the ring: a solid 2-px edge (accent) on accentWash (r14-fa, ME3), without a shadow; the bar lifted as a menu (E62)
     const edge = await geistRing(page).evaluate((el) => {
@@ -400,7 +406,7 @@ test.describe('Kalender Maus: der erste Klick wählt die Fläche, der zweite leg
     const before = await storedItems(page);
     const x = await dayX(page, 'Mo 5');
     await page.mouse.click(x, (await hourY(page, '15:00')) + 6);
-    await expect(geistRing(page)).toContainText('15:00');
+    await expect(geistRing(page)).toContainText(/Neuer Eintrag\s*·\s*15:00/);
     await expect(geistArt(page), 'an einer Uhrzeit passt der Termin').toHaveAttribute('data-createkind', 'event');
     expect(await geistArten(page), '„Aufgabe“ links, auch in „Stunden“').toEqual(['task', 'event']);
     await expectInDay(page, 'Mo 5');
@@ -548,9 +554,12 @@ test.describe('Kalender Maus: der erste Klick wählt die Fläche, der zweite leg
     expect(ring.y + ring.height, 'der Ring reicht über den Block').toBeGreaterThan(block.y + 8);
     // R14-AK-G1, G3 (N224): the time stands in the free strip above the block, whole; the edge is
     // full in the accent only there, over the block quiet
-    await expect(geistRing(page)).toContainText('10:15');
-    const time = await geistRing(page).getByText('10:15').evaluate((el) => ({ cut: el.scrollWidth > el.clientWidth, bottom: el.getBoundingClientRect().bottom }));
-    expect(time.cut, 'die Uhrzeit ganz').toBe(false);
+    // r14-gl3 (G-E3, L-78 with N369): „Neuer Eintrag · 10:15“ – the words with the time small behind them, whole
+    await expect(geistRing(page)).toContainText(/Neuer Eintrag\s*·\s*10:15/);
+    const time = await geistRing(page)
+      .getByText(/Neuer Eintrag\s*·\s*10:15/)
+      .evaluate((el) => ({ cut: el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight + 1, bottom: el.getBoundingClientRect().bottom }));
+    expect(time.cut, 'Worte und Uhrzeit ganz').toBe(false);
     expect(time.bottom, 'über dem Block').toBeLessThanOrEqual(block.y + 1);
     const edge = await geistRing(page).evaluate((el) => {
       const full = el.nextElementSibling as HTMLElement;
@@ -626,9 +635,11 @@ test.describe('Kalender iPad hoch (Touch): Tipp wählt, Tipp legt an; ein Weg je
     await expectTouchZiel(geistArt(page, 'task'), 44, { name: '„Aufgabe“ am Geist' });
     await expectTouchZiel(geistArt(page, 'event'), 44, { name: '„Termin“ am Geist' });
     await expectTouchZiel(geistSpalte(page), 44, { name: 'Spalten-Chip am Geist' });
-    // the long range name breaks at its syllables (soft hyphens, r13-si1) – found by its shown text
-    await expect(geistRing(page)).toContainText(shownTextPattern('Nachmittagsschicht', false));
-    await expectLesbar(byShownText(geistRing(page), 'Nachmittagsschicht'), { name: 'Ort im Ring', ausnahme: IN_DAY });
+    // r14-gl3 (G-E3, L-78 with N369): the ring says „Neuer Eintrag“ (before: the long range name), the place stays in the bar's
+    // name; a word too long for the day breaks at its syllables (soft hyphens, r13-si1) – found by its shown text
+    await expect(geistRing(page)).toContainText(shownTextPattern('Neuer Eintrag', false));
+    await expect(geist(page)).toHaveAttribute('aria-label', 'Neu: Nachmittagsschicht');
+    await expectLesbar(byShownText(geistRing(page), 'Neuer Eintrag'), { name: 'Worte im Ring', ausnahme: IN_DAY });
     await expectLesbar(geistArt(page, 'task').getByText('Aufgabe'), { name: '„Aufgabe“' });
     await expectLesbar(geistArt(page, 'event').getByText('Termin'), { name: '„Termin“' });
     // R14-AL2-B8: the column's name whole, broken after „/“ („Interessen/“, „Projekte“) – never inside a word; its name for
@@ -652,6 +663,29 @@ test.describe('Kalender iPad hoch (Touch): Tipp wählt, Tipp legt an; ein Weg je
     await legeAn(page, { kind: 'event', touch: true });
     const [made] = await expectCreated(page, before, 1, 'der zweite Tipp legt genau ein Element an');
     expect(made).toMatchObject({ kind: 'event', date: '2026-10-06', timeRangeId: 'tr-nachmittag', columnId: 'col-3' });
+  });
+
+  // R14-GL3-B1, G1 (Sammelrunde „schluss“ of Los 1.1-GL): in „Stunden“ a narrow day broke „Neuer Eintrag · 15:00“ after the dot – it
+  // hung at a line's end or start. One rule now: all in one line, else „Neuer Eintrag“ over „15:00“ without the dot
+  // (core spotRingWordings); the desktop keeps one line (the case „Stunden“ above)
+  test('Stunden, schmaler Tag (820 und 1180 × 820): „Neuer Eintrag · 15:00“ nur in einer Zeile, sonst „Neuer Eintrag“ über „15:00“ ohne Punkt', async ({ page }) => {
+    for (const [w, h] of [
+      [820, 1180],
+      [1180, 820],
+    ] as const) {
+      await scene(page, w, h);
+      await hours(page);
+      await tap(page, { x: await dayX(page, 'Mo 5'), y: (await hourY(page, '15:00')) + 6 });
+      await expect(geist(page)).toHaveCount(1);
+      const shown = await geistRing(page)
+        .getByText(/Eintrag/)
+        .first()
+        .evaluate((el) => {
+          const lh = parseFloat(getComputedStyle(el).lineHeight);
+          return { text: (el as HTMLElement).innerText.replace(/­/g, ''), lines: Math.round(el.getBoundingClientRect().height / lh) };
+        });
+      if (shown.text.includes('·')) expect(shown.lines, `${w}: alles in einer Zeile`).toBe(1);
+      else expect(shown.text, `${w}: „Neuer Eintrag“ über „15:00“ (oder eine der kürzeren Fassungen)`).toMatch(/^(Neuer Eintrag(\n15:00)?|15:00)$/);      expect(shown.text, `${w}: nie ein Punkt am Zeilenrand`).not.toMatch(/·\n|\n·/);    }
   });
 
   test('eine Form an sechs Stellen (820, 1180 × 820, 780 × 820): beide Wörter und die Spalte, 91 px hoch, kein Element des Tags berührt (E62)', async ({ page }) => {
@@ -759,7 +793,8 @@ test.describe('Kalender Handy (Touch): Tipp wählt, Tipp auf „Aufgabe“ öffn
     const sec = await boxOf(page.locator(`${CUR} [aria-label="Vormittag"]`).first());
     await tap(page, { x: head.x + head.width / 2, y: sec.y + 30 });
     await expect(geist(page)).toHaveCount(1);
-    await expect(geistRing(page)).toContainText('Vormittag');
+    await expect(geistRing(page)).toContainText('Neuer Eintrag');
+    await expect(geist(page)).toHaveAttribute('aria-label', 'Neu: Vormittag');
     await expectTouchZiel(geistArt(page, 'task'), 44, { name: '„Aufgabe“ am Geist (Handy)' });
     await expectTouchZiel(geistSpalte(page), 44, { name: 'Spalten-Chip am Geist (Handy)' });
     // E62 (R14-AL2-B7): both words on the phone too, the column's name whole

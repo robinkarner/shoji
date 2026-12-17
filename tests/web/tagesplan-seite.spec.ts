@@ -203,11 +203,16 @@ test.describe('Tagesplan: Menü „Ansicht“ (r14-tp2, TP-E11)', { tag: ['@desk
 
 test.describe('Tagesplan: leise im Hintergrund (r14-tp2 Anf. 6)', { tag: ['@desktop', '@tagesplan'] }, () => {
   test('(f) verborgen rendert der Tagesplan 0-mal bei einer Änderung im Wochenboard; Gegenfall: die Kasterl des Boards', async ({ page }) => {
-    await installRenderCounter(page, ['DayPlanLive', 'DayPage', 'DayHeaderImpl', 'CardView']);
+    // r14-tp3: the timeline's parts too (the rail, its rows, the list without a clock time, the day plan's cards)
+    const quiet = ['DayPlanLive', 'DayPage', 'DayHeaderImpl', 'DayRail', 'DayRowView', 'ItemRow', 'DayLoose', 'LooseCard', 'DayCardBody'];
+    await installRenderCounter(page, [...quiet, 'CardView']);
     await gotoReady(page, '/tagesplan');
     await expect(dayPage(page)).toBeVisible();
+    // r14-tp3: an element the day plan shows (a change of another day would not touch it even if it were awake)
+    const ids = await dayPage(page).locator('[data-checkfor]').evaluateAll((els) => els.map((e) => e.getAttribute('data-checkfor') ?? '').filter((id) => id && !id.includes('~')));
+    expect(ids.length, 'the day plan shows an element with a circle').toBeGreaterThan(0);
     await ansicht(page, 'Wochenboard');
-    const check = page.locator(`${SCENE} [data-checkfor]`).first();
+    const check = page.locator(`${SCENE} [data-checkfor="${ids[0]}"]`).first();
     await expect(check).toBeVisible();
     await countsStill(page);
     await startRenderCount(page);
@@ -216,7 +221,7 @@ test.describe('Tagesplan: leise im Hintergrund (r14-tp2 Anf. 6)', { tag: ['@desk
     const counts = await readRenderCount(page);
     console.log(`[tp2] renders for a check on the board: ${JSON.stringify(counts)}`);
     expect(counts.CardView ?? 0, 'counter case: the board renders its card').toBeGreaterThan(0);
-    for (const name of ['DayPlanLive', 'DayPage', 'DayHeaderImpl']) expect(counts[name] ?? 0, `${name} renders nothing while hidden`).toBe(0);
+    for (const name of quiet) expect(counts[name] ?? 0, `${name} renders nothing while hidden`).toBe(0);
     // shown again: its head reads the change in the same step (it stands)
     await ansicht(page, 'Tagesplan');
     await expect(eyebrow(page)).toHaveText('Heute · KW 41');

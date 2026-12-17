@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { CREATE_KINDS, createColumnId, createDay, createDefaults, type CreateDefaultsInput, createKindAt, createPlaceText, plusEventSpan } from '../../src/core/domain/calendarCreate';
+import { CREATE_KINDS, createColumnId, createDay, createDefaults, type CreateDefaultsInput, createKindAt, createPlaceText, createRingSpeech, createRingText, createRingWords, NEW_ENTRY_TEXT, plusEventSpan } from '../../src/core/domain/calendarCreate';
 import { hhmmOf, minutesOf } from '../../src/core/domain/isoWeek';
 import { applyPatch } from '../../src/core/domain/moveRules';
 import { daySlot, effectiveSlotId, plainSlot, todaySlot } from '../../src/core/domain/slots';
@@ -210,5 +210,30 @@ describe('createPlaceText – the chosen place in words (E51)', () => {
     expect(createPlaceText({ kind: 'time', date: DATE, minute: 14 * 60 + 10 }, 15, 60)).toBe('14:00');
     expect(createPlaceText({ kind: 'range', date: DATE, timeRangeId: 'nm' }, 15, 60, 'Nachmittag')).toBe('Nachmittag');
     expect(createPlaceText({ kind: 'allDay', date: DATE }, 15, 60)).toBe('Ganztägig');
+  });
+});
+
+// r14-gl3 part A (G-E3; N369, an exception of E31): the ring says „Neuer Eintrag“, in the hour grid with the snapped start
+// small behind it; the place is no longer written in it (the bar's name keeps it, „Neu: Abend“), the assistive name says all three
+describe('createRingText – the words in the ring (r14-gl3, G-E3)', () => {
+  it('„Neuer Eintrag“ in a range and in the all-day row, without the place', () => {
+    expect(NEW_ENTRY_TEXT).toBe('Neuer Eintrag');
+    expect(createRingText({ kind: 'range', date: DATE, timeRangeId: 'nm' }, 'Nachmittag')).toEqual({ text: 'Neuer Eintrag', time: undefined });
+    expect(createRingText({ kind: 'allDay', date: DATE }, 'Ganztägig')).toEqual({ text: 'Neuer Eintrag', time: undefined });
+  });
+
+  it('in the hour grid the snapped start behind it („Neuer Eintrag · 13:45“)', () => {
+    const spot = { kind: 'time' as const, date: DATE, minute: 13 * 60 + 50 };
+    const place = createPlaceText(spot, 15, 60);
+    expect(place).toBe('13:45');
+    expect(createRingText(spot, place)).toEqual({ text: 'Neuer Eintrag', time: '13:45' });
+    expect(createRingWords(createRingText(spot, place))).toBe('Neuer Eintrag · 13:45');
+    expect(createRingWords(createRingText({ kind: 'allDay', date: DATE }, 'Ganztägig'))).toBe('Neuer Eintrag');
+  });
+
+  it('the assistive name: „Neuer Eintrag“, the place, the weekday', () => {
+    expect(createRingSpeech('Abend', DATE)).toBe('Neuer Eintrag, Abend, Dienstag');
+    expect(createRingSpeech('13:45', '2026-10-18')).toBe('Neuer Eintrag, 13:45, Sonntag');
+    expect(createRingSpeech('Ganztägig', '2026-10-12')).toBe('Neuer Eintrag, Ganztägig, Montag');
   });
 });

@@ -1,5 +1,5 @@
-// r14-gf11 (Auftrag runde14-1.0.1 Paket GF11 requirements 1 and 2; N222): the four
-// rules of the static guards (scripts/statische-wachen.mjs, npm run check:statisch) on small sources in memory. Each rule has a
+// r14-gf11 (Auftrag runde14-1.0.1 Paket GF11 requirements 1 and 2; N222): the rules
+// (four, since r14-gl7 five with mixed-animated-style) of the static guards (scripts/statische-wachen.mjs, npm run check:statisch) on small sources in memory. Each rule has a
 // counter-probe that must be red (a new violation) and fine cases that must stay silent; the known list may only shrink.
 
 // TypeScript 6 no longer includes @types/node by itself (types: []); the guard reads files.
@@ -67,6 +67,38 @@ describe('static guards: one counter-probe per rule is red, the fine cases stay 
     expect(rulesOf('src/ui/drag/a.ts', text)).toEqual(['hold-gesture']);
     expect(rulesOf('src/ui/drag/holdGesture.ts', text, { holdHomes: new Set(['src/ui/drag/holdGesture.ts']) })).toEqual([]);
   });
+
+  it('mixed-animated-style (r14-gl7, KP-1): layout and fast-path values in one style are found, two styles and other hooks are not', () => {
+    const ANIM = `import { useAnimatedStyle, useDerivedValue } from 'react-native-reanimated';\n`;
+    const bad = [
+      ANIM,
+      `export function Box({ w, x, c }: { w: { value: number }; x: { value: number }; c: { value: string } }) {`,
+      `  const style = useAnimatedStyle(() => ({ width: w.value, transform: [{ translateX: x.value }] }));`,
+      `  const tint = useAnimatedStyle(() => {`,
+      `    const top = x.value;`,
+      `    return { top, backgroundColor: c.value };`,
+      `  });`,
+      `  return [style, tint];`,
+      `}`,
+    ].join('\n');
+    const fine = [
+      ANIM,
+      `export function Box({ w, x }: { w: { value: number }; x: { value: number } }) {`,
+      `  const size = useAnimatedStyle(() => ({ width: w.value, height: w.value }));`,
+      `  const motion = useAnimatedStyle(() => ({ opacity: 1, zIndex: 2, transform: [{ translateX: x.value }] }));`,
+      `  const both = useDerivedValue(() => ({ width: w.value, opacity: 1 }));`,
+      `  return [size, motion, both];`,
+      `}`,
+    ].join('\n');
+    // a hook of the app that is only called useAnimatedStyle is none of Reanimated
+    const own = `const useAnimatedStyle = (f: () => object) => f();\nexport const s = useAnimatedStyle(() => ({ width: 1, opacity: 1 }));\n`;
+    expect(checkSource('src/ui/a.tsx', bad)).toMatchObject([
+      { rule: 'mixed-animated-style', line: 4, at: 'Box/style' },
+      { rule: 'mixed-animated-style', line: 5, at: 'Box/tint' },
+    ]);
+    expect(rulesOf('src/ui/b.tsx', fine)).toEqual([]);
+    expect(rulesOf('src/ui/c.tsx', own)).toEqual([]);
+  });
 });
 
 describe('exception with a reason', () => {
@@ -120,7 +152,8 @@ describe('known list: only shrinks', () => {
   it('every known entry names a rule, a package and a positive count', () => {
     for (const k of KNOWN) {
       expect(Object.keys(RULES)).toContain(k.rule);
-      expect(k.pkg).toMatch(/^GF\d+$/);
+      // a package (GF…) or, for mixed styles beyond the board (r14-gl7), the item of the core study that removes them (KP-1)
+      expect(k.pkg).toMatch(/^(GF\d+|KP-\d+)$/);
       expect(k.count).toBeGreaterThan(0);
     }
   });

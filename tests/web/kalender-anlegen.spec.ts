@@ -512,7 +512,9 @@ test.describe('Kalender iPad hoch (Touch): Fläche wählen, dann anlegen; das ei
     const sp = await sectionPoint(page, 'Di 6', 'Vormittag');
     await tap(page, sp);
     await expect(preview(page)).toHaveCount(1);
-    await expect(geistRing(page)).toContainText('Vormittag');
+    // r14-gl3 (G-E3, L-78 with N369): the ring says „Neuer Eintrag“, the place stays in the bar's name
+    await expect(geistRing(page)).toContainText('Neuer Eintrag');
+    await expect(preview(page)).toHaveAttribute('aria-label', 'Neu: Vormittag');
     await expect(geistArt(page)).toHaveAttribute('data-createkind', 'task');
     expect((await boxOf(geistArt(page))).height, 'die Knöpfe sind Touch-Ziele').toBeGreaterThanOrEqual(44);
     // a tap beside discards it – nothing is created
@@ -525,7 +527,9 @@ test.describe('Kalender iPad hoch (Touch): Fläche wählen, dann anlegen; das ei
     await hours(page, true);
     const x = await dayX(page, 'Mo 5');
     await tap(page, { x, y: (await hourY(page, '15:00')) + 6 });
-    await expect(geistRing(page)).toContainText('15:00');
+    // R14-GL3-G1 (Sammelrunde „schluss“): the iPad's day (107 px) holds „Neuer Eintrag · 15:00“ not in one line – the words over the
+    // time, without the dot
+    await expect(geistRing(page)).toContainText(/Neuer Eintrag\s+15:00/);
     await expect(geistArt(page)).toHaveAttribute('data-createkind', 'event');
     await legeAn(page, { touch: true });
     await expectFresh(page, 'Termin');
@@ -541,9 +545,12 @@ test.describe('Kalender iPad hoch (Touch): Fläche wählen, dann anlegen; das ei
     const before = await storedItems(page);
     const sp = await sectionPoint(page, 'Mi 7', 'Nachmittagsschicht');
     await tap(page, sp);
-    await expect(geistRing(page)).toContainText(shownTextPattern('Nachmittagsschicht', false));
-    const text = geistRing(page).getByText(shownTextPattern('Nachmittagsschicht', false));
-    expect(await text.evaluate((el) => el.scrollHeight <= el.clientHeight + 1), 'der ganze Name, nicht gekürzt').toBe(true);
+    // r14-gl3 (G-E3, L-78 with N369): the ring says „Neuer Eintrag“ whole (before: the range's long name), the place stays in the
+    // bar's name
+    await expect(geistRing(page)).toContainText(shownTextPattern('Neuer Eintrag', false));
+    await expect(preview(page)).toHaveAttribute('aria-label', 'Neu: Nachmittagsschicht');
+    const text = geistRing(page).getByText(shownTextPattern('Neuer Eintrag', false));
+    expect(await text.evaluate((el) => el.scrollHeight <= el.clientHeight + 1), 'die ganzen Worte, nicht gekürzt').toBe(true);
     await page.keyboard.press('Escape');
     await expect(preview(page)).toHaveCount(0);
     const grid = await boxOf(page.locator(CUR).last());
@@ -554,7 +561,7 @@ test.describe('Kalender iPad hoch (Touch): Fläche wählen, dann anlegen; das ei
     const row = await boxOf(page.locator(`${SCENE} [data-alldayrow]`).first());
     const ring = await boxOf(geistRing(page));
     expect(ring.y >= row.y - 0.5 && ring.y + ring.height <= row.y + row.height + 0.5, 'der Ring steht in der Zeile').toBe(true);
-    await expect(geistRing(page)).toContainText('Ganztägig');
+    await expect(geistRing(page)).toContainText('Neuer Eintrag');
     // „Aufgabe“ lies in the bar over the grid and takes the tap
     const task = await boxOf(geistArt(page, 'task'));
     const low = { x: task.x + task.width / 2, y: task.y + task.height / 2 };
@@ -596,7 +603,8 @@ test.describe('Kalender Handy (Touch): Fläche wählen, dann die Details-Seite m
     const head = await boxOf(page.locator(`${CUR} [aria-label^="Fr 9"]`).first());
     const sec = await boxOf(page.locator(`${CUR} [aria-label="Abendaktivität"]`).first());
     await tap(page, { x: head.x + head.width / 2, y: sec.y + sec.height - 12 });
-    await expect(geistRing(page)).toContainText('Abendaktivität');
+    await expect(geistRing(page)).toContainText('Neuer Eintrag');
+    await expect(preview(page)).toHaveAttribute('aria-label', 'Neu: Abendaktivität');
     await expect(geist(page)).toHaveCount(1);
     await legeAn(page, { kind: 'task', touch: true });
     const [made] = await expectCreated(page, before, 1, 'ein Element');

@@ -128,7 +128,7 @@ export function TimeModeSwitch({ theme, item, touch, width, timeRanges, defaultD
         ]}
         onChange={(v) => {
           onAsk?.(v === 'range' && timeRanges.length === 0);
-          const p = timeModePick(item, v, timeRanges[0]?.id, defaultDurationMin);
+          const p = timeModePick(item, v, timeRanges, defaultDurationMin);
           if (p) onPick(p);
         }}
       />

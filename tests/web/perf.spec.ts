@@ -836,7 +836,8 @@ test.describe('Perf Web (Plan §10) @perf', { tag: ['@desktop', '@board', '@mess
         device: `Desktop-Chrome (headless), ${os.cpus()[0]?.model.trim() ?? 'CPU unbekannt'}, ${os.cpus().length} logische Kerne, ${Math.round(os.totalmem() / 2 ** 30)} GB RAM`,
         os: `${os.type()} ${os.release()} (${os.arch()})`,
         browser: `Chrome ${browser.version()} (Playwright ${testInfo.config.version}, headless)`,
-        build: 'Expo-Web-Dev-Server (Metro, Dev-Bundle, nicht minifiziert), http://localhost:8082',
+        // R14-WN4-B3: the target as the run had it (playwright.config.ts: test build 8087, APP_ZIEL=dev the dev server 8088)
+        build: `${process.env.APP_ZIEL === 'dev' ? 'Expo-Web-Dev-Server (Metro, Dev-Bundle, nicht minifiziert)' : 'Testfassung (expo export --dev --no-minify)'}, ${String(testInfo.project.use.baseURL)}`,
         revision: gitRevision(),
         viewport: '1600 × 900',
         clock: 'Date verankert auf 2026-10-09 10:00 Europe/Vienna (fixtures.ts), Timer/rAF echt',

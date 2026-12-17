@@ -13,15 +13,20 @@ import {
   emptyConnectionInput,
   encodeConnection,
   inputOf,
+  isServerFolder,
   openConnection,
   parseConnection,
   sameConnectionPlace,
+  SERVER_FOLDER_LABEL,
+  SERVER_FOLDER_PATH,
+  SERVER_FOLDER_STORE_LABEL,
+  serverFolderConnection,
   type ConnectionSpec,
 } from '../../src/core/sync/connections';
 import { drain, type HttpPort, storeError, textOf, type FileStore } from '../../src/core/sync/fileStore';
 import { githubStore } from '../../src/core/sync/github';
 import { httpTransport } from '../../src/core/sync/httpTransport';
-import { parseMultistatus, webdavStore } from '../../src/core/sync/webdav';
+import { isSameOriginPath, parseMultistatus, webdavStore } from '../../src/core/sync/webdav';
 import { FakeGitHub } from '../fakes/githubFake';
 
 const GH: ConnectionSpec = { provider: 'github', owner: 'anna', repo: 'kalender-sync', dir: 'daten', token: 'github_pat_x' };
@@ -118,6 +123,64 @@ describe('describing, comparing, storing', () => {
     expect(s.label).toBe('GitHub');
     await expect(s.verify()).resolves.toMatchObject({ fullName: 'anna/kalender-sync' });
     expect(openConnection(DAV, port, 'iPad').label).toBe('Nextcloud/WebDAV');
+  });
+});
+
+describe('Los 1.1-W W2: „Ordner auf diesem Server“', () => {
+  const SERVER = serverFolderConnection();
+  /** Records what the store sends; answers as a WebDAV server with an empty folder, or not at all (`down`). */
+  function recorder(down = false) {
+    const sent: { url: string; method: string; auth?: string }[] = [];
+    const port: HttpPort = {
+      browser: true,
+      now: () => 0,
+      fetch: async (url, init) => {
+        sent.push({ url, method: init.method, auth: init.headers?.Authorization });
+        if (down) throw new TypeError('Failed to fetch');
+        const status = init.method === 'PROPFIND' ? 207 : 404;
+        const body = status === 207 ? `<d:multistatus xmlns:d="DAV:"><d:response><d:href>${new URL(url, 'http://x').pathname}</d:href><d:propstat><d:prop><d:resourcetype><d:collection/></d:resourcetype></d:prop></d:propstat></d:response></d:multistatus>` : '';
+        return { status, headers: { get: () => null }, text: async () => body };
+      },
+    };
+    return { sent, port };
+  }
+
+  it('relative address, no login; shown, stored and renewed as its own provider', () => {
+    expect(SERVER).toEqual({ provider: 'webdav', url: SERVER_FOLDER_PATH, user: '', password: '', dir: 'shoji' });
+    expect(isServerFolder(SERVER)).toBe(true);
+    expect(isServerFolder(DAV)).toBe(false);
+    expect(isServerFolder(GH)).toBe(false);
+    expect(isSameOriginPath('/sync/')).toBe(true);
+    expect(isSameOriginPath('//fremd.example.org/sync/')).toBe(false);
+    expect(isSameOriginPath('https://pi.tailnet.ts.net/sync/')).toBe(false);
+    expect(describeConnection(SERVER)).toEqual({ provider: 'webdav', providerLabel: SERVER_FOLDER_LABEL, account: '', location: '/sync/shoji' });
+    expect(connectionLabel(describeConnection(SERVER))).toBe('Ordner auf diesem Server · /sync/shoji');
+    expect(parseConnection(encodeConnection(SERVER))).toEqual(SERVER);
+    expect(inputOf(SERVER)).toBeUndefined();
+    expect(sameConnectionPlace(SERVER, SERVER)).toBe(true);
+    expect(sameConnectionPlace(SERVER, DAV)).toBe(false);
+  });
+
+  it('the store asks the same origin without Authorization; with a login the header is sent as before', async () => {
+    const own = recorder();
+    const store = openConnection(SERVER, own.port, 'iPad');
+    expect(store.label).toBe(SERVER_FOLDER_STORE_LABEL);
+    await store.list('');
+    expect(own.sent.length).toBeGreaterThan(0);
+    for (const s of own.sent) {
+      expect(s.url.startsWith('/sync/shoji'), s.url).toBe(true);
+      expect(s.auth).toBeUndefined();
+    }
+    const cloud = recorder();
+    await webdavStore({ url: DAV.url, user: 'anna', password: 'geheim', dir: 'daten' }, cloud.port).list('');
+    expect(cloud.sent[0]?.auth).toBe(`Basic ${btoa('anna:geheim')}`);
+  });
+
+  it('no answer from the own server is „offline“, never „CORS“ (that needs another origin)', async () => {
+    const own = recorder(true);
+    await expect(openConnection(SERVER, own.port, 'iPad').list('')).rejects.toMatchObject({ kind: 'offline' });
+    const cloud = recorder(true);
+    await expect(openConnection(DAV, cloud.port, 'iPad').list('')).rejects.toMatchObject({ kind: 'cors' });
   });
 });
 

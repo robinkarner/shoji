@@ -62,6 +62,9 @@ jest.mock('@/ui/state/appStore', () => {
 jest.mock('@/ui/app/StoreBoot', () => ({ exportNote: () => 'Download gestartet', exportOutcomeOf: () => 'unknown', saveExportJson: async () => 'unknown' }));
 jest.mock('@/platform/files', () => ({ fileSaveMode: 'download', SAVE_ACTION_LABEL: { download: 'Herunterladen', 'share-file': 'Teilen' }, MIME: { json: 'application/json' }, saveTextFile: jest.fn(async () => 'downloaded') }));
 jest.mock('@/ui/theme/useTheme', () => ({ useTheme: () => mockTheme }));
+// R14-WN2-B3: the notes before „Zusammenführen“ come from the import's plan (importWarning) – a stand-in here
+const mockFit: { lines: string[] } = { lines: [] };
+jest.mock('@/ui/settings/dataPackage', () => ({ importWarning: async () => ({ fit: mockFit.lines }) }));
 
 async function show() {
   await render(<BackupRows stacked={false} />);
@@ -231,6 +234,29 @@ describe('BackupRows (r13-k3)', () => {
     await act(async () => {});
     expect(mockBackups.restore).toHaveBeenCalledWith(expect.anything(), 'merge', { withoutBackup: true });
     expect(mockToast).toHaveBeenCalledWith('Sicherung zusammengeführt', true);
+  });
+
+  it('R14-WN2-B3: with sync, „Zusammenführen“ names before what does not fit and where it goes; the toast counts them', async () => {
+    mockState.bound = true;
+    const line = 'Zeitbereich „Abend“ 18:00–21:00 überschneidet sich mit „Abendaktivität“ 18:00–22:00: 6 Elemente kommen in „Abendaktivität“';
+    mockFit.lines = [line];
+    mockBackups.restore.mockImplementationOnce(async () => ({ kind: 'imported', changes: 8, undoable: true, stats: { added: 2, updated: 0, copies: 0, skipped: 1, removed: 0, moved: 6 } }) as never);
+    try {
+      await show();
+      await fireEvent.press(screen.getByRole('button', { name: 'Tägliche Sicherung vom 9.10.2026, 10:00 wiederherstellen' }));
+      await act(async () => {});
+      expect(screen.getByText(line)).toBeTruthy();
+      // „Ersetzen“ takes the backup as it is – nothing to name; back to „Zusammenführen“ at once (worked out once per question)
+      await fireEvent.press(screen.getByRole('button', { name: 'Wiederherstellen: Ersetzen' }));
+      expect(screen.queryByText(line)).toBeNull();
+      await fireEvent.press(screen.getByRole('button', { name: 'Wiederherstellen: Zusammenführen' }));
+      expect(screen.getByText(line)).toBeTruthy();
+      await fireEvent.press(screen.getByRole('button', { name: 'Zusammenführen' }));
+      await act(async () => {});
+      expect(mockToast).toHaveBeenCalledWith('Sicherung zusammengeführt · 6 in anderem Zeitbereich · 1 ausgelassen', true);
+    } finally {
+      mockFit.lines = [];
+    }
   });
 
   it('„Löschen …“ asks; „Ja, löschen“ removes; „Jetzt sichern“ says when nothing changed', async () => {

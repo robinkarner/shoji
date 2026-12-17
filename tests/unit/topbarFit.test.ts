@@ -10,6 +10,11 @@
 // tighter look of „all names“ (14 px, padding 10, gap 5) in two new stages 3 (centred, full brand) and 7 (left, the mark alone) –
 // ten stages; the numbers below are the six views' (the runs, the targets, the mode, ↷ from 1004). Überholt: the five views'
 // runs and numbers of r14-ze (RUNS_BEFORE, 684/633, stage 1 in the mode at 1440, ↷ from 1005).
+// r14-gl3 (G-E17 „Namen“; L-78 with N377 and N365): a new stage 8 right after 7 – all six names tight, the mark alone,
+// left, without the symbols (`icons: false`; the group 550 px) – eleven stages, the old 8, 9, 10 are 9, 10, 11. At the touch from
+// 820 (the iPad upright 820 exactly, 834 with 14 px to spare, 810 not), with a mouse from 882; 1180 touch, 1024 and 1440 mouse
+// unchanged; ↷ from 1004 unchanged. Überholt at 820 and 834 (N365's is now 9,
+// 794–819 at the touch) and the runs of r14-ph below 958 / 1020.
 // Überholt durch N187: the steps from the four views' tabs (sharedStep, fitWithChrome, topbarGeometry, tabWidths, r13-kz1/u13).
 
 import { describe, expect, it } from 'vitest';
@@ -53,7 +58,8 @@ import { VIEWS } from '../../src/ui/app/views';
 /**
  * SPEZ §2.4 (unchanged by K1, NOTIZ N197 §5), touch = iPad. r14-ph (ME20, requirement 3): with six
  * views 1440 keeps the full form centred, 1180 and 1194 at the touch the tight centred stage 3 with all names, 1024 with a mouse and
- * at the touch stage 7 (all names, the mark alone), 820 and 834 at the touch stage 8 (only the chosen name, full brand).
+ * at the touch stage 7 (all names, the mark alone). r14-gl3 (N377, N365): 820 and 834 at the touch stage 8 (all names without
+ * symbols, the mark alone; before only the chosen name with the full brand, now stage 9 – 810 at the touch).
  */
 const TARGETS: { width: number; touch: boolean; stage: TopbarStage }[] = [
   { width: 1920, touch: false, stage: 1 },
@@ -67,13 +73,17 @@ const TARGETS: { width: number; touch: boolean; stage: TopbarStage }[] = [
   { width: 1024, touch: true, stage: 7 },
   { width: 834, touch: true, stage: 8 },
   { width: 820, touch: true, stage: 8 },
-  { width: 768, touch: false, stage: 9 },
+  { width: 810, touch: true, stage: 9 },
+  { width: 768, touch: false, stage: 10 },
 ];
 
-/** The runs [from, to, stage] of a fresh start from 768 to 1920 px with six views (r14-ph, ME20). */
+/**
+ * The runs [from, to, stage] of a fresh start from 768 to 1920 px with six views (r14-ph, ME20; r14-gl3: stage 8 new – touch
+ * 820–957, mouse 882–1019; overhauled from the r14-ph runs mouse [768, 877, 9], [878, 1019, 8] and touch [768, 793, 9], [794, 957, 8]).
+ */
 const RUNS: Record<'mouse' | 'touch', [number, number, TopbarStage][]> = {
-  mouse: [[768, 877, 9], [878, 1019, 8], [1020, 1055, 7], [1056, 1111, 6], [1112, 1169, 5], [1170, 1203, 4], [1204, 1239, 3], [1240, 1297, 2], [1298, 1920, 1]],
-  touch: [[768, 793, 9], [794, 957, 8], [958, 1039, 7], [1040, 1095, 6], [1096, 1153, 5], [1154, 1171, 4], [1172, 1207, 3], [1208, 1265, 2], [1266, 1920, 1]],
+  mouse: [[768, 877, 10], [878, 881, 9], [882, 1019, 8], [1020, 1055, 7], [1056, 1111, 6], [1112, 1169, 5], [1170, 1203, 4], [1204, 1239, 3], [1240, 1297, 2], [1298, 1920, 1]],
+  touch: [[768, 793, 10], [794, 819, 9], [820, 957, 8], [958, 1039, 7], [1040, 1095, 6], [1096, 1153, 5], [1154, 1171, 4], [1172, 1207, 3], [1208, 1265, 2], [1266, 1920, 1]],
 };
 
 const runStage = (runs: [number, number, TopbarStage][], width: number) => runs.find(([a, b]) => width >= a && width <= b)![2];
@@ -145,17 +155,54 @@ describe('the views in the bar (SPEZ §2.3, §5)', () => {
         }
       }
     }
-    // all six names from the first width of stage 7 up, only the chosen one below it
+    // all six names from the first width of stage 8 up (r14-gl3; before of stage 7: 958 / 1020), only the chosen one below it;
+    // the symbols everywhere but in stage 8
     for (const touch of [false, true]) {
-      const allFrom = touch ? 958 : 1020;
+      const allFrom = touch ? 820 : 882;
+      const iconsFrom = touch ? 958 : 1020;
       for (let w = 768; w <= 1920; w++) {
-        const labels = TOPBAR_STAGES[topbarStage({ width: w, touch })].labels;
-        expect(labels, `${w} ${label(touch)}`).toBe(w >= allFrom ? 'all' : 'chosen');
+        const look = TOPBAR_STAGES[topbarStage({ width: w, touch })];
+        expect(look.labels, `${w} ${label(touch)}`).toBe(w >= allFrom ? 'all' : 'chosen');
+        expect(look.icons, `${w} ${label(touch)} symbols`).toBe(w < allFrom || w >= iconsFrom);
       }
     }
     // 390 and 360 px: the phone's own bar, no stage
     expect(isPhoneBar(390, 844)).toBe(true);
     expect(isPhoneBar(360, 800)).toBe(true);
+  });
+
+  // r14-gl3 (G-E17, requirement „nie weniger Namen“): every whole width from 768 to 2560 px, mouse and touch, with and without
+  // „Fertig“ – the bar says at least as many names as before r14-gl3 (all six from the first width of the old stage 7: touch 958,
+  // with „Fertig“ 1076; mouse 1020, with „Fertig“ 1092; below it only the chosen one), and never fewer as the window grows
+  it('G-E17: from 768 to 2560 px never fewer names than before, and never fewer with more width (mouse, touch, with and without „Fertig“)', () => {
+    const names = (look: (typeof TOPBAR_STAGES)[TopbarStage]) => (look.labels === 'all' ? 6 : look.labels === 'chosen' ? 1 : 0);
+    const allBefore = { mouse: [1020, 1092], touch: [958, 1076] } as const;
+    for (const touch of [false, true]) {
+      for (const done of [false, true]) {
+        let last = 0;
+        for (let width = 768; width <= 2560; width++) {
+          const now = names(TOPBAR_STAGES[topbarStage({ width, touch, done })]);
+          const before = width >= allBefore[label(touch)][done ? 1 : 0] ? 6 : 1;
+          const note = `${width} ${label(touch)}${done ? ' Fertig' : ''}`;
+          expect(now, note).toBeGreaterThanOrEqual(before);
+          expect(now, `${note}: more width, never fewer`).toBeGreaterThanOrEqual(last);
+          last = now;
+        }
+      }
+    }
+  });
+
+  // r14-gl3 (G-E17; N365 for the iPad upright): 820 fits stage 8 exactly, 834 with 14 px to spare, 810 not (stage 9: only the
+  // chosen name – N365's holds there; überholt for 820 and 834)
+  it('G-E17: the iPad upright – 820 exactly, 834 with 14 px to spare, 810 stage 9 with the chosen name', () => {
+    const need = (width: number) => BAR_PAD + BRAND_MARK_W + NAV_SIDE_GAP + navWidth(TOPBAR_STAGES[8], true) + 32 + BAR_PAD + topbarTools(true, false, width).width + 8;
+    expect(navWidth(TOPBAR_STAGES[8], true)).toBe(550);
+    expect(820 - need(820)).toBe(0);
+    expect(834 - need(834)).toBe(14);
+    expect(topbarStage({ width: 820, touch: true })).toBe(8);
+    expect(topbarStage({ width: 834, touch: true })).toBe(8);
+    expect(topbarStage({ width: 810, touch: true })).toBe(9);
+    expect(TOPBAR_STAGES[9].labels).toBe('chosen');
   });
 
   it('a tab reserves its semibold width on a whole pixel: chosen and not chosen are equally wide, nothing moves', () => {
@@ -178,6 +225,9 @@ describe('the views in the bar (SPEZ §2.3, §5)', () => {
     expect(tabLabelWidth('Kalender', 'tight')).toBe(tabLabelWidth('Kalender', 'dense'));
     expect(tabWidth(undefined, 'full', false)).toBe(36);
     expect(tabWidth(undefined, 'tight', true)).toBe(44);
+    // r14-gl3 (G-E17): without the symbol – padding and the name only
+    expect(tabWidth('Kalender', 'tight', true, false)).toBe(20 + tabLabelWidth('Kalender', 'tight'));
+    expect(tabWidth(undefined, 'tight', true, false)).toBe(44);
   });
 
   it('the names as Chrome sets them (kerning): never wider than the table, at most 8 % of the size narrower; others fall back to the table', () => {
@@ -200,6 +250,8 @@ describe('the views in the bar (SPEZ §2.3, §5)', () => {
     const tight = navWidth(TOPBAR_STAGES[3], false);
     expect([full, dense, tight]).toEqual([782, 724, 688]);
     expect(navWidth(TOPBAR_STAGES[7], true)).toBe(tight);
+    // r14-gl3: tight without the symbols (6 × 23 px less), the same with both pointers
+    expect([navWidth(TOPBAR_STAGES[8], true), navWidth(TOPBAR_STAGES[8], false)]).toEqual([550, 550]);
     // all names: the group does not depend on the chosen view
     for (const k of VIEW_KEYS) expect(navWidth(TOPBAR_STAGES[1], false, k)).toBe(full);
     for (const k of VIEW_KEYS) {
@@ -221,28 +273,35 @@ describe('the views in the bar (SPEZ §2.3, §5)', () => {
     expect([tabLabelWidth('Fotos', 'tight'), tabLabelWidth('Fotos', 'full')]).toEqual([38, 40]);
   });
 
-  it('„only the chosen one with its name“ reckons with the widest case – „Wochenboard“ chosen (since r14-ze)', () => {
+  it('„only the chosen one with its name“ reckons with the widest case – „Wochenboard“ chosen (since r14-ze; stage 9 since r14-gl3)', () => {
     for (const touch of [false, true]) {
-      const widest = navWidth(TOPBAR_STAGES[8], touch);
-      expect(widest, label(touch)).toBe(navWidth(TOPBAR_STAGES[8], touch, 'board'));
-      for (const k of VIEW_KEYS) expect(navWidth(TOPBAR_STAGES[8], touch, k), k).toBeLessThanOrEqual(widest);
+      const widest = navWidth(TOPBAR_STAGES[9], touch);
+      expect(widest, label(touch)).toBe(navWidth(TOPBAR_STAGES[9], touch, 'board'));
+      for (const k of VIEW_KEYS) expect(navWidth(TOPBAR_STAGES[9], touch, k), k).toBeLessThanOrEqual(widest);
     }
   });
 
-  it('which tabs say their name: all (1–7), only the chosen one (8, 9), none (10)', () => {
-    for (const s of [1, 2, 3, 4, 5, 6, 7] as const) for (const k of VIEW_KEYS) expect(tabShowsName(TOPBAR_STAGES[s], k, 'board')).toBe(true);
-    for (const s of [8, 9] as const) for (const k of VIEW_KEYS) expect(tabShowsName(TOPBAR_STAGES[s], k, 'board')).toBe(k === 'board');
-    for (const k of VIEW_KEYS) expect(tabShowsName(TOPBAR_STAGES[10], k, 'board')).toBe(false);
-    expect(LAST_STAGE).toBe(10);
+  it('which tabs say their name: all (1–8), only the chosen one (9, 10), none (11)', () => {
+    for (const s of [1, 2, 3, 4, 5, 6, 7, 8] as const) for (const k of VIEW_KEYS) expect(tabShowsName(TOPBAR_STAGES[s], k, 'board')).toBe(true);
+    for (const s of [9, 10] as const) for (const k of VIEW_KEYS) expect(tabShowsName(TOPBAR_STAGES[s], k, 'board')).toBe(k === 'board');
+    for (const k of VIEW_KEYS) expect(tabShowsName(TOPBAR_STAGES[11], k, 'board')).toBe(false);
+    expect(LAST_STAGE).toBe(11);
   });
 
   // r14-ph (ME20, N314 via the lead): the tighter look „all names“ (14, padding 10, gap 5) once centred with the full brand
   // right after the dense centred stage, once left with the mark alone right after the dense one with the mark
   it('ME20: stage 3 = tight, centred, full brand (after 2); stage 7 = tight, left, the mark alone (after 6)', () => {
-    expect(TOPBAR_STAGES[2]).toEqual({ labels: 'all', size: 'dense', brand: 'full', anchor: 'center' });
-    expect(TOPBAR_STAGES[3]).toEqual({ labels: 'all', size: 'tight', brand: 'full', anchor: 'center' });
-    expect(TOPBAR_STAGES[6]).toEqual({ labels: 'all', size: 'dense', brand: 'mark', anchor: 'left' });
-    expect(TOPBAR_STAGES[7]).toEqual({ labels: 'all', size: 'tight', brand: 'mark', anchor: 'left' });
+    expect(TOPBAR_STAGES[2]).toEqual({ labels: 'all', size: 'dense', brand: 'full', anchor: 'center', icons: true });
+    expect(TOPBAR_STAGES[3]).toEqual({ labels: 'all', size: 'tight', brand: 'full', anchor: 'center', icons: true });
+    expect(TOPBAR_STAGES[6]).toEqual({ labels: 'all', size: 'dense', brand: 'mark', anchor: 'left', icons: true });
+    expect(TOPBAR_STAGES[7]).toEqual({ labels: 'all', size: 'tight', brand: 'mark', anchor: 'left', icons: true });
+  });
+
+  // r14-gl3 (G-E17, N377): right after stage 7 the same without the symbols; every other stage draws them
+  it('G-E17: stage 8 = tight, left, the mark alone, without symbols (after 7); every other stage with symbols', () => {
+    expect(TOPBAR_STAGES[8]).toEqual({ labels: 'all', size: 'tight', brand: 'mark', anchor: 'left', icons: false });
+    for (const s of STAGE_ORDER) expect(TOPBAR_STAGES[s].icons, `stage ${s}`).toBe(s !== 8);
+    expect(STAGE_ORDER).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
   });
 });
 
@@ -308,9 +367,17 @@ describe('the stages at the target widths (SPEZ §2.4, A4)', () => {
     expect(stageThreshold(7, true)).toBe(958);
     expect(stageThreshold(1, false)).toBe(1298);
     expect(stageThreshold(1, true)).toBe(1266);
-    // 820 at the touch: only the chosen name with the full brand, centred (stage 8 from 794)
-    expect(stageThreshold(8, true)).toBe(794);
-    for (const s of [1, 2, 3, 4, 5, 6, 7] as const) expect(stageThreshold(s, true), `stage ${s}`).toBeGreaterThan(stageThreshold((s + 1) as TopbarStage, true));
+    // r14-gl3 (G-E17): 820 at the touch: all names without symbols (stage 8 from 820, with ↷ 866, with „Fertig“ 892, with both
+    // 938; mouse 882); only the chosen name with the full brand, centred, from 794 (stage 9; before r14-gl3 stage 8)
+    expect(stageThreshold(8, true)).toBe(820);
+    expect(stageThreshold(8, false)).toBe(882);
+    expect(stageThreshold(8, true, true)).toBe(892);
+    expect(stageFitsWithRedo(8, 866)).toBe(true);
+    expect(stageFitsWithRedo(8, 865)).toBe(false);
+    expect(stageFitsWithRedo(8, 938, true)).toBe(true);
+    expect(stageFitsWithRedo(8, 937, true)).toBe(false);
+    expect(stageThreshold(9, true)).toBe(794);
+    for (const s of [1, 2, 3, 4, 5, 6, 7, 8] as const) expect(stageThreshold(s, true), `stage ${s}`).toBeGreaterThan(stageThreshold((s + 1) as TopbarStage, true));
   });
 
   it('centred stages stand on the window`s middle ± 1 on a whole pixel; left stages 24 px after the brand', () => {
@@ -329,14 +396,14 @@ describe('the stages at the target widths (SPEZ §2.4, A4)', () => {
   });
 
   // R13-GK3-B1, R13-GK3-G1 (decision of the lead after N197, mock-up k-820-ipad.png): the stage with
-  // only the chosen name (6, since r14-ph 8) stands centred for the view shown. Überholt
-  // (A6)
-  it('stage 8: the group stands centred ± 1 for every view (820 and 834 px), inside the room the widest case leaves', () => {
-    for (const width of [820, 834]) {
-      const widest = navWidth(TOPBAR_STAGES[8], true);
+  // only the chosen name (6, since r14-ph 8, since r14-gl3 9 – at the touch 794–819) stands centred for the view shown. Überholt:
+  // (A6); the widths 820 and 834 (r14-gl3)
+  it('stage 9: the group stands centred ± 1 for every view (800 and 810 px), inside the room the widest case leaves', () => {
+    for (const width of [800, 810]) {
+      const widest = navWidth(TOPBAR_STAGES[9], true);
       for (const k of VIEW_KEYS) {
-        const p = navPlacement(8, width, true, k);
-        expect(p.width, k).toBe(navWidth(TOPBAR_STAGES[8], true, k));
+        const p = navPlacement(9, width, true, k);
+        expect(p.width, k).toBe(navWidth(TOPBAR_STAGES[9], true, k));
         expect(Math.abs(p.left + p.width / 2 - width / 2), `${width} ${k}`).toBeLessThanOrEqual(1);
         expect(p.left, `${width} ${k}: never left of the widest case's place`).toBeGreaterThanOrEqual(Math.round((width - widest) / 2));
       }
@@ -435,8 +502,8 @@ describe('menus of the bar (SPEZ §2.6, §3.1)', () => {
 });
 
 describe('hysteresis (SPEZ §2.4): a better stage only 16 px above its threshold while growing, a worse one at once', () => {
-  // r14-ph (six views): every stage with a threshold above 768 px (1–8), mouse and touch
-  const probed = [1, 2, 3, 4, 5, 6, 7, 8] as const;
+  // r14-ph (six views): every stage with a threshold above 768 px (1–8; r14-gl3: 1–9), mouse and touch
+  const probed = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 
   it('growing: stays in the old stage up to threshold + 16, then takes the better one', () => {
     for (const touch of [false, true]) {
@@ -456,7 +523,7 @@ describe('hysteresis (SPEZ §2.4): a better stage only 16 px above its threshold
     expect(topbarStage({ width: 1112, touch: true, prev: 8, prevWidth: 834 })).toBe(topbarStage({ width: 1112, touch: true }));
     expect(topbarStage({ width: 1112, touch: true, prev: 8, prevWidth: 834 })).toBe(5);
     expect(topbarStage({ width: 1180, touch: true, prev: 8, prevWidth: 820 })).toBe(3);
-    expect(topbarStage({ width: 1024, touch: false, prev: 9, prevWidth: 768 })).toBe(7);
+    expect(topbarStage({ width: 1024, touch: false, prev: 10, prevWidth: 768 })).toBe(7);
     // a step of at most 16 px keeps the hysteresis
     const at = stageThreshold(3, true);
     expect(topbarStage({ width: at + FIT_HYSTERESIS - 1, touch: true, prev: 4, prevWidth: at - 1 })).toBe(4);
@@ -529,18 +596,21 @@ describe('↷ at the touch below 1024 px (r14-ru, E29)', () => {
     expect(topbarStage({ width: from, touch: true })).toBe(7);
     expect(stageFitsWithRedo(7, from)).toBe(true);
     expect(stageFitsWithRedo(7, from - 1)).toBe(false);
-    // stage 8 needs 886 with ↷ (the mock-up's number), stage 9 718, in the mode stage 9 790 (Nachbesserung R14-PH-B2: „Fertig“
-    // 60 px; with its check 814); 6 and 5 1040 and 1096
-    expect(stageFitsWithRedo(8, 886)).toBe(true);
-    expect(stageFitsWithRedo(8, 885)).toBe(false);
-    expect(stageFitsWithRedo(9, 718)).toBe(true);
-    expect(stageFitsWithRedo(9, 717)).toBe(false);
-    expect(stageFitsWithRedo(9, 790, true)).toBe(true);
-    expect(stageFitsWithRedo(9, 789, true)).toBe(false);
+    // stage 9 needs 886 with ↷ (the mock-up's number), stage 10 718, in the mode stage 10 790 (Nachbesserung R14-PH-B2: „Fertig“
+    // 60 px; with its check 814); 6 and 5 1040 and 1096. r14-gl3: the numbers of the old stages 8 and 9 under 9 and 10; the new
+    // stage 8 needs 866 with ↷, 938 with ↷ and „Fertig“ – 958–1003 (stage 7) still lack it, so ↷ stays from 1004
+    expect(stageFitsWithRedo(9, 886)).toBe(true);
+    expect(stageFitsWithRedo(9, 885)).toBe(false);
+    expect(stageFitsWithRedo(10, 718)).toBe(true);
+    expect(stageFitsWithRedo(10, 717)).toBe(false);
+    expect(stageFitsWithRedo(10, 790, true)).toBe(true);
+    expect(stageFitsWithRedo(10, 789, true)).toBe(false);
+    expect(stageFitsWithRedo(8, 866)).toBe(true);
+    expect(stageFitsWithRedo(8, 938, true)).toBe(true);
     expect(stageFitsWithRedo(6, 1040)).toBe(true);
     expect(stageFitsWithRedo(6, 1039)).toBe(false);
     // the last stage always fits
-    expect(stageFitsWithRedo(10, 768)).toBe(true);
+    expect(stageFitsWithRedo(11, 768)).toBe(true);
   });
 
   // Nacharbeit Los 1.1-M (überholt: the Sammelrunde's threshold per mode, R14-ZE-B1, 790 with „Fertig“): one threshold for both
@@ -548,8 +618,8 @@ describe('↷ at the touch below 1024 px (r14-ru, E29)', () => {
   // iPad upright in r12-fs-kopfzeile.spec.ts: ↶ jumped 46 px left)
   it('one threshold for both modes: ↷ is the same with and without „Fertig“ at every touch width from 768 to 1366 px', () => {
     for (let width = 768; width <= 1366; width++) expect(fresh(width, true), `${width}`).toBe(fresh(width, false));
-    // the mode alone would fit ↷ from 790 (stage 9) – it waits for the threshold of both
-    expect(stageFitsWithRedo(9, 820, true)).toBe(true);
+    // the mode alone would fit ↷ from 790 (stage 10; r14-gl3, before 9) – it waits for the threshold of both
+    expect(stageFitsWithRedo(10, 820, true)).toBe(true);
     expect(fresh(820, true)).toBe(false);
   });
 
@@ -590,13 +660,14 @@ describe('↷ at the touch below 1024 px (r14-ru, E29)', () => {
     }
   });
 
-  // r14-ph: the widths around the new numbers (793/794 stage 9/8, 885/886 stage 8 with ↷, 957/958 stage 8/7, 1003/1004 ↷)
-  it('820 px (the iPad upright), 834 and 768 px: no ↷, the bar as before – 768–793 too, where ↷ would fit stage 9 on its own', () => {
-    for (const width of [768, 769, 780, 793, 794, 820, 834, 885, 886, 957, 958, 995, 996, 1003]) {
+  // r14-ph: the widths around the new numbers (793/794 stage 9/8, 885/886 stage 8 with ↷, 957/958 stage 8/7, 1003/1004 ↷).
+  // r14-gl3: the stages since then 793/794 10/9, 819/820 9/8, 865/866 stage 8 with ↷, 891/892 and 937/938 in the mode, 957/958 8/7
+  it('820 px (the iPad upright), 834 and 768 px: no ↷, the bar as before – 768–793 too, where ↷ would fit stage 10 on its own', () => {
+    for (const width of [768, 769, 780, 793, 794, 819, 820, 834, 865, 866, 885, 886, 891, 892, 937, 938, 957, 958, 995, 996, 1003]) {
       expect(fresh(width), `${width}`).toBe(false);
       expect(fresh(width, true), `${width} Fertig`).toBe(false);
     }
-    expect(stageFitsWithRedo(9, 768)).toBe(true);
+    expect(stageFitsWithRedo(10, 768)).toBe(true);
     expect(fresh(1004)).toBe(true);
     expect(fresh(1023)).toBe(true);
   });

@@ -55,6 +55,7 @@ import { crashProbe } from '@/dev/crashSwitch';
 import { applySeedSwitch, DEV_SEED_DEFAULTS } from '@/dev/seedSwitch';
 import { fileSaveMode, SAVE_ACTION_LABEL } from '@/platform/files';
 import { RouteErrorPage } from '@/ui/app/ErrorPage';
+import { HomeScreenTopBand } from '@/ui/app/HomeScreenTop';
 import { exportNote, saveExportJson } from '@/ui/app/StoreBoot';
 import { ColumnManager } from '@/ui/inspector/ColumnManager';
 import { BackupRows } from '@/ui/settings/BackupRows';
@@ -324,6 +325,8 @@ export default function SettingsScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: theme.c.bg, paddingTop: insets.top }}>
+      {/* N422: in a web app on Apple's home screen the band above the head takes its tone (as ViewShell does with its bar) */}
+      <HomeScreenTopBand height={insets.top} color={theme.c.surface2} />
       <View style={[styles.head, { borderBottomColor: theme.c.border, backgroundColor: theme.c.surface2, paddingLeft: 16 + insets.left, paddingRight: 8 + insets.right }]}>
         <Text style={[styles.title, { fontFamily: FONT.display, color: theme.c.ink }]}>Einstellungen</Text>
         <View style={{ flex: 1 }} />
@@ -408,7 +411,7 @@ export default function SettingsScreen() {
                       onChange={(v) => void update({ maxSubColumns: v === '3' ? 3 : 2 })}
                     />
                   </Row>
-                  <Row theme={theme} label="Standardbreite" hint="Spaltenbreite in px, solange Platz ist" stacked={stacked}>
+                  <Row theme={theme} label="Standardbreite" hint="Spaltenbreite in px; bei viel Platz werden Spalten breiter, höchstens doppelt so breit" stacked={stacked}>
                     <Segmented
                       theme={theme}
                       value={String(settings.stdColumnWidth)}

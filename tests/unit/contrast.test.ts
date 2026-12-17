@@ -211,6 +211,8 @@ function pairsFor(theme: ThemeName): Pair[] {
   for (const k of CATEGORY_KEYS) add(cat(k), tok('laneRaised'), NON_TEXT, 'getippte Zelle');
   // R14-GF5-G3: the marked title (web ::selection, the title fields' native selectionColor) – ink on accentLine
   add(tok('ink'), tok('accentLine'), TEXT, 'markierter Titel');
+  // r14-gl3 part A (G-E3): „Neuer Eintrag“ in the calendar's ring – ink2, regular, on the ring's fill accentWash
+  add(tok('ink2'), tok('accentWash'), TEXT, 'Anlege-Ring');
   // r13-g26 (G26-E5, requirement 6): the date picker on its window (surface) – the picked day's number accentContrast on accent,
   // today's number accentInk on the window, under the pointer and pressed (both controlHover: accentInk reaches only 4.17–4.30:1 on
   // controlPressed) and in an end's band (accentSoft), today's ring accent on the window (WCAG 1.4.11); the other days in ink on the

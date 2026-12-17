@@ -2,7 +2,7 @@
 //). The demo server
 // (scripts/serve-werbung.mjs, port 8086) puts a marker into every index.html it serves; only with it the app fetches
 // /werbung/kennung.json, /werbung/daten.json (a JSON backup v1) and its pictures. Without the marker nothing here has any effect:
-// the checked version (8085), the test build and the apps never ask (demoPlan 'none', demoBlocksSync false).
+// the checked version (8082), the test build and the apps never ask (demoPlan 'none', demoBlocksSync false).
 // - shiftBundle moves a data set by whole weeks (the anchor week becomes the week of today, weekdays stay): every ISO date and
 //   week, every derived id (`<seriesId>~<week|date>`, card ids that name such an item, section ids) together with every
 //   reference to it, and the time stamps. A connection's id is a hash of its two cards and is made anew.

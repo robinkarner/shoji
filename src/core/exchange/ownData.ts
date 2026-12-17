@@ -15,7 +15,7 @@ import type { Settings } from '../domain/types';
 import type { ExportBundle } from '../store/repository';
 import { RECORD_ENTITIES, SYNC_LIST_OF, type SyncData } from '../sync/schema';
 import { isDefaultColumnList, isDefaultTimeRangeList, withoutUnchangedDefaults } from './defaultLists';
-import { type ImportDeps, type ImportStats, planImport } from './importModes';
+import { type ImportDeps, type ImportFit, type ImportStats, planImport } from './importModes';
 
 /** Records of a data set as the import and the sync both see them: the record lists (settings apart). */
 type Lists = Pick<SyncData, 'columns' | 'timeRanges' | 'items' | 'documents' | 'canvasCards' | 'assets'>;
@@ -59,10 +59,11 @@ export function bundleOfSyncData(data: SyncData): ExportBundle {
  * result keeps the folder's settings (they travel with the workspace). Throws with the import's German message when the columns
  * would exceed the board's limit – before anything is written.
  */
-export function mergeOwnIntoFolder(folder: SyncData, own: SyncData, deps: ImportDeps): { data: SyncData; stats: ImportStats } {
+export function mergeOwnIntoFolder(folder: SyncData, own: SyncData, deps: ImportDeps): { data: SyncData; stats: ImportStats; fit: ImportFit } {
   const mine = withoutUnchangedDefaults(bundleOfSyncData(own), folder, 'join');
-  const { bundle, stats } = planImport(bundleOfSyncData(folder), { kind: 'backup', bundle: mine }, 'merge', deps);
+  const { bundle, stats, fit } = planImport(bundleOfSyncData(folder), { kind: 'backup', bundle: mine }, 'merge', deps);
   const out: Record<string, unknown> = { settings: folder.settings };
   for (const entity of RECORD_ENTITIES) out[SYNC_LIST_OF[entity]] = (bundle as unknown as Record<string, unknown[] | undefined>)[SYNC_LIST_OF[entity]] ?? [];
-  return { data: out as unknown as SyncData, stats };
+  // fit (R14-WN2-B3): what of this device's state does not fit next to the folder's and where it goes – the choice names it before
+  return { data: out as unknown as SyncData, stats, fit };
 }

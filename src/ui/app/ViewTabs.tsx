@@ -21,6 +21,12 @@
 // stages are unchanged. The phone's switcher lies as a card on the bar, its symbol and the chosen row's in `ink` (E39: the chosen
 // symbol without accent; a picture with accent is in the evidence for V1013). Überholt durch N289 (r14-kz): the chosen
 // tab in `accentSoft` with a 1-px `accentLine` and its symbol in accent, the track in `surface` with radius 11, tabs radius 8.
+// r14-gl3 (G-E17; N377, mock-up of the branch varianten/n373-menue): the view choice's own corners – the hollow 8
+// (`RADIUS.view`), a tab with its hover and press face and the phone's switcher 6 (`RADIUS.viewFace`); the topbar's buttons right
+// take the tab's 6 too (Topbar.tsx). Überholt: hollow 4 (`control`), tabs and switcher 2 (`part`). Every other switch keeps 4 and 2;
+// this file takes only the two view roles (tests/unit/radien.test.ts).
+// r14-gl3 (G-E17 „Namen“, N377; N365): in stage 8 (topbarFit) the tabs draw no symbol – padding 10, the name, nothing else; the
+// iPad upright (820, 834) shows all six names so. Every other stage keeps the symbols; a bare tab always has its symbol.
 
 import { ChevronDown } from 'lucide-react-native';
 import { useCallback, useMemo, useRef, useState } from 'react';
@@ -69,7 +75,7 @@ export function ViewTabs({ theme, stage, view, touch, onChange }: ViewTabsProps)
       style={[styles.track, { backgroundColor: theme.c.viewWell, boxShadow: theme.c.viewWellShadow, padding: NAV_TRACK_PAD, gap: TAB_GAP }]}
     >
       {VIEWS.map((v) => (
-        <ViewTab key={v.key} theme={theme} viewKey={v.key} label={v.label} chosen={v.key === view} named={tabShowsName(look, v.key, view)} size={look.size} touch={touch} onChange={onChange} />
+        <ViewTab key={v.key} theme={theme} viewKey={v.key} label={v.label} chosen={v.key === view} named={tabShowsName(look, v.key, view)} icon={look.icons} size={look.size} touch={touch} onChange={onChange} />
       ))}
     </View>
   );
@@ -81,12 +87,14 @@ interface ViewTabProps {
   label: string;
   chosen: boolean;
   named: boolean;
+  /** The tab draws its symbol (the stage's `icons`; r14-gl3: stage 8 says the names alone). A bare tab always has it. */
+  icon: boolean;
   size: TabSize;
   touch: boolean;
   onChange: (view: ViewKey) => void;
 }
 
-function ViewTab({ theme, viewKey, label, chosen, named, size, touch, onChange }: ViewTabProps) {
+function ViewTab({ theme, viewKey, label, chosen, named, icon, size, touch, onChange }: ViewTabProps) {
   const Icon = VIEW_ICONS[viewKey];
   const m = TAB_METRICS[size];
   const h = TAB_H[touch ? 'touch' : 'mouse'];
@@ -112,8 +120,9 @@ function ViewTab({ theme, viewKey, label, chosen, named, size, touch, onChange }
         },
       ]}
     >
-      {/* symbol and name in ink in every state (N289); the chosen one by its card and weight */}
-      <Icon size={TAB_ICON} strokeWidth={2} color={theme.c.ink} />
+      {/* symbol and name in ink in every state (N289); the chosen one by its card and weight;
+          r14-gl3: without the symbol where the stage says the names alone (never a bare tab without it) */}
+      {icon || !named ? <Icon size={TAB_ICON} strokeWidth={2} color={theme.c.ink} /> : null}
       {named ? (
         <Text
           numberOfLines={1}
@@ -220,9 +229,9 @@ export function ViewSwitcher({ theme, view, onChange }: ViewSwitcherProps) {
 }
 
 const styles = StyleSheet.create({
-  track: { flexDirection: 'row', alignItems: 'center', borderRadius: RADIUS.control },
-  tab: { flexDirection: 'row', alignItems: 'center', borderRadius: RADIUS.part },
+  track: { flexDirection: 'row', alignItems: 'center', borderRadius: RADIUS.view },
+  tab: { flexDirection: 'row', alignItems: 'center', borderRadius: RADIUS.viewFace },
   label: { textAlign: 'center' },
-  switcher: { flexDirection: 'row', alignItems: 'center', borderRadius: RADIUS.part, flexShrink: 1 },
+  switcher: { flexDirection: 'row', alignItems: 'center', borderRadius: RADIUS.viewFace, flexShrink: 1 },
   switcherName: { flexShrink: 1 },
 });

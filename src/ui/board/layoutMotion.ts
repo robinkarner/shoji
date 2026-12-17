@@ -9,6 +9,7 @@ import { createContext, useLayoutEffect } from 'react';
 import { type SharedValue, startMapper, stopMapper, useAnimatedReaction, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
 
 import type { Id, IsoWeek } from '@/core/domain/types';
+import { glideEase } from '@/core/layout/boardScroll';
 import { WEEK_STEP_MS, weekStepEase } from '@/core/physics/springs';
 import { probeViewAnimEnd, probeViewAnimStart } from '@/dev/renderProbe';
 import { tunedReflowSpring } from '@/dev/tuning';
@@ -21,9 +22,17 @@ import { useDragShared } from '@/ui/drag/DragContext';
  */
 export const WEEK_STEP_EASING = weekStepEase;
 
-/** The animation to `to`: the week step's curve when `step` is 1 (DragContext layoutStep), else the reflow spring. */
+/** 1.1-WN-GP1: `layoutStep` values from here on are a glide's duration in ms (0 = the spring, 1 = the week step). */
+export const LAYOUT_GLIDE_MIN = 2;
+
+/**
+ * The animation to `to`: the week step's curve when `step` is 1 (DragContext layoutStep), else the reflow spring. 1.1-WN-GP1 (
+ * N370): a `step` from LAYOUT_GLIDE_MIN on is a new board width's glide of that many ms in the CSS glides' curve (glideEase) – the
+ * cards move with their columns, the panel and the board's scroll; a spring started slow and the card ran ahead, then back.
+ */
 export function layoutMove(to: number, step: number, done?: (finished?: boolean) => void) {
   'worklet';
+  if (step >= LAYOUT_GLIDE_MIN) return withTiming(to, { duration: step, easing: glideEase }, done);
   return step === 1 ? withTiming(to, { duration: WEEK_STEP_MS, easing: WEEK_STEP_EASING }, done) : withSpring(to, tunedReflowSpring(), done);
 }
 

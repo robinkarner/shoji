@@ -35,20 +35,37 @@ describe('titleStateAfter (U-E8)', () => {
 describe('titleKeyAction (U-E9)', () => {
   const k = (key: string, more: Record<string, boolean> = {}) => ({ key, ...more });
 
-  it('Entf and Rücktaste ask at rest and while selected; held they act once; while writing they delete characters', () => {
+  it('Entf asks at rest and while selected (V331), the Rücktaste at rest; held they act once; while writing they delete characters', () => {
     for (const key of ['Delete', 'Backspace']) {
       expect(titleKeyAction('rest', k(key))).toBe('ask');
-      expect(titleKeyAction('selected', k(key))).toBe('ask');
-      expect(titleKeyAction('selected', k(key, { repeat: true }))).toBe('swallow');
       expect(titleKeyAction('rest', k(key, { repeat: true }))).toBe('swallow');
       expect(titleKeyAction('writing', k(key))).toBe('none');
       expect(titleKeyAction('writing', k(key, { repeat: true }))).toBe('none');
+    }
+    expect(titleKeyAction('selected', k('Delete'))).toBe('ask');
+    expect(titleKeyAction('selected', k('Delete', { repeat: true }))).toBe('swallow');
+  });
+
+  // N421 (Robin, iPad, the screen keyboard's delete key in the open title: „Das ist Bullshit“): in the open title the Rücktaste is
+  // the text's – it deletes a character (the title writes), held it deletes on; it never asks for the element's deletion
+  it('N421: the Rücktaste in the open title never asks – it writes, also held, with a modifier, on an empty title', () => {
+    expect(titleKeyAction('selected', k('Backspace'))).toBe('write');
+    expect(titleKeyAction('selected', k('Backspace', { repeat: true }))).toBe('write');
+    for (const mod of ['ctrlKey', 'metaKey', 'altKey', 'shiftKey']) expect(titleKeyAction('selected', k('Backspace', { [mod]: true }))).toBe('write');
+    for (const state of ['selected', 'writing'] as const) expect(titleKeyAction(state, k('Backspace'))).not.toBe('ask');
+  });
+
+  // N421: a key of an input method's composition (isComposing, iOS/Android keyboards with marked text) belongs to the text alone
+  it('N421: Entf and Rücktaste during a composition are the text’s in every state', () => {
+    for (const state of ['rest', 'selected', 'writing'] as const) {
+      for (const key of ['Delete', 'Backspace']) expect(titleKeyAction(state, { key, isComposing: true })).toBe('none');
     }
   });
 
   it('with Strg, Cmd or Alt they are keys of the text or the browser, never the card’s; Umschalt+Entf in the title writes', () => {
     for (const mod of ['ctrlKey', 'metaKey', 'altKey']) {
       expect(titleKeyAction('selected', k('Backspace', { [mod]: true }))).not.toBe('ask');
+      expect(titleKeyAction('selected', k('Delete', { [mod]: true }))).not.toBe('ask');
       expect(titleKeyAction('rest', k('Delete', { [mod]: true }))).toBe('none');
     }
     expect(titleKeyAction('selected', k('Delete', { shiftKey: true }))).toBe('write');
@@ -75,6 +92,8 @@ describe('confirmKeyAction (U-E9)', () => {
     expect(confirmKeyAction({ key: 'Enter' })).toBe('none');
     expect(confirmKeyAction({ key: 'Delete', ctrlKey: true })).toBe('none');
     expect(confirmKeyAction({ key: 'Backspace', shiftKey: true })).toBe('none');
+    // N421: a key of a composition never answers the question
+    expect(confirmKeyAction({ key: 'Delete', isComposing: true })).toBe('none');
   });
 });
 

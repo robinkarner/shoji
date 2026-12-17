@@ -7,5 +7,4 @@
 // flips it). Pure TypeScript.
 
 /** The day plan of 1.1 is live (true) – false: the page „kommt später“ of 1.0. */
-// release/1.0.10 only (N380, like 1.0.9 after N360): the day plan is not finished yet, this version shows the page of 1.0.
-export const DAYPLAN_LIVE: boolean = false;
+export const DAYPLAN_LIVE: boolean = true;

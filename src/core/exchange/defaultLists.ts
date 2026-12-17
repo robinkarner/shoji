@@ -13,8 +13,8 @@
 
 import { RECOVERED_COLUMN_AT, RECOVERED_COLUMN_ID } from '../domain/columns';
 import { DEFAULT_COLUMNS, DEFAULT_TIME_RANGES } from '../domain/defaults';
-import { minutesOf } from '../domain/isoWeek';
 import { byOrderThenId } from '../domain/order';
+import { rangeCounterpart } from '../domain/rangeOverlap';
 import type { Column, Id, TimeRange } from '../domain/types';
 import type { ExportBundle } from '../store/repository';
 
@@ -46,31 +46,6 @@ export function isDefaultTimeRangeList(ranges: readonly TimeRange[]): boolean {
 }
 
 const norm = (s: string) => s.trim().toLowerCase();
-
-/** Minutes two time ranges share (0: none – they only touch or lie apart). */
-function sharedMinutes(a: TimeRange, b: TimeRange): number {
-  return Math.max(0, Math.min(minutesOf(a.to), minutesOf(b.to)) - Math.max(minutesOf(a.from), minutesOf(b.from)));
-}
-
-/**
- * The target's counterpart of a default time range: the same from–to, else the one it overlaps most (the earlier on a tie); none
- * when no target range shares a minute with it. Never by name or place: a range at another time of day would put a 14:00
- * appointment into the evening (R13-SR1-B1 b).
- */
-function rangeCounterpart(own: TimeRange, targets: readonly TimeRange[]): Id | undefined {
-  const same = targets.find((x) => x.from === own.from && x.to === own.to);
-  if (same) return same.id;
-  let best: TimeRange | undefined;
-  let most = 0;
-  for (const x of targets) {
-    const shared = sharedMinutes(own, x);
-    if (shared > most) {
-      best = x;
-      most = shared;
-    }
-  }
-  return best?.id;
-}
 
 /**
  * How `withoutUnchangedDefaults` treats a default record the target has no counterpart for: 'join' drops it anyway (requirement 5:

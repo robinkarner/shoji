@@ -208,4 +208,41 @@ describe('TimeRangeEditor', () => {
     expect(field('Vormittag: Bis').props.value).toBe('16:50');
     expect(screen.getByText(/„Nachmittag“ hätte dann weniger als 15 Minuten/)).toBeOnTheScreen();
   });
+
+  // R14-W1-B6 (Sammelrunde Los 1.1-W, as the title in W1-3): another window changes the range while a time is typed in this one –
+  // what was typed stays, the untouched fields follow; leaving the row saves the typed time on the other window's name. Before, the
+  // draft was dropped and the typed time was gone.
+  it('R14-W1-B6: another window renames the range while „Von“ is typed – the typed time stays, the name follows, the save keeps both', async () => {
+    const view = await render(<TimeRangeEditor stacked />);
+    try {
+      await fireEvent(field('Vormittag: Von'), 'focus');
+      await fireEvent.changeText(field('Vormittag: Von'), '07:30');
+      // the store reads the other window's row: a new object with another name and end
+      mockStore.state.timeRanges = [{ ...RANGES[0], name: 'Früh', to: '11:00' }, RANGES[1]];
+      await view.rerender(<TimeRangeEditor stacked />);
+      expect(field('Früh: Von').props.value).toBe('07:30');
+      expect(field('Früh: Bis').props.value).toBe('11:00');
+      expect(screen.getByDisplayValue('Früh')).toBeOnTheScreen();
+      expect(mockStore.state.updateTimeRanges).not.toHaveBeenCalled();
+      await fireEvent(field('Früh: Von'), 'blur');
+      await settle();
+      expect(mockStore.state.updateTimeRanges).toHaveBeenCalledTimes(1);
+      expect(mockStore.state.updateTimeRanges.mock.calls[0][0][0]).toMatchObject({ id: 'r1', name: 'Früh', from: '07:30', to: '11:00' });
+    } finally {
+      mockStore.state.timeRanges = RANGES;
+    }
+  });
+
+  it('R14-W1-B6: a row nothing was typed in follows the other window at once (no draft)', async () => {
+    const view = await render(<TimeRangeEditor stacked />);
+    try {
+      await fireEvent(field('Vormittag: Von'), 'focus');
+      await fireEvent.changeText(field('Vormittag: Von'), '08:00');
+      mockStore.state.timeRanges = [{ ...RANGES[0], from: '06:00' }, RANGES[1]];
+      await view.rerender(<TimeRangeEditor stacked />);
+      expect(field('Vormittag: Von').props.value).toBe('06:00');
+    } finally {
+      mockStore.state.timeRanges = RANGES;
+    }
+  });
 });

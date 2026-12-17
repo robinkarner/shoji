@@ -1,5 +1,5 @@
 // r12s/p13 requirement 0 (runde12-los-c Paket 15-0; N001, V175): upgrade only after a backup,
-// in the real browser. Anlauf part: a database of version 1 (as the checked version on 8085 holds it today) is lifted to the
+// in the real browser. Anlauf part: a database of version 1 (as the checked version held it then, on 8085 before N368) is lifted to the
 // current version, and before that the backup with every row lies in `boardy-backups`; the normal start (same version) opens
 // the main database exactly once – as before the gate –, takes no backup and asks for no version (counted).
 // Main build: after the lift the one-time toast „Daten auf Version 2 gehoben · Sicherung vom … liegt bereit“; Einstellungen ›
@@ -144,14 +144,15 @@ test.describe('r12s/p13 · Sicherung vor der Hebung', { tag: ['@desktop', '@sich
     expect(bundle.flags).toEqual({ seeded: String(T0) });
   });
 
-  test('Normalstart ohne Hebung: eine Öffnung der Datenbank, keine Sicherung, keine Versionsabfrage (gezählt)', async ({ page }) => {
+  test('Normalstart ohne Hebung: Dexie öffnet die Datenbank einmal, dazu eine Versionsprobe; keine Sicherung, keine Versionsabfrage (gezählt)', async ({ page }) => {
     // count every indexedDB.open by name and every indexedDB.databases() – installed before the app's code runs
     await page.addInitScript(() => {
-      const w = window as unknown as { __idb: { opens: Record<string, number>; databases: number[] } };
-      w.__idb = { opens: {}, databases: [] };
+      const w = window as unknown as { __idb: { opens: Record<string, number>; opensUnversioned: Record<string, number>; databases: number[] } };
+      w.__idb = { opens: {}, opensUnversioned: {}, databases: [] };
       const open = indexedDB.open.bind(indexedDB);
       indexedDB.open = ((name: string, version?: number) => {
         w.__idb.opens[name] = (w.__idb.opens[name] ?? 0) + 1;
+        if (version === undefined) w.__idb.opensUnversioned[name] = (w.__idb.opensUnversioned[name] ?? 0) + 1;
         return version === undefined ? open(name) : open(name, version);
       }) as typeof indexedDB.open;
       const databases = indexedDB.databases.bind(indexedDB);
@@ -164,15 +165,18 @@ test.describe('r12s/p13 · Sicherung vor der Hebung', { tag: ['@desktop', '@sich
     });
     await page.goto('/');
     await waitReady(page); // first start: creates the database at the current version (and the seed)
-    const runs: { opens: Record<string, number>; databasesMs: number[] }[] = [];
+    const runs: { opens: Record<string, number>; opensUnversioned: Record<string, number>; databasesMs: number[] }[] = [];
     for (let i = 0; i < 5; i++) {
       await page.reload();
       await waitReady(page);
-      const r = await page.evaluate(() => (window as unknown as { __idb: { opens: Record<string, number>; databases: number[] } }).__idb);
-      runs.push({ opens: r.opens, databasesMs: r.databases });
+      const r = await page.evaluate(() => (window as unknown as { __idb: { opens: Record<string, number>; opensUnversioned: Record<string, number>; databases: number[] } }).__idb);
+      runs.push({ opens: r.opens, opensUnversioned: r.opensUnversioned, databasesMs: r.databases });
     }
     for (const r of runs) {
-      expect(r.opens['boardy'], JSON.stringify(r)).toBe(1); // as before the gate: Dexie opens the main database once
+      // as before the gate: Dexie opens the main database once (with its version). Since Los 1.1-W W3 (Anforderung 1, W3-3: the
+      // native version is read before Dexie opens, without changing it) one open without a version comes first – exactly one.
+      expect(r.opens['boardy'], JSON.stringify(r)).toBe(2);
+      expect(r.opensUnversioned['boardy'] ?? 0, JSON.stringify(r)).toBe(1);
       expect(r.opens['boardy-backups'] ?? 0).toBe(0); // no backup on a normal start
       expect(r.databasesMs).toHaveLength(0); // no version query on the start path
     }

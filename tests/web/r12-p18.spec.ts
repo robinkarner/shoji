@@ -187,10 +187,11 @@ test.describe('Verschieben nach …, Maus 1440', { tag: ['@desktop', '@board', '
     // a time range: the switch takes the first, a chip another
     await sheetPart(sheet, 'timemode').getByRole('button', { name: 'Zeitbereich' }).click();
     await expect.poll(async () => (await stored(page, item.id))?.timeRangeId).toBe('tr-vormittag');
-    // a clock time: 09:00; the fields stand in the sheet (überholt: „Uhrzeit …“ opened the details' field, openTimeField)
+    // a clock time at the range's start: 08:00 from „Vormittag“ 08:00–12:00 (r14-gl3, G-E12, L-78 with N372 – the block stays
+    // in its range; before: always 09:00); the fields stand in the sheet (überholt: „Uhrzeit …“ opened the details' field, openTimeField)
     await sheetPart(sheet, 'timemode').getByRole('button', { name: 'Uhrzeit' }).click();
-    await expect.poll(async () => (await stored(page, item.id))?.start).toBe('09:00');
-    await expect(sheet.getByRole('textbox', { name: 'Von' })).toHaveValue('09:00');
+    await expect.poll(async () => (await stored(page, item.id))?.start).toBe('08:00');
+    await expect(sheet.getByRole('textbox', { name: 'Von' })).toHaveValue('08:00');
     expect((await stored(page, item.id))?.timeRangeId).toBeUndefined();
     // three entries: day, range, clock time – three undos give the undated card back
     for (let i = 0; i < 3; i++) await undo(page);

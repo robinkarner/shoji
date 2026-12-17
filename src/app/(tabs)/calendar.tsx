@@ -22,6 +22,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { Id } from '@/core/domain/types';
 import { calendarStartView } from '@/core/layout/calendarStart';
+import { viewWidthBeside } from '@/core/layout/viewWidth';
 import { crashProbe } from '@/dev/crashSwitch';
 import { useRenderProbe } from '@/dev/renderProbe';
 import { type AddressGate, useRoutedSelection } from '@/ui/app/useRoutedSelection';
@@ -78,9 +79,10 @@ export default function CalendarScreen() {
   // Der Kalender rechnet mit der gleitenden Breite der Leiste (Zielbreite, ein Relayout: Ablage-Leiste offen ↔ zu im selben
   // Rendern wie die Hülle, gleiche Dauer und Kurve; die Spaltenbreiten folgen aufgeschoben, Calendar.tsx) und rendert nur bei
   // eigenen Änderungen (Fokus- und Auswahlwechsel der Hülle reichen nicht hinunter)
-  const areaWidth = Math.max(1, width - insets.left - insets.right - panel.width);
+  // r14-gl7 (KP-7): by the one rule of every view beside its panel (viewWidthBeside)
+  const areaWidth = viewWidthBeside(width, insets.left, insets.right, panel.width);
   // the width after the glide: the tray sidebar decides on it in the same commit as the selection (Calendar.tsx)
-  const areaTargetWidth = Math.max(1, width - insets.left - insets.right - panel.targetWidth);
+  const areaTargetWidth = viewWidthBeside(width, insets.left, insets.right, panel.targetWidth);
   // r14-ka1 (E14, N235 Frage 1): the start view by the day width – the week where each day keeps 88 px (the window without
   // its safe sides and without an open panel), else three days; a choice in the session wins (Calendar, calendarMemory)
   const startView = calendarStartView({ width, insetLeft: insets.left, insetRight: insets.right, touch: isTouchPointer() });

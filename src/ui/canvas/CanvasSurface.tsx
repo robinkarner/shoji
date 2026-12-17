@@ -69,6 +69,7 @@ import { menuRoomOf } from '@/core/layout/menuPlacement';
 import { subscribeTitleMetrics } from '@/ui/common/measureText';
 import { NO_OUTLINE } from '@/ui/common/platformProps';
 import { DOUBLE_TAP_MS, registerTap } from '@/ui/common/tapSequence';
+import { setNextToastClear } from '@/ui/common/toastInset';
 import { currentInputOrigin, useGestureKeyLock } from '@/ui/common/useKeyboardShortcuts';
 import { modifiersAtPress, shiftKeyAtPress } from '@/ui/drag/modifierKeys';
 import { panelWidthNow } from '@/ui/inspector/useSidePanel';
@@ -1264,9 +1265,20 @@ export function CanvasSurface({ canvasId, select }: CanvasSurfaceProps) {
     const kind = useAppStore.getState().canvasCards.get(canvasId)?.get(id)?.kind;
     const drawn = drawnContent.current.get(id);
     if (size.width !== undefined && drawn !== undefined && (kind === 'note' || kind === 'document')) resizeHold.current.set(id, drawn);
+    // GP3 (Gebrauchsprobe 1.1-GL, GP-19): the toast „Kartengröße geändert“ keeps clear of the card at its new size (window px) – at
+    // the iPad across a note pulled down to the toolbar lay under it, and the tap to write on in the note took „Rückgängig“
+    const r = rectsRef.current.find((c) => c.id === id);
+    if (r) {
+      const zoom = camZ.value;
+      const at = worldToScreen({ x: camX.value, y: camY.value, zoom }, { x: r.x, y: r.y });
+      const h = typeof size.height === 'number' ? size.height : r.height;
+      setNextToastClear({ rect: { left: zLeft.value + at.x, top: zTop.value + at.y, width: (size.width ?? r.width) * zoom, height: h * zoom }, minTop: zTop.value });
+    }
     // r13-z0: the connections follow the grip until the new size is in the store (the resting layer then draws it); r14-gl6
     // (PW-7): the answer – whether it wrote – goes back to the card (false: it takes the store's size again)
     const answer = useAppStore.getState().resizeCard(id, size);
+    // an answer without a toast (nothing written) leaves the rectangle to no other toast
+    void answer.finally(() => setNextToastClear(null));
     // r14-gl5 Sammelrunde (R14-GL6-B9): a pull while the card's text is written – the next Strg+Z takes the size back
     const editing = ui.editing;
     if (WEB && editing?.id === id && writesText(editing.kind)) {
@@ -1275,7 +1287,7 @@ export function CanvasSurface({ canvasId, select }: CanvasSurfaceProps) {
       });
     }
     return answer.finally(() => settleMovingCard(id));
-  }, [canvasId]);
+  }, [canvasId, camX, camY, camZ, zLeft, zTop]);
   // R14-GL6-B9 (web): since GL6 a pull at a pill keeps the writing (R14-GL6-B4), and Strg+Z went to the field – the typed text
   // went, the size stayed. Now the Strg+Z right after such a pull is the app's: it takes the size back while the writing is the same,
   // the pull's entry is still the top of the undo and nothing was typed, pressed or keyed since; any of those lets the field have

@@ -15,7 +15,12 @@ import { PixelRatio, Platform } from 'react-native';
 import { syllablesNow } from '@/ui/common/syllables';
 import { MAX_FONT_SCALE, TYPE } from '@/ui/theme/tokens';
 
-const cache = new Map<string, number>();
+/** r14-gl7 (KP-10): the lines the rendering reported (onTextLayout), per title and width – they beat the estimate. */
+const measuredLines = new Map<string, number>();
+/** r14-gl7 (KP-10): the estimates already counted (the board asks per card and layout; each wrap of a title once). */
+const estimates = new Map<string, number>();
+const ESTIMATES_MAX = 4000;
+const keyOf = (title: string, widthPx: number) => `${title}|${Math.round(widthPx)}`;
 
 /** Nativ nichts zu laden (useFonts wartet bereits); Signatur wie measureText.web.ts. */
 export async function ensureFontLoaded(): Promise<void> {}
@@ -77,18 +82,27 @@ export function subscribeTitleMetrics(_fn: () => void): () => void {
 }
 
 function estimateTitleLines(title: string, widthPx: number): number {
-  const known = cache.get(`${title}|${Math.round(widthPx)}`);
-  if (known) return known;
-  return wrapLineCount(shownTitle(title, widthPx), widthPx, FACE_MEASURE.card);
+  const key = keyOf(title, widthPx);
+  const real = measuredLines.get(key);
+  if (real !== undefined) return real;
+  const known = estimates.get(key);
+  if (known !== undefined) return known;
+  const value = wrapLineCount(shownTitle(title, widthPx), widthPx, FACE_MEASURE.card);
+  estimates.set(key, value);
+  if (estimates.size > ESTIMATES_MAX) estimates.delete(estimates.keys().next().value as string);
+  return value;
 }
 
-/** Vom Rendering gemeldete Zeilenzahl (onTextLayout); überschreibt die Schätzung. */
+/**
+ * Vom Rendering gemeldete Zeilenzahl (onTextLayout); überschreibt die Schätzung. r14-gl7 (KP-10): true only when it differs from
+ * what the board laid out with (the estimate, or an earlier report), as measureText.web.ts – before, the first report of every
+ * card and width was „new“ and the board computed its whole layout again for each, even with the same lines.
+ */
 export function reportMeasuredLines(title: string, widthPx: number, lines: number): boolean {
-  const key = `${title}|${Math.round(widthPx)}`;
+  const before = estimateTitleLines(title, widthPx);
   const value = Math.max(1, lines);
-  const prev = cache.get(key);
-  cache.set(key, value);
-  return prev !== value;
+  measuredLines.set(keyOf(title, widthPx), value);
+  return value !== before;
 }
 
 export function titleLinesFor(title: string, widthPx: number): number {

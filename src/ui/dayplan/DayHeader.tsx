@@ -4,7 +4,8 @@
 //     the app's window „Springen zu“ (JumpPicker, as the calendar's title); on the right ‹ Heute › – the calendar's group (CalendarNav).
 //  2. The week strip Mo to So: weekday, number and up to five points in the columns' colours (the phone: three, the weekday alone and
 //     the chosen day with its number); the chosen day stands as a surface with its frame.
-//  3. over a 4-px stroke in ink2 – never in the accent (N292 „ruhig“).
+//  3. (Nachbesserung r14-tp3, R14-TP3-G5: it names what it counts; appointments only
+//     „Keine Aufgaben“) over a 4-px stroke in ink2 – never in the accent (N292 „ruhig“).
 // Today carries the accent only at the word „HEUTE“ and at its weekday in the strip (accentInk), as the calendar's today mark keeps
 // its accent small. The phone held across puts rows 1 and 2 into one row.
 // Taken from the prototype's DayHeader and NavButton (Zweig varianten/tagesplan, 5399ce25, DayPlanA2.tsx) and corrected: the progress

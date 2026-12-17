@@ -471,7 +471,10 @@ test.describe('r13-g11 Maus: zwei Knöpfe „+ Aufgabe“ und „+ Termin“', {
     await expect(edit).toHaveCount(0);
     await page.waitForTimeout(500);
     expect((await readStore<Stored>(page, 'items')).length, 'nothing created').toBe(count);
-    await page.mouse.click(mid(f.buttons[1].face).x, mid(f.buttons[1].face).y);
+    // L-78 with r14-gl3 Teil E (DS-1): the board moves back up by the room of the compartments row once the mode ends – the
+    // button is measured again where it stands now
+    const g = await field(page, key);
+    await page.mouse.click(mid(g.buttons[1].face).x, mid(g.buttons[1].face).y);
     const open = await openTitle(page);
     expect(open.value).toBe('Neuer Termin');
   });

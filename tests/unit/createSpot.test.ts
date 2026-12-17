@@ -25,6 +25,8 @@ import {
   type SpotRect,
   spotRing,
   type SpotRing,
+  spotRingFirst,
+  spotRingWordings,
   type SpotSpan,
   spotWords,
   wrapLines,
@@ -164,6 +166,43 @@ describe('spotRing – the ring of the place (E62)', () => {
     expect(ring({ place: words('13:30'), anchor: 13.5 * 64, slot, busy: [block] })).toMatchObject({ placeLines: 1, placeSmall: false });
     // a block at the head, free below: the place stands under it
     expect(ring({ place: words('13:45'), anchor: 14 * 64 + 40, slot, busy: [block] })).toMatchObject({ placeLines: 1, placeTop: 24 + SPOT_CLEAR + SPOT_PAD });
+  });
+  it('R14-GL3-G1: one rule at every width – one line, else the words over the time without the dot, else the time', () => {
+    // the ring's words are regular since r14-gl3 (CreateSpotPreview)
+    const wordings = spotRingWordings('Neuer Eintrag', '13:45', 'Neuer Eintrag · 13:45', 'regular');
+    expect(wordings.map((w) => w.wording)).toEqual(['oneLine', 'twoLines', 'time']);
+    const places = wordings.map((w) => w.choice);
+    const said = (r: { place: number }) => wordings[r.place]?.wording;
+    // a free hour (no element): the iPad across (1180, 7 days, 156 px) and the desktop (1440, 161 px) say all in one line
+    const hour = { anchor: 13.75 * 64, area: { top: 0, bottom: 24 * 64 }, slot: 64 };
+    expect(said(spotRingFirst({ ...hour, width: 161 }, places))).toBe('oneLine');
+    expect(spotRingFirst({ ...hour, width: 161 }, places).ring.placeLines).toBe(1);
+    // the iPad upright (820, 107 px): all of it does not stand in one line – „Neuer Eintrag“ over „13:45“, two lines, no dot
+    const upright = spotRingFirst({ ...hour, width: 107 }, places);
+    expect(spotRing({ ...hour, width: 107, place: places[0].words }).placeLines, 'one line does not hold all').not.toBe(1);
+    expect(said(upright)).toBe('twoLines');
+    expect(upright.ring.placeLines).toBe(2);
+    // the 15-min strip before a block in the same day (one line): the clock time, as before r14-gl3
+    const block = { top: 14 * 64, bottom: 15 * 64 };
+    const strip = { anchor: 14 * 64 - 16, area: { top: 0, bottom: 24 * 64 }, slot: 64, busy: [block] };
+    const short = spotRingFirst({ ...strip, width: 107 }, places);
+    expect(said(short)).toBe('time');
+    expect(short.ring).toMatchObject({ placeLines: 1, placeSmall: true });
+    expect(short.ring).toEqual(spotRing({ ...strip, width: 107, place: places[short.place].words }));
+    // where one line holds all of it (1440, 161 px), the strip says all
+    expect(said(spotRingFirst({ ...strip, width: 161 }, places))).toBe('oneLine');
+    // the phone's week (49 px): the clock time, as before r14-gl3; narrower still nothing – the first one's ring without text
+    expect(said(spotRingFirst({ ...strip, width: 49 }, places))).toBe('time');
+    const none = spotRingFirst({ ...strip, width: 30 }, places);
+    expect(none.place).toBe(-1);
+    expect(none.ring).toEqual(spotRing({ ...strip, width: 30, place: places[0].words }));
+    // without a time (a range, the all-day row): the words, as many lines as the ring holds
+    expect(spotRingWordings('Neuer Eintrag', undefined, 'Neuer Eintrag', 'regular').map((w) => w.wording)).toEqual(['words']);
+  });
+  it('R14-GL3-G1: a word marked `line` begins a line of its own', () => {
+    const two = [...spotWords('Neuer Eintrag', 'regular'), { ...spotWords('13:45', 'regular')[0], space: false, line: true }];
+    expect(wrapLines(two, 400)).toBe(2);
+    expect(wrapLines(spotWords('Neuer Eintrag 13:45', 'regular'), 400)).toBe(1);
   });
   it('a day too narrow for the place (the phone’s week, 49 px): the place only in the bar’s name', () => {
     expect(ring({ width: 49 })).toMatchObject({ height: 30, placeLines: 0 });

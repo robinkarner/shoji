@@ -231,11 +231,12 @@ test.describe('Blatt „Verschieben nach“, Maus 1440', { tag: ['@desktop', '@b
     await chip.click();
     await expect.poll(async () => (await stored(page, 'mw-a'))?.timeRangeId).toBe('tr-nachmittag');
     await expect(chip).toHaveAttribute('aria-pressed', 'true');
-    // Uhrzeit: 09:00 with the item's duration, the fields Von and Bis in the sheet; a typed Von moves the clock time
+    // Uhrzeit: the range's start with the item's duration – 13:00 from „Nachmittagsschicht“ (r14-gl3, G-E12, L-78 with N372;
+    // before always 09:00), the fields Von and Bis in the sheet; a typed Von moves the clock time
     await part(sheet, 'timemode').getByRole('button', { name: 'Uhrzeit' }).click();
-    await expect.poll(async () => (await stored(page, 'mw-a'))?.start).toBe('09:00');
+    await expect.poll(async () => (await stored(page, 'mw-a'))?.start).toBe('13:00');
     const von = sheet.getByRole('textbox', { name: 'Von' });
-    await expect(von).toHaveValue('09:00');
+    await expect(von).toHaveValue('13:00');
     await von.fill('10:30');
     await page.keyboard.press('Tab');
     await expect.poll(async () => (await stored(page, 'mw-a'))?.start).toBe('10:30');
@@ -255,7 +256,7 @@ test.describe('Blatt „Verschieben nach“, Maus 1440', { tag: ['@desktop', '@b
     await undo(page);
     await expect.poll(async () => (await stored(page, 'mw-a'))?.columnId).toBe('col-1');
     await undo(page);
-    await expect.poll(async () => (await stored(page, 'mw-a'))?.start).toBe('09:00');
+    await expect.poll(async () => (await stored(page, 'mw-a'))?.start).toBe('13:00');
     for (let i = 0; i < 4; i++) await undo(page);
     await expect.poll(async () => (await stored(page, 'mw-a'))?.date).toBeUndefined();
     await expect(part(sheet, 'day').getByRole('button', { name: 'kein Tag' })).toHaveAttribute('aria-pressed', 'true');

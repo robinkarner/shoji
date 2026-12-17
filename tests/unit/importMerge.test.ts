@@ -72,7 +72,9 @@ describe('mergeImportBundle', () => {
     expect(stats).toEqual({ added: 1, updated: 1, copies: 2, skipped: 0 });
   });
 
-  it('Zeitbereiche, Verknüpfungen, Pinnwände, Karten: ohne Zeitstempel bleibt das Gerät; was nicht passt, bleibt draußen und zählt', () => {
+  // r14-wn2 (R14-WSCH-B3, Robin's data path N394): an overlapping time range of the file stays out, but its items no longer do –
+  // they go to the range here it overlaps (before: i4 was left out with t2, counted as skipped 4)
+  it('Zeitbereiche, Verknüpfungen, Pinnwände, Karten: ohne Zeitstempel bleibt das Gerät; ein überlappender Bereich gibt seine Elemente ab', () => {
     const local = bundle({
       columns: [col('c1', 0)],
       timeRanges: [range('t1', '08:00', '10:00', 0)],
@@ -95,19 +97,25 @@ describe('mergeImportBundle', () => {
       canvases: [canvas('cv1', T + 4, 'Neu benannt')],
       canvasCards: [card('cv1', 'i1', T + 4, 64), card('cv-weg', 'i5')],
     });
-    const { bundle: out, stats } = mergeImportBundle(local, file, LABEL);
+    const { bundle: out, stats, joined } = mergeImportBundle(local, file, LABEL);
     expect(out.timeRanges.map((t) => [t.id, t.from])).toEqual([
       ['t1', '08:00'],
       ['t3', '14:00'],
     ]); // t2 überlappt t1 → draußen; t1 bleibt die Fassung des Geräts
-    expect(out.items.map((i) => i.id)).toEqual(['i1', 'i5']); // i4 hing am ausgelassenen t2
+    expect([...joined]).toEqual([['t2', 't1']]);
+    expect(out.items.map((i) => [i.id, i.timeRangeId])).toEqual([
+      ['i1', undefined],
+      ['i4', 't1'],
+      ['i5', 't3'],
+    ]); // i4 hing am überlappenden t2 → liegt jetzt in t1
     expect(out.itemDocuments).toEqual([
       { itemId: 'i1', documentId: 'd1', sort: 0 },
+      { itemId: 'i4', documentId: 'd1', sort: 0 },
       { itemId: 'i5', documentId: 'd1', sort: 0 },
     ]);
     expect(out.canvases[0].title).toBe('Neu benannt');
     expect(out.canvasCards.map((c) => [c.id, c.x])).toEqual([['cv1~item~i1', 64]]);
-    expect(stats).toEqual({ added: 3, updated: 2, copies: 0, skipped: 4 });
+    expect(stats).toEqual({ added: 5, updated: 2, copies: 0, skipped: 1 });
     expect(() => parseExportBundle(JSON.stringify(out))).not.toThrow();
   });
 });

@@ -27,6 +27,10 @@ import { boxOf, dailyBackupOff, expect, fixClock, freezeDevServer, test, wheelSn
 import { FULL, loadFullProfile, touchOf, type Width, WIDTHS } from './gestaltungZustaende';
 import { expectLesbar, expectTouchZiel } from './lesbarkeit';
 
+/** The stage switch: „Leiste breiter / schmaler“, at the compact class (820t) „Vollbild“ / „Vollbild beenden“ (1.1-WN-GP1). */
+const WIDEN = /^(Leiste breiter|Vollbild)$/;
+const NARROW = /^(Leiste schmaler|Vollbild beenden)$/;
+
 const FORMATS: readonly { project: string; tag: string; keys: readonly string[] }[] = [
   { project: 'desktop', tag: '@desktop', keys: ['1920', '1440'] },
   { project: 'tablet', tag: '@tablet', keys: ['1024'] },
@@ -232,8 +236,8 @@ for (const { project, tag, keys } of FORMATS) {
           await days().first().scrollIntoViewIfNeeded();
           expect(await rowsOf(days()), 'schmal: eine Zeile').toEqual([8]);
           if (touch) await expectTouchZiel(days().last(), 44);
-          await press(panel.getByRole('button', { name: 'Leiste breiter', exact: true }), touch);
-          await expect(panel.getByRole('button', { name: 'Leiste schmaler', exact: true })).toBeVisible();
+          await press(panel.getByRole('button', { name: WIDEN }), touch);
+          await expect(panel.getByRole('button', { name: NARROW })).toBeVisible();
           await page.waitForTimeout(400);
           await days().first().scrollIntoViewIfNeeded();
           expect(await rowsOf(days()), 'breit: eine Zeile').toEqual([8]);
@@ -273,11 +277,11 @@ for (const { project, tag, keys } of FORMATS) {
             await page.keyboard.press('Escape');
             await expect(menu).toHaveCount(0);
             if (touch) {
-              await press(panel.getByRole('button', { name: 'Leiste breiter', exact: true }), touch);
-              await expect(panel.getByRole('button', { name: 'Leiste schmaler', exact: true })).toBeVisible();
+              await press(panel.getByRole('button', { name: WIDEN }), touch);
+              await expect(panel.getByRole('button', { name: NARROW })).toBeVisible();
               await page.waitForTimeout(400);
               await expectRow(panel, `${id} breit`);
-              await press(panel.getByRole('button', { name: 'Leiste schmaler', exact: true }), touch);
+              await press(panel.getByRole('button', { name: NARROW }), touch);
             }
           }
         });

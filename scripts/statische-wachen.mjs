@@ -1,6 +1,6 @@
 // Static guards (Paket r14-gf11, Auftrag runde14-1.0.1 Paket GF11; Systemanalyse M3 in
 // .werkstatt/r16/systemanalyse/methodik/BERICHT.md; N222
-//). Part of npm run check (blocking): npm run check:statisch. Four rules over the native
+//). Part of npm run check (blocking): npm run check:statisch. Five rules over the native
 // sources of src (TypeScript parser, syntax only, about 0.5 s), each for a class of fault the web and Jest never show:
 //
 //   tap-max-duration       Gesture.Tap() sets maxDuration in its chain, or a comment gives the reason. RNGH fails a tap held
@@ -12,6 +12,11 @@
 //                          „never“ swallows the first tap while the keyboard is open (N214-2, N215-4). A spread does not count.
 //   hold-gesture           activateAfterLongPress only in the shared hold gesture of GF2 (HOLD_GESTURE_HOMES): RNGH's long-press
 //                          activation can stay lifted without an end (N214-3, diagnosis ziehen-touch).
+//   mixed-animated-style   (r14-gl7, KP-1 step 0 of the core study .werkstatt/kernpruefung/BERICHT.md) a useAnimatedStyle never
+//                          returns layout values (width, height, top, left, right, bottom, min/max sizes, margin, padding) together
+//                          with values of the fast path (transform, opacity, zIndex, backgroundColor, border colours): Reanimated
+//                          4.5.1 updates a view without partial updates – one layout value sends the whole update, the transform
+//                          with it, through the shadow-tree commit every frame. One style for the layout, one for the motion.
 //
 // Exception with a reason (recipe in docs/CODEKARTE.md §7): a comment `guard-ok(<rule>): <reason>` on the line of the finding or
 // in the comment lines directly above it or above its statement; the reason needs at least two words and 12 characters.
@@ -38,6 +43,8 @@ export const RULES = {
   'frame-callback-inline': 'useFrameCallback mit einer Inline-Funktion (bei jedem Render neu angemeldet); stabile Funktion übergeben (useCallback)',
   'scroll-persist-taps': 'Scroll-Fläche ohne eigenes keyboardShouldPersistTaps (Vorgabe „never“ schluckt den ersten Tipp bei offener Tastatur)',
   'hold-gesture': 'activateAfterLongPress außerhalb der gemeinsamen Halte-Geste aus GF2 (Heben ohne Ende möglich, N214-3)',
+  'mixed-animated-style':
+    'useAnimatedStyle mischt Layout-Werte (width, height, top …) mit transform, opacity, zIndex oder Farben – Reanimated schickt dann jedes Bild ganz über den Schattenbaum; in einen Stil für das Layout und einen für die Bewegung teilen (KP-1)',
 };
 
 /**
@@ -56,10 +63,44 @@ export const KNOWN = [
   // GF5 requirements 3, 8 and 9 (r14-gf5): every tap sets maxDuration (no limit without a competing hold, else the hold's time) and
   // every scroll surface keyboardShouldPersistTaps – no entry left
   // GF2 requirement 2 (r14-gf2): every hold lifts through liftAfterHold (HOLD_GESTURE_HOMES) – no entry left
+  // r14-gl7 (KP-1 step 0): the board and the drag ghost split their styles – no entry there; the 28 mixed styles of calendar,
+  // pinboard, library and phone page wait for the later steps of KP-1 (Robin's question R1), counted at the state after GL6
+  { rule: 'mixed-animated-style', file: 'src/ui/calendar/DayColumn.tsx', at: 'CreatePreview/style', count: 1, pkg: 'KP-1' },
+  { rule: 'mixed-animated-style', file: 'src/ui/calendar/DropMarks.tsx', at: 'SnapGhost/style', count: 1, pkg: 'KP-1' },
+  { rule: 'mixed-animated-style', file: 'src/ui/calendar/DropMarks.tsx', at: 'TargetMarks/outline', count: 1, pkg: 'KP-1' },
+  { rule: 'mixed-animated-style', file: 'src/ui/calendar/DropMarks.tsx', at: 'TargetMarks/dock', count: 1, pkg: 'KP-1' },
+  { rule: 'mixed-animated-style', file: 'src/ui/calendar/DropMarks.tsx', at: 'DockOver/style', count: 1, pkg: 'KP-1' },
+  { rule: 'mixed-animated-style', file: 'src/ui/canvas/CanvasCardControls.tsx', at: 'CanvasCardControlsImpl/pos', count: 1, pkg: 'KP-1' },
+  { rule: 'mixed-animated-style', file: 'src/ui/canvas/CanvasCardControls.tsx', at: 'OrphanRemove/style', count: 1, pkg: 'KP-1' },
+  { rule: 'mixed-animated-style', file: 'src/ui/canvas/CanvasCardControls.tsx', at: 'WholeButton/style', count: 1, pkg: 'KP-1' },
+  { rule: 'mixed-animated-style', file: 'src/ui/canvas/CanvasCardControls.tsx', at: 'MenuAbove/style', count: 1, pkg: 'KP-1' },
+  { rule: 'mixed-animated-style', file: 'src/ui/canvas/CanvasCardControls.tsx', at: 'FieldsButton/style', count: 1, pkg: 'KP-1' },
+  { rule: 'mixed-animated-style', file: 'src/ui/canvas/CanvasCardControls.tsx', at: 'FieldsButton/chevron', count: 1, pkg: 'KP-1' },
+  { rule: 'mixed-animated-style', file: 'src/ui/canvas/CanvasCardControls.tsx', at: 'Grips/pillV', count: 1, pkg: 'KP-1' },
+  { rule: 'mixed-animated-style', file: 'src/ui/canvas/CanvasCardControls.tsx', at: 'Grips/pillH', count: 1, pkg: 'KP-1' },
+  { rule: 'mixed-animated-style', file: 'src/ui/canvas/CanvasCardView.tsx', at: 'CanvasCardViewImpl/style', count: 1, pkg: 'KP-1' },
+  { rule: 'mixed-animated-style', file: 'src/ui/canvas/CanvasCardView.tsx', at: 'WriteBandRing/ring', count: 1, pkg: 'KP-1' },
+  { rule: 'mixed-animated-style', file: 'src/ui/canvas/CanvasEdgeTools.tsx', at: 'EdgeDraftLayer/line', count: 1, pkg: 'KP-1' },
+  { rule: 'mixed-animated-style', file: 'src/ui/canvas/CanvasEdgeTools.tsx', at: 'EdgeDraftLayer/ring', count: 1, pkg: 'KP-1' },
+  { rule: 'mixed-animated-style', file: 'src/ui/canvas/CanvasSurface.tsx', at: 'CanvasSurface/marqueeStyle', count: 1, pkg: 'KP-1' },
+  { rule: 'mixed-animated-style', file: 'src/ui/canvas/CanvasSurface.tsx', at: 'CanvasSurface/marqueeNoteStyle', count: 1, pkg: 'KP-1' },
+  { rule: 'mixed-animated-style', file: 'src/ui/canvas/CanvasSurface.tsx', at: 'DeleteZoneView/box', count: 1, pkg: 'KP-1' },
+  { rule: 'mixed-animated-style', file: 'src/ui/canvas/CanvasWriteToolbar.tsx', at: 'WriteToolbar/style', count: 1, pkg: 'KP-1' },
+  { rule: 'mixed-animated-style', file: 'src/ui/library/DocChipDragLayer.tsx', at: 'DocChipGhost/ghostStyle', count: 1, pkg: 'KP-1' },
+  { rule: 'mixed-animated-style', file: 'src/ui/library/DocChipDragLayer.tsx', at: 'DocChipGhost/clipStyle', count: 1, pkg: 'KP-1' },
+  { rule: 'mixed-animated-style', file: 'src/ui/library/DocChipDragLayer.tsx', at: 'DocChipGhost/ringStyle', count: 1, pkg: 'KP-1' },
+  { rule: 'mixed-animated-style', file: 'src/ui/library/DocChipDragLayer.tsx', at: 'DocTakeMark/clipStyle', count: 1, pkg: 'KP-1' },
+  { rule: 'mixed-animated-style', file: 'src/ui/library/DocChipDragLayer.tsx', at: 'DocTakeMark/ringStyle', count: 1, pkg: 'KP-1' },
+  { rule: 'mixed-animated-style', file: 'src/ui/mobile/MobilePage.tsx', at: 'SubSectionImpl/frameStyle', count: 1, pkg: 'KP-1' },
+  { rule: 'mixed-animated-style', file: 'src/ui/mobile/MobilePage.tsx', at: 'SubSectionImpl/nameStyle', count: 1, pkg: 'KP-1' },
 ];
 
 /** Cheap pre-filter: a file without any of these has nothing to check. */
-const TRIGGER_RE = /Gesture\.Tap|useFrameCallback|activateAfterLongPress|ScrollView|FlatList|SectionList|VirtualizedList/;
+const TRIGGER_RE = /Gesture\.Tap|useFrameCallback|activateAfterLongPress|ScrollView|FlatList|SectionList|VirtualizedList|useAnimatedStyle/;
+
+/** mixed-animated-style: style keys that lay out (the shadow tree) and keys Reanimated updates on its synchronous path. */
+const LAYOUT_KEY_RE = /^(width|height|top|left|right|bottom|minHeight|maxHeight|minWidth|maxWidth|margin\w*|padding\w*)$/;
+const FAST_KEY_RE = /^(transform|opacity|zIndex|backgroundColor|border\w*Color)$/;
 
 /** Scroll components by name and the packages they come from (as imported name or as a member of an imported `Animated`). */
 const SCROLLERS = new Set(['ScrollView', 'FlatList', 'SectionList', 'VirtualizedList']);
@@ -182,6 +223,22 @@ export function checkSource(file, text, { holdHomes = HOLD_GESTURE_HOMES } = {})
     return false;
   };
   const GESTURE_PACKAGES = new Set(['react-native-gesture-handler']);
+  const REANIMATED_PACKAGES = new Set(['react-native-reanimated']);
+  // the keys of the object literals a style callback builds (also nested: transform's entries are none of the listed keys)
+  const mixesLayoutAndFast = (fn) => {
+    let layout = false;
+    let fast = false;
+    const walk = (k) => {
+      if ((t.isPropertyAssignment(k) || t.isShorthandPropertyAssignment(k)) && (t.isIdentifier(k.name) || t.isStringLiteral(k.name))) {
+        const key = k.name.text;
+        if (LAYOUT_KEY_RE.test(key)) layout = true;
+        if (FAST_KEY_RE.test(key)) fast = true;
+      }
+      t.forEachChild(k, walk);
+    };
+    walk(fn);
+    return layout && fast;
+  };
   const visit = (n) => {
     if (t.isCallExpression(n)) {
       const callee = n.expression;
@@ -194,6 +251,11 @@ export function checkSource(file, text, { holdHomes = HOLD_GESTURE_HOMES } = {})
         if (fn && (t.isArrowFunction(fn) || t.isFunctionExpression(fn))) add('frame-callback-inline', n);
       }
       if (t.isPropertyAccessExpression(callee) && callee.name.text === 'activateAfterLongPress' && !holdHomes.has(file)) add('hold-gesture', n);
+      // useAnimatedStyle of Reanimated whose callback returns layout and fast-path values together
+      if (t.isIdentifier(callee) && fromPackage(callee.text, REANIMATED_PACKAGES)?.name === 'useAnimatedStyle') {
+        const fn = n.arguments[0];
+        if (fn && mixesLayoutAndFast(fn)) add('mixed-animated-style', n);
+      }
     }
     if ((t.isJsxOpeningElement(n) || t.isJsxSelfClosingElement(n)) && isScroller(n.tagName)) {
       const own = n.attributes.properties.some((p) => t.isJsxAttribute(p) && p.name.getText(sf) === 'keyboardShouldPersistTaps');

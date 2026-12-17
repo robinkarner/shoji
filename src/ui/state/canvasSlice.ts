@@ -60,6 +60,7 @@ import type { Asset, Canvas, CanvasCard, CanvasCardKind, CanvasEdge, CanvasEdgeE
 import { TITLE_MAX, validateCanvas, validateCanvasCard, validateCanvasEdge, validateDocument } from '@/core/domain/validate';
 import type { SyncDataDiff } from '@/core/sync/materialize';
 import type { ChangeSet, Repository } from '@/core/store/repository';
+import { basesOf, byId, guardedMemoryRows } from '@/core/store/rowMerge';
 import type { UndoDirection } from '@/core/store/undo';
 import { newId } from '@/platform/ids';
 
@@ -381,8 +382,12 @@ export interface CanvasSliceInternals {
   commitEdgeRows(cs: Pick<ChangeSet, 'canvasEdges' | 'deleteCanvasEdgeIds' | 'deleteCanvasIds'>): void;
   /** The rows of the entry's pinboard sections in one direction, for the one transaction of applySections; undefined = none. */
   sectionPart(entry: UndoEntry, direction: UndoDirection): SectionPart | undefined;
-  /** The pinboard part of a sync diff: rows for the repository and the memory update (no undo entry, no ops). */
-  syncPart(diff: Pick<SyncDataDiff, 'canvases' | 'canvasCards'>): SectionPart | undefined;
+  /**
+   * The pinboard part of a sync diff: rows for the repository and the memory update (no undo entry, no ops). R14-WN1-B1: the rows
+   * go with memory's as their bases (only the fields the diff changes onto the stored rows); `undo` (R14-WN1-B3, an import's undo
+   * or redo): the rows as the entry left them – guarded in the database and in memory, like sectionPart.
+   */
+  syncPart(diff: Pick<SyncDataDiff, 'canvases' | 'canvasCards'> & Partial<Pick<SyncDataDiff, 'canvasEdges'>>, undo?: { canvases: readonly Canvas[]; canvasCards: readonly CanvasCard[] }): SectionPart | undefined;
   /** Every card of these targets on every pinboard, for an action that removes the targets; undefined = none. */
   removalFor(target: CardTarget, refIds: readonly Id[]): CardRemoval | undefined;
 }
@@ -438,6 +443,37 @@ export function edgesWith(edges: EdgesByCanvas, cs: Pick<ChangeSet, 'canvasEdges
     else outer.set(canvasId, m);
   }
   return outer;
+}
+
+/**
+ * R14-WN1-B2 (W1-4): the pinboards of `ids` memory lets go in an undo or a redo – one memory shows with a card or a connection the
+ * entry does not remove itself (`ownCards`, `ownEdges`; another tab's, added since) stays with them, as in the database.
+ */
+function canvasesWithoutForeign(state: Pick<CanvasState, 'canvasCards' | 'canvasEdges'>, ids: readonly Id[], ownCards: ReadonlySet<Id>, ownEdges: ReadonlySet<Id>): Id[] {
+  const foreign = (keys: Iterable<Id> | undefined, own: ReadonlySet<Id>) => [...(keys ?? [])].some((k) => !own.has(k));
+  return ids.filter((id) => !foreign(state.canvasCards.get(id)?.keys(), ownCards) && !foreign(state.canvasEdges.get(id)?.keys(), ownEdges));
+}
+
+/**
+ * An undo's or a redo's pinboards and cards as memory takes them (RV-W1-6, R14-WN1-B2): what the guarded write keeps – a row put
+ * field by field where memory still shows its base, removed only while memory shows it as its base, a pinboard only without a
+ * foreign card or connection.
+ */
+function guardedCanvasMemory(
+  now: CanvasState,
+  change: { canvases: readonly Canvas[]; deleteCanvasIds: readonly Id[]; cards: readonly CanvasCard[]; deleteCardIds: readonly Id[] },
+  bases: { canvases: readonly Canvas[]; cards: readonly CanvasCard[] },
+  ownEdges: ReadonlySet<Id>,
+): StateChange {
+  const memCanvases = new Map(now.canvases.map((c) => [c.id, c] as const));
+  const memCards = new Map([...change.cards.map((c) => c.id), ...change.deleteCardIds].flatMap((id) => {
+    const card = findCard(now.canvasCards, id);
+    return card ? [[id, card] as const] : [];
+  }));
+  const cards = guardedMemoryRows(memCards, change.cards, byId(bases.cards), change.deleteCardIds);
+  const free = canvasesWithoutForeign(now, change.deleteCanvasIds, new Set(cards.remove), ownEdges);
+  const canvases = guardedMemoryRows(memCanvases, change.canvases, byId(bases.canvases), free);
+  return { canvases: canvases.put, deleteCanvasIds: canvases.remove, cards: cards.put, deleteCardIds: cards.remove };
 }
 
 /** The card with this id, wherever it lies (the id names the pinboard, but a broken record may say otherwise). */
@@ -596,6 +632,9 @@ export function createCanvasSlice(ctx: CanvasSliceContext): { state: CanvasState
     if (cards.remove.length) cs.deleteCanvasCardIds = cards.remove;
     if (edges.put.length) cs.canvasEdges = edges.put;
     if (edges.remove.length) cs.deleteCanvasEdgeIds = edges.remove;
+    // r14-w1 (W1-2): a changed pinboard, card or connection goes field by field onto the stored row (another tab's fields stay)
+    const before = { canvases: basesOf(plan.canvases), canvasCards: basesOf(plan.cards), canvasEdges: basesOf(plan.edges) };
+    if (before.canvases.length || before.canvasCards.length || before.canvasEdges.length) cs.before = before;
     return {
       write: async () => {
         // r14-sp: refused twice, the cards stay on screen and wait for „Erneut versuchen“ – no entry, the hint instead of the toast
@@ -740,6 +779,8 @@ export function createCanvasSlice(ctx: CanvasSliceContext): { state: CanvasState
       const at = Date.now();
       const state = get();
       const pick = <T>(edit: SectionEdit<T>) => (direction === 'undo' ? edit.before : edit.after);
+      // r14-w1 (W1-4): the state the entry left – the base of the guarded write (a field another tab changed since stays)
+      const source = <T>(edit: SectionEdit<T>) => (direction === 'undo' ? edit.after : edit.before);
       const canvases: Canvas[] = [];
       const deleteCanvasIds: Id[] = [];
       for (const edit of canvasEdits) {
@@ -759,31 +800,58 @@ export function createCanvasSlice(ctx: CanvasSliceContext): { state: CanvasState
           if (canvasAfter(target.canvasId)) cards.push(revised(target, current, at));
         } else if (current) deleteCardIds.push(edit.id);
       }
-      const changeSet: ChangeSet = {};
+      const changeSet: ChangeSet = { guarded: true };
       if (canvases.length) changeSet.canvases = canvases;
       if (deleteCanvasIds.length) changeSet.deleteCanvasIds = deleteCanvasIds;
       if (cards.length) changeSet.canvasCards = cards;
       if (deleteCardIds.length) changeSet.deleteCanvasCardIds = deleteCardIds;
+      // WN1 (RV-W1-2): a removal has its base too – a pinboard or a card goes only while it is stored as the entry left it
+      const canvasBases = canvasEdits.flatMap((e) => (source(e) ? [source(e) as Canvas] : []));
+      const cardBases = cardEdits.flatMap((e) => (source(e) ? [source(e) as CanvasCard] : []));
+      if (canvasBases.length || cardBases.length) changeSet.before = { ...(canvasBases.length ? { canvases: canvasBases } : {}), ...(cardBases.length ? { canvasCards: cardBases } : {}) };
+      // R14-WN1-B2: the connections this direction removes itself (the entry's, in its plain part) – a pinboard with another stays
+      const ownEdges = new Set((entry.canvasEdges ?? []).filter((e) => !pick(e)).map((e) => e.id));
       return {
         changeSet,
         commit: () => {
-          set(nextState(get(), { canvases, deleteCanvasIds, cards, deleteCardIds }));
-          if (cards.length) notifyCanvasHistory(cards.map((c) => c.id));
+          // WN1 (RV-W1-6): memory takes what the guarded write keeps – a row memory shows changed by another tab stays as it is; the
+          // native repository writes an undo whole (one window), so memory does too (R14-WN1: memory and database never part)
+          const now = get();
+          const change = { canvases, deleteCanvasIds, cards, deleteCardIds };
+          const kept = ctx.repo().guardsUndo ? guardedCanvasMemory(now, change, { canvases: canvasBases, cards: cardBases }, ownEdges) : change;
+          set(nextState(now, kept));
+          if (kept.cards?.length) notifyCanvasHistory(kept.cards.map((c) => c.id));
         },
       };
     },
 
-    syncPart(diff) {
+    syncPart(diff, undo) {
       const { canvases, canvasCards } = diff;
       if (!canvases.put.length && !canvases.remove.length && !canvasCards.put.length && !canvasCards.remove.length) return undefined;
-      const changeSet: ChangeSet = {};
+      const changeSet: ChangeSet = undo ? { guarded: true } : {};
       if (canvases.put.length) changeSet.canvases = canvases.put;
       if (canvases.remove.length) changeSet.deleteCanvasIds = canvases.remove;
       if (canvasCards.put.length) changeSet.canvasCards = canvasCards.put;
       if (canvasCards.remove.length) changeSet.deleteCanvasCardIds = canvasCards.remove;
+      // R14-WN1-B1: the bases – memory's rows before the diff (a sync, an import), or the rows as the entry left them (undo)
+      const now = get();
+      const canvasBases = undo ? [...undo.canvases] : canvases.put.flatMap((c) => now.canvases.filter((m) => m.id === c.id));
+      const cardBases = undo
+        ? [...undo.canvasCards]
+        : canvasCards.put.flatMap((c) => {
+            const card = findCard(now.canvasCards, c.id);
+            return card ? [card] : [];
+          });
+      if (canvasBases.length || cardBases.length) changeSet.before = { ...(canvasBases.length ? { canvases: canvasBases } : {}), ...(cardBases.length ? { canvasCards: cardBases } : {}) };
+      const change = { canvases: canvases.put, deleteCanvasIds: canvases.remove, cards: canvasCards.put, deleteCardIds: canvasCards.remove };
       return {
         changeSet,
-        commit: () => set(nextState(get(), { canvases: canvases.put, deleteCanvasIds: canvases.remove, cards: canvasCards.put, deleteCardIds: canvasCards.remove })),
+        commit: () => {
+          const state = get();
+          // the connections the diff removes itself (R14-WN1-B2): a pinboard with another stays
+          const ownEdges = new Set(diff.canvasEdges?.remove ?? []);
+          set(nextState(state, undo && ctx.repo().guardsUndo ? guardedCanvasMemory(state, change, { canvases: canvasBases, cards: cardBases }, ownEdges) : change));
+        },
       };
     },
 
@@ -964,6 +1032,8 @@ export function createCanvasSlice(ctx: CanvasSliceContext): { state: CanvasState
             deleteCanvasCardIds: cards.remove,
             ...(lines.put.length ? { canvasEdges: lines.put } : {}),
             ...(lines.remove.length ? { deleteCanvasEdgeIds: lines.remove } : {}),
+            // r14-w1 (W1-2): the note's card and its connections, changed, field by field
+            before: { canvasCards: basesOf(plan.cardEdits), canvasEdges: basesOf(edgeEdits) },
           },
           entry,
         );

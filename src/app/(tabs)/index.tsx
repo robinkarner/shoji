@@ -11,7 +11,7 @@
 // (Anf. 3) – gleich wie im Kalender; die Reiter-Aktionen meldet BoardTabActions an (Anf. 2).
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
-import { useWindowDimensions } from 'react-native';
+import { Platform, useWindowDimensions } from 'react-native';
 
 import type { KindChoice } from '@/core/domain/itemKind';
 import type { Id, IsoWeek } from '@/core/domain/types';
@@ -27,9 +27,10 @@ import { handToSuccessor, readWeekOf } from '@/ui/app/weekViews';
 import { usePhoneLayout } from '@/ui/common/usePhoneLayout';
 import { inspectorContent } from '@/ui/inspector/DetailsSide';
 import { useSidePanel } from '@/ui/inspector/useSidePanel';
+import { useWriteOver } from '@/ui/inspector/writeOver';
 import { MobileBoard } from '@/ui/mobile/MobileBoard';
 import { useAppStore } from '@/ui/state/appStore';
-import { useValueAfterGlide } from '@/ui/theme/webTransition';
+import { useValueAsTransition } from '@/ui/theme/webTransition';
 
 /**
  * The board's double action: the second tap edits the title of the card tapped first (as built in Los B P10); the third press of a
@@ -39,6 +40,41 @@ const editTitle = (id: Id, _at?: { x: number; y: number }, presses?: 3) => void 
 
 // r14-gf14 (requirement 3): a failure while drawing shows the error page inside the view's shell
 export { ViewErrorBoundary as ErrorBoundary } from '@/ui/app/ErrorPage';
+
+/**
+ * r14-gl7 (KP-9): the board beside the panel – it takes the panel's width once the hull stands (useValueAfterGlide, GL1 Weg b). Here,
+ * not in the route: the commit of that width renders this component and the board, not the route, its shell and the panel's
+ * content. The hull's own commit (a new `panelWidth`) renders only this component: the board's element stays the same.
+ * Überholt durch 1.1-WN-GP1/GP2 (N370, N367, N046): the width at once, as a transition (useValueAsTransition) – the board lays
+ * out while the hull glides and its columns end with it; a new stage while open waits for this layout (BoardScreen `laidOutFor`).
+ */
+function BoardBesidePanel({ panelWidth, onSelect, onLaidOut }: { panelWidth: number; onSelect: (id?: Id) => void; onLaidOut: (w: number) => void }) {
+  const width = useValueAsTransition(panelWidth);
+  return useMemo(() => <Board inspectorWidth={width} onSelect={onSelect} onLaidOut={onLaidOut} />, [width, onSelect, onLaidOut]);
+}
+
+/** 1.1-WN-GP1: the longest a new stage's hull waits for the board's layout of it (a board that never lays out lets it go). */
+const STAGE_HOLD_MAX_MS = 1500;
+
+/**
+ * 1.1-WN-GP1 (N370; Gebrauchsprobe: the board ran 96 px right, stood, ran 64 px back): web – a new
+ * width while the panel stays open in the flow (its stage, its edge, the window) keeps the hull at the width the board's committed
+ * layout is for until the board has laid out for the new one; then the hull takes it in the same frame (a synchronous render after
+ * the board's commit) and its glide starts with the columns' (Board, glidesFromWhereDrawn `together`). Opening and closing are not
+ * held (G-E10: the hull moves within 150 ms of the tap) – there the columns end with the hull. Native: no glide, nothing held.
+ */
+function useHullBesideBoard(width: number, laidOutFor: number, held: boolean): number {
+  const waits = Platform.OS === 'web' && held && width > 0 && laidOutFor > 0 && width !== laidOutFor;
+  // the hold let go after STAGE_HOLD_MAX_MS: from which laid-out width to which
+  const pair = `${laidOutFor}>${width}`;
+  const [given, setGiven] = useState('');
+  useEffect(() => {
+    if (!waits) return;
+    const t = setTimeout(() => setGiven(pair), STAGE_HOLD_MAX_MS);
+    return () => clearTimeout(t);
+  }, [waits, pair]);
+  return waits && given !== pair ? laidOutFor : width;
+}
 
 export default function BoardScreen() {
   crashProbe('wochenboard');
@@ -51,7 +87,18 @@ export default function BoardScreen() {
   // Details-Leiste: Platzierung, Breite einen gezeichneten Frame später, Inhalt bleibt beim Zugleiten (r12s/p08)
   // r14-gl1 (G-E8; N367): the hull takes its width in the first frame and glides at once – überholt: r13-g5
   // (R13-G5-B1) gave it in the board's deferred relayout (deferWidth), so the hull waited for the board (0.8 s at the iPad ×4)
-  const panel = useSidePanel({ windowWidth: width, windowHeight: height, view: 'board', selectedId, selectionStale: stale });
+  const sidePanel = useSidePanel({ windowWidth: width, windowHeight: height, view: 'board', selectedId, selectionStale: stale });
+  // GP1 (Gebrauchsprobe 1.1-GL, writeOver.ts): while the title of the card whose first character opened the details is written, the
+  // hull lies over the board and the board keeps its width – it makes room once that writing ends
+  const writeOver = useWriteOver((s) => s.id !== undefined && s.id === sidePanel.itemId) && sidePanel.placement === 'inflow' && sidePanel.open;
+  // 1.1-WN-GP1: the panel width the board's committed layout is for, and the hull held at it while a new stage waits for the board
+  const [laidOutFor, setLaidOutFor] = useState(0);
+  const hullWidth = useHullBesideBoard(sidePanel.width, laidOutFor, sidePanel.placement === 'inflow' && !writeOver && !sidePanel.full);
+  const panel = useMemo(() => {
+    // the content keeps the held width too (its head with the X stays whole in the hull until both glide)
+    const shell = hullWidth !== sidePanel.width ? { ...sidePanel, width: hullWidth, panelWidth: hullWidth, edgeWidth: sidePanel.panelWidth } : sidePanel;
+    return writeOver ? { ...shell, writeOver } : shell;
+  }, [sidePanel, writeOver, hullWidth]);
   // r14-fo (E11): the phone's board also across below 500 px high (isPhoneLayout)
   // r14-gl5 (KP-8, Anf. 2): the swap of the two trees in two steps – the window crosses 768 px (Split View, Stage Manager) or 500 px
   // high: the commit of the new size keeps the tree shown, its layout effect reads that tree's week in view while it is still mounted
@@ -99,10 +146,15 @@ export default function BoardScreen() {
   // hull and board in one commit, the hull never ahead of the board. Natively the board takes the width in the same commit as the
   // panel (G-E7; the hook gives it at once there). Nachbesserung (R14-GL1-B3): that commit is drawn in one long frame; the board
   // starts the columns' glides after it, from where they are drawn (Board, webTransition glidesFromWhereDrawn).
-  const sideWidth = useValueAfterGlide(panel.width);
+  // r14-gl7 (KP-9): the width after the glide in a small component around the board (BoardBesidePanel) – its commit renders the board
+  // alone; here it rendered this route with its shell and the panel's content
+  // Überholt durch 1.1-WN-GP1/GP2 (N370, N367; Weg b showed two movements): the board takes the width at once as a transition and
+  // lays out while the hull glides – opening and closing: the hull from the tap on, the columns end with it; a new stage: the hull
+  // waits for the board's layout and both start together (useHullBesideBoard). The board lays out for the panel's own width
+  // (sidePanel), the hull shows the held one (panel).
   const board = useMemo(
-    () => (isMobile ? <MobileBoard onAddItem={onAddItem} onSelect={onSelect} /> : <Board inspectorWidth={sideWidth} onSelect={onSelect} />),
-    [isMobile, sideWidth, onAddItem, onSelect],
+    () => (isMobile ? <MobileBoard onAddItem={onAddItem} onSelect={onSelect} /> : <BoardBesidePanel panelWidth={writeOver ? 0 : sidePanel.width} onSelect={onSelect} onLaidOut={setLaidOutFor} />),
+    [isMobile, sidePanel.width, writeOver, onAddItem, onSelect],
   );
 
   return (

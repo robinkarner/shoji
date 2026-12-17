@@ -102,7 +102,7 @@ import { WEB_TRANSITION_MS, webTransition } from '@/ui/theme/webTransition';
 
 import { addCellData, addFocusKey, addRevealKey, blurAddField, chooseArea, chosenArea, clearArea, focusAddField, screenReaderOn, useChosenArea } from './addFieldReveal';
 import { Card } from './Card';
-import { freeSurfaceTouch } from './boardTouch';
+import { FREE_SURFACE_TOUCH, SIDEWAYS_TOUCH_DATA } from './boardTouch';
 import { layoutMove, type RowMotion, RowMotionContext, useRowGlide } from './layoutMotion';
 import { consumeDismissTap, endEditForTap, freeTapCompletesDoubleTap } from './cardTap';
 import type { ColumnMotion, ColumnMotionValues } from './columnMotion';
@@ -136,9 +136,12 @@ export const CURRENT_KW_FOCUS_TARGET = 'kwcurrent';
 const CURRENT_KW_FOCUS = (Platform.OS === 'web' ? { tabIndex: -1, dataSet: { focustarget: CURRENT_KW_FOCUS_TARGET } } : {}) as object;
 /** Web mark of the short year beside the KW label (R14-GL5-G1, tests/web/wochen-beschriftung.spec.ts). */
 const KW_YEAR_MARK = (Platform.OS === 'web' ? { dataSet: { kwyear: '1' } } : {}) as object;
-/** Web marks for the tests (r12s/p07): a row carries its week (`data-boardweek`), a cell background `data-boardcell`. */
+/**
+ * Web marks for the tests (r12s/p07): a row carries its week (`data-boardweek`), a cell background `data-boardcell`. r14-gl7 (KP-4):
+ * the cell also SIDEWAYS_TOUCH_DATA – the board's rule gives it both axes while the board scrolls sideways (boardTouch.ts).
+ */
 const rowMark = (week: IsoWeek): object => (Platform.OS === 'web' ? { dataSet: { boardweek: week } } : {});
-const cellMark = (week: IsoWeek, columnId: Id): object => (Platform.OS === 'web' ? { dataSet: { boardcell: '1', ...addCellData(week, columnId) } } : {});
+const cellMark = (week: IsoWeek, columnId: Id): object => (Platform.OS === 'web' ? { dataSet: { boardcell: '1', ...addCellData(week, columnId), ...SIDEWAYS_TOUCH_DATA } } : {});
 /**
  * Web mark of a „+ Element“ field's place (r13-u0): its cell's key – pointing at the field keeps its cell revealed; r13-g11: its
  * stage (`data-addfaces` A, W or C; B until r14-al1), and each button its kind (`data-addkind` task or event).
@@ -176,8 +179,13 @@ function NativeKwPane({ width, children }: { width: number; children: ReactNode 
   const style = useAnimatedStyle(() => ({ transform: [{ translateX: scrollX.value }] }));
   return <Animated.View style={[styles.kwPane, { width }, style]}>{children}</Animated.View>;
 }
-/** Web mark of the frozen pane: focus scrolling never moves the board sideways for it (Board, ensureScrollMarginRule). */
-const KW_PANE_MARK = (Platform.OS === 'web' ? { dataSet: { kwpane: '1' } } : {}) as object;
+/**
+ * Web mark of the frozen pane: focus scrolling never moves the board sideways for it (Board, ensureScrollMarginRule); r14-gl7 (KP-4)
+ * with SIDEWAYS_TOUCH_DATA as the table's (TABLE_MARK).
+ */
+const KW_PANE_MARK = (Platform.OS === 'web' ? { dataSet: { kwpane: '1', ...SIDEWAYS_TOUCH_DATA } } : {}) as object;
+/** r14-gl7 (KP-4): the table under a row pans in both axes by the board's rule while the board scrolls sideways (boardTouch.ts). */
+const TABLE_MARK = (Platform.OS === 'web' ? { dataSet: SIDEWAYS_TOUCH_DATA } : {}) as object;
 // Web touch on the board's free surface while it scrolls sideways (r12s/p11, P11-B1; the cards too since P11-B11): boardTouch.ts
 
 /** A compartment's name (r12s/p13): small and quiet (TYPE.eyebrow, muted), on its side in the frame's label strip. */
@@ -355,8 +363,6 @@ interface CellBackgroundProps {
    * the drag's hover only when that section is the target – a compartment shows its own (SlotFrame).
    */
   freeSection: number;
-  /** The board scrolls sideways (r12s/p11): a swipe on the cell scrolls in both axes (freeSurfaceTouch). */
-  sideways: boolean;
   /** r14-al1 (E47): the column of a cell with compartments – a tap on a compartment's free part chooses that compartment. */
   slotColumn?: Column;
   onDeselect: () => void;
@@ -365,7 +371,7 @@ interface CellBackgroundProps {
 /** Web mark of a chosen area's ring (r14-al1; tests read its opacity): `data-arearing="<area key>"`. */
 const ringMark = (key: string): object => (Platform.OS === 'web' ? { dataSet: { arearing: key } } : {});
 
-function CellBackgroundImpl({ index, x, width, theme, isPast, isCurrent, joint, week, columnId, column, freeSection, sideways, slotColumn, onDeselect }: CellBackgroundProps) {
+function CellBackgroundImpl({ index, x, width, theme, isPast, isCurrent, joint, week, columnId, column, freeSection, slotColumn, onDeselect }: CellBackgroundProps) {
   useRenderProbe('CellBackground');
   useMountProbe('CellBackground');
   // Eingabe des Stil-Mappers ist nur hoverCell (Kopfkommentar) – and the two values of this cell's column (r12s/p12), the
@@ -434,8 +440,9 @@ function CellBackgroundImpl({ index, x, width, theme, isPast, isCurrent, joint, 
     [onSingle],
   );
   return (
-    // keyed by the touch-action: RNGH writes it into the view only when the handler starts (or is enabled), not on a new prop
-    <GestureDetector key={freeSurfaceTouch(sideways)} gesture={gesture} touchAction={freeSurfaceTouch(sideways)}>
+    // r14-gl7 (KP-4): one touch-action for good (the sideways axis by the board's rule and the cell's mark) – before, the detector was
+    // keyed by a value that followed the sideways scroll (RNGH writes it only when the handler starts) and the cell mounted anew
+    <GestureDetector gesture={gesture} touchAction={FREE_SURFACE_TOUCH}>
       <Animated.View style={[styles.cell, CELL_SLIDE, { left: x, width }, style]} {...cellMark(week, columnId)}>
         <Animated.View style={[styles.areaRing, { borderColor: theme.c.accent }, REST_FADE, ringStyle]} {...ringMark(cellKey)} />
       </Animated.View>
@@ -776,12 +783,13 @@ function SlotFrameImpl({ index, section, slot, label, today, x, width, initialY,
   const frameKey = addAreaKey(week, columnId, slot.id);
   const chosenFill = theme.c.laneRaised;
   const sunkFill = theme.c.surface2;
+  // r14-gl7 (KP-1 step 0): place and height in a style of their own, apart from the look and the motion (no partial updates in
+  // Reanimated: one layout value in the same style sent each frame of a column's shift through the shadow tree's commit)
+  const frameBox = useAnimatedStyle(() => ({ top: top.value, height: height.value }));
   const frameStyle = useAnimatedStyle(() => {
     const hover = hoverCell.value === index && hoverSection.value === section;
     const area = chosenArea.value;
     return {
-      top: top.value,
-      height: height.value,
       // the narrow row like „+ Element“ (6), an open or filled hollow round its cards (12)
       borderRadius: narrow.value === 1 ? RADIUS.block : RADIUS.slot,
       borderColor: hover ? hoverEdge : 'transparent',
@@ -810,19 +818,21 @@ function SlotFrameImpl({ index, section, slot, label, today, x, width, initialY,
   // r14-gf5 (R14-GF5-G1/G2): on the raised tone of the tapped cell the name one step stronger (ink2) – muted would stay below 4.5:1
   const nameInk = theme.c.muted;
   const nameInkRaised = theme.c.ink2;
+  // r14-gl7 (KP-1 step 0): box and colour (neither on Reanimated's synchronous path) apart from the turn
   const nameStyle = useAnimatedStyle(() => {
     const area = chosenArea.value;
     const color = area === cellKey || area === frameKey ? nameInkRaised : nameInk;
     return across.value === 1
-      ? { color, width: acrossW, left: SLOT_NAME_ACROSS_LEFT - 2, top: (SLOT_EMPTY_H - 2 - LINE.eyebrow) / 2, transform: [{ rotate: '0deg' }] }
-      : { color, width: nameW, left: (SLOT_LABEL_W - 2) / 2 - nameW / 2, top: SLOT_LABEL_PAD - 1 + nameW / 2 - LINE.eyebrow / 2, transform: [{ rotate: '-90deg' }] };
+      ? { color, width: acrossW, left: SLOT_NAME_ACROSS_LEFT - 2, top: (SLOT_EMPTY_H - 2 - LINE.eyebrow) / 2 }
+      : { color, width: nameW, left: (SLOT_LABEL_W - 2) / 2 - nameW / 2, top: SLOT_LABEL_PAD - 1 + nameW / 2 - LINE.eyebrow / 2 };
   });
+  const nameTurn = useAnimatedStyle(() => ({ transform: [{ rotate: across.value === 1 ? '0deg' : '-90deg' }] }));
   if (folded > 0) {
     // r13-u8: the folded „Done“ of a past week – its name and number across the hollow, a tap opens it; r13-u9: a narrow row, its
     // text 8 px in, the face over the whole frame (border included: at the touch the full 44 px)
     const text = stageFoldLabel(slot, folded);
     return (
-      <Animated.View style={[styles.slotFrame, styles.slotFolded, CELL_SLIDE, { left, width: frameW }, frameStyle]} {...slotMark(week, columnId, slot.id, false)}>
+      <Animated.View style={[styles.slotFrame, styles.slotFolded, CELL_SLIDE, { left, width: frameW }, frameBox, frameStyle]} {...slotMark(week, columnId, slot.id, false)}>
         <Pressable
           onPress={() => openStageFold(week, columnId)}
           accessibilityRole="button"
@@ -839,11 +849,11 @@ function SlotFrameImpl({ index, section, slot, label, today, x, width, initialY,
     );
   }
   return (
-    <Animated.View style={[styles.slotFrame, CELL_SLIDE, { left, width: frameW }, frameStyle]} {...slotMark(week, columnId, slot.id, today)}>
+    <Animated.View style={[styles.slotFrame, CELL_SLIDE, { left, width: frameW }, frameBox, frameStyle]} {...slotMark(week, columnId, slot.id, today)}>
       {today ? (
         <TodayName label={label} nameW={nameW} acrossW={acrossW} index={index} top={top} height={height} across={across} theme={theme} />
       ) : (
-        <AnimatedText numberOfLines={1} style={[styles.slotLabel, { fontFamily: FONT.uiMedium }, nameStyle]}>
+        <AnimatedText numberOfLines={1} style={[styles.slotLabel, { fontFamily: FONT.uiMedium }, nameStyle, nameTurn]}>
           {label}
         </AnimatedText>
       )}
@@ -873,8 +883,14 @@ interface TodayNameProps {
  */
 function TodayName({ label, nameW, acrossW, index, top, height, across, theme }: TodayNameProps) {
   const { geometry, scrollY } = useDragShared();
+  // r14-gl7 (KP-1 step 0): the box (changes only when the name turns) apart from the move that follows the scroll every frame
+  const box = useAnimatedStyle(() =>
+    across.value === 1
+      ? { width: acrossW, left: SLOT_NAME_ACROSS_LEFT - 2, top: (SLOT_EMPTY_H - 2 - LINE.eyebrow) / 2 }
+      : { width: nameW, left: (SLOT_LABEL_W - 2) / 2 - nameW / 2, top: SLOT_LABEL_PAD - 1 + nameW / 2 - LINE.eyebrow / 2 },
+  );
   const style = useAnimatedStyle(() => {
-    if (across.value === 1) return { width: acrossW, left: SLOT_NAME_ACROSS_LEFT - 2, top: (SLOT_EMPTY_H - 2 - LINE.eyebrow) / 2, transform: [{ translateY: 0 }, { rotate: '0deg' }] };
+    if (across.value === 1) return { transform: [{ translateY: 0 }, { rotate: '0deg' }] };
     const g = geometry.value;
     const cell = g !== null && index < g.cells.length ? g.cells[index] : undefined;
     // rows count from their own origin; the heads cover what lies above the scroll offset there (web: the sticky strip of the heads
@@ -883,10 +899,10 @@ function TodayName({ label, nameW, acrossW, index, top, height, across, theme }:
     const hidden = cell === undefined ? -Infinity : scrollY.value - (cell.y + top.value) + SLOT_LABEL_PAD;
     const room = height.value - nameW - 2 * SLOT_LABEL_PAD;
     const shift = Math.max(0, Math.min(hidden, room));
-    return { width: nameW, left: (SLOT_LABEL_W - 2) / 2 - nameW / 2, top: SLOT_LABEL_PAD - 1 + nameW / 2 - LINE.eyebrow / 2, transform: [{ translateY: shift }, { rotate: '-90deg' }] };
+    return { transform: [{ translateY: shift }, { rotate: '-90deg' }] };
   });
   return (
-    <AnimatedText numberOfLines={1} {...TODAY_NAME_MARK} style={[styles.slotLabel, { fontFamily: FONT.uiSemibold, color: theme.c.ink }, style]}>
+    <AnimatedText numberOfLines={1} {...TODAY_NAME_MARK} style={[styles.slotLabel, { fontFamily: FONT.uiSemibold, color: theme.c.ink }, box, style]}>
       {label}
     </AnimatedText>
   );
@@ -986,14 +1002,15 @@ function FreeBandImpl({ index, x, width, theme, column, week, columnId }: FreeBa
     },
     [index],
   );
+  // r14-gl7 (KP-1 step 0): the place apart from fade, layer and shift
+  const place = useAnimatedStyle(() => ({ top: top.value }));
   const style = useAnimatedStyle(() => ({
-    top: top.value,
     opacity: WEB ? shown.value : withTiming(shown.value, { duration: DELETE_ZONE_FADE_MS }),
     zIndex: lift.value === 1 ? 2 : 0,
     transform: [{ translateX: shift.value }],
   }));
   return (
-    <Animated.View style={[styles.freeBand, REST_FADE, { left: x + CELL_PADDING, width: width - 2 * CELL_PADDING }, style]} {...ZONE_A11Y} {...freeBandMark(week, columnId)}>
+    <Animated.View style={[styles.freeBand, REST_FADE, { left: x + CELL_PADDING, width: width - 2 * CELL_PADDING }, place, style]} {...ZONE_A11Y} {...freeBandMark(week, columnId)}>
       <Text numberOfLines={1} style={[styles.freeBandText, { fontFamily: FONT.uiMedium, color: theme.c.muted }]}>
         Allgemein
       </Text>
@@ -1009,7 +1026,7 @@ const FreeBand = memo(FreeBandImpl);
  * `frozenWidth` (r12s/p11): the KW column's frozen pane instead of the whole row's table – the same tap, opaque in `background`,
  * with the week's joint at its foot (`edge`, r13-u9: the row's joint lies under the pane).
  */
-function TableTapImpl({ onDeselect, background, edge, frozenWidth, sideways = false, children }: { onDeselect: () => void; background?: string; edge?: string; frozenWidth?: number; sideways?: boolean; children?: ReactNode }) {
+function TableTapImpl({ onDeselect, background, edge, frozenWidth, children }: { onDeselect: () => void; background?: string; edge?: string; frozenWidth?: number; children?: ReactNode }) {
   const gesture = useMemo(
     () =>
       Gesture.Tap()
@@ -1026,9 +1043,9 @@ function TableTapImpl({ onDeselect, background, edge, frozenWidth, sideways = fa
     [onDeselect],
   );
   return (
-    // keyed by the touch-action like CellBackground (RNGH applies it only when the handler starts)
-    <GestureDetector key={freeSurfaceTouch(sideways)} gesture={gesture} touchAction={freeSurfaceTouch(sideways)}>
-      <View style={[frozenWidth === undefined ? styles.table : [KW_FROZEN, { width: frozenWidth }], background ? { backgroundColor: background } : null, edge ? { borderBottomWidth: WEEK_JOINT_PX, borderBottomColor: edge } : null]} {...(frozenWidth === undefined ? null : KW_PANE_MARK)}>
+    // r14-gl7 (KP-4): one touch-action for good, as the cell's (the sideways axis by the board's rule and the table's mark)
+    <GestureDetector gesture={gesture} touchAction={FREE_SURFACE_TOUCH}>
+      <View style={[frozenWidth === undefined ? styles.table : [KW_FROZEN, { width: frozenWidth }], background ? { backgroundColor: background } : null, edge ? { borderBottomWidth: WEEK_JOINT_PX, borderBottomColor: edge } : null]} {...(frozenWidth === undefined ? TABLE_MARK : KW_PANE_MARK)}>
         {children}
       </View>
     </GestureDetector>
@@ -1057,11 +1074,10 @@ function WeekRowImpl(props: WeekRowProps) {
   // the row's glide to a new geometry (r14-bf: layoutMotion useRowGlide, shared with the scroll bar's lane)
   const { top, height, shift } = useRowGlide(row.week, row.top, row.height, true);
 
-  const style = useAnimatedStyle(() => ({
-    top: top.value,
-    height: height.value,
-    transform: [{ translateY: shift.value }],
-  }));
+  // r14-gl7 (KP-1 step 0): place and height apart from the shift (the same SharedValues; Reanimated sent the shift of a week step
+  // through the shadow tree's commit with the layout values of the same style)
+  const box = useAnimatedStyle(() => ({ top: top.value, height: height.value }));
+  const style = useAnimatedStyle(() => ({ transform: [{ translateY: shift.value }] }));
   // r14-ws (E36): the row's drawn top for its cards – the chosen card's week step starts from where it is drawn
   const rowMotion = useMemo<RowMotion>(() => ({ top, shift }), [top, shift]);
 
@@ -1116,22 +1132,22 @@ function WeekRowImpl(props: WeekRowProps) {
     // Zeile mit dem per Tastatur gehobenen Kasterl über den Nachbarzeilen: deren Kasterl verdeckten sonst den Lift-Schatten. r14-ws
     // (E36): so is the row of the chosen card – in a week step it glides into this row over the rows it passes (a step back comes
     // from a row below, later in the tree); at rest rows do not overlap, nothing changes on screen
-    <Animated.View style={[styles.row, liftedId || selectedItemId ? styles.raised : null, style]} {...rowMark(row.week)}>
+    <Animated.View style={[styles.row, liftedId || selectedItemId ? styles.raised : null, box, style]} {...rowMark(row.week)}>
       <RowMotionContext value={rowMotion}>
       {/* KW-Beschriftung liegt auf dem Tisch: ein Tipp darauf hebt die Auswahl auf wie auf die freie Fläche. Sideways scroll
           (r12s/p11): the label stands in the frozen pane beside the table – the same tap, opaque in the row's table tone */}
-      <TableTap onDeselect={onDeselect} background={tableTone} sideways={frozen}>
+      <TableTap onDeselect={onDeselect} background={tableTone}>
         {frozen ? null : kwCell}
       </TableTap>
       {frozen && SPLIT_AXES ? (
         // natively (P11-B9): the pane slides by +scrollX on the UI thread – at the board's left edge while the matrix scrolls
         <NativeKwPane width={kwWidth}>
-          <TableTap onDeselect={onDeselect} background={tableTone ?? theme.c.ground} edge={joint} frozenWidth={kwWidth} sideways>
+          <TableTap onDeselect={onDeselect} background={tableTone ?? theme.c.ground} edge={joint} frozenWidth={kwWidth}>
             {kwCell}
           </TableTap>
         </NativeKwPane>
       ) : frozen ? (
-        <TableTap onDeselect={onDeselect} background={tableTone ?? theme.c.ground} edge={joint} frozenWidth={kwWidth} sideways>
+        <TableTap onDeselect={onDeselect} background={tableTone ?? theme.c.ground} edge={joint} frozenWidth={kwWidth}>
           {kwCell}
         </TableTap>
       ) : null}
@@ -1149,7 +1165,6 @@ function WeekRowImpl(props: WeekRowProps) {
           columnId={cell.columnId}
           column={motion.of(cell.columnId)}
           freeSection={cell.frameYs.length}
-          sideways={frozen}
           slotColumn={cell.sections !== undefined ? columns[c] : undefined}
           onDeselect={onDeselect}
         />
@@ -1268,13 +1283,22 @@ function WeekRowImpl(props: WeekRowProps) {
  * then – its layout changed); going back to undefined later must not render all rows (e.g. at the next lift).
  * r13-g23 (G23-E1): `row` by what it shows (sameRowShape) – a new layout object with the same cards, frames and band is the same
  * row; its top and height reach it on the UI thread (rowGeom). A new day renders the rows of the current (and last) week only.
+ * r14-gl7 (KP-2): `items` only for the row's own cards (sameRowItems) – the store gives a new map at every change of any item, and a
+ * card checked off rendered every mounted row (M8: 4 of 4); now the row with that card.
  */
 function sameRowProps(a: WeekRowProps, b: WeekRowProps): boolean {
   for (const key of Object.keys(b) as (keyof WeekRowProps)[]) {
     if (key === 'fadeIn' || key === 'fadeIds' || key === 'stepFrom') continue;
-    if (key === 'row' ? !sameRowShape(a.row, b.row) : a[key] !== b[key]) return false;
+    if (key === 'row' ? !sameRowShape(a.row, b.row) : key === 'items' ? !sameRowItems(a, b) : a[key] !== b[key]) return false;
   }
   return Object.keys(a).length === Object.keys(b).length;
+}
+
+/** r14-gl7 (KP-2): the same item objects for every card the row shows – the only items it reads (its slots' cards). */
+function sameRowItems(a: WeekRowProps, b: WeekRowProps): boolean {
+  if (a.items === b.items) return true;
+  for (const cell of b.row.cells) for (const slot of cell.slots) if (a.items[slot.itemId] !== b.items[slot.itemId]) return false;
+  return true;
 }
 
 export const WeekRow = memo(WeekRowImpl, sameRowProps);

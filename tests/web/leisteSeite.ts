@@ -25,8 +25,8 @@ export async function boardPanelRight(target: Page | BrowserContext): Promise<vo
 }
 
 /**
- * r14-gl1 (G-E8 Weg b, N367): the board lays out for its panel only once the panel has glided there – `true` when the active
- * board's layout is for the width its in-flow hull has now (`data-boardpanel` on the board's root against the hull's width; an
+ * r14-gl1 (G-E8 Weg b, N367; überholt durch 1.1-WN-GP1/GP2: the board lays out at once and its columns end with the hull's
+ * glide – the wait below holds for both) – `true` when the active board's layout is for the width its in-flow hull has now (`data-boardpanel` on the board's root against the hull's width; an
  * absolute hull – compact „wide“ over the board – keeps the narrow room, nothing to compare). Before r14-gl1 both came in one commit.
  */
 export function boardFollowsPanel(page: Page): Promise<boolean> {

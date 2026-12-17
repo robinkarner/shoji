@@ -26,8 +26,8 @@ export interface DayHead {
   done: number;
 }
 
-/** A routine day of the calendar as the core reads it (core/dayplan/dayEntry RoutineDay). */
-function routineDayOf(it: RoutineDayItem): RoutineDay {
+/** A routine day of the calendar as the core reads it (core/dayplan/dayEntry RoutineDay; the timeline shares it, daySource.ts). */
+export function routineDayOf(it: RoutineDayItem): RoutineDay {
   const d = it.routineDay;
   const out: RoutineDay = { id: it.id, title: it.title, columnId: it.columnId, date: d.date, done: !d.event && d.doneAt !== undefined, event: d.event, order: d.order };
   if (it.start !== undefined) out.start = it.start;

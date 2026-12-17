@@ -1,5 +1,5 @@
 // The demo version („Werbe-Version“, r13-ad1, Auftrag runde13-los-m Paket AD1 requirement 4; V479): the same checked web
-// version as start-web.bat (8085), on a port of its own (8086, own browser data), with example data for pictures and videos.
+// version as start-web.bat (8082 since N368), on a port of its own (8086, own browser data), with example data for pictures and videos.
 // Node built-ins only, no build at start.
 //
 //   node scripts/serve-werbung.mjs [port] [--neu]          the checked version from .stable/aktuell.json (default 8086)
@@ -12,10 +12,10 @@
 // carries the marker before `</head>`: `globalThis.__APP_WERBUNG__ = {"neu":<stamp or null>}`. Only with it the app fetches
 // /werbung/kennung.json, daten.json and the pictures (public/werbung/, part of every web export) and keeps sync off (AD-E4,
 // AD-E10). Everything else goes unchanged through the shared static server (scripts/serve-static.mjs) – start-web.bat,
-// serve-stable.mjs and serve-static.mjs stay as they are, and 8085 never gets the marker.
+// serve-stable.mjs and serve-static.mjs stay as they are, and 8082 never gets the marker.
 // `--neu` = the start time as stamp, only in memory: the first page load replaces the data with the example data of today,
 // later loads of the same server run keep changes; without `--neu` the stored state stays (AD-E7, AD-E8).
-// The pointer .stable/aktuell.json is read on every request like on 8085: a newly built version appears after F5. A build without
+// The pointer .stable/aktuell.json is read on every request like on 8082: a newly built version appears after F5. A build without
 // werbung/kennung.json (an older checked version) is refused at the start with a message.
 
 import { Buffer } from 'node:buffer';
@@ -38,8 +38,8 @@ export const MARKER = '__APP_WERBUNG__';
 export const OLD_MARKER = '__BOARDY_WERBUNG__';
 /** The data set's name file inside an export. */
 export const KENNUNG_PATH = join('werbung', 'kennung.json');
-/** Ports that belong to others: dev server (8082), Robin's checked version (8085), the test build (8087). */
-const FOREIGN_PORTS = new Set([8082, 8085, 8087]);
+/** Ports that belong to others (N368): Robin's checked version (8082), the test build (8087), the dev server (8088). */
+const FOREIGN_PORTS = new Set([8082, 8087, 8088]);
 
 /** The script that sets the marker (under both names, OLD_MARKER); `<` written as <, so nothing in it can close the script element. */
 export function markerScript(neu) {
@@ -57,7 +57,7 @@ export function withMarker(html, neu) {
 /** Why a port is refused, or null: never another's port; with --dir never the demo version's own port either. */
 export function portRefusal(port, { dir = false } = {}) {
   if (!Number.isInteger(port) || port < 1 || port > 65535) return `Port ${port} ist keine Portnummer.`;
-  if (FOREIGN_PORTS.has(port)) return `Port ${port} gehört nicht der Werbe-Version (8082 Dev-Server, 8085 geprüfte Version, 8087 Testfassung).`;
+  if (FOREIGN_PORTS.has(port)) return `Port ${port} gehört nicht der Werbe-Version (8082 geprüfte Version, 8087 Testfassung, 8088 Dev-Server).`;
   if (dir && port === DEFAULT_PORT) return `Port ${DEFAULT_PORT} gehört der Werbe-Version auf dem geprüften Stand; Exporte auf einem anderen Port.`;
   return null;
 }

@@ -22,6 +22,7 @@ import { Text } from '@/ui/common/AppText';
 import { Chip } from '@/ui/common/Chip';
 import { Segmented } from '@/ui/common/Segmented';
 import { backupTimeLabel } from '@/ui/common/upgradeNotice';
+import { importWarning } from '@/ui/settings/dataPackage';
 import { useEscapeLayer } from '@/ui/settings/escapeLayers';
 import { SettingsRow } from '@/ui/settings/IcsExportRow';
 import { useAppStore } from '@/ui/state/appStore';
@@ -60,11 +61,18 @@ function focusNode(node: View | null | undefined) {
   }
 }
 
-/** The toast after restoring. */
+/**
+ * The toast after restoring. R14-WN2-B3: „Zusammenführen“ counts, like the import's toast, the items that went into another time
+ * range (the question named them before) and the records left out.
+ */
 export function restoreToast(outcome: RestoreOutcome, mode: 'merge' | 'replace'): string {
   if (outcome.kind === 'replaced') return 'Sicherung wiederhergestellt';
   const failed = outcome.upload?.kind === 'failed' ? ` · auf die anderen Geräte noch nicht übertragen: ${outcome.upload.message}` : '';
-  if (mode === 'merge') return outcome.changes === 0 ? `Sicherung zusammengeführt: nichts zu ändern${failed}` : `Sicherung zusammengeführt${failed}`;
+  if (mode === 'merge') {
+    if (outcome.changes === 0) return `Sicherung zusammengeführt: nichts zu ändern${failed}`;
+    const counts = [outcome.stats?.moved ? `${outcome.stats.moved} in anderem Zeitbereich` : '', outcome.stats?.skipped ? `${outcome.stats.skipped} ausgelassen` : ''].filter(Boolean);
+    return `Sicherung zusammengeführt${counts.map((c) => ` · ${c}`).join('')}${failed}`;
+  }
   return `Sicherung wiederhergestellt${failed}`;
 }
 
@@ -122,6 +130,20 @@ export function BackupRows({ stacked }: { stacked: boolean }) {
   // the backup a restore question is about stays out of every rotation until the question closes (R13-K3-B4)
   const asked = open?.kind === 'restore' ? open.meta.id : null;
   useEffect(() => (asked ? backupService().hold(asked) : undefined), [asked]);
+  // R14-WN2-B3: before „Zusammenführen“ the question names what of the backup does not fit here and where it goes, as the import
+  // does (importWarning, the same plan, nothing written) – worked out once per question, so switching the kind never makes it jump
+  const [fit, setFit] = useState<{ id: string; lines: string[] } | undefined>(undefined);
+  const mergeable = open?.kind === 'restore' && open.prepared.bound ? open.prepared : undefined;
+  useEffect(() => {
+    if (!mergeable) return;
+    let alive = true;
+    void importWarning({ kind: 'backup', bundle: mergeable.bundle, exportedAt: mergeable.meta.at }, 'merge').then((preview) => {
+      if (alive) setFit({ id: mergeable.meta.id, lines: preview.fit });
+    });
+    return () => {
+      alive = false;
+    };
+  }, [mergeable]);
 
   const run = async (key: string, job: () => Promise<void>) => {
     if (busy) return;
@@ -259,6 +281,14 @@ export function BackupRows({ stacked }: { stacked: boolean }) {
           <>
             <Segmented theme={theme} value={o.mode} options={MODES} onChange={(mode) => setOpen({ ...o, mode })} />
             <Text style={[styles.note, muted]}>{restoreModeHint(o.mode)}</Text>
+            {/* R14-WN2-B3: in ink like the import's notes, before the person decides; „Ersetzen“ takes the backup as it is */}
+            {o.mode === 'merge' && fit?.id === o.meta.id
+              ? fit.lines.map((line) => (
+                  <Text key={line} testID="restore-fit" style={[styles.note, ink]}>
+                    {line}
+                  </Text>
+                ))
+              : null}
           </>
         ) : null}
         <Text style={[styles.note, muted]}>{restoreNote(bound)}</Text>

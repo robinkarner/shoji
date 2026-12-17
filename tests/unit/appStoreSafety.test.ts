@@ -19,6 +19,7 @@ import {
   selectHiddenColumns,
   setRepositoryForTests,
   startDayClock,
+  tabWriteNote,
   useAppStore,
 } from '../../src/ui/state/appStore';
 
@@ -32,7 +33,9 @@ const week = isoWeekOf(TODAY); // 2026-W41
 const state = () => useAppStore.getState();
 
 async function freshStore(): Promise<Repository> {
-  const repo = createRepository(createDb(`safety-${n++}`));
+  // as the app's repository (getRepository): every write reported to the store – the links this tab wrote are its own, an undo of
+  // „angelegt“ takes them along (R14-WN1-B2, Schluss-Nachbesserung Los 1.1-WN)
+  const repo = createRepository(createDb(`safety-${n++}`), { onWrite: tabWriteNote });
   setRepositoryForTests(repo);
   useAppStore.setState({ ready: false, items: {}, columns: [], timeRanges: [], selectedItemId: undefined, toast: undefined });
   await useAppStore.getState().init();

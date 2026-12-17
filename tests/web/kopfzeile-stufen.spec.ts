@@ -14,6 +14,9 @@
 // r14-ph (ME20, L-78 with N314): six views with „Fotos“ and ten stages – 1180 px at
 // the touch is stage 3 (all names, tight, centred), 1024 px stage 7 (all names, the mark alone), 820 px stage 8 (before 6);
 // ↷ at the touch from 1004 px; the phone's menu has six rows; dragging the window from 768 to 1920 px and back never flutters.
+// r14-gl3 (G-E17 „Namen“; L-78 with N377 and N365): eleven stages – 820 px at the touch is the new stage 8 (all six names
+// without symbols, the mark alone, 24 px after it; before: only the chosen name centred, now stage 9 – 810 px); every tab draws its
+// symbol where the stage says (all but stage 8).
 
 import type { Locator, Page } from '@playwright/test';
 
@@ -36,7 +39,8 @@ interface Box {
 interface BarShot {
   bar: Box;
   track: Box | null;
-  tabs: { name: string; selected: boolean; named: boolean; box: Box }[];
+  /** `symbol`: the tab draws its symbol (r14-gl3: not in stage 8). */
+  tabs: { name: string; selected: boolean; named: boolean; symbol: boolean; box: Box }[];
   /** Every visible control of the bar with its name and box (the stable picture for A5/A6). */
   controls: { name: string; box: Box }[];
   /** Elements reaching below the hairline (A3). */
@@ -57,7 +61,14 @@ async function shoot(page: Page): Promise<BarShot> {
     const track = root.querySelector('[role="tablist"]');
     const tabs = [...root.querySelectorAll('[role="tab"]')].map((t) => {
       const text = [...t.querySelectorAll('*')].find((e) => [...e.childNodes].some((n) => n.nodeType === 3 && (n.textContent ?? '').trim().length > 0));
-      return { name: t.getAttribute('aria-label') ?? '', selected: t.getAttribute('aria-selected') === 'true', named: !!text && text.getBoundingClientRect().width > 0, box: box(t) };
+      const svg = t.querySelector('svg');
+      return {
+        name: t.getAttribute('aria-label') ?? '',
+        selected: t.getAttribute('aria-selected') === 'true',
+        named: !!text && text.getBoundingClientRect().width > 0,
+        symbol: !!svg && svg.getBoundingClientRect().width > 0,
+        box: box(t),
+      };
     });
     const controls = [...root.querySelectorAll('[role="button"], [role="tab"]')]
       .filter((e) => e.getBoundingClientRect().width > 0)
@@ -90,10 +101,12 @@ async function expectWideBar(page: Page, width: number, touch: boolean, view: Vi
   expect(Math.abs(track.y - (inner - trackH) / 2), `${what}: Spur oben`).toBeLessThanOrEqual(0.5);
   expect(track.h, `${what}: Spur hoch`).toBe(trackH);
   if (place.anchor === 'center') expect(Math.abs(track.x + track.w / 2 - width / 2), `${what}: A4 mittig`).toBeLessThanOrEqual(1);
-  // which tabs say their name (stage 1–7 all, 8/9 the chosen one, 10 none; r14-ph)
+  // which tabs say their name (stage 1–8 all, 9/10 the chosen one, 11 none; r14-gl3, before r14-ph's 1–7, 8/9, 10)
   const named = shot.tabs.filter((t) => t.named).map((t) => t.name);
   const expected = look.labels === 'all' ? VIEW_KEYS.map((k) => VIEW_NAMES[k]) : look.labels === 'chosen' ? [VIEW_NAMES[view]] : [];
   expect(named, `${what}: Namen in Stufe ${stage}`).toEqual(expected);
+  // r14-gl3 (G-E17): the symbols where the stage draws them – stage 8 says the names alone, a bare tab always has its symbol
+  for (const t of shot.tabs) expect(t.symbol, `${what}: Symbol ${t.name} in Stufe ${stage}`).toBe(look.icons || !t.named);
   expect(shot.tabs.map((t) => t.name), `${what}: Reihenfolge`).toEqual(VIEW_KEYS.map((k) => VIEW_NAMES[k]));
   expect(shot.tabs.find((t) => t.selected)?.name, `${what}: gewählt`).toBe(VIEW_NAMES[view]);
   // the tools end 16 px before the edge; ↶ starts where their width says (r14-ru: with ↷ where topbarRedo has it)
@@ -146,8 +159,14 @@ async function openDetailsOf(page: Page, view: 'board' | 'calendar' | 'canvas'):
  * changes no rectangle of the bar; R13-GK3-B5 / G3: and no pixel of it (the overlay's shadow darkened the hairline and the bar's
  * lowest rows, SPEZ §2.5 „ändert … keinen Ton“).
  */
-async function expectBarUntouchedByDetails(page: Page, width: number): Promise<void> {
-  for (const view of ['board', 'calendar', 'canvas'] as const) {
+async function expectBarUntouchedByDetails(
+  page: Page,
+  width: number,
+  views: readonly ('board' | 'calendar' | 'canvas')[] = ['board', 'calendar', 'canvas'],
+  /** R14-GL3-B2: leave the chosen tab's own pixels out of the comparison (H-211) – everything else of the bar must stay equal. */
+  opts: { besideChosenTab?: boolean } = {},
+): Promise<void> {
+  for (const view of views) {
     const what = `${width} px ${view}`;
     if (view === 'canvas') await openCanvasAt(page, { x: 0, y: 0, zoom: 1 }, 2);
     else await gotoReady(page, view === 'board' ? '/' : '/calendar');
@@ -155,7 +174,15 @@ async function expectBarUntouchedByDetails(page: Page, width: number): Promise<v
     const plain = await barPixels(page);
     await openDetailsOf(page, view);
     expect(geometry(await shoot(page)), `${what}: A5 Rechtecke mit offener Leiste`).toEqual(closed);
-    const diff = pixelDiff(plain, await barPixels(page));
+    const open = await barPixels(page);
+    if (opts.besideChosenTab) {
+      const tab = await boxOf(topbar(page).getByRole('tab', { selected: true }));
+      const s = plain.width / width;
+      for (const px of [plain, open])
+        for (let y = Math.floor(tab.y * s); y < Math.ceil((tab.y + tab.height) * s) && y < px.height; y++)
+          for (let x = Math.floor(tab.x * s); x < Math.ceil((tab.x + tab.width) * s) && x < px.width; x++) px.data.fill(0, (y * px.width + x) * 4, (y * px.width + x) * 4 + 4);
+    }
+    const diff = pixelDiff(plain, open);
     test.info().annotations.push({ type: `A5 ${what}`, description: `${diff.count} Bildpunkte anders, höchstens Δ ${diff.max}` });
     expect(diff, `${what}: A5 kein Bildpunkt der Leiste ändert sich`).toEqual({ count: 0, max: 0 });
   }
@@ -308,13 +335,14 @@ test.describe('Kopfzeile: Stufen und Lage mit der Maus (SPEZ §2.4, A1–A4)', {
       prevWidth = width;
     }
     test.info().annotations.push({ type: 'Stufenwechsel', description: JSON.stringify(seen) });
-    // up: 9 → 1 passes every stage once at most; down again the same
+    // up: 10 → 1 passes every stage once at most; down again the same (r14-gl3: eleven stages, 768 px is stage 10)
     expect(seen.length).toBeLessThanOrEqual(2 * 9 + 1);
   });
 });
 
 test.describe('Kopfzeile am iPad (SPEZ §2.4, §2.7)', { tag: ['@ipad', '@kopfzeile'] }, () => {
-  // r14-ph (N314): with six views 820 is stage 8 (only the chosen name, full brand), 1180 stage 3 (all names, tight, centred)
+  // r14-ph (N314): with six views 820 is stage 8, 1180 stage 3 (all names, tight, centred). r14-gl3 (N377): stage 8 is all names
+  // without symbols, the mark alone (before: only the chosen name, full brand)
   test('820 px upright (stage 8) and 1180 px across (stage 3): stage, place, 44-px targets, no ↷ below 1024 px', async ({ page }) => {
     for (const [width, height] of [
       [820, 1180],
@@ -383,22 +411,51 @@ test.describe('Kopfzeile am iPad (SPEZ §2.4, §2.7)', { tag: ['@ipad', '@kopfze
   ] as const) {
     test(`A5 at ${width} px touch: board (details left), calendar and pinboard (right) – no rectangle and no pixel of the bar changes`, async ({ page }) => {
       await page.setViewportSize({ width, height });
-      await expectBarUntouchedByDetails(page, width);
+      // r14-gl3: the pinboard at 820 stands in its own case below (Handtest H-211)
+      await expectBarUntouchedByDetails(page, width, width === 820 ? ['board', 'calendar'] : undefined);
     });
   }
 
+  // r14-gl3 (G-E17, H-211): at 820 (stage 8, all names) the chosen „Pinnwand“ (x 364–451, its corners now 6) stands where the
+  // pinboard's overlay opens; with the overlay Chrome draws two corner pixels of the card (447,8 and 447,51) 1 step of one channel
+  // apart (in both directions from run to run; at rest the bar stays the same over 1.5 s). The rectangles stay; no shadow reaches
+  // the bar (the hairline and the bar's lowest rows are equal). A raster difference of the card's own corner, not a tone the
+  // overlay lays over the bar (R13-GK3-B5) – marked, not loosened (tests/README.md, „Rote Tests“), until Robin's look (H-211).
+  test('A5 at 820 px touch: the pinboard (details right) – no rectangle and no pixel of the bar changes', async ({ page }) => {
+    test.fixme(true, 'Handtest H-211: Δ 1 in einem Farbkanal an zwei Eckpunkten der gewählten Karte „Pinnwand“ bei offener Leiste (Rasterung, kein Schatten über der Leiste)');
+    await page.setViewportSize({ width: 820, height: 1180 });
+    await expectBarUntouchedByDetails(page, 820, ['canvas']);
+  });
+
+  // R14-GL3-B2 (Sammelrunde „schluss“): the case above is marked whole – the rectangles, the hairline and every pixel beside the
+  // chosen tab are checked here, only the chosen tab's own two corner pixels wait for H-211
+  test('A5 at 820 px touch: the pinboard (details right) – no rectangle changes, no pixel beside the chosen tab', async ({ page }) => {
+    await page.setViewportSize({ width: 820, height: 1180 });
+    await expectBarUntouchedByDetails(page, 820, ['canvas'], { besideChosenTab: true });
+  });
+
   // R13-GK3-B1, R13-GK3-G1 (decision of the lead after N197; mock-up k-820-ipad.png): the stage with
-  // only the chosen name (6, since r14-ph 8) centred for the view shown. Überholt
-  //
-  test('820 px (stage 8): the views stand centred ± 1 in every view, as the rule places them', async ({ page }) => {
-    await gotoReady(page, '/');
-    for (const k of VIEW_KEYS) {
-      await topbar(page).getByRole('tab', { name: VIEW_NAMES[k], exact: true }).click();
-      await expect(topbar(page).getByRole('tab', { name: VIEW_NAMES[k], exact: true })).toHaveAttribute('aria-selected', 'true');
-      const track = (await shoot(page)).track!;
-      const place = navPlacement(8, 820, true, k);
-      expect(Math.abs(track.x - place.left), `${VIEW_NAMES[k]}: links ${track.x} statt ${place.left}`).toBeLessThanOrEqual(0.5);
-      expect(Math.abs(track.x + track.w / 2 - 410), `${VIEW_NAMES[k]}: mittig`).toBeLessThanOrEqual(1);
+  // only the chosen name (6, since r14-ph 8, since r14-gl3 9 – 810 px) centred for the view shown. Überholt
+  //. r14-gl3 (G-E17, L-78 with N377): 820 px is stage 8 – all names,
+  // 24 px after the mark, the same place and width in every view
+  test('820 px (stage 8): every view the same group 24 px after the mark; 810 px (stage 9): centred ± 1 in every view', async ({ page }) => {
+    for (const [width, stage] of [
+      [820, 8],
+      [810, 9],
+    ] as const) {
+      await page.setViewportSize({ width, height: 1180 });
+      await gotoReady(page, '/');
+      expect(topbarStage({ width, touch: true }), `${width} px`).toBe(stage);
+      for (const k of VIEW_KEYS) {
+        await topbar(page).getByRole('tab', { name: VIEW_NAMES[k], exact: true }).click();
+        await expect(topbar(page).getByRole('tab', { name: VIEW_NAMES[k], exact: true })).toHaveAttribute('aria-selected', 'true');
+        const track = (await shoot(page)).track!;
+        const place = navPlacement(stage, width, true, k);
+        expect(Math.abs(track.x - place.left), `${width} ${VIEW_NAMES[k]}: links ${track.x} statt ${place.left}`).toBeLessThanOrEqual(0.5);
+        expect(Math.abs(track.w - place.width), `${width} ${VIEW_NAMES[k]}: breit ${track.w} statt ${place.width}`).toBeLessThanOrEqual(0.5);
+        if (stage === 9) expect(Math.abs(track.x + track.w / 2 - width / 2), `${width} ${VIEW_NAMES[k]}: mittig`).toBeLessThanOrEqual(1);
+        else expect(place.anchor, `${width}: nach der Marke`).toBe('left');
+      }
     }
   });
 });

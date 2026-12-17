@@ -527,7 +527,11 @@ async function titlePlaceCase(page: Page): Promise<void> {
   expect(moved.x + moved.width, 'the selected block stands wholly beside the overlay (E16)').toBeLessThanOrEqual(o.x + 0.5);
   await expect(overlay(page)).toHaveAttribute('data-overlaystate', 'open');
   if (threeDays) {
-    // the overlay shut first (it lies over the head's „Woche“ at 820)
+    // the overlay shut first (it lies over the head's „Woche“ at 820). L-78 with r14-gl4 (GPV3; R14-REL10-T): opening the details
+    // moved the block's open title into theirs – the first Esc belongs to that field (D18: it ends the draft, the overlay stays),
+    // the second shuts the overlay
+    await page.keyboard.press('Escape');
+    await expect(overlay(page), 'the first Esc ends the title, the overlay stays').toHaveCount(1);
     await page.keyboard.press('Escape');
     await expect(overlay(page)).toHaveCount(0);
     await press(page, page.locator(SCENE).getByRole('button', { name: 'Woche', exact: true }));

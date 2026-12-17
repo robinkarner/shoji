@@ -82,6 +82,8 @@ export interface SpotWord {
   space: boolean;
   breaks: boolean;
   digits: boolean;
+  /** Begins a line of its own (R14-GL3-G1: the clock time under „Neuer Eintrag“). */
+  line?: boolean;
 }
 
 /** The words of `text` (13-px Inter), also parted after „/“. */
@@ -98,7 +100,10 @@ export function spotWords(text: string, weight: TextWeight): SpotWord[] {
 
 const SPACE_W = textWidth(' ', 'medium', SPOT_FONT);
 
-/** Lines of `words` in lines `room` px wide: between words, a word wider than a line over as many lines as it needs. */
+/**
+ * Lines of `words` in lines `room` px wide: between words, a word wider than a line over as many lines as it needs; a word marked
+ * `line` begins a new one.
+ */
 export function wrapLines(words: readonly SpotWord[], room: number): number {
   if (room <= 0) return Number.POSITIVE_INFINITY;
   let lines = 0;
@@ -108,7 +113,7 @@ export function wrapLines(words: readonly SpotWord[], room: number): number {
     if (w.width > room) {
       lines += Math.ceil(w.width / room);
       used = room + 1;
-    } else if (used + gap + w.width <= room) used += gap + w.width;
+    } else if (!w.line && used + gap + w.width <= room) used += gap + w.width;
     else {
       lines += 1;
       used = w.width;
@@ -229,6 +234,49 @@ export function spotRing({ width, place, anchor, at = anchor, area, seen = area,
 }
 
 const sumOf = (spans: readonly SpotSpan[]) => spans.reduce((sum, s) => sum + s.bottom - s.top, 0);
+
+/** One wording the ring may take (spotRingFirst): its words and the most lines it may stand in (default: as many as the ring holds). */
+export interface SpotPlaceChoice {
+  words: readonly SpotWord[];
+  lines?: number;
+}
+
+/**
+ * r14-gl3 (G-E3, N369): the ring with the first of `places` that stands in it within its lines (`place` its index), else the
+ * first one's ring without text (`place` -1). The ring's box does not depend on the text in the hour grid (`slot`). The hour grid's
+ * wordings: spotRingWordings.
+ */
+export function spotRingFirst(input: Omit<SpotRingInput, 'place'>, places: readonly SpotPlaceChoice[]): { ring: SpotRing; place: number } {
+  let first: SpotRing | undefined;
+  for (const [i, { words, lines }] of places.entries()) {
+    const ring = spotRing({ ...input, place: words });
+    if (ring.placeLines > 0 && (lines === undefined || ring.placeLines <= lines)) return { ring, place: i };
+    first ??= ring;
+  }
+  return { ring: first ?? spotRing({ ...input, place: [] }), place: -1 };
+}
+
+/** Which of spotRingWordings the ring says: all in one line, the words over the time, the time alone; without a time the words. */
+export type SpotRingWording = 'oneLine' | 'twoLines' | 'time' | 'words';
+
+/**
+ * R14-GL3-B1, G1 (Sammelrunde „schluss“ of Los 1.1-GL; N369): the ring's
+ * wordings in their order, one rule at every width – „Neuer Eintrag · 13:45“ where it stands in ONE line; else „Neuer Eintrag“ over
+ * „13:45“ without the dot where the ring holds two lines (never a dot hanging at a line's end or start); else the clock time alone,
+ * as in the 15-min strip before r14-gl3 (one line says where the place is; the words stay in the assistive name).
+ * Without a time (ranges, all-day): the words as many lines as the ring holds. `oneLine`: words and time as one line (calendarCreate
+ * createRingWords).
+ */
+export function spotRingWordings(text: string, time: string | undefined, oneLine: string, weight: TextWeight): { wording: SpotRingWording; choice: SpotPlaceChoice }[] {
+  const words = spotWords(text, weight);
+  if (time === undefined) return [{ wording: 'words', choice: { words } }];
+  const clock = spotWords(time, weight);
+  return [
+    { wording: 'oneLine', choice: { words: spotWords(oneLine, weight), lines: 1 } },
+    { wording: 'twoLines', choice: { words: [...words, ...clock.map((w, i) => (i === 0 ? { ...w, space: false, line: true } : w))], lines: 2 } },
+    { wording: 'time', choice: { words: clock } },
+  ];
+}
 
 /** The ring's height with `lines` lines of its place: one line 30 px, each further one 18. */
 export function spotLineHeight(lines = 1): number {

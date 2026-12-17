@@ -604,6 +604,10 @@ export interface UndoEntry extends UndoSections {
   meta?: { columns?: Column[]; timeRanges?: TimeRange[] };
   /** kind 'delete': Schnappschuss der gelöschten Elemente und ihrer Dokument-Verknüpfungen. */
   items?: Item[];
+  /**
+   * kind 'delete': the links of that snapshot. R14-WN1-B2: an entry that creates an item with links (a copy) names them here –
+   * an undo of the creation takes exactly these along, also after a reload; any other link keeps the item.
+   */
   itemDocuments?: ItemDocument[];
   /** Geänderte bzw. neu angelegte Zeitbereiche (Von/Bis, Name): Undo setzt `before` (null = wieder entfernen), Redo `after`. */
   rangeEdits?: { before: TimeRange | null; after: TimeRange }[];

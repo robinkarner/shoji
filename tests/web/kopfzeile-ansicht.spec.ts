@@ -345,7 +345,8 @@ async function columnsMode(page: Page): Promise<void> {
   // „Fertig“ (SPEZ §2.4) and comes back with the end of the mode. r14-ph (L-78 with N314, six views): the rule of the core says
   // where – with a mouse from 1434 px („Fertig“ 60 px, Nachbesserung R14-PH-B2), so at 1440 nothing moves. Nachbesserung
   // (R14-PH-B1): the stage as the app reckons it – at the touch with the touch's tools and, below 1024 px, ↷ where the bar has it
-  // (820 at the iPad goes from stage 8, centred, to stage 9, left; before, the spec reckoned with a mouse there)
+  // (820 at the iPad goes from stage 8, centred, to stage 9, left; before, the spec reckoned with a mouse there). r14-gl3: from
+  // the new stage 8 (all names without symbols) to stage 10 (the chosen name, left) – the rule of the core, unchanged here
   const width = page.viewportSize()!.width;
   const touch = touchProject();
   const stage = topbarStage({ width, touch });

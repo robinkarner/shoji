@@ -24,8 +24,9 @@ const details = (page: Page): Locator => page.locator(`${SCENE} [data-panel="det
 const overlay = (page: Page): Locator => page.locator(`${SCENE} [data-overlay="details"]`);
 /** The board's scroll area (its visible part beside the panel; SCROLL_AREA_LANE in Board.tsx). */
 const boardScroll = (page: Page): Locator => page.locator(`${SCENE} [data-laneclip="1"]`).filter({ has: page.locator('[data-boardweek]') }).first();
-const widen = (page: Page): Locator => page.locator(SCENE).getByRole('button', { name: 'Leiste breiter', exact: true }).filter({ visible: true });
-const narrow = (page: Page): Locator => page.locator(SCENE).getByRole('button', { name: 'Leiste schmaler', exact: true }).filter({ visible: true });
+// 1.1-WN-GP1 (N370): at the compact class (768–1023, the iPad upright) „wide“ is the whole view – the switch says „Vollbild“
+const widen = (page: Page): Locator => page.locator(SCENE).getByRole('button', { name: /^(Leiste breiter|Vollbild)$/ }).filter({ visible: true });
+const narrow = (page: Page): Locator => page.locator(SCENE).getByRole('button', { name: /^(Leiste schmaler|Vollbild beenden)$/ }).filter({ visible: true });
 
 const touchProject = (): boolean => !!test.info().project.use.hasTouch;
 
@@ -309,12 +310,15 @@ test.describe('leiste-stufen: Board neben der Leiste am iPad', { tag: ['@board',
     await expectApart(details(page), boardScroll(page), { what: 'Leiste und Board' });
     await expectColumnInView(page, card, 'nach dem Öffnen');
     await expectTouchZiel(widen(page).first(), 44);
+    // 1.1-WN-GP1 (N370): here „wide“ is the whole view – the switch is called so
+    await expect(widen(page).first()).toHaveAccessibleName('Vollbild');
     // where the kind switch stands in the head (the content's padding, 16 px, and the switch's own frame)
     const kindAt = async () => (await boxOf(details(page).locator('[data-detailshead] [data-segmented]').first())).x - (await boxOf(details(page).locator('[data-detailshead]'))).x;
     const kindNarrow = await kindAt();
     // compact „breit“: the whole view under the topbar (the window less its safe sides – none here)
     await widen(page).first().tap();
     await expect(narrow(page)).toHaveCount(1);
+    await expect(narrow(page).first()).toHaveAccessibleName('Vollbild beenden');
     expect(Math.abs((await settledWidth(hull(page))) - 820), 'breit = die ganze Ansicht').toBeLessThanOrEqual(0.5);
     const bar = await boxOf(page.locator(SCENE).getByRole('toolbar', { name: 'Kopfzeile' }));
     const h = await boxOf(hull(page));

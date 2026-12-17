@@ -7,6 +7,10 @@
 // time, A7); the same place is the same account id. The store takes the platform's token source; its check (verify) names
 // account and place, completeConnection takes them in (S3-E11). An unknown provider (a newer app) is „nicht verbunden“.
 // r13-s3b: Google Drive – in the browser without a refresh token (token model, B2), the account id from the check.
+// Los 1.1-W W2: „Ordner auf diesem Server“ – a WebDAV connection whose address is the path SERVER_FOLDER_PATH of the page's own
+// server (relative, no login, folder SYNC_DEFAULT_DIR below it). Relative because a connection never leaves the device (key store
+// only, see above): another origin has its own key store and database anyway, and the path follows the page wherever it is served
+// (Pi, test server). Even an older app (1.0.10) would read it as a WebDAV connection and fetch the same path.
 
 import { APP_NAME } from '../domain/appName';
 import { isPlainObject } from './canonical';
@@ -16,7 +20,24 @@ import { DROPBOX_LABEL, dropboxStore } from './dropbox';
 import { GDRIVE_LABEL, gdriveStore } from './gdrive';
 import type { OAuthProviderConfig, OAuthTokens, TokenSet, TokenSource } from './oauth';
 import { ONEDRIVE_LABEL, onedriveStore, type VerifiedPlace } from './onedrive';
-import { parseWebDavUrl, WEBDAV_LABEL, webDavUrlHasCredentials, webdavStore } from './webdav';
+import { isSameOriginPath, parseWebDavUrl, WEBDAV_LABEL, webDavUrlHasCredentials, webdavStore } from './webdav';
+
+/** W2: where the Pi server keeps the sync folder (scripts/webdav-ordner.mjs, DAV_PREFIX). */
+export const SERVER_FOLDER_PATH = '/sync/';
+/** W2: the provider's name on the page („Speicherort › Anbieter“, the list row). */
+export const SERVER_FOLDER_LABEL = 'Ordner auf diesem Server';
+/** W2: the store's name in its messages („Keine Verbindung zu …“, „… antwortet gerade nicht“). */
+export const SERVER_FOLDER_STORE_LABEL = `${APP_NAME}-Server`;
+
+/** W2: the connection „Ordner auf diesem Server“ – the page's own server, no login, the default sync folder below it. */
+export function serverFolderConnection(): WebDavConnection {
+  return { provider: 'webdav', url: SERVER_FOLDER_PATH, user: '', password: '', dir: SYNC_DEFAULT_DIR };
+}
+
+/** W2: a WebDAV connection to the page's own server (its address is a path). */
+export function isServerFolder(spec: ConnectionSpec | undefined): boolean {
+  return spec?.provider === 'webdav' && isSameOriginPath(spec.url);
+}
 
 /** Providers with a form (access token, app password). */
 export type FormProvider = 'github' | 'webdav';
@@ -90,6 +111,7 @@ export function describeConnection(spec: ConnectionSpec): ConnectionInfo {
   if (spec.provider === 'github') {
     return { provider: 'github', providerLabel: GITHUB_LABEL, account: spec.owner, location: `${spec.owner}/${spec.repo}${spec.dir ? ` › ${spec.dir}` : ''}` };
   }
+  if (isServerFolder(spec)) return { provider: 'webdav', providerLabel: SERVER_FOLDER_LABEL, account: '', location: `${spec.url}${spec.dir}`.replace(/\/+$/, '') || '/' };
   const url = /^https?:\/\/([^/]+)(.*)$/.exec(spec.url);
   // never show a login that came in with the address (R13-S2-B2; such addresses are refused since, older ones may be stored)
   const host = (url?.[1] ?? spec.url).replace(/^.*@/, '');
@@ -209,9 +231,12 @@ export function emptyConnectionInput(provider: FormProvider): ConnectionInput {
   return provider === 'github' ? { provider, repo: '', dir: SYNC_DEFAULT_DIR, token: '' } : { provider, url: '', user: '', password: '', dir: SYNC_DEFAULT_DIR };
 }
 
-/** A saved spec back into the form – without the secret (the person types a new one for „Verbindung erneuern“); OAuth: none. */
+/**
+ * A saved spec back into the form – without the secret (the person types a new one for „Verbindung erneuern“); OAuth and the
+ * folder on this server (W2, nothing to type): none.
+ */
 export function inputOf(spec: ConnectionSpec): ConnectionInput | undefined {
-  if (isOAuthConnection(spec)) return undefined;
+  if (isOAuthConnection(spec) || isServerFolder(spec)) return undefined;
   return spec.provider === 'github'
     ? { provider: 'github', repo: `${spec.owner}/${spec.repo}`, dir: spec.dir, token: '' }
     : { provider: 'webdav', url: spec.url, user: spec.user, password: '', dir: spec.dir };
@@ -291,5 +316,5 @@ export function openConnection(spec: ConnectionSpec, http: HttpPort, author: str
   }
   return spec.provider === 'github'
     ? githubStore({ owner: spec.owner, repo: spec.repo, dir: spec.dir, token: spec.token, author }, http)
-    : webdavStore({ url: spec.url, user: spec.user, password: spec.password, dir: spec.dir }, http);
+    : webdavStore({ url: spec.url, user: spec.user, password: spec.password, dir: spec.dir, ...(isServerFolder(spec) ? { label: SERVER_FOLDER_STORE_LABEL } : {}) }, http);
 }

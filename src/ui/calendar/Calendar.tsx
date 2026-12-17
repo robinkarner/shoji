@@ -135,6 +135,7 @@ import {
   rangeNameFits,
 } from './DayColumn';
 import { useMeasureEpoch } from './measureEpoch';
+import { setNowMinute } from './nowMinute';
 import { useOpenSections } from './openSections';
 import { RangeAxis, rangeLabelsFor } from './RangeAxis';
 import { isRoutineDay, ROUTINE_DAY_LOCK_LABEL, ROUTINE_DAY_LOCK_TOAST, ROUTINE_DAY_TIMED_LABEL, ROUTINE_DAY_TIMED_TOAST, type RoutineDayItem, type RoutineDays, routineDaysOf, weekItemInDays, weeksOf } from './routineDays';
@@ -652,6 +653,32 @@ function DocDropSurfaceHost({ root, scrollRef }: { root: RefObject<View | null>;
   return null;
 }
 
+/**
+ * r14-gl7 (KP-3): the now line's clock (Plan §6.4: the first tick at the next full minute, then every 60 s) – only while the
+ * calendar's scene is shown; a hidden calendar rendered once a minute for a line nobody saw. Back in view it gives the minute at
+ * once, before the paint. Its own child, as DocDropSurfaceHost: a switch of the view renders only it. Nachbesserung (R14-GL7-B1):
+ * the minute lives in a small store (nowMinute.ts) that only the now line and its dot read – a tick, and the switch back after a
+ * minute, render those two, not the calendar (the switch rendered it a second time before the paint: CPU ×4 128 against 67 ms).
+ */
+function NowClock() {
+  const active = useViewSceneActive();
+  useLayoutEffect(() => {
+    if (!active) return;
+    const tick = () => setNowMinute(nowMinutesLocal(new Date()));
+    tick();
+    let interval: ReturnType<typeof setInterval> | undefined;
+    const timeout = setTimeout(() => {
+      tick();
+      interval = setInterval(tick, 60_000);
+    }, 60_000 - (Date.now() % 60_000));
+    return () => {
+      clearTimeout(timeout);
+      if (interval) clearInterval(interval);
+    };
+  }, [active]);
+  return null;
+}
+
 export function Calendar({ onSelect, startView, areaWidth, areaTargetWidth }: CalendarProps) {
   useRenderProbe('Calendar');
   const theme = useTheme();
@@ -674,7 +701,6 @@ export function Calendar({ onSelect, startView, areaWidth, areaTargetWidth }: Ca
   const labels = useAppStore((s) => s.labels);
   const measureEpoch = useMeasureEpoch();
   const { today } = useToday();
-  const [nowMin, setNowMin] = useState(() => nowMinutesLocal(new Date()));
   // r14-wo (N224 question 10, E5): a switch that handed the calendar a week before it was mounted (its first visit) – it
   // begins in that week (calendarStartAnchor: today when it lies in it, else its Monday); the same week keeps what it remembered
   const [anchor, setAnchor] = useState<IsoDate>(() =>
@@ -837,19 +863,8 @@ export function Calendar({ onSelect, startView, areaWidth, areaTargetWidth }: Ca
     focusDaySpan();
   }, [mode]);
 
-  // Jetzt-Linie (Plan §6.4): erster Tick zur nächsten vollen Minute, dann alle 60 s
-  useEffect(() => {
-    let interval: ReturnType<typeof setInterval> | undefined;
-    const tick = () => setNowMin(nowMinutesLocal(new Date()));
-    const timeout = setTimeout(() => {
-      tick();
-      interval = setInterval(tick, 60_000);
-    }, 60_000 - (Date.now() % 60_000));
-    return () => {
-      clearTimeout(timeout);
-      if (interval) clearInterval(interval);
-    };
-  }, []);
+  // Jetzt-Linie (Plan §6.4): erster Tick zur nächsten vollen Minute, dann alle 60 s – r14-gl7 (KP-3): only while the calendar is
+  // shown, in its own child (NowClock)
 
   const days = useMemo<IsoDate[]>(() => daysFor(mode, anchor), [mode, anchor]);
   // Seiten (Design-Runde 10): Woche, 3 Tage und Tag blättern als Seiten einer Spur. Alle Seiten bleiben montiert, nichts wird beim
@@ -2464,6 +2479,7 @@ export function Calendar({ onSelect, startView, areaWidth, areaTargetWidth }: Ca
   return (
     <View ref={wrapRef} style={[styles.wrap, { backgroundColor: theme.c.ground }]} onLayout={Platform.OS === 'web' ? undefined : onWrapLayout}>
       <DocDropSurfaceHost root={wrapRef} scrollRef={drag.scrollRef} />
+      <NowClock />
       <TrayKeyEscape />
       {/* Kopf mit Kante, KW als Mono-Marke, Monat als Lesetext; Kopf und Ablage im Tisch-Ton (ground): der Reiter der
           Kopfzeile mündet hier nahtlos in die Seite (Design-Runde 6). r14-ka1: in the phone's one row across it stands in the bar */}
@@ -2775,7 +2791,7 @@ export function Calendar({ onSelect, startView, areaWidth, areaTargetWidth }: Ca
                                 theme={theme}
                                 drag={drag}
                                 onSelect={onSelectBlock}
-                                nowMin={date === today ? nowMin : -1}
+                                nowLine={date === today}
                                 defaultDuration={settings.defaultDurationMin}
                                 onCreate={onCreate}
                                 createColorKey={createColorKey}

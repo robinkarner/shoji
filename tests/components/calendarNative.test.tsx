@@ -815,7 +815,14 @@ describe('r14-al2: the chosen place and one way to create natively (E51)', () =>
     await render(<SpotDay handle={handle} />);
     await act(async () => handle.current!.onCreate({ kind: 'time', date: '2026-11-17', minute: 14 * 60 + 5 }));
     expect(screen.getByTestId('createspot')).toBeTruthy();
-    expect(screen.getByText('14:00')).toBeTruthy();
+    // r14-gl3 (G-E3; L-78 with N369, an exception of E31): the ring says „Neuer Eintrag · 14:00“ (the time small behind it),
+    // its assistive name „Neuer Eintrag, 14:00, Dienstag“. Before: the place „14:00“ alone
+    // R14-GL3-G1 (Sammelrunde „schluss“): the day of 108 px holds not all in one line – „Neuer Eintrag“ over „14:00“, no dot
+    const ringText = within(screen.getByTestId('createspot-ring'));
+    expect(ringText.getByText(/^Neuer Eintrag/)).toBeTruthy();
+    expect(ringText.getByText('\n14:00')).toBeTruthy();
+    expect(ringText.queryByText(/·/)).toBeNull();
+    expect(ringText.getByLabelText('Neuer Eintrag, 14:00, Dienstag')).toBeTruthy();
     // R14-AL2-L1 (N313; L-78, before: at a clock time the appointment first): „Aufgabe“ left at every place; the appointment
     // still is the kind that fits a clock time
     expect(useCreateSpot.getState().fit).toBe('event');

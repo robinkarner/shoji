@@ -348,7 +348,7 @@ export function syncTabLocks(): LockManagerLike | undefined {
 
 // --- Handle merken (eigene IndexedDB, ohne Dexie) ---------------------------------------------------------------
 
-/** Stored name (S-E4, tests/unit/storedNames.test.ts) – stays literally: Robin's folder handle on 8085 lies in it (R6-E3). */
+/** Stored name (S-E4, tests/unit/storedNames.test.ts) – stays literally: Robin's folder handle lies in it (8082 since N368; R6-E3). */
 export const SYNC_HANDLE_DB_NAME = 'boardy-sync';
 /**
  * Id of the folder picker (r13-rb1, N191; R6-E4: neutral and fixed): Chrome only remembers per id where the dialog starts –

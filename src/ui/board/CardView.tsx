@@ -20,6 +20,7 @@
 // together with others is a layer of its own over the card (CardChoiceEdge), never on the ghost or the landing place.
 // r14-zz (KE15): what stands in the meta line at the width it has is reckoned before (core/layout/secondLine, lineRoom.ts) – each part
 // whole or not at all; the strike of a done title ends at each line's last letter (struckText.ts).
+// r14-tp3 (TP-E13): the day plan's card – `bareMeta` (no day, time or range, „seit Mo“ stays) and `pinboard` (its quiet sign).
 // Zustände: Ruhe · Hover · Gehoben (Ghost; Tastatur-Drag am Platz) · Platzhalter · Ausgewählt · Erledigt. Den Tastaturfokus zeigt im
 // Web der globale :focus-visible-Ring (src/app/_layout.tsx), nicht das Kasterl – ein Mausklick zeichnet so keinen Ring.
 // Wird vom Board (mit Geste), vom Mobile-Board und vom Ghost-Layer (ohne Geste) verwendet.
@@ -33,7 +34,7 @@ import { estimateSpoken, estimateText } from '@/core/domain/duration';
 import { isEvent } from '@/core/domain/itemKind';
 import { NO_SHADE } from '@/core/domain/labels';
 import { NBSP } from '@/core/domain/isoWeek';
-import { metaLabel, metaParts } from '@/core/domain/placement';
+import { dayPlanMetaParts, metaLabel, metaParts } from '@/core/domain/placement';
 import { plural } from '@/core/domain/plural';
 import { NOTE_SIGN_SPOKEN } from '@/core/domain/shortNote';
 import type { CategoryColorKey, Id, IsoDate, IsoWeek, Item, Label, TimeRange, Weekday } from '@/core/domain/types';
@@ -52,6 +53,7 @@ import { EVENT_MARK_LABEL, EventMark, usePastEvent } from '@/ui/common/EventMark
 import { GripDots } from '@/ui/common/GripDots';
 import { LABEL_GLYPH_SIZE, labelNameLeast, LabelTag, LandLabel, shadeDataSet, useShownLabel, useShownShade } from '@/ui/common/LabelTag';
 import { NoteSign } from '@/ui/common/NoteSign';
+import { PINBOARD_SIGN_SIZE, PinboardSign, pinboardSpoken } from '@/ui/common/PinboardSign';
 import { selectionRing } from '@/ui/common/selectionSign';
 import { struckStyle } from '@/ui/common/struckText';
 import type { TitleFace } from '@/ui/common/measureText';
@@ -222,6 +224,10 @@ export interface CardViewProps {
   boardWidth?: number;
   /** r14-zz: the width of the text area where it is known (the pinboard's card). */
   lineRoom?: number;
+  /** r14-tp3: the meta line of the day plan (placement dayPlanMetaParts) – its timeline shows day and time. Absent = as before. */
+  bareMeta?: boolean;
+  /** r14-tp3: the pinboard the item lies on – its sign after the paperclip (PinboardSign). Absent = none, as before. */
+  pinboard?: string;
 }
 
 /**
@@ -327,7 +333,7 @@ function CardCheckboxMark({ itemId, done, event, theme, density }: { itemId: Id;
 /** The arrow's face without a press (the ghost is decorative). */
 const STAGE_FACE = { label: '' };
 
-export function CardView({ item, since, colorKey, timeRanges, theme, density, lifted, keyboardLifted, selected, hovered, placeholder, columnName, onTextLayout, shownTitle, titleFace = 'card', a11yOnWrapper, titleEditor, titleHeld = false, externalCheckbox, routine, landLabel, noteSign = true, shaded = true, restLayout = false, edge, titleLines, dotsOpacity, boardWidth, lineRoom }: CardViewProps) {
+export function CardView({ item, since, colorKey, timeRanges, theme, density, lifted, keyboardLifted, selected, hovered, placeholder, columnName, onTextLayout, shownTitle, titleFace = 'card', a11yOnWrapper, titleEditor, titleHeld = false, externalCheckbox, routine, landLabel, noteSign = true, shaded = true, restLayout = false, edge, titleLines, dotsOpacity, boardWidth, lineRoom, bareMeta = false, pinboard }: CardViewProps) {
   // r13-g19: counted in the general window only (a label's shade changes: only the cards that show it render, spec
   // kategorie-abstufung); the drag windows keep counting Card and MobileCard as before. r14-gl1: per element id as well
   useRenderProbe('CardView', 'window', item.id);
@@ -340,7 +346,7 @@ export function CardView({ item, since, colorKey, timeRanges, theme, density, li
   // r13-g21 (G21-E2): „seit Mo“ in „Heute“ – the same line (hasMetaLine reads the date, never this text); r14-gf9 (N220): today and
   // tomorrow by their word („heute · 09:00–10:00“), turned by the store's day clock (useNearToday: only near cards render)
   const nearToday = useNearToday(item.date);
-  const parts = metaParts(item, timeRanges, false, since, false, nearToday);
+  const parts = bareMeta ? dayPlanMetaParts(item, timeRanges, since, nearToday) : metaParts(item, timeRanges, false, since, false, nearToday);
   // r12c/p16b1: the paperclip with the number in the meta line – the line is there for an item with documents even without a date
   // (the board's layout counts it: Board hasMeta from the date or clipOnlyItems), the title's width never changes
   const docCount = useDocCount(item.id);
@@ -395,9 +401,9 @@ export function CardView({ item, since, colorKey, timeRanges, theme, density, li
   // r13-kd7 (KD7 requirement 5, V141): the estimate „~1 h“ in the meta line after the date, as in the calendar
   const estimate = estimateText(item);
   // R13-G31-B1: the same facts as the board's layout and the landing (the date, not its text – G21 may change the text)
-  const line = hasMetaLine({ dated: !!item.date, docs: docCount > 0, routine: metaSigns, label: shownLabel, note: noteFace.sign, duration: !!estimate });
+  const line = hasMetaLine({ dated: !!parts, docs: docCount > 0 || !!pinboard, routine: metaSigns, label: shownLabel, note: noteFace.sign, duration: !!estimate });
   // a line with the date alone is plain text; anything beside it (label, signs, the estimate) stands in a row
-  const dateOnly = !(docCount > 0 || metaSigns || shownLabel || noteFace.sign || estimate);
+  const dateOnly = !(docCount > 0 || pinboard || metaSigns || shownLabel || noteFace.sign || estimate);
   const titleExtra = routineTitleExtra(routine?.shape);
   // r13-kh1 (KH1-E1): `Repeat` on its sign's axis – the lines it touches keep its reserve. The title's lines come from the board's
   // layout; where no board counted them (phone, its ghost) the view counts what it draws, only for a routine card without points
@@ -423,7 +429,7 @@ export function CardView({ item, since, colorKey, timeRanges, theme, density, li
     // r14-bf (P69, KE17): less than four letters of the name – the symbol alone
     labelName: shownLabelName ? labelNameLeast(shownLabelName, TYPE.chip) : undefined,
     note: noteFace.sign ? DOC_CLIP_SIZE : 0,
-    clip: docCount > 0 ? docClipWidth(docCount) : 0,
+    clip: (docCount > 0 ? docClipWidth(docCount) : 0) + (pinboard ? PINBOARD_SIGN_SIZE + (docCount > 0 ? META_GAP : 0) : 0),
     signs: signsW,
     gap: META_GAP,
     air: META_SIGN_AIR,
@@ -468,7 +474,7 @@ export function CardView({ item, since, colorKey, timeRanges, theme, density, li
     <View
       accessible={!onWrapper}
       accessibilityRole={onWrapper ? undefined : 'button'}
-      accessibilityLabel={onWrapper ? undefined : cardA11yLabel(item, timeRanges, columnName, docCount, label?.name, noted, since, weekNote, nearToday)}
+      accessibilityLabel={onWrapper ? undefined : cardA11yLabel(item, timeRanges, columnName, docCount, label?.name, noted, since, weekNote, nearToday) + pinboardSpoken(pinboard)}
       // an appointment has no done state to tell (r13-u6)
       accessibilityState={onWrapper ? undefined : event ? { selected: !!selected } : { selected: !!selected, checked: done }}
       accessibilityHint={onWrapper ? undefined : 'Halten zum Verschieben'}
@@ -540,7 +546,8 @@ export function CardView({ item, since, colorKey, timeRanges, theme, density, li
               <DurationSign text={shown.estimate} theme={theme} lineHeight={m.metaLineHeight} />
             ) : null}
             {shown.note ? <NoteSign itemId={item.id} theme={theme} lineHeight={m.metaLineHeight} /> : null}
-            {shown.clip ? <DocClip itemId={item.id} theme={theme} count={docCount} lineHeight={m.metaLineHeight} /> : null}
+            {shown.clip && docCount > 0 ? <DocClip itemId={item.id} theme={theme} count={docCount} lineHeight={m.metaLineHeight} /> : null}
+            {shown.clip && pinboard ? <PinboardSign name={pinboard} theme={theme} lineHeight={m.metaLineHeight} /> : null}
             {metaSigns && routine && !placeholder ? (
               <View style={[styles.metaSigns, { height: m.metaLineHeight }]}>
                 <RoutineLiveSigns seriesId={routine.seriesId} shape={routine.shape} theme={theme} fit={m.metaLineHeight} />

@@ -21,14 +21,13 @@ import { kwYearLabel } from '../../src/core/layout/kwLabel';
 import { ansicht } from './ansicht';
 import { expect, gotoReady, test, wheelSnapOn } from './fixtures';
 import { demoMarker } from './gestaltungZustaende';
+import { auswerten, type Finger, type Frame, snapBackPerGlide } from './laderandProtokoll';
 import { boardBesidePanel } from './leisteSeite';
 
 const SCENE = '[data-tabscene="active"]';
 /** The weeks the board is jumped to before the real input takes over: 10 weeks below the window's first row (it grows under 8). */
 const NAHE = ['2025-W51', '2024-W51'] as const;
 const AKTUELL = '2026-W41';
-
-type Frame = { t: number; st: number; sh: number; head: number | null; rows: { w: string; t: number }[] };
 
 async function nextFrames(page: Page, n: number): Promise<void> {
   await page.evaluate(
@@ -109,14 +108,18 @@ async function protokollAn(page: Page): Promise<void> {
     fw.__lrFinger = [];
     if (!fw.__lrFingerOn) {
       fw.__lrFingerOn = true;
-      const note = (e: TouchEvent) => fw.__lrFinger?.push({ t: performance.now(), y: e.touches.length ? e.touches[0].clientY : null });
+      // a touchstart is marked: the swipe's first move after it scrolls only beyond the touch slop (laderandProtokoll.ts)
+      const note = (e: TouchEvent) => fw.__lrFinger?.push({ t: performance.now(), y: e.touches.length ? e.touches[0].clientY : null, ...(e.type === 'touchstart' ? { s: true as const } : {}) });
       for (const type of ['touchstart', 'touchmove', 'touchend', 'touchcancel'] as const) window.addEventListener(type, note, { capture: true, passive: true });
     }
     const tick = () => {
       if (!w.__lrOn) return;
       const head = document.querySelector<HTMLElement>(`${scene} [data-colhead]`);
       const rows = [...document.querySelectorAll<HTMLElement>(`${scene} [data-boardweek]`)].map((e) => ({ w: e.dataset.boardweek!, t: Math.round(e.getBoundingClientRect().top * 10) / 10 }));
-      w.__lr!.push({ t: Math.round(performance.now()), st: Math.round(sc.scrollTop * 10) / 10, sh: sc.scrollHeight, head: head ? Math.round(head.getBoundingClientRect().top * 10) / 10 : null, rows });
+      // the wheel snap's phase (only with its switch on, wheelSnapOn): a step back while it glides is the snap's (laderandProtokoll.ts)
+      const snap = (window as unknown as { __appWheelSnap?: { phase: string; glides: number } }).__appWheelSnap;
+      const glide = snap ? { gp: snap.phase === 'glide', gn: snap.glides } : {};
+      w.__lr!.push({ t: Math.round(performance.now()), st: Math.round(sc.scrollTop * 10) / 10, sh: sc.scrollHeight, head: head ? Math.round(head.getBoundingClientRect().top * 10) / 10 : null, rows, ...glide });
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
@@ -129,84 +132,6 @@ async function protokollAus(page: Page): Promise<{ log: Frame[]; finger: Finger[
     w.__lrOn = false;
     return { log: w.__lr ?? [], finger: w.__lrFinger ?? [] };
   });
-}
-
-/** A touch event as the page saw it: its time and the first finger's y (null: lifted). */
-type Finger = { t: number; y: number | null };
-
-/** The finger's y at page time `t` (its last event before), null when lifted, undefined before the first. */
-function fingerAt(finger: Finger[], t: number): number | null | undefined {
-  let y: number | null | undefined;
-  for (const f of finger) {
-    if (f.t > t) break;
-    y = f.y;
-  }
-  return y;
-}
-
-/** The finger's way between two frames (screen px, down > 0), undefined where it was not down at both. */
-function fingerWay(finger: Finger[], from: number, to: number): number | undefined {
-  const a = fingerAt(finger, from);
-  const b = fingerAt(finger, to);
-  return typeof a === 'number' && typeof b === 'number' ? b - a : undefined;
-}
-
-/**
- * One step of the log: how far the rows moved on the screen (the row both frames show nearest the top), and whether it grew;
- * R14-GL5-B3: a growth frame's finger way while a finger was down (`finger`: in this frame and – the compositor scrolls ahead of
- * the page's look – in the three frames before).
- */
-type Schritt = { i: number; dt: number; grew: boolean; week: string; finger?: number[]; around?: number[]; events?: string[] };
-
-/**
- * The frame steps of a log. A row's top moves by the same amount as every other row (they only move with the scroll); scrolling
- * into the past moves them down (dt > 0). A frame in which the window grew (scrollHeight up by more than a row) is marked.
- */
-function schritte(log: Frame[]): Schritt[] {
-  const out: Schritt[] = [];
-  for (let i = 1; i < log.length; i++) {
-    const a = log[i - 1];
-    const b = log[i];
-    const common = b.rows.filter((r) => a.rows.some((x) => x.w === r.w)).sort((x, y) => Math.abs(x.t) - Math.abs(y.t));
-    const r = common[0];
-    if (!r) continue;
-    const before = a.rows.find((x) => x.w === r.w)!;
-    out.push({ i, dt: Math.round((r.t - before.t) * 10) / 10, grew: b.sh > a.sh + 40, week: r.w });
-  }
-  return out;
-}
-
-/**
- * What the log says: growths, steps against the scroll (into the future), the largest step, the heads' tops. `snapFrom` (page time,
- * wheel runs): the last notch's moment – after it the snap may glide back to the nearest week edge within 72 px (G14-E4, never behind
- * the run's start); a step back there is the snap's, not a spring back (with the KW cell's year line, GPV6, rows of other years are
- * 74/80 px and a run of 100-px notches comes to rest past an edge more often).
- */
-function auswerten(log: Frame[], snapFrom = Infinity, finger: Finger[] = []): { frames: number; growths: number; heightFrom: number; heightTo: number; back: Schritt[]; snapBack: Schritt[]; largest: number; growSteps: Schritt[]; heads: number[] } {
-  const raw = schritte(log);
-  const s = raw.map((x, k) => {
-    if (!x.grew || finger.length === 0) return x;
-    const at = (j: number) => log[Math.max(0, j)]?.t ?? 0;
-    // the compositor scrolls ahead of the page's look, under load by up to three frames (a run of six: 30 px in a frame without a
-    // touch event in it or the one before, the event one frame earlier) – this frame's way or one of the three before
-    const ways = [0, 1, 2, 3].map((k) => fingerWay(finger, at(x.i - 1 - k), at(x.i - k))).filter((v): v is number => v !== undefined);
-    // the data of a finding: the steps around it and the touch events of its frames (page time, y)
-    const around = raw.slice(Math.max(0, k - 3), k + 4).map((r) => r.dt);
-    const events = finger.filter((f) => f.t > at(x.i - 3) && f.t <= at(x.i + 1)).map((f) => `${Math.round(f.t - at(x.i))}:${f.y === null ? '–' : Math.round(f.y)}`);
-    return ways.length ? { ...x, finger: ways.map((v) => Math.round(v * 10) / 10), around, events } : x;
-  });
-  const afterRun = (x: Schritt) => (log[x.i]?.t ?? 0) > snapFrom;
-  return {
-    frames: log.length,
-    growths: s.filter((x) => x.grew).length,
-    heightFrom: log[0]?.sh ?? 0,
-    heightTo: log[log.length - 1]?.sh ?? 0,
-    back: s.filter((x) => x.dt < -1 && !afterRun(x)),
-    snapBack: s.filter((x) => x.dt < -1 && afterRun(x)),
-    largest: s.reduce((m, x) => Math.max(m, Math.abs(x.dt)), 0),
-    growSteps: s.filter((x) => x.grew),
-    heads: [...new Set(log.map((f) => f.head).filter((h): h is number => h !== null))],
-  };
 }
 
 /** The pointer over the board's middle. */
@@ -279,7 +204,7 @@ async function ueberDenLaderand(page: Page, cdp: CDPSession | null, pause: numbe
  * The checks of requirement 1 and 7 on the evaluated logs of both ways over the edge. R14-GL5-B3 (Abnahme „oberste Woche je Wachsen
  * höchstens 1 px versetzt“): `art` 'raste' – the wheel notch by notch: a growth frame moves the week on top by at most 1 px; 'touch' –
  * a growth frame while the finger is down moves it by its finger's way, at most 1 px off (this frame's way or one of the three
- * frames' before).
+ * frames' before; Nacharbeit 1.1-WN: or the way over these frames together – coalesced touch events, laderandProtokoll.ts).
  */
 function expectRuhig(wege: ReturnType<typeof auswerten>[], was: string, art: 'raste' | 'schwung' | 'touch' = 'schwung'): void {
   wege.forEach((w, k) => {
@@ -289,19 +214,20 @@ function expectRuhig(wege: ReturnType<typeof auswerten>[], was: string, art: 'ra
     expect(w.heightTo, `${name}: scrollHeight größer`).toBeGreaterThan(w.heightFrom);
     // the heads stand (requirement 1 „Der Kopf steht“)
     expect(Math.max(...w.heads) - Math.min(...w.heads), `${name}: Spaltenköpfe stehen (${w.heads.join(', ')})`).toBeLessThanOrEqual(0.5);
-    // never against the scroll's direction (requirement 7, KP-6): no frame moves the rows up by more than 1 px
+    // never against the scroll's direction (requirement 7, KP-6): no frame moves the rows up by more than 1 px – but the snap's
+    // glide (after the last notch, or within the run when the wheel input stalled long enough to end it)
     expect(w.back, `${name}: kein Rücksprung gegen die Scrollrichtung`).toEqual([]);
-    // the snap after the last notch: back to a week edge, at most its capture (72 px, WHEEL_SNAP_CAPTURE_PX)
-    expect(w.snapBack.reduce((sum, x) => sum + x.dt, 0), `${name}: Einrasten zurück höchstens 72 px`).toBeGreaterThanOrEqual(-72);
+    // each glide of the snap: back to a week edge, at most its capture (72 px, WHEEL_SNAP_CAPTURE_PX)
+    for (const [glide, sum] of snapBackPerGlide(w.snapBack)) expect(sum, `${name}: Einrasten zurück höchstens 72 px (${glide})`).toBeGreaterThanOrEqual(-72);
     // the growth itself moves nothing: its frame moves the rows no further than an ordinary frame of the same way (a missing
     // correction moves them by the whole block, thousands of px)
     const ordinary = Math.max(1, ...[w.largest]);
     for (const g of w.growSteps) expect(Math.abs(g.dt), `${name}: Bild ${g.i} mit Wachsen versetzt die oberste Woche ${g.week} um ${g.dt} px`).toBeLessThanOrEqual(Math.min(ordinary, 400));
     if (art === 'raste') for (const g of w.growSteps) expect(Math.abs(g.dt), `${name}: Bild ${g.i} mit Wachsen (Raste) versetzt ${g.week} um ${g.dt} px`).toBeLessThanOrEqual(1);
     if (art === 'touch') {
-      for (const g of w.growSteps.filter((x) => x.finger)) {
-        const off = Math.min(...g.finger!.map((f) => Math.abs(g.dt - f)));
-        expect(off, `${name}: Bild ${g.i} mit Wachsen: ${g.week} um ${g.dt} px, der Finger um ${g.finger!.join(' / ')} px (Schritte ${g.around?.join(' ')}, Finger ${g.events?.join(' ')})`).toBeLessThanOrEqual(1);
+      for (const g of w.growSteps.filter((x) => x.off !== undefined)) {
+        const fenster = g.window ? `Bilder −${g.window.m} … +${g.window.n} zusammen: Zeilen ${g.window.rows}, Finger ${g.window.finger} px${g.window.slop ? ', mit erster Bewegung' : ''}` : 'kein Fenster';
+        expect(g.off, `${name}: Bild ${g.i} mit Wachsen: ${g.week} um ${g.dt} px, der Finger um ${g.finger!.join(' / ')} px (${fenster}; Schritte ${g.around?.join(' ')}, Finger ${g.events?.join(' ')})`).toBeLessThanOrEqual(1);
       }
     }
   });

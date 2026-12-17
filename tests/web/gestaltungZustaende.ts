@@ -130,6 +130,9 @@ export const WIDTHS: readonly Width[] = [
   // phone's operation – the steps meet the phone's layout
   { key: '844q', width: 844, height: 390, device: 'handy', touch: true, mobile: true, extra: true },
   { key: '820t', width: 820, height: 1180, device: 'touch' },
+  // R14-GL3-B3 (Sammelrunde „schluss“ of Los 1.1-GL): the iPad Air / Pro 11 upright – a required width of r14-gl3's sheet
+  // (stage 8 with 14 px to spare), only where named
+  { key: '834t', width: 834, height: 1194, device: 'touch', extra: true },
   // r14-fo (E11): the iPad's split screen at two thirds – from 768 px and 500 px high the tablet's operation
   { key: '780t', width: 780, height: 820, device: 'touch', extra: true },
   // r14-ru (E29): the narrowest touch layout (stage 7) – ↷ would fit there on its own, but stays away (more width never takes it)
@@ -1341,12 +1344,13 @@ async function hoverOver(ctx: StepContext, target: Locator): Promise<void> {
  * the next rows of the context start narrow.
  */
 async function panelWide(ctx: StepContext): Promise<void> {
-  await press(ctx, ctx.page.locator(SCENE).getByRole('button', { name: 'Leiste breiter', exact: true }).filter({ visible: true }).first());
+  // 1.1-WN-GP1: at the compact class the switch is „Vollbild“ / „Vollbild beenden“
+  await press(ctx, ctx.page.locator(SCENE).getByRole('button', { name: /^(Leiste breiter|Vollbild)$/ }).filter({ visible: true }).first());
   await ctx.page.locator(`${SCENE} [data-panelwidth="wide"]`).filter({ visible: true }).first().waitFor({ state: 'visible', timeout: WAIT });
   await settle(ctx.page);
 }
 async function panelNarrowAgain(ctx: StepContext): Promise<void> {
-  const fold = ctx.page.locator(SCENE).getByRole('button', { name: 'Leiste schmaler', exact: true }).filter({ visible: true });
+  const fold = ctx.page.locator(SCENE).getByRole('button', { name: /^(Leiste schmaler|Vollbild beenden)$/ }).filter({ visible: true });
   if ((await fold.count()) > 0) await press(ctx, fold.first());
   await settle(ctx.page, 400);
 }
@@ -1570,6 +1574,74 @@ async function robinDayPlanDetails(ctx: StepContext): Promise<void> {
   await dayPlanDetails(ctx);
 }
 
+/**
+ * r14-tp3: the day plan of the day `shift` days from today (`weekday`: that weekday of today's week instead, `weeks` weeks on),
+ * loaded by ?tag=.
+ */
+async function dayPlanOn(ctx: StepContext, pick: { shift?: number; weekday?: number; weeks?: number }): Promise<void> {
+  const day = await ctx.page.evaluate(({ shift, weekday, weeks }) => {
+    const d = new Date();
+    if (weekday !== undefined) d.setDate(d.getDate() - ((d.getDay() + 6) % 7) + weekday + 7 * (weeks ?? 0));
+    else d.setDate(d.getDate() + (shift ?? 0));
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }, pick);
+  await ctx.page.goto(`/tagesplan?tag=${day}`);
+  await ctx.page.locator(READY.tagesplan).filter({ visible: true }).first().waitFor({ state: 'visible', timeout: 60_000 });
+  await settle(ctx.page, 900);
+}
+
+/** The clocks a step anchored (tests/web/fixtures.ts fixClock's way: only Date, timers stay real), taken back by the step's `after`. */
+const anchoredClocks = new WeakMap<Page, { dispose(): Promise<void> }>();
+
+/** r14-tp3 („Tagesplan Abend“ with a fixed clock): today at 20:30 – the day's earlier rows past, the now line in the evening. */
+async function dayPlanEvening(ctx: StepContext): Promise<void> {
+  const at = await ctx.page.evaluate(() => {
+    const d = new Date();
+    d.setHours(20, 30, 0, 0);
+    return d.getTime();
+  });
+  const script = await ctx.page.addInitScript((anchor: number) => {
+    const Prior = Date;
+    const offset = anchor - Prior.now();
+    function Anchored(this: unknown, ...args: unknown[]): unknown {
+      if (!new.target) return new Prior(Prior.now() + offset).toString();
+      if (args.length === 0) return new Prior(Prior.now() + offset);
+      return new (Prior as unknown as new (...a: unknown[]) => Date)(...args);
+    }
+    Anchored.prototype = Prior.prototype;
+    Anchored.now = () => Prior.now() + offset;
+    Anchored.parse = Prior.parse;
+    Anchored.UTC = Prior.UTC;
+    (globalThis as unknown as { Date: unknown }).Date = Anchored;
+  }, at);
+  anchoredClocks.set(ctx.page, script);
+  await ctx.page.reload();
+  await ctx.page.locator(READY.tagesplan).filter({ visible: true }).first().waitFor({ state: 'visible', timeout: 60_000 });
+  await settle(ctx.page, 900);
+}
+
+/** Nachbesserung r14-tp3 (R14-TP3-B1): the cards of the day plan's Z3 (the demo data's Thursday): one line each, a task in a range. */
+const DAY_TITLES: readonly { key: string; title: string; id: string }[] = [
+  { key: 'Z3a', title: 'Aufgabe mit Uhrzeit „Angebot vorbereiten“', id: 'el-angebot' },
+  { key: 'Z3b', title: 'Termin „Zahnarzt“', id: 'el-zahnarzt' },
+  { key: 'Z3c', title: 'Aufgabe im Bereich „Krafttraining“ (ohne Uhrzeit)', id: 'el-kraft' },
+];
+
+/** A card of the day plan by its element's id. */
+function dayPlanCard(page: Page, id: string): Locator {
+  return page.locator(`${SCENE} [data-dayplan="live"] [data-itemid="${id}"]`).first();
+}
+
+/** The day plan's page scrolls (its tallest scroll box under `body`). */
+function dayPlanScroll(ctx: StepContext): Locator {
+  return ctx.page.locator('body');
+}
+
+async function releaseClock(ctx: StepContext): Promise<void> {
+  await anchoredClocks.get(ctx.page)?.dispose();
+  anchoredClocks.delete(ctx.page);
+}
+
 export const STATES: readonly StateRow[] = [
   // ------------------------------------------------------------------------------------------------ Tagesplan (r14-tp2; vorher r13-gk3, SPEZ §5)
   // r14-tp2 (Auftrag runde14-1.1-tagesplan Paket TP2 requirement 7 (d)): the head of today; the details beside the day on the right
@@ -1606,11 +1678,66 @@ export const STATES: readonly StateRow[] = [
     view: 'tagesplan',
     state: 'Z6',
     title: 'Leerer Tag (nichts geplant)',
-    // a Sunday far ahead: the demo data's routines of Mo, Mi and Fr leave it empty
-    path: '/tagesplan?tag=2027-03-07',
+    // Nachbesserung r14-tp3 (R14-TP3-B3): the Sunday 26 weeks on – past the demo data's last week (it moves with today, so a fixed
+    // date such as 2027-03-07 came to hold appointments), and its routines (Mo, Mi, Fr; Sa) leave a Sunday empty
+    path: '/tagesplan',
     devices: ALL,
     sheetOnly: true,
-    steps: [{ key: 'Z6', title: 'ein Tag ohne Elemente', run: async () => {} }],
+    steps: [{ key: 'Z6', title: 'ein Tag ohne Elemente', run: (ctx) => dayPlanOn(ctx, { weekday: 6, weeks: 26 }) }],
+  },
+  // Nachbesserung r14-tp3 (R14-TP3-B1, GEMEINSAM „Gestaltung“ Z3): writing in the title of the day plan's card per kind, on the
+  // Thursday of the demo week (Details right, beside the day from 768 px). A routine day has no field in its card (its tap opens
+  // its week element's details), so no step of its own; three lines typed into the two-hour appointment
+  {
+    view: 'tagesplan',
+    state: 'Z3',
+    title: 'Schreiben im Titel des Kasterls je Art (Details rechts)',
+    path: '/tagesplan',
+    devices: WIDE,
+    widths: ['1440', '820t'],
+    missing: 'am Handy öffnet ein Tipp die Seite des Elements (kein Titelfeld im Kasterl)',
+    panelSide: { dayplan: 'right' },
+    steps: [
+      ...DAY_TITLES.map((t): Step => ({ key: t.key, title: t.title, run: (ctx) => dayPlanOn(ctx, { weekday: 3 }).then(() => writeIn(ctx, dayPlanCard(ctx.page, t.id))), after: discard })),
+      {
+        key: 'Z3d',
+        title: 'Termin „Kino mit Tim“ in drei Zeilen (getippt)',
+        run: async (ctx) => {
+          await dayPlanOn(ctx, { weekday: 3 });
+          await writeIn(ctx, dayPlanCard(ctx.page, 'el-kino'));
+          await ctx.page.keyboard.type(THREE_LINES_TEXT);
+          await settle(ctx.page, 500);
+        },
+        after: discard,
+      },
+    ],
+  },
+  // r14-tp3 (Auftrag runde14-1.1-tagesplan Paket TP3, Zustandszeilen): the timeline at rest on a full day (the demo data's Thursday:
+  // appointments, a task in a range, one past a range's end), in the evening with a fixed clock (today 20:30) and on a past day
+  // (yesterday) – rest states like Z1, so in every required width dark and at 1440 and 390 light
+  {
+    view: 'tagesplan',
+    state: 'Z1voll',
+    title: 'Tagesplan voll (Donnerstag der Woche, ganz gescrollt)',
+    path: '/tagesplan',
+    devices: ALL,
+    steps: [{ key: 'Z1voll', title: 'Donnerstag der Woche', run: (ctx) => dayPlanOn(ctx, { weekday: 3 }), scroll: dayPlanScroll }],
+  },
+  {
+    view: 'tagesplan',
+    state: 'Z1abend',
+    title: 'Tagesplan Abend (feste Uhr 20:30)',
+    path: '/tagesplan',
+    devices: ALL,
+    steps: [{ key: 'Z1abend', title: 'heute um 20:30', run: dayPlanEvening, after: releaseClock, scroll: dayPlanScroll }],
+  },
+  {
+    view: 'tagesplan',
+    state: 'Z1gestern',
+    title: 'Tagesplan vergangener Tag (gestern)',
+    path: '/tagesplan',
+    devices: ALL,
+    steps: [{ key: 'Z1gestern', title: 'gestern, gedimmt', run: (ctx) => dayPlanOn(ctx, { shift: -1 }), scroll: dayPlanScroll }],
   },
   // ------------------------------------------------------------------------------------------------ Fotos (r14-ph, ME20)
   { view: 'fotos', state: 'Z1', title: 'Ruhe (Seite „kommt später“ mit Plakette)', path: '/fotos', devices: ALL, steps: [rest] },

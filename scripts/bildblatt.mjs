@@ -40,7 +40,7 @@
 // - How: under the lock of scripts/pruefen.cjs (holdForScript, like test-web.mjs); the test build is brought up to
 //   date (scripts/export-test.mjs) and served by scripts/serve-werbung.mjs --hmr-stub --neu on port 8111 (a development export
 //   reloads without the HMR stub, R13-AD1-B3; --neu loads the demo data fresh in each new browser context); every context is
-//   fresh (own browser data, nothing on 8085/8086). Upper limit --max (default 30 min), then everything stops with exit 124 – the
+//   fresh (own browser data, nothing on 8082/8086). Upper limit --max (default 30 min), then everything stops with exit 124 – the
 //   report is written first (r14-pr2). Exit 1 when a step failed (bildblatt.json lists it), 0 otherwise.
 // - Runs (r14-pr2, QW-13): a sheet estimated above 15 min (scripts/bildblatt-teile.mjs; `--alle` always) goes in several runs of this
 //   script one after another under the same lock, each with some contexts (width × scheme, `--kontexte`), its own upper limit of

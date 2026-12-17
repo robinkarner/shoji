@@ -136,18 +136,26 @@ export function weekDots(parts: Pick<DayParts, 'dated'>, columns: readonly Colum
   return out;
 }
 
-/** Progress of the day (TP-E5): done of all tasks and routine days (no appointments), and the sum of their durations. */
+/**
+ * Progress of the day (TP-E5): done of all tasks and routine days (no appointments), and the sum of their durations. `events`
+ * (Nachbesserung r14-tp3, R14-TP3-B3/G5): the day's appointments, counted apart – a day with appointments only is not „Nichts
+ * geplant“ (dayHead progressLine). Left out = none.
+ */
 export interface DayProgress {
   done: number;
   total: number;
   plannedMin: number;
   doneMin: number;
+  events?: number;
 }
 
 export function progressOf(parts: Pick<DayParts, 'counted'>): DayProgress {
-  const p: DayProgress = { done: 0, total: 0, plannedMin: 0, doneMin: 0 };
+  const p: DayProgress = { done: 0, total: 0, plannedMin: 0, doneMin: 0, events: 0 };
   for (const e of parts.counted) {
-    if (e.event) continue;
+    if (e.event) {
+      p.events = (p.events ?? 0) + 1;
+      continue;
+    }
     const d = durationOf(e) ?? 0;
     p.total += 1;
     p.plannedMin += d;

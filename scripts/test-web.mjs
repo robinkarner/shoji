@@ -14,7 +14,7 @@
 //                                                      while they cover at most 50 % of the cases; plan from betroffen.mjs
 //   npm run test:web:rot                               the cases red in the last run (@timing/@visual/@perf too): one run, trace
 //   npm run test:timing                                the @timing twins: one run, no retry (results are measurements)
-//   APP_ZIEL=dev …                                     against the dev server 8082 instead of the test build 8087
+//   APP_ZIEL=dev …                                     against the dev server 8088 instead of the test build 8087
 //   PW_WORKERS=6 …                                     fixed number of parallel runs (no load bound, no waiting, no limit
 //                                                      beside foreign programs – only the memory floor still holds)
 //
@@ -101,7 +101,7 @@ const abschluss = take('--abschluss');
 if (abschluss) take('--betroffen');
 const mode = abschluss ? 'abschluss' : take('--betroffen') ? 'betroffen' : take('--rot') ? 'rot' : take('--timing') ? 'timing' : take('--alle') ? 'alle' : 'gezielt';
 const target = process.env.APP_ZIEL === 'dev' ? 'dev' : 'test';
-const port = target === 'dev' ? 8082 : Number(process.env.APP_TEST_PORT ?? TEST_PORT);
+const port = target === 'dev' ? 8088 : Number(process.env.APP_TEST_PORT ?? TEST_PORT);
 
 const pwArgs = [];
 const env = { ...process.env, APP_ZIEL: target };

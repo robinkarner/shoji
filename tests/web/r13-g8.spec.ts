@@ -319,7 +319,8 @@ test.describe('r13-g8: Kopf der Details, iPad hoch 820 (Touch, neben dem Board)'
     const p = await boxOf(d);
     const s = await boxOf(switchOf(d));
     expect(s.y - p.y, 'its top within the first 48 px').toBeLessThan(48);
-    await expectHeadFits(page, d, 44, ['Aufgabe', 'Termin', 'Leiste breiter', 'Element löschen', 'Schließen']);
+    // 1.1-WN-GP1 (N370): at 820 „wide“ is the whole view – the stage switch is „Vollbild“
+    await expectHeadFits(page, d, 44, ['Aufgabe', 'Termin', 'Vollbild', 'Element löschen', 'Schließen']);
     await expect(switchOf(d)).not.toHaveAttribute('title', /Taste K/);
     await shotHead(page, d, 'kopf-820-aufgabe.png');
     const before = await titleWidth(d);

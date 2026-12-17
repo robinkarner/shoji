@@ -195,6 +195,8 @@ test.describe('Ziehen beim Schreiben: Wochenboard, Finger (E56)', { tag: ['@ipad
     // place, the element's menu (E26); while writing nothing lifts there
     expect(await holdLifts(page, await onText(f0), 4000), 'held on the text of the just opened title').toBe(true);
     await ghostGone(page);
+    // R14-GL2-B4: released in place, the element's menu shows (E26) – before only Jest checked it
+    await expect(page.getByRole('menu').filter({ visible: true }), 'released in place: the element menu').toHaveCount(1);
     await page.keyboard.press('Escape');
     expect((await stored(page, 'tz-card'))?.title).toBe('Zahnarzt');
     const f = await openTitle(page, 'tz-card', true);
@@ -434,6 +436,8 @@ test.describe('Ziehen beim Schreiben: Kalender, Finger (E56)', { tag: ['@ipad', 
       // the element's menu (E26)
       expect(await holdLifts(page, await onText(f0), 4000), 'held on the text of the just opened title').toBe(true);
       await ghostGone(page);
+      // R14-GL2-B4: released in place, the element's menu shows (E26)
+      await expect(page.getByRole('menu').filter({ visible: true }), 'released in place: the element menu').toHaveCount(1);
       await page.keyboard.press('Escape');
       expect(placeOf(await stored(page, 'tz-block'))).toBe(placeOf(before));
       const f = await writeInCalendar(page, 'tz-block', true);
@@ -457,6 +461,18 @@ test.describe('Ziehen beim Schreiben: Kalender, Finger (E56)', { tag: ['@ipad', 
     const to = await boxOf(elementOf(page, 'tz-block'));
     expect(await holdDrag(page, from, { x: to.x + 30, y: to.y + 60 }, { steps: 24 }), 'held beside the text: lifted').toBe(true);
     await expectMovedAndUndone(page, 'tz-chip', 'Reifen', before);
+  });
+
+  // R14-GL2-B4: the chip just chosen (its title opened, nothing typed) – a hold on its title text lifts it (G-E2) and it lands
+  test('Chip der Ablage gewählt: Halten auf dem Titeltext hebt ihn, er landet im Kalender; der Titel bleibt', async ({ page }) => {
+    await calendar(page, true, false);
+    const before = await stored(page, 'tz-chip');
+    const f = await writeInCalendar(page, 'tz-chip', true);
+    const to = await boxOf(elementOf(page, 'tz-block'));
+    expect(await holdDrag(page, await onText(f), { x: to.x + 30, y: to.y + 60 }, { steps: 24 }), 'held on the text of the chosen chip: lifted').toBe(true);
+    await ghostGone(page);
+    await expect.poll(async () => placeOf(await stored(page, 'tz-chip')), { message: 'the chip has moved into the calendar' }).not.toBe(placeOf(before));
+    expect((await stored(page, 'tz-chip'))?.title, 'nothing typed, the title as it was').toBe('Reifen');
   });
 });
 

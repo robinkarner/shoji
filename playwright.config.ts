@@ -1,7 +1,8 @@
 // Playwright (Plan §11 „Playwright (tests/web/)“). Target, parallel runs and limits (Auftrag runde12-tempo, Anf. 3, 4, 6, 8):
 // - Target: by default the test build, a static dev export of the working tree (scripts/export-test.mjs) on port 8087; the
 //   webServer builds it when its stamp changed and serves it, the global setup checks that the server on the port serves the
-//   build of THIS working tree (P15-TEMPO-B2). APP_ZIEL=dev tests against the Metro dev server 8082 as before.
+//   build of THIS working tree (P15-TEMPO-B2). APP_ZIEL=dev tests against the Metro dev server 8088 (N368;
+//   never 8082, Robin's checked version with its service worker).
 // - This file is loaded again in every worker process, so it only reads the environment and never measures or waits. The
 //   start script scripts/test-web.mjs (npm run test:web …) decides once and hands over: PW_WORKERS (parallel runs from free
 //   commit memory and cores), PW_GESAMTGRENZE_MS (limit of the whole run from cases and runs), PW_MAX_FEHLER (stop after so
@@ -15,7 +16,7 @@ import { defineConfig } from '@playwright/test';
 // the environment under its neutral names (APP_ZIEL, APP_TEST_PORT, APP_SHOTS …), scripts/umgebung.mjs
 const target = process.env.APP_ZIEL === 'dev' ? 'dev' : 'test';
 const testPort = Number(process.env.APP_TEST_PORT ?? 8087);
-const baseURL = target === 'dev' ? 'http://localhost:8082' : `http://localhost:${testPort}`;
+const baseURL = target === 'dev' ? 'http://localhost:8088' : `http://localhost:${testPort}`;
 const positive = (value: string | undefined): number | undefined => {
   const n = Number(value);
   return Number.isInteger(n) && n > 0 ? n : undefined;
@@ -74,7 +75,7 @@ export default defineConfig({
   // Dev server: in the CI (CI=true, no TTY) expo start runs non-interactively (no prompts, no browser, no file watcher).
   webServer:
     target === 'dev'
-      ? { command: 'npx expo start --web --port 8082', url: baseURL, reuseExistingServer: true, timeout: 240_000 }
+      ? { command: 'npx expo start --web --port 8088', url: baseURL, reuseExistingServer: true, timeout: 240_000 }
       : { command: `node scripts/export-test.mjs --serve ${testPort}`, url: baseURL, reuseExistingServer: true, timeout: 120_000 },
   // Welche Tests in welchem Projekt laufen, sagen die Tags der Tests (@desktop, @tablet, @mobile) – keine Skip-Listen.
   projects: [

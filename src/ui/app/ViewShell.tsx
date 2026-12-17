@@ -15,6 +15,7 @@ import { Platform, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useRenderProbe } from '@/dev/renderProbe';
+import { useHomeScreenTopReserve } from '@/ui/app/HomeScreenTop';
 import { Topbar } from '@/ui/app/Topbar';
 import { ViewKeyContext } from '@/ui/app/viewScene';
 import { type SecondTapAction, setSecondTapAction } from '@/ui/common/secondTapAction';
@@ -66,8 +67,11 @@ export function ViewShell({ compact, side, actions, onSecondTap, children }: Vie
   // safe area: the route pads the top, the topbar itself and the body the sides – the strips of an iPhone held sideways lie in
   // the table tone (ground)
   const bodyStyle = { backgroundColor: theme.c.ground, paddingLeft: insets.left, paddingRight: insets.right };
+  // N422: in a web app on Apple's home screen the band above the bar (status bar and the reserve below it, HomeScreenTop) takes
+  // the bar's tone – the bar reaches up to the screen's edge and the system's blur lies over one plain tone
+  const topTone = useHomeScreenTopReserve() > 0 ? theme.c.bar : theme.c.bg;
   return (
-    <View style={[styles.screen, { backgroundColor: theme.c.bg, paddingTop: insets.top }]}>
+    <View style={[styles.screen, { backgroundColor: topTone, paddingTop: insets.top }]}>
       {Platform.OS === 'web' ? topbar : <View {...barTapBeside}>{topbar}</View>}
       {actions}
       {side ? (

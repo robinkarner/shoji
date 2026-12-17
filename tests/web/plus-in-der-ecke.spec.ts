@@ -6,7 +6,7 @@
 //   Wochenboard · Tagesplan · Pinnwand · Markdown (N262
 // überholt: N214-9's Tagesplan · Wochenboard · Kalender; der Name seit r14-ze, N315). Nacharbeit
 //   Los 1.1-M (L-78 with r14-ph, ME20, ADR 0025): „Fotos“ the sixth view at the end; the stages since r14-ph: 1440 stage 1,
-//   1024 stage 7, the iPad upright stage 8 (only the chosen name), across stage 3;
+//   1024 stage 7, the iPad upright stage 8 (only the chosen name; since r14-gl3 all names without symbols), across stage 3;
 // - das schwebende Paar in der Ecke: das „+“ 16 px vom rechten und vom unteren Rand (Materials Abstand; Chrome hat keine sichere
 //   Zone, die nativen Fälle mit Home-Indikator prüft tests/components/CreateFab.test.tsx), „Termin“ 12 px links daneben, beide volle
 //   Touch-Ziele, frei an ihrer Mitte – am Touch-Board (iPad hoch und quer), am Handy-Board (390, 360), im Kalender am Touch (iPad,
@@ -179,7 +179,7 @@ test.describe('iPad hoch (Touch 820)', { tag: ['@ipad', '@kopfzeile'] }, () => {
   test('Reihenfolge in Stufe 8 und das „+“ in der Ecke, im Wochenboard und im Kalender', async ({ page }) => {
     await gotoReady(page, '/');
     expect(await tabNames(page), '820 Wochenboard').toEqual(ORDER);
-    // stage 8 (before r14-ph 6): only the chosen view says its name – readable at the touch
+    // stage 8 (before r14-ph 6): the chosen view says its name – readable at the touch (since r14-gl3 every view does)
     await expectLesbar(page.locator(`${SCENE} [role="tab"][aria-selected="true"]`).getByText('Wochenboard', { exact: true }), { name: '820: Reiter Wochenboard' });
     await expectInCorner(page, 'Wochenboard 820', false);
     await page.getByRole('tab', { name: 'Kalender', exact: true }).tap();

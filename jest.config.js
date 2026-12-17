@@ -40,6 +40,12 @@ const config = {
   // Robin's machine takes all 20 cores for 2 to 4 minutes about every quarter hour; npm run check then timed out 30 cases of
   // nativeViews.test.tsx that pass alone (46/46, run r17, GF9). The limit catches hangs, not slowness; cases with their own keep it.
   testTimeout: 30_000,
+  // A worker whose heap passes this after a test file is replaced by a fresh one (Nacharbeit Los 1.1-WN). Without it the heap of
+  // one process grows with every file: run in band – which Jest does by itself when the memory allows only one
+  // worker (beside a big foreign program) – the heap ran out after 29 to 34 of 110 files (exit 134, abnahme 2026-12-16). With the
+  // limit Jest takes a worker process even for one worker, so the heap stays bounded; `--runInBand` on the command line still
+  // runs everything in the parent process and is not bounded by this.
+  workerIdleMemoryLimit: '1GB',
 };
 
 // A worker count on the command line wins over the config (NACHTRAG-FS-B3): then nothing is measured, and it is said so.

@@ -5,8 +5,9 @@
 //   npm run perf:dist                      export, then serve on 8091
 //   node scripts/serve-dist.mjs --port 8092   a second state for comparison
 //   node scripts/serve-dist.mjs --no-export   serve the last export of that port again (no Metro run)
+//   node scripts/serve-dist.mjs --mit-sw      export as a delivered version with service worker (Los 1.1-W W3; default without)
 //
-// Never touches Robin's checked version: no `.stable/`, no `dist/`, never port 8085 (start-web.bat) – only the measuring
+// Never touches Robin's checked version: no `.stable/`, no `dist/`, never port 8082 (start-web.bat, N368) – only the measuring
 // ports 8091–8099 are accepted (the tools in tests/perf/tools/ treat :809x as a production export). The port is checked
 // before the export, so an occupied port costs no Metro run.
 // Where the export goes: `.werkstatt/perf-dist/<port>/` inside the repo – 20.10. (CLAUDE.md):
@@ -16,12 +17,14 @@
 // Next to the files, `stand.json` names the measured state: commit, whether the working tree was clean, the changed paths
 // (git status --porcelain) and when it was built; the server sends it uncached at /stand.json. r13-k4: also the version and
 // the build number of app.json (`version`, `bau`), as build-stable.mjs writes them – the account menu shows them.
-// Each port has its own browser data (IndexedDB per origin): a measurement on 8091 never sees Robin's data on 8085.
+// Each port has its own browser data (IndexedDB per origin): a measurement on 8091 never sees Robin's data on 8082.
 
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { dataFacts, stampDelivery } from './auslieferung.mjs';
+import { metroCacheFor } from './metro-manifest.mjs';
 import { appFacts } from './release-check.mjs';
 import { assertPortFree as portFree, createStaticServer } from './serve-static.mjs';
 
@@ -36,18 +39,20 @@ function fail(message) {
   process.exit(1);
 }
 
-/** Command line: `--port N` (default 8091) and `--no-export`. */
+/** Command line: `--port N` (default 8091), `--no-export` and `--mit-sw`. */
 function parseArgs(argv) {
-  const out = { port: PORT_MIN, export: true };
+  const out = { port: PORT_MIN, export: true, sw: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--port') out.port = Number(argv[++i]);
     else if (a.startsWith('--port=')) out.port = Number(a.slice('--port='.length));
     else if (a === '--no-export') out.export = false;
-    else fail(`Unbekannte Angabe: ${a} (erlaubt: --port 8091 … 8099, --no-export)`);
+    else if (a === '--mit-sw') out.sw = true;
+    else fail(`Unbekannte Angabe: ${a} (erlaubt: --port 8091 … 8099, --no-export, --mit-sw)`);
   }
+  if (out.sw && !out.export) fail('--mit-sw gilt nur zusammen mit einem neuen Export (ohne --no-export).');
   if (!Number.isInteger(out.port) || out.port < PORT_MIN || out.port > PORT_MAX) {
-    fail(`Port ${out.port} abgelehnt: nur Messports ${PORT_MIN}–${PORT_MAX} (nie 8085 = geprüfte Version, nie 8082 = Dev-Server).`);
+    fail(`Port ${out.port} abgelehnt: nur Messports ${PORT_MIN}–${PORT_MAX} (nie 8082 = geprüfte Version, nie 8088 = Dev-Server).`);
   }
   return out;
 }
@@ -89,7 +94,7 @@ function assertOwnFolder(dir) {
   if (!rel || rel.startsWith('..') || resolve(BASE_DIR, rel) !== dir) fail(`Interner Fehler: ${dir} liegt nicht in ${BASE_DIR}`);
 }
 
-function exportWorkingTree(port) {
+function exportWorkingTree(port, withWorker = false) {
   const target = join(BASE_DIR, String(port));
   const building = join(BASE_DIR, `${port}-bau`);
   assertOwnFolder(target);
@@ -99,12 +104,17 @@ function exportWorkingTree(port) {
   rmSync(building, { recursive: true, force: true }); // our own unfinished export of this port
   console.log(`Exportiere den Arbeitsbaum (${state.kurz}, ${state.sauber ? 'sauber' : `${state.geaendert.length} Änderungen`}) für Port ${port} …`);
   const started = Date.now();
-  const res = spawnSync(`npx expo export -p web --output-dir "${building}"`, { cwd: REPO, stdio: 'inherit', shell: true });
+  const metro = metroCacheFor(REPO); // --clear once after a change to app.json (metro-manifest.mjs)
+  const res = spawnSync(`npx expo export -p web${metro.flag} --output-dir "${building}"`, { cwd: REPO, stdio: 'inherit', shell: true });
   if (res.status !== 0 || !existsSync(join(building, 'index.html'))) fail('Export fehlgeschlagen – nichts ausgeliefert.');
+  metro.remember();
   const datum = new Date().toLocaleString('sv-SE', { timeZone: 'Europe/Vienna' }).slice(0, 19);
   const app = appFacts(readFileSync(join(REPO, 'app.json'), 'utf8'));
   const stand = { werkzeug: TOOL, port, ...state, version: app.version, ...(app.iosBuild ? { bau: app.iosBuild } : {}), datum, exportSekunden: Math.round((Date.now() - started) / 1000) };
   writeFileSync(join(building, 'stand.json'), JSON.stringify(stand, null, 2) + '\n');
+  // Los 1.1-W W3: only on request a delivered version with service worker – the measurements are of the app, a worker changes the
+  // loading path (every file from its cache) and the cold start; for a measurement of exactly that (scripts/auslieferung.mjs)
+  if (withWorker) stampDelivery(building, stand, dataFacts(REPO));
   rmSync(target, { recursive: true, force: true }); // the previous export of this port (its server is not running: port free)
   renameRetry(building, target);
   return target;
@@ -138,6 +148,6 @@ try {
 } catch (err) {
   fail(err.message);
 }
-const root = args.export ? exportWorkingTree(args.port) : existingExport(args.port);
+const root = args.export ? exportWorkingTree(args.port, args.sw) : existingExport(args.port);
 if (!root) fail(`Kein Export für Port ${args.port} vorhanden – ohne --no-export starten.`);
 serve(root, args.port);

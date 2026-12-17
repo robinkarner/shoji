@@ -193,19 +193,20 @@ async function recordDetailTops(page: Page, action: () => Promise<void>, ms: num
  * `right` (r13-g5, the board's panel on the right, N083/V408): the mirror – the board's left part stands still, so the
  * moving edge is the last head's right one; it moves in the same frame as the hull, and in no frame does the hull cover it (its
  * right edge at most 1 px right of the hull's left edge – R13-G5-B1: the board's deferred relayout started a frame after the hull).
- * `hullFirst` (r14-gl1, G-E8 Weg b – Weg a dropped more frames at the iPad ×4, Nachweis r14-gl1; N367 –
- * überholt R13-G5-B1 for the board): the hull glides from its first frame; the heads rest until it stands (meanwhile under it or cut
- * at the board's edge), then order themselves within `reorderMs` (one glide, 260 ms, BM-09, and a frame; in the normal run only that
- * it ends); a head under the hull is never drawn over it, and at the end the last head's right edge stands at most 1 px right of
- * the hull's left edge. Nachbesserung (R14-GL1-B3): they stand at most `fromStandMs` after the hull, pass through at least
- * `between` intermediate places (a glide, no jump) and, in the @timing twin, their first step is at most `firstStepPct` of the way.
+ * `together` (1.1-WN-GP2, N046, N367; überholt: `hullFirst`, r14-gl1 G-E8 Weg b –
+ * the heads rested until the hull stood, then ordered themselves: two movements, Gebrauchsprobe GP-14): the hull glides from its first
+ * frame (G-E10); the heads start while it glides (`startsWhileGliding`, the @timing twin – after the frame that draws the board's
+ * layout) and end with it: they stand at most `fromStandMs` after the hull, order themselves within `reorderMs`, pass through at
+ * least `between` intermediate places (a glide, no jump) and, in the @timing twin, their first step is at most `firstStepPct` of the
+ * way; a head under the hull is never drawn over it, and at the end the last head's right edge stands at most 1 px right of the
+ * hull's left edge.
  */
 function checkFirstFrame(
   name: string,
   frames: Frame[],
   from: number,
   to: number,
-  opts: { sameFrame?: boolean; right?: boolean; hullFirst?: { reorderMs: number; fromStandMs: number; between: number; firstStepPct: number | null } } = {},
+  opts: { sameFrame?: boolean; right?: boolean; together?: { startsWhileGliding: boolean; reorderMs: number; fromStandMs: number; between: number; firstStepPct: number | null } } = {},
 ): void {
   const total = Math.abs(to - from);
   let iFirst = -1;
@@ -223,34 +224,33 @@ function checkFirstFrame(
   const headBefore = edgeOf(frames[iFirst - 1]);
   const headMoved = frames.findIndex((f, i) => i >= iFirst && Math.abs(edgeOf(f) - headBefore) > 0.5);
   expect(headMoved, `${name}: Spaltenköpfe bzw. Tagesspalten bewegen sich (${frames.map(edgeOf).join(' ')})`).toBeGreaterThanOrEqual(iFirst);
-  if (opts.hullFirst) {
-    // G-E8 Weg b: the heads rest until the hull stands (its end width, one frame of slack), then order themselves within one glide;
-    // never drawn over the hull, free at the end
+  if (opts.together) {
+    // 1.1-WN-GP2: the heads glide while the hull glides and end with it; never drawn over the hull, free at the end
     const iHullEnd = frames.findIndex((f, i) => i >= iFirst && Math.abs(f.w - to) <= 0.5);
     expect(iHullEnd, `${name}: die Hülle erreicht ihre Endbreite (${frames.map((f) => f.w).join(' ')})`).toBeGreaterThan(0);
-    expect(headMoved, `${name}: die Köpfe ruhen, bis die Hülle steht (Kopf ab Frame ${headMoved}, Hülle steht ab ${iHullEnd})`).toBeGreaterThanOrEqual(iHullEnd - 1);
+    if (opts.together.startsWhileGliding) expect(headMoved, `${name}: die Köpfe gleiten, während die Hülle gleitet (Kopf ab Frame ${headMoved}, Hülle steht ab ${iHullEnd})`).toBeLessThanOrEqual(iHullEnd);
     let headLast = headMoved;
     for (let i = headMoved + 1; i < frames.length; i++) if (Math.abs(edgeOf(frames[i]) - edgeOf(frames[i - 1])) > 0.5) headLast = i;
     const reorder = frames[headLast].t - frames[headMoved].t;
-    expect(Math.round(reorder), `${name}: die Köpfe ordnen sich in höchstens einer Gleitdauer (${frames.map(edgeOf).join(' ')})`).toBeLessThanOrEqual(opts.hullFirst.reorderMs);
-    // Nachbesserung (R14-GL1-B3, N024): measured from the hull standing, and the heads glide –
-    // intermediate places, not one jump (a jump over one frame has a reorder time of 0 and passed the bound above)
+    expect(Math.round(reorder), `${name}: die Köpfe ordnen sich in höchstens einer Gleitdauer (${frames.map(edgeOf).join(' ')})`).toBeLessThanOrEqual(opts.together.reorderMs);
+    // measured from the hull standing (R14-GL1-B3, N024), and the heads glide – intermediate places,
+    // not one jump (a jump over one frame has a reorder time of 0 and passed the bound above)
     const fromStand = frames[headLast].t - frames[iHullEnd].t;
-    expect(Math.round(fromStand), `${name}: die Köpfe stehen spätestens ${opts.hullFirst.fromStandMs} ms nach der Hülle (${frames.map((f) => `${Math.round(f.t)}:${edgeOf(f)}`).join(' ')})`).toBeLessThanOrEqual(opts.hullFirst.fromStandMs);
+    expect(Math.round(fromStand), `${name}: die Köpfe stehen spätestens ${opts.together.fromStandMs} ms nach der Hülle (${frames.map((f) => `${Math.round(f.t)}:${edgeOf(f)}`).join(' ')})`).toBeLessThanOrEqual(opts.together.fromStandMs);
     const startEdge = edgeOf(frames[headMoved - 1]);
     const endEdge = edgeOf(frames[headLast]);
     const way = Math.abs(endEdge - startEdge);
     const between = frames.slice(headMoved, headLast).filter((f) => Math.abs(edgeOf(f) - startEdge) > 1 && Math.abs(edgeOf(f) - endEdge) > 1).length;
-    expect(between, `${name}: die Köpfe gleiten über Zwischenlagen (${frames.map(edgeOf).join(' ')})`).toBeGreaterThanOrEqual(opts.hullFirst.between);
-    if (opts.hullFirst.firstStepPct !== null && way > 1) {
+    expect(between, `${name}: die Köpfe gleiten über Zwischenlagen (${frames.map(edgeOf).join(' ')})`).toBeGreaterThanOrEqual(opts.together.between);
+    if (opts.together.firstStepPct !== null && way > 1) {
       const step = (100 * Math.abs(edgeOf(frames[headMoved]) - startEdge)) / way;
-      expect(Math.round(step), `${name}: erster Schritt der Köpfe in % des Wegs (${frames.map(edgeOf).join(' ')})`).toBeLessThanOrEqual(opts.hullFirst.firstStepPct);
+      expect(Math.round(step), `${name}: erster Schritt der Köpfe in % des Wegs (${frames.map(edgeOf).join(' ')})`).toBeLessThanOrEqual(opts.together.firstStepPct);
     }
     expect(frames.filter((f) => f.over).map((f) => `${f.lastRight}>${f.hullLeft}`), `${name}: nie ein Kopf über der Hülle`).toEqual([]);
     const end = frames[frames.length - 1];
     expect(end.lastRight, `${name}: am Ende steht der letzte Kopf links der Hülle`).toBeLessThanOrEqual(end.hullLeft + 1);
   } else expect(headMoved - iFirst, `${name}: Spaltenköpfe bzw. Tagesspalten gleiten mit der Hülle (Verzug in Frames)`).toBeLessThanOrEqual(opts.sameFrame ? 0 : 1);
-  if (opts.right && !opts.hullFirst) {
+  if (opts.right && !opts.together) {
     const covered = frames.filter((f) => f.hullLeft >= 0 && f.lastRight >= 0 && f.lastRight > f.hullLeft + 1);
     expect(covered.map((f) => `${f.lastRight}>${f.hullLeft}`), `${name}: die Hülle deckt den letzten Kopf in keinem Frame ab`).toEqual([]);
   }
@@ -330,26 +330,32 @@ test.describe('Details side panel on the board: right, open or closed only (desk
     await expect(page.locator(`${SCENE} [data-itemid="${id}"]`).first()).toHaveAttribute('aria-label', /ausgewählt/);
   });
 
-  // r14-gl1 (G-E8 Weg b, N367): the hull first, the board orders itself once it stands – überholt: „heads in step“
-  // (R13-G5-B1, r13-g5); a timing twin since the bound of one glide (260 ms) depends on the frame rate – the normal run checks only
-  // that the reordering ends (2 s)
-  for (const twin of TIMING_TWINS) test(twin.title('first frame without a jump: opening and closing start with one frame step, content before width, the hull first and the board after it'), twin.details(), async ({ page }) => {
+  // 1.1-WN-GP2 (N046, N367; überholt: r14-gl1 G-E8 Weg b, Gebrauchsprobe GP-14 – two
+  // movements, the right column under the panel ≈ 0.5 s): the hull from the tap on, the heads glide while it glides and end with it;
+  // a timing twin since the bounds in ms depend on the frame rate – the normal run checks only that the reordering ends (2 s)
+  for (const twin of TIMING_TWINS) test(twin.title('first frame without a jump: opening and closing start with one frame step, content before width, hull and board in one glide'), twin.details(), async ({ page }) => {
     await gotoReady(page, '/');
     const card = await pickCard(page);
     const open = await recordFrames(page, 'board', () => card.click(), 1300);
     await expect.poll(() => hullWidth(page)).toBe(PANEL_W_1440);
     // r12c/p15-test (Anf. 4): the first step at the production export (5.4–6.4 %; here under two workers up to 30 %, L-33), at
     // the dev server the same-frame start (checkFirstFrame)
-    // r13-g5: the panel on the right – the last head's right edge moves; r14-gl1 (G-E8): once the hull stands, within a glide
-    // Nachbesserung (R14-GL1-B3): from the hull standing at most two glides (the board's relayout and its held frame, then the glide),
-    // at least five intermediate places in the twin (two under load), the first step at most 40 % of the way
-    const hullFirst = { reorderMs: timingBound(GLIDE_MS + 34, 2000), fromStandMs: timingBound(2 * GLIDE_MS + 50, 2000), between: timingBound(5, 2), firstStepPct: timingBound<number | null>(40, null) };
-    checkFirstFrame('Öffnen', open, 0, PANEL_W_1440, { sameFrame: true, right: true, hullFirst });
+    // r13-g5: the panel on the right – the last head's right edge moves. 1.1-WN-GP2: the heads start while the hull glides and stand
+    // at most two frames and the shortest catch-up glide (120 ms, webTransition CATCH_UP_MIN_MS) after it; at least four
+    // intermediate places in the twin (a 120-ms glide has seven frames; two under load), the first step at most 40 % of the way
+    const together = {
+      startsWhileGliding: isTimingRun(),
+      reorderMs: timingBound(GLIDE_MS + 34, 2000),
+      fromStandMs: timingBound(120 + 34, 2000),
+      between: timingBound(4, 2),
+      firstStepPct: timingBound<number | null>(40, null),
+    };
+    checkFirstFrame('Öffnen', open, 0, PANEL_W_1440, { sameFrame: true, right: true, together });
     // r12s/p10: the first Esc ends the title edit the click opened in the card, the second closes
     await page.keyboard.press('Escape');
     const close = await recordFrames(page, 'board', () => page.keyboard.press('Escape'), 1300);
     expect(await hullWidth(page)).toBe(0);
-    checkFirstFrame('Schließen', close, PANEL_W_1440, 0, { sameFrame: true, right: true, hullFirst });
+    checkFirstFrame('Schließen', close, PANEL_W_1440, 0, { sameFrame: true, right: true, together });
   });
 
   test('no render per frame: the board renders only for the relayout when opening and closing', async ({ page }) => {

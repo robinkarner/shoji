@@ -161,6 +161,32 @@ function cubicBezierAt(x: number, x1: number, y1: number, x2: number, y2: number
 }
 
 /**
+ * 1.1-WN-GP1 (N370: the board ran one way, then back): progress (0 … 1) along GLIDE_CURVE – the CSS glides' cubic-bezier – at
+ * `t` (0 … 1 of the glide's time), held at 0 before the start and at 1 after the end (as weekStepEase: a frame can be timed before
+ * an animation's start in the web). After a new board width the cards follow it (Board publish, layoutMotion layoutMove), so a card,
+ * its column, the panel and the board's scroll move as one: their sum moves one way. A worklet (Reanimated's easing).
+ */
+export function glideEase(t: number): number {
+  'worklet';
+  const x = Math.max(0, Math.min(1, t));
+  if (x <= 0) return 0;
+  if (x >= 1) return 1;
+  const x1 = GLIDE_CURVE[0];
+  const y1 = GLIDE_CURVE[1];
+  const x2 = GLIDE_CURVE[2];
+  const y2 = GLIDE_CURVE[3];
+  let lo = 0;
+  let hi = 1;
+  for (let i = 0; i < 30; i++) {
+    const u = (lo + hi) / 2;
+    if (3 * (1 - u) * (1 - u) * u * x1 + 3 * (1 - u) * u * u * x2 + u * u * u < x) lo = u;
+    else hi = u;
+  }
+  const u = (lo + hi) / 2;
+  return 3 * (1 - u) * (1 - u) * u * y1 + 3 * (1 - u) * u * u * y2 + u * u * u;
+}
+
+/**
  * P11-B6: a new layout that ends the board's sideways overflow – or shortens it – while the board stands beyond its new end (the
  * details closed after scrolling to the right, 7 columns at 1440): the browser would clamp the offset in that commit and the content
  * jump back against the glide of the lanes (54 px one way, then 24 px the other). Instead the board keeps the old sideways content

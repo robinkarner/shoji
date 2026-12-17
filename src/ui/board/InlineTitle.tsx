@@ -352,8 +352,6 @@ function TitleField({ item, theme, lineHeight, onDone, fontSize = TYPE.cardTitle
   const writing = useTitleEdit((st) => st.writingId === item.id);
   const writingRef = useRef(writing);
   writingRef.current = writing;
-  // native: Rücktaste in „selected“ asks – the character it deletes before onChangeText comes back (onKeyPress comes first)
-  const revertNext = useRef(false);
   // Titel beim Öffnen: nur eine Abweichung davon ist eine Eingabe in diesem Feld
   const openedTitle = useRef(normalizeTitle(item.title));
   // Kennung dieses Felds in `owners`
@@ -532,7 +530,8 @@ function TitleField({ item, theme, lineHeight, onDone, fontSize = TYPE.cardTitle
       if (!el || !press || press.onText || !press.keep) return;
       el.setSelectionRange(press.keep[0], press.keep[1]);
     };
-    // the keys by state (U-E9): in „selected“ Entf and Rücktaste ask, a held key acts once; arrows, Pos1/Ende, Umschalt write
+    // the keys by state (U-E9): in „selected“ Entf asks, a held one acts once; arrows, Pos1/Ende, Umschalt and the Rücktaste
+    // (N421: it deletes a character, also the screen keyboard's delete key) write
     const onKeyDown = (e: KeyboardEvent) => {
       if (!el) return;
       const act = titleKeyAction(writingRef.current ? 'writing' : 'selected', e);
@@ -856,13 +855,6 @@ function TitleField({ item, theme, lineHeight, onDone, fontSize = TYPE.cardTitle
         // characters counted after that (core/layout/titleDraft titleEdit, ui/common/titleFieldInput)
         const el = Platform.OS === 'web' ? (ref.current as unknown as HTMLTextAreaElement | null) : null;
         const next = takeTitleInput(v, textRef.current, el, caretBack);
-        if (revertNext.current) {
-          // native: the Rücktaste that asked deleted a character – it comes back (two commits, so the field takes the old text)
-          revertNext.current = false;
-          setText(next);
-          setTimeout(() => setText(textRef.current), 0);
-          return;
-        }
         // a character typed or pasted (U-E8): writing
         if (next !== textRef.current) useTitleEdit.getState().write(item.id);
         if (next !== textRef.current) setTyped(true);
@@ -904,9 +896,9 @@ function TitleField({ item, theme, lineHeight, onDone, fontSize = TYPE.cardTitle
       submitBehavior="blurAndSubmit"
       onKeyPress={(e) => {
         const key = e.nativeEvent.key;
-        // native (the web decides in its keydown listener above): Rücktaste in „selected“ asks (U-E9) – its deletion is undone
+        // native (the web decides in its keydown listener above): Entf in „selected“ asks (U-E9) – it deletes no character there
+        // (the caret at the end); the Rücktaste writes and deletes its character (N421)
         if (Platform.OS !== 'web' && titleKeyAction(writingRef.current ? 'writing' : 'selected', { key }) === 'ask') {
-          revertNext.current = true;
           // at the card or block (its window rectangle, measured by the host), in the middle where none comes
           const ask = (anchor?: AnchorRect) => useItemDeleteAsk.getState().open(item.id, anchor, null, undefined, { byKey: true });
           if (zone?.anchor) zone.anchor(ask);

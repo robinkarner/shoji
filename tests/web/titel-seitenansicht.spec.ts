@@ -507,7 +507,100 @@ test.describe('titel-seitenansicht: mouse 1440, panel on the left (in flow)', { 
     expect(more.Board, 'every further key: no render of the board').toBe(0);
     expect(await focusedFieldItem(page)).toBe(id);
   });
+
+  // GP1 (Gebrauchsprobe 1.1-GL, GP-01 „Ich schreibe dort, wo ich tippe, ohne Umweg“): the probe's way – „Aufgabe“ in the second
+  // column, then typing. Before, the first character pushed the board aside and the card slid 459 → 843 → 747 in mid-word.
+  test('GP1: a new card in the second column stays where it is while its title is written – the details lie over the board; after Enter the board makes room and the card stands in its cell beside them', async ({ page }) => {
+    const id = await create(page, 'plusTask', 1);
+    await settled(page);
+    const x0 = (await boxOf(card(page, id))).x;
+    await startCardFrames(page, id);
+    await page.keyboard.type(TEXT, { delay: 30 });
+    await expect.poll(() => details(page), { message: 'the first character opened the details for the new card' }).toEqual({ open: true, item: id });
+    await settled(page);
+    const xs = await stopCardFrames(page);
+    expect(xs.length, 'frames recorded').toBeGreaterThan(10);
+    expect(Math.max(...xs.map((x) => Math.abs(x - x0))), `the card stands still while its title is written (${xs.length} frames from x ${Math.round(x0)})`).toBeLessThanOrEqual(1);
+    expect(await panelShown(page), 'the details stand open').toBeGreaterThan(300);
+    expect(await hullOverBoard(page), 'the hull lies over the board, the board keeps its width').toBe(true);
+    expect(await focusedFieldItem(page), 'the caret stays in the card').toBe(id);
+    await expect(fieldOf(page, id)).toHaveValue(TEXT);
+    // Enter ends the writing: the board makes room beside the details, the card stands in its cell, clear of them
+    await page.keyboard.press('Enter');
+    await expect.poll(() => storedTitle(page, id), { message: 'saved' }).toBe(TEXT);
+    await expect.poll(() => hullOverBoard(page), { message: 'after Enter the hull stands in the flow beside the board' }).toBe(false);
+    await settled(page);
+    const hullRight = await page.evaluate((scene) => document.querySelector(`${scene} [data-side="details"]`)!.getBoundingClientRect().right, SCENE);
+    const b = await boxOf(card(page, id));
+    expect(b.x, 'the card beside the details, not under them').toBeGreaterThanOrEqual(hullRight);
+    expect(laneAt(await laneSpans(page), b.x + b.width / 2), 'the card in its column (the second)').toBe(1);
+    expect((await details(page)).item).toBe(id);
+  });
+
+  test('GP1: with the details open for another card the board stays beside them – a new card in the second column does not move while its title is written', async ({ page }) => {
+    const rim = await cardRimInView(page);
+    await page.mouse.click(rim.x, rim.y);
+    await expect.poll(() => details(page)).toMatchObject({ open: true });
+    await settled(page);
+    const id = await create(page, 'plusTask', 1);
+    await settled(page);
+    const x0 = (await boxOf(card(page, id))).x;
+    await startCardFrames(page, id);
+    await page.keyboard.type(TEXT, { delay: 30 });
+    await expect.poll(() => details(page)).toEqual({ open: true, item: id });
+    await settled(page);
+    const xs = await stopCardFrames(page);
+    expect(Math.max(...xs.map((x) => Math.abs(x - x0))), 'the card stands still').toBeLessThanOrEqual(1);
+    expect(await hullOverBoard(page), 'the hull stays in the flow beside the board').toBe(false);
+  });
+
+  test('GP1: a new card in the first column (the details would cover it) – the board makes room at the first character as before, the card is written beside the details', async ({ page }) => {
+    const id = await create(page, 'plusTask', 0);
+    await settled(page);
+    await page.keyboard.type('M');
+    await expect.poll(() => details(page)).toEqual({ open: true, item: id });
+    await settled(page);
+    expect(await hullOverBoard(page), 'the hull in the flow').toBe(false);
+    const hullRight = await page.evaluate((scene) => document.querySelector(`${scene} [data-side="details"]`)!.getBoundingClientRect().right, SCENE);
+    expect((await boxOf(card(page, id))).x, 'the card beside the details').toBeGreaterThanOrEqual(hullRight);
+    expect(await focusedFieldItem(page), 'the caret stays in the card').toBe(id);
+  });
 });
+
+/** GP1: from now on, per frame, the left edge of card `id` (window px). */
+async function startCardFrames(page: Page, id: string): Promise<void> {
+  await page.evaluate(
+    ({ scene, iid }) => {
+      const w = window as unknown as { __gp1?: { on: boolean; xs: number[] } };
+      const rec = { on: true, xs: [] as number[] };
+      w.__gp1 = rec;
+      const step = () => {
+        if (!rec.on) return;
+        const el = document.querySelector(`${scene} [data-itemid="${iid}"]`);
+        if (el) rec.xs.push(el.getBoundingClientRect().left);
+        requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    },
+    { scene: SCENE, iid: id },
+  );
+}
+
+async function stopCardFrames(page: Page): Promise<number[]> {
+  return page.evaluate(() => {
+    const rec = (window as unknown as { __gp1: { on: boolean; xs: number[] } }).__gp1;
+    rec.on = false;
+    return rec.xs;
+  });
+}
+
+/** GP1: the in-flow hull lies over the board (absolute) and the board lays out for no panel (`data-boardpanel` 0). */
+const hullOverBoard = (page: Page): Promise<boolean> =>
+  page.evaluate((scene) => {
+    const hull = document.querySelector<HTMLElement>(`${scene} [data-side="details"]`);
+    const root = document.querySelector<HTMLElement>(`${scene} [data-boardpanel]`);
+    return !!hull && !!root && getComputedStyle(hull).position === 'absolute' && Number(root.dataset.boardpanel) === 0;
+  }, SCENE);
 
 // r14-sl1 (E19, L-78): from 768 px the board's details stand beside it – überholt: the overlay over column 1 (768–1327 px)
 test.describe('titel-seitenansicht: 768–1327 px, panel on the left (default), beside the board', { tag: ['@tablet', '@ipad', '@board', '@details'] }, () => {

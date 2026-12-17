@@ -180,6 +180,12 @@ export interface ColumnHeaderProps {
   scrollRefX: AnimatedRef<Animated.ScrollView>;
   side: SideScroll | null;
   viewW: number;
+  /**
+   * r14-gl3 part E (DS-1): web only – the room the head takes below its strip while the compartments row stands (the mode „Spalten
+   * bearbeiten“ and its fade-out), 0 otherwise; the board adds it where it reckons the rows' place in the window (drag, the bar's lane,
+   * a document's drop). Natively the head stands above the scroll view, which only gets shorter.
+   */
+  headRoom?: SharedValue<number>;
 }
 
 /**
@@ -187,6 +193,8 @@ export interface ColumnHeaderProps {
  * lifted one reaches 4) and the „+“ fields (3). Exactly as wide as the KW column: the first „+“ field in the margin stays free.
  */
 const FROZEN_CORNER = (Platform.OS === 'web' ? { position: 'sticky', left: 0, zIndex: 5, alignSelf: 'stretch' } : {}) as object;
+/** r14-gl3 (DS-1): the compartments row's room – `data-headroom` in the web (specs), a test id natively. */
+const ROOM_MARK = (Platform.OS === 'web' ? { dataSet: { headroom: '1' } } : { testID: 'column-head-room' }) as object;
 
 /**
  * Natively (r12s/p11, P11-B9 – no sticky there): the heads and the „+“ fields slide by −scrollX on the UI thread, together with
@@ -960,7 +968,7 @@ function insertColumn(visibleColumns: Column[], visibleIndex: number): void {
   s.addColumn(at < 0 ? sorted.length : at);
 }
 
-function ColumnHeaderImpl({ columns, counts, cellX, columnWidth, kwWidth, margin, touch, theme, scrollAreaH, currentRow, currentLabel, onCurrentWeek, currentWeekFocus, weekInView, onPickWeek, scrollEndReserve, motion, onColumnDrop, frozen, scrollRef, scrollRefX, side, viewW }: ColumnHeaderProps) {
+function ColumnHeaderImpl({ columns, counts, cellX, columnWidth, kwWidth, margin, touch, theme, scrollAreaH, currentRow, currentLabel, onCurrentWeek, currentWeekFocus, weekInView, onPickWeek, scrollEndReserve, motion, onColumnDrop, frozen, scrollRef, scrollRefX, side, viewW, headRoom }: ColumnHeaderProps) {
   // nur den einen SharedValue fangen (CLAUDE.md Regel 3): Schatten, sobald das Board nicht mehr ganz oben steht
   const { scrollY } = useDragShared();
   const shadowStyle = useAnimatedStyle(() => ({ opacity: scrollY.value > 2 ? 1 : 0 }));
@@ -988,6 +996,13 @@ function ColumnHeaderImpl({ columns, counts, cellX, columnWidth, kwWidth, margin
   }, [lingering]);
   const rowH = touch ? SLOTS_ROW_H_TOUCH : SLOTS_ROW_H_MOUSE;
   const slotsRow = useMemo(() => (editor || lingering ? { height: rowH, modeFade, liftFade, interactive: editor } : null), [editor, lingering, rowH, modeFade, liftFade]);
+  // r14-gl3 part E (DS-1, mock-up wochenboard-Z5): the row takes room below the strip (`room`, a spacer after it) – the board moves
+  // down by its height, so „KW“ and every title of the first week stay whole; before, the row lay over the first week. The room
+  // comes with the mode and goes when the row has faded out (a jump each, no glide: nothing moves while the row fades)
+  const room = slotsRow ? rowH : 0;
+  useLayoutEffect(() => {
+    if (headRoom) headRoom.value = room;
+  }, [headRoom, room]);
   // the last visible column cannot be removed (r12s/p12, req. 1) – counted over the store, not the shown ones
   const visibleCount = useAppStore((s) => s.columns.filter((c) => !s.settings.hiddenColumnIds.includes(c.id)).length);
   const columnCount = useAppStore((s) => s.columns.length);
@@ -1204,41 +1219,45 @@ function ColumnHeaderImpl({ columns, counts, cellX, columnWidth, kwWidth, margin
       </>
     ) : null;
   return (
-    <View style={[styles.wrap, { backgroundColor: theme.c.ground }]} {...webMark}>
-      <Animated.View style={[styles.shadow, NO_POINTER, { boxShadow: theme.c.stickyShadow }, shadowStyle]} />
-      {frozen && !SPLIT_AXES ? (
-        <View style={[FROZEN_CORNER, { width: kwWidth, backgroundColor: theme.c.ground }]}>
-          {corner}
-          {rowLabel}
-        </View>
-      ) : frozen ? null : (
-        corner
-      )}
-      {band}
-      {frozen ? null : rowLabel}
-      {SPLIT_AXES ? (
-        // natively the heads and „+“ fields slide with the lanes by −scrollX (P11-B9); one stable strip, sideways or not
-        <NativeHeadSlide width={Math.max(viewW, side?.contentWidth ?? 0)}>
-          {heads}
-          {insertSlots}
-        </NativeHeadSlide>
-      ) : (
-        <>
-          {heads}
-          {insertSlots}
-        </>
-      )}
-      {/* natively, while the board scrolls sideways: the corner as the frozen pane above the sliding heads, opaque, the KW column's width */}
-      {frozen && SPLIT_AXES ? (
-        <View style={[styles.nativeCorner, { width: kwWidth, backgroundColor: theme.c.ground }]}>
-          {corner}
-          {rowLabel}
-        </View>
-      ) : null}
-      {editor ? <ColumnColorPalette /> : null}
-      {editor ? <ColumnRemoveDialog /> : null}
-      {editor ? <ColumnSlotsDialog /> : null}
-    </View>
+    <>
+      <View style={[styles.wrap, { backgroundColor: theme.c.ground }]} {...webMark}>
+        <Animated.View style={[styles.shadow, NO_POINTER, { boxShadow: theme.c.stickyShadow }, room > 0 ? { bottom: -room } : null, shadowStyle]} />
+        {frozen && !SPLIT_AXES ? (
+          <View style={[FROZEN_CORNER, { width: kwWidth, backgroundColor: theme.c.ground }]}>
+            {corner}
+            {rowLabel}
+          </View>
+        ) : frozen ? null : (
+          corner
+        )}
+        {band}
+        {frozen ? null : rowLabel}
+        {SPLIT_AXES ? (
+          // natively the heads and „+“ fields slide with the lanes by −scrollX (P11-B9); one stable strip, sideways or not
+          <NativeHeadSlide width={Math.max(viewW, side?.contentWidth ?? 0)}>
+            {heads}
+            {insertSlots}
+          </NativeHeadSlide>
+        ) : (
+          <>
+            {heads}
+            {insertSlots}
+          </>
+        )}
+        {/* natively, while the board scrolls sideways: the corner as the frozen pane above the sliding heads, opaque, the KW column's width */}
+        {frozen && SPLIT_AXES ? (
+          <View style={[styles.nativeCorner, { width: kwWidth, backgroundColor: theme.c.ground }]}>
+            {corner}
+            {rowLabel}
+          </View>
+        ) : null}
+        {editor ? <ColumnColorPalette /> : null}
+        {editor ? <ColumnRemoveDialog /> : null}
+        {editor ? <ColumnSlotsDialog /> : null}
+      </View>
+      {/* r14-gl3 part E (DS-1): the compartments row's room – the row itself lies over it from the strip above (zIndex 2) */}
+      {room > 0 ? <View style={[styles.room, { height: room, backgroundColor: theme.c.ground }]} {...ROOM_MARK} /> : null}
+    </>
   );
 }
 
@@ -1248,6 +1267,8 @@ export const ColumnHeader = memo(ColumnHeaderImpl);
 const styles = StyleSheet.create({
   // zIndex: der Schatten liegt über dem Inhalt darunter
   wrap: { height: COLUMN_HEADER_H, flexDirection: 'row', alignItems: 'center', zIndex: 2 },
+  // r14-gl3 part E (DS-1): the compartments row's room under the strip (its band and buttons lie over it)
+  room: { alignSelf: 'stretch', zIndex: 1 },
   // Streifen höher als 2 × |Spread| des stickyShadow (−8 px), sonst zeichnet boxShadow nichts (12 px ergaben −4 px Form)
   shadow: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 24 },
   // the head's box: lane paper with its edges, placed and moved as one (r12s/p12: offset, lift)

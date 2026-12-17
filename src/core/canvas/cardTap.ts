@@ -263,17 +263,22 @@ export function toolbarSide(card: Rect, barWidth: number, barHeight: number, gap
 }
 
 /**
- * The least way of a grip's pull before it starts, screen px (r14-gl6, PW-8; N378 „wackeln“): 3 with a mouse, 8 at the touch
- * (a finger's jiggle on a tap is no pull); the double tap that gives the height back takes a jiggle up to `resetSlop`.
+ * The least way of a grip's pull before it starts, screen px (r14-gl6, PW-8; N378 „wackeln“): 5 with a mouse, 8 at the touch
+ * (a finger's jiggle on a tap is no pull); the double tap that gives the height back takes a jiggle up to `resetSlop`. Gebrauchsprobe
+ * 1.1-GL (GP4, GP-21): 3 took a click's jiggle of 3 px as a pull – Windows counts a press as a drag only beyond 4 px (SM_CXDRAG),
+ * so a click with up to 4 px of jiggle on either axis never writes (here, and the release's net way in sizeChanged).
  */
-export const GRIP_LEAST = { mouse: 3, touch: 8, resetSlop: 10 } as const;
+export const GRIP_LEAST = { mouse: 5, touch: 8, resetSlop: 10 } as const;
 
 /**
  * Whether a pull's release changes the card's size (r14-gl6, PW-7): another grid width (8) or a height at least 2 world px away.
- * Without one the grip puts the start's size back and writes nothing (no entry, no toast). A worklet.
+ * Without one the grip puts the start's size back and writes nothing (no entry, no toast). `least` (world px, the grip's least way
+ * divided by the zoom): a release less than that away from the start on both axes is no change either (GP4: a jiggle that crossed
+ * the least way on the diagonal and came back is a click, not a pull). A worklet.
  */
-export function sizeChanged(startWidth: number, startHeight: number, width: number, height: number): boolean {
+export function sizeChanged(startWidth: number, startHeight: number, width: number, height: number, least = 0): boolean {
   'worklet';
+  if (Math.abs(width - startWidth) < least && Math.abs(height - startHeight) < least) return false;
   return Math.round(width / 8) * 8 !== Math.round(startWidth / 8) * 8 || Math.abs(height - startHeight) >= 2;
 }
 

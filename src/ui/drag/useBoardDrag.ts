@@ -297,8 +297,12 @@ export function useBoardDrag(
   onTapSelect?: (itemId: Id, cardLeft: number, cardRight: number) => void,
   onDeleteDrop?: (itemId: Id) => Promise<void> | void,
   scrollInsetTop = 0,
+  /** r14-gl3 (DS-1): web – the compartments row's room below the head strip in „Spalten bearbeiten“; the rows begin that much lower. */
+  headRoom?: SharedValue<number>,
 ): BoardDragController {
   const d = useDragShared();
+  const noRoom = useSharedValue(0);
+  const room = headRoom ?? noRoom;
   // Einzelne SharedValues statt `d` in jeder Worklet-Closure (Kopfkommentar); das Objekt ist stabil, die Werte auch
   const {
     phase,
@@ -1303,12 +1307,13 @@ export function useBoardDrag(
       commitPending.value = 0;
       const m = measure(scrollRef);
       if (m) {
-        // the rows' viewport: in the web the head strip lies in the scroll area above them, and the client box ends at the
-        // scroll bars drawn inside it (r12s/p11, P11-B7)
+        // the rows' viewport: in the web the head strip lies in the scroll area above them (in „Spalten bearbeiten“ with the
+        // compartments row's room, r14-gl3), and the client box ends at the scroll bars drawn inside it (r12s/p11, P11-B7)
         const bars = scrollBars.value;
+        const inset = scrollInsetTop + room.value;
         containerX.value = m.pageX;
-        containerY.value = m.pageY + scrollInsetTop;
-        viewportH.value = m.height - scrollInsetTop - bars.bottom;
+        containerY.value = m.pageY + inset;
+        viewportH.value = m.height - inset - bars.bottom;
         viewportW.value = m.width - bars.right;
       }
       const boxX = screenX(t.x, containerX.value, scrollX.value);
@@ -1409,6 +1414,7 @@ export function useBoardDrag(
       containerX,
       containerY,
       scrollInsetTop,
+      room,
       viewportH,
       viewportW,
       scrollX,

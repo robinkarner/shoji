@@ -12,6 +12,8 @@
 
 import type { Page } from '@playwright/test';
 
+import { DAYPLAN_LIVE } from '../../src/core/dayplan/stage';
+import { panelSideSettingViews } from '../../src/core/layout/panelSide';
 import { expect, gotoReady, test } from './fixtures';
 import { detailsPanel, type Device, FULL, loadFullProfile, openRow, stepsFor, touchOf, VIEWS, VOLL_STATES, WIDTHS } from './gestaltungZustaende';
 
@@ -161,7 +163,8 @@ test.describe('Formate · iPhone quer (Touch)', { tag: ['@mobile', '@waechter'] 
   test('844 × 390, Einstellungen: die Hinweise nennen die Höhe, nicht die Breite', async ({ page }) => {
     await page.setViewportSize({ width: 844, height: 390 });
     await gotoReady(page, '/settings');
-    await expect(page.getByText('Wirkt ab 500 px Höhe', { exact: true })).toHaveCount(3);
+    // L-78 with r14-tp2 (TP-E2): one row per view with a side of its own – the day plan's too while it is live (before: three)
+    await expect(page.getByText('Wirkt ab 500 px Höhe', { exact: true })).toHaveCount(panelSideSettingViews(DAYPLAN_LIVE).length);
     await expect(page.getByText('Wirkt ab 768 px Breite', { exact: true })).toHaveCount(0);
     await expect(page.getByText(/wirkt ab 500 px Höhe$/)).toHaveCount(1);
     await expect(page.getByText(/wirkt ab Tablet-Breite/)).toHaveCount(0);
